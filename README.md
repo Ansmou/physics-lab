@@ -2,7 +2,7 @@
 
 A free, offline-friendly physics game for kids (about 8 to 12) that builds **science vocabulary and intuition** for Cambridge IGCSE Physics 0625, through short experiments, stories and word games. It never feels like study. Everything stays on the child's device: no accounts, no tracking.
 
-Live at https://ansmou.github.io/physics-lab/ (the story version: Khala Zara's rooftop workshop). Two profiles: Fatimah and Hamza.
+Live at https://ansmou.github.io/physics-lab/ (the story version: Khala Zara's rooftop workshop). Each child types a name on first use (up to 6 explorers per device) and keeps their own progress.
 
 The first version (133 experiments, word games) is kept as the **classic** lab at https://ansmou.github.io/physics-lab/classic/ (its files are in `classic/`). The sections up to "Saves" describe the classic lab; the story version is described under "The story version".
 
@@ -25,7 +25,7 @@ The first version (133 experiments, word games) is kept as the **classic** lab a
 New keys only: `plabV2_A`, `plabV2_B` (and `plabV2_last`). The older keys `physicsLab_A` / `physicsLab_B` are never read, changed or removed. The grown-ups page offers a read-only "save a copy" file.
 
 ## The story version (the root of this repo)
-Saves: `plabNext_F` (Fatimah), `plabNext_H` (Hamza), `plabNext_last`. The earlier preview used `plabNext_A` / `plabNext_B`; those are never deleted, and a grown-up can copy them into a profile once from the "Who is exploring?" screen. The classic lab's keys (`plabV2_*`, `physicsLab_*`) are never read or changed by the story version. `/next/` is only a redirect to the root.
+Saves: one key per explorer (`plabNext_p1`, `plabNext_p2`, ...; `plabNext_F` and `plabNext_H` are two that were made by an earlier build and still work), plus `plabNext_last`. Names are typed on the device, so nothing personal is in the code. The earlier preview used `plabNext_A` / `plabNext_B`; those are never deleted, and a grown-up can copy them into a profile once from the "Who is exploring?" screen. The classic lab's keys (`plabV2_*`, `physicsLab_*`) are never read or changed by the story version. `/next/` is only a redirect to the root.
 - Khala Zara's rooftop workshop. Each world is a serial: chapters (episodes) unlock in order and end on a cliffhanger.
 - An episode: (riddle warm-up from earlier chapters) → story hook → guess → play with the toy → the words arrive → "But WHY?" → Your Turn → a gadget → cliffhanger.
 - Your Turn uses several question kinds (pick, teach Biscuit, fill the word, dial a number, put in order). Before an answer is judged the child says how sure they are; a confident wrong answer gets a "surprise" message, not a buzzer.

@@ -280,7 +280,7 @@ NEXT.episode({
 
   /* 7. recall: spaced warm-ups, different story, no toy needed */
   recall:[
-    {c:'dt-graph',q:'Hamza draws a distance-time graph of his walk to the shop. Where does he write the time?',opts:[{t:'Up the side of the graph',m:'dt-axes'},'Along the bottom of the graph','On the line itself'],a:1,why:'Time goes along the bottom. Distance goes up the side.'},
+    {c:'dt-graph',q:'Zayd draws a distance-time graph of his walk to the shop. Where does he write the time?',opts:[{t:'Up the side of the graph',m:'dt-axes'},'Along the bottom of the graph','On the line itself'],a:1,why:'Time goes along the bottom. Distance goes up the side.'},
     {type:'fill',c:'dt-gradient',uses:['gradient'],q:'How steep a graph line is has a special name: the ___.',bank:['gradient','graph','constant'],a:'gradient',why:'The steepness of a line is called its gradient. On a distance-time graph, the gradient is the speed.'},
     {type:'num',c:'dt-gradient',q:'A toy rickshaw has a straight line on a graph. It travels 12 metres in 4 seconds. How many metres does it go every second?',a:3,unit:'metres every second',min:0,max:12,step:1,wrong:{'4':'dt-axes'},why:'Speed is distance ÷ time: 12 metres ÷ 4 seconds = 3 metres every second. That is also the gradient of the line.'},
     {c:'dt-gradient',q:'Mr Gurgle sits on the water tank for 10 seconds. What does his line look like for those 10 seconds?',opts:[{t:'It climbs slowly',m:'dt-flat-slow'},{t:'It dips down',m:'dt-picture'},'It stays flat'],a:2,why:'Sitting still means the distance does not change, so the line is flat. He is stationary.'}

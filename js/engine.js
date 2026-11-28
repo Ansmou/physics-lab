@@ -22,8 +22,9 @@ function wordsIn(s){var r=[],m,re=/\{\{([a-z0-9_\-]+)/gi;s=String(s==null?'':s);
 function qWords(q){return wordsIn([q.q,q.why,q.think,q.peek].concat((q.opts||[]).map(function(o){return typeof o==='object'?o.t:o;})).join(' '));}
 function worldEps(wid){return NEXT.episodes.filter(function(e){return e.world===wid;});}
 function nextEpOf(wid){var l=worldEps(wid);for(var i=0;i<l.length;i++)if(!done(l[i].id))return l[i];return null;}
-var PROFILES=[{id:'F',name:'Fatimah',who:'noor'},{id:'H',name:'Hamza',who:'sami'}];
-function nameOf(p){return p==='F'?'Fatimah':(p==='H'?'Hamza':'Explorer');}
+var AVATARS=['sami','noor','biscuit','gurgle'];
+function nameOf(p){var d=PL.peek(p);return d&&d.name?d.name:'Explorer';}
+function avatarOf(p,i){var d=PL.peek(p);return d&&AVATARS.indexOf(d.avatar)>=0?d.avatar:(p==='H'?'sami':(p==='F'?'noor':AVATARS[(i||0)%2]));}
 
 /* typewriter with a little voice per character (tap to finish a line at once) */
 function typeText(el,html,who,cb){
@@ -122,7 +123,7 @@ function home(){
   clearInterval(homeTimer);homeTimer=setInterval(function(){if($('crates')&&!document.hidden&&Math.random()<.35)SFX.coo();},9000);
 }
 
-/* ---------- who is exploring? Fatimah and Hamza each keep their own progress (profiles F and H) ---------- */
+/* ---------- who is exploring? Each child types a name once and keeps their own progress ---------- */
 function hasProgress(d){return !!d&&((d.done&&Object.keys(d.done).length>0)||Object.keys(d.words||{}).length>0);}
 /* progress saved by the earlier preview (profiles A and B). It is never deleted: a grown-up can copy it into a profile once */
 function legacyOffer(){
@@ -131,31 +132,52 @@ function legacyOffer(){
   return out;
 }
 function copyProfile(p,t){
-  return safe(function(){var raw=localStorage.getItem('plabNext_'+p);if(!raw)return false;var o=JSON.parse(raw);o.name=nameOf(t);var s=JSON.stringify(o);localStorage.setItem('plabNext_'+t,s);return localStorage.getItem('plabNext_'+t)===s;},false);
+  return safe(function(){var raw=localStorage.getItem('plabNext_'+p);if(!raw)return false;var o=JSON.parse(raw);o.name=nameOf(t);o.avatar=avatarOf(t);var s=JSON.stringify(o);localStorage.setItem('plabNext_'+t,s);return localStorage.getItem('plabNext_'+t)===s;},false);
 }
 function markLegacy(p){safe(function(){var m=JSON.parse(localStorage.getItem('plabNext_migrated')||'{}');m[p]=1;localStorage.setItem('plabNext_migrated',JSON.stringify(m));});}
-function headSVG(w){return '<svg viewBox="24 4 78 92" class="head" aria-hidden="true">'+(w==='sami'?ART.sami('happy'):ART.noor('happy'))+'</svg>';}
+function headSVG(w){
+  var vb={sami:'24 4 78 92',noor:'24 4 78 92',biscuit:'0 6 100 92',gurgle:'0 18 100 82'}[w]||'24 4 78 92';
+  var g=w==='sami'?ART.sami('happy'):(w==='noor'?ART.noor('happy'):(w==='biscuit'?ART.biscuit('happy'):ART.gurgle('happy')));
+  return '<svg viewBox="'+vb+'" class="head" aria-hidden="true">'+g+'</svg>';
+}
+function cleanName(v){return String(v||'').replace(/[<>&"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,14);}
 function who(){
   stopSim();stopTyper();closeSheet();document.onkeydown=null;clearInterval(homeTimer);
-  var cards='';
-  PROFILES.forEach(function(pr){
-    var d=PL.peek(pr.id),n=d?Object.keys(d.words||{}).length:0,e=d&&d.done?Object.keys(d.done).length:0;
-    cards+='<button class="whoCard" type="button" data-p="'+pr.id+'">'+headSVG(pr.who)+'<b>'+pr.name+'</b><small>'+(n||e?e+(e===1?' story':' stories')+' · '+n+' words':'ready to start')+'</small></button>';
+  var ids=PL.profiles(),cards='';
+  ids.forEach(function(id,i){
+    var d=PL.peek(id),n=d?Object.keys(d.words||{}).length:0,e=d&&d.done?Object.keys(d.done).length:0;
+    cards+='<button class="whoCard" type="button" data-p="'+id+'">'+headSVG(avatarOf(id,i))+'<b>'+esc(nameOf(id))+'</b><small>'+(n||e?e+(e===1?' story':' stories')+' · '+n+' words':'ready to start')+'</small></button>';
   });
+  if(ids.length&&ids.length<PL.MAXP)cards+='<button class="whoCard add" type="button" id="addBtn"><span class="plus">＋</span><b>New explorer</b></button>';
   var off=legacyOffer(),oh='';
   if(off.length){
     oh='<div class="card legacy"><b>Grown-ups: earlier preview progress found</b>'+off.map(function(o){
       var e=o.d.done?Object.keys(o.d.done).length:0,n=Object.keys(o.d.words||{}).length;
-      return '<div class="lg" data-p="'+o.p+'"><span>'+e+(e===1?' story':' stories')+' · '+n+' words</span><button class="btn sm" type="button" data-t="F">Give to Fatimah</button><button class="btn sm" type="button" data-t="H">Give to Hamza</button><button class="btn sm" type="button" data-t="">Not needed</button></div>';}).join('')
+      return '<div class="lg" data-p="'+o.p+'"><span>'+e+(e===1?' story':' stories')+' · '+n+' words</span>'+(ids.length?ids.map(function(id){return '<button class="btn sm" type="button" data-t="'+id+'">Give to '+esc(nameOf(id))+'</button>';}).join(''):'<em class="muted">Add an explorer first, then choose who gets it.</em>')+'<button class="btn sm" type="button" data-t="">Not needed</button></div>';}).join('')
       +'<p class="muted" style="font-size:.85rem;margin:6px 0 0">Nothing is deleted either way.</p></div>';
   }
-  scr().innerHTML='<div class="bar" style="justify-content:center"><div class="sign"><span>Khala Zara’s</span>Workshop</div></div><div class="panel" style="text-align:center"><h2 style="font-size:1.4rem;margin:18px 0 10px">Who is exploring today?</h2><div class="whoRow">'+cards+'</div>'+oh+'</div>';
-  Array.prototype.forEach.call(document.querySelectorAll('.whoCard'),function(b){b.onclick=function(){
-    SFX.pop();var p=b.getAttribute('data-p');PL.load(p);
-    if(PL.P.name!==nameOf(p)){PL.P.name=nameOf(p);PL.save();}
-    go('home');
+  scr().innerHTML='<div class="bar" style="justify-content:center"><div class="sign"><span>Khala Zara’s</span>Workshop</div></div><div class="panel" style="text-align:center"><h2 style="font-size:1.4rem;margin:18px 0 10px">'+(ids.length?'Who is exploring today?':'Welcome! Who is exploring?')+'</h2><div class="whoRow">'+cards+'</div><div id="addBox"></div>'+oh+'</div>';
+  function showAdd(){
+    var first=!ids.length,av=AVATARS[ids.length%AVATARS.length];
+    $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?'Type a name, and pick a buddy.':'What should Khala Zara call you?')+'</p><input id="nm" class="nmIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+a+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
+    var inp=$('nm');inp.focus();
+    Array.prototype.forEach.call(document.querySelectorAll('#avRow .av'),function(b){b.onclick=function(){SFX.pop();av=b.getAttribute('data-a');Array.prototype.forEach.call(document.querySelectorAll('#avRow .av'),function(x){x.classList.toggle('on',x===b);});};});
+    function fin(){
+      var v=cleanName(inp.value);
+      if(!v){SFX.almost();PL.toast('Type a name first.');inp.focus();return;}
+      if(ids.some(function(id){return nameOf(id).toLowerCase()===v.toLowerCase();})){SFX.almost();PL.toast('Someone here is already called '+esc(v)+'. Add a letter or a number.');inp.focus();return;}
+      var id=PL.newProfileId();PL.load(id);PL.P.name=v;PL.P.avatar=av;PL.save();SFX.tada();go('home');
+    }
+    bind('nmOk',fin);bind('nmNo',function(){$('addBox').innerHTML='';});
+    inp.onkeydown=function(e){if(e.key==='Enter')fin();};
+    $('addBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  if(!ids.length)showAdd();
+  var ab=$('addBtn');if(ab)ab.onclick=function(){SFX.tap();showAdd();};
+  Array.prototype.forEach.call(document.querySelectorAll('.whoCard[data-p]'),function(b){b.onclick=function(){
+    SFX.pop();PL.load(b.getAttribute('data-p'));go('home');
   };});
-  Array.prototype.forEach.call(document.querySelectorAll('.lg button'),function(b){b.onclick=function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.lg button[data-t]'),function(b){b.onclick=function(){
     SFX.tap();var p=b.parentNode.getAttribute('data-p'),t=b.getAttribute('data-t'),msg='',finished=true;
     if(t){
       if(hasProgress(PL.peek(t))){msg=nameOf(t)+' already has progress, so nothing was copied.';finished=false;}
@@ -565,8 +587,8 @@ function grownups(p){
   if(p&&p.p&&p.p!==PL.pid)PL.load(p.p);
   var r=B.report(),lines=B.summaryLines(r),nm=r.name||nameOf(PL.pid);
   var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>For grown-ups</h1></div><div class="panel gu">';
-  h+='<div class="tabs">'+['F','H'].map(function(x){return '<button type="button" class="tab'+(x===PL.pid?' on':'')+'" data-p="'+x+'">'+esc(nameOf(x))+'</button>';}).join('')+'</div>';
-  h+='<div class="card sumc"><h3>'+esc(nm)+' at a glance</h3>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'<button class="btn sm" id="cp" type="button">📋 Copy this summary</button></div>';
+  h+='<div class="tabs">'+PL.profiles().map(function(x){return '<button type="button" class="tab'+(x===PL.pid?' on':'')+'" data-p="'+x+'">'+esc(nameOf(x))+'</button>';}).join('')+'</div>';
+  h+='<div class="card sumc"><h3>'+esc(nm)+' at a glance <button class="btn sm" id="rn" type="button" style="margin-left:8px;min-height:36px;padding:2px 12px">✏ Rename</button></h3><div id="rnBox"></div>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'<button class="btn sm" id="cp" type="button">📋 Copy this summary</button></div>';
   if(!r.worlds.length)h+='<div class="card">Nothing to show yet. After a story and a few questions, each idea will appear here with how it is going.</div>';
   r.worlds.forEach(function(w){
     h+='<h3 class="gh">'+esc(w.name)+'</h3>';
@@ -592,6 +614,12 @@ function grownups(p){
   scr().innerHTML=h+'</div>';
   bind('back',function(){go('home');});
   bind('cp',function(){copyText(lines.join('\n'));});
+  bind('rn',function(){
+    $('rnBox').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="rnIn" class="nmIn" style="max-width:220px" maxlength="14" autocomplete="off" value="'+esc(PL.P.name||'')+'"><button class="btn sm" id="rnOk" type="button">Save name</button></div>';
+    $('rnIn').focus();
+    function fin(){var v=cleanName($('rnIn').value);if(!v){PL.toast('Type a name first.');return;}if(PL.profiles().some(function(id){return id!==PL.pid&&nameOf(id).toLowerCase()===v.toLowerCase();})){PL.toast('Someone here already has that name.');return;}PL.P.name=v;PL.save();grownups({});}
+    bind('rnOk',fin);$('rnIn').onkeydown=function(e){if(e.key==='Enter')fin();};
+  });
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){SFX.tap();var x=b.getAttribute('data-p');if(x!==PL.pid){PL.load(x);}grownups({});scr().scrollTop=0;};});
 }
 

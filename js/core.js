@@ -54,7 +54,18 @@ PL.save=function(){
   if(!PL.P)return false;
   try{localStorage.setItem(KEY+PL.pid,JSON.stringify(PL.P));return true;}catch(e){return false;}
 };
-PL.lastProfile=function(){var p=safe(function(){return localStorage.getItem(KEY+'last');},null);return p==='F'||p==='H'?p:null;};
+/* Each child is a profile. Profiles are made on the device by typing a name (ids p1, p2, ...; F and H are earlier ones that still work).
+   They are found by looking at the saves on this device, so there is no list that could get out of step with the saves. */
+PL.MAXP=6;
+var PID=/^(F|H|p[1-9]\d?)$/;
+PL.profiles=function(){
+  var ids=[];
+  safe(function(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(KEY)===0&&PID.test(k.slice(KEY.length)))ids.push(k.slice(KEY.length));}});
+  ids.sort(function(a,b){var da=PL.peek(a),db=PL.peek(b);return ((da&&da.made)||0)-((db&&db.made)||0);});
+  return ids;
+};
+PL.newProfileId=function(){var used=PL.profiles();for(var n=1;n<100;n++)if(used.indexOf('p'+n)<0)return 'p'+n;return 'p'+(Date.now()%100);};
+PL.lastProfile=function(){var p=safe(function(){return localStorage.getItem(KEY+'last');},null);return p&&PID.test(p)&&safe(function(){return localStorage.getItem(KEY+p)!==null;},false)?p:null;};
 PL.patch=function(p,fn){ /* change another profile's saved settings (name, lens) safely */
   if(p===PL.pid&&PL.P){fn(PL.P);PL.save();return;}
   var d=PL.peek(p)||blank();fn(d);safe(function(){localStorage.setItem(KEY+p,JSON.stringify(d));});
