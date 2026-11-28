@@ -376,7 +376,7 @@ NEXT.episode({
       {who:'noor',face:'worry',say:'A rainbow? From a SPANNER? There is no rain! That is not possible!'},
       {who:'zara',face:'think',say:'Hmm. A rainbow with no rain. This spanner is hiding a secret.'}
     ],
-    teaser:'Coming soon: Light and Sound'
+    teaser:'A rainbow with no rain?',to:'wave-rope'
   }
 });
 })();
