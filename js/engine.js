@@ -74,10 +74,11 @@ function askName(){
 function home(){
   var P=PL.P,wd=PL.wordOfDay(),n=PL.collected().length,N=PL.wordList.length;
   var h=top('🔬 Physics Lab',false,'<button class="btn sm" id="lvl" type="button">'+(P.level==='E'?'🚀 Explorer':'🧪 Inventor')+'</button>');
-  h+='<div class="wrap"><div class="hello">Hi '+(P.name?esc(P.name):'explorer')+'! 👋 <button class="btn sm" id="sw" type="button">Switch</button></div>';
+  h+='<div class="wrap">'+(PL.canStore?'':'<div class="hint" role="alert">⚠️ This browser is not saving progress (private mode?). You can still play, but your words will be forgotten when you leave.</div>');
+  h+='<div class="hello">Hi '+(P.name?esc(P.name):'explorer')+'! 👋 <button class="btn sm" id="sw" type="button">Switch</button></div>';
   if(wd){
     h+='<div class="today"><div class="big">📅</div><div class="grow"><div class="t">Word of the day</div><div class="w">'+esc(wd.w)+'</div>'
-      +'<div class="muted" style="font-size:.9rem;font-weight:600">'+esc(wd.mean)+'</div></div>'
+      +'<div class="muted" style="font-size:.9rem;font-weight:600">'+esc(PL.plain(wd.mean))+'</div></div>'
       +'<button class="btn sm" id="wdSay" type="button" aria-label="Hear the word">🔊</button><button class="btn sm gold" data-w="'+wd.id+'" type="button">See</button></div>';
   }
   var ld=P.lastDisc&&PL.discById[P.lastDisc];
@@ -295,7 +296,7 @@ function cloze(w,pool){
   shuffle(pool.filter(function(x){return x.id!==w.id;})).forEach(function(x){if(ds.length<2&&!seen[x.w]&&x.w.toLowerCase()!==w.w.toLowerCase()){seen[x.w]=1;ds.push(x);}});
   if(ds.length<2)return null;
   return {q:'Which word fits the gap?<br><i>\u201C'+esc(w.ex).replace(new RegExp('\\b'+re(esc(w.w))+'\\w*','i'),'_____')+'\u201D</i>',
-    opts:[w.w].concat(ds.map(function(x){return x.w;})),a:0,word:w.id,why:'<b>'+esc(w.w)+'</b> means: '+esc(w.mean)};
+    opts:[w.w].concat(ds.map(function(x){return x.w;})),a:0,word:w.id,why:'<b>'+esc(w.w)+'</b> means: '+esc(PL.plain(w.mean))};
 }
 function buildItems(D){
   var d=D.d,items=[];
@@ -438,7 +439,7 @@ function game(p){
     items=shuffle(items).slice(0,6);
   }else if(k==='hear'){
     q.slice(0,6).forEach(function(w){var ds=shuffle(PL.wordList.filter(function(x){return x.id!==w.id&&x.w.toLowerCase()!==w.w.toLowerCase();})).slice(0,2);
-      if(ds.length===2)items.push({q:'Tap 🔊, then pick the word you hear.',speak:w.w,opts:[w.w,ds[0].w,ds[1].w],a:0,word:w.id,why:'<b>'+esc(w.w)+'</b>: '+esc(w.mean)});});
+      if(ds.length===2)items.push({q:'Tap 🔊, then pick the word you hear.',speak:w.w,opts:[w.w,ds[0].w,ds[1].w],a:0,word:w.id,why:'<b>'+esc(w.w)+'</b>: '+esc(PL.plain(w.mean))});});
   }
   if(k==='match'){match(box,q.slice(0,4),over);return;}
   if(!items.length){box.innerHTML='<div class="card">Not enough words for this game yet. Collect a few more!</div>';return;}
@@ -450,7 +451,7 @@ function match(box,words,done){
   function paint(){
     var h='<p class="muted" style="font-weight:700">Tap a word, then tap its meaning.</p><div class="pairs"><div>';
     L.forEach(function(w){h+='<button class="opt" type="button" data-l="'+w.id+'">'+esc(w.w)+'</button>';});
-    h+='</div><div>';Rr.forEach(function(w){h+='<button class="opt" type="button" data-r="'+w.id+'">'+esc(w.mean)+'</button>';});
+    h+='</div><div>';Rr.forEach(function(w){h+='<button class="opt" type="button" data-r="'+w.id+'">'+esc(PL.plain(w.mean))+'</button>';});
     h+='</div></div><div class="fb" id="fb"></div>';box.innerHTML=h;
     Array.prototype.forEach.call(box.querySelectorAll('[data-l]'),function(b){b.onclick=function(){if(b.classList.contains('gone'))return;sTap();selL=b.getAttribute('data-l');mark();try2();};});
     Array.prototype.forEach.call(box.querySelectorAll('[data-r]'),function(b){b.onclick=function(){if(b.classList.contains('gone'))return;sTap();selR=b.getAttribute('data-r');mark();try2();};});
@@ -497,6 +498,8 @@ function parent(){
   var nx=PL.P?ordered().filter(function(d){return !PL.P.disc[d.id]&&(d.home||d.dinner);}).slice(0,3):[];
   if(nx.length){h+='<h2 class="sec">Coming up: talk about it at home</h2>';nx.forEach(function(d){
     h+='<div class="tip"><b>'+d.icon+' '+esc(d.title)+'</b>'+(d.dinner?'🍽️ '+PL.fmt(d.dinner)+'<br>':'')+(d.home?'🏠 '+PL.fmt(d.home):'')+'</div>';});}
+  var old=0;['A','B'].forEach(function(p){safe(function(){var o=JSON.parse(localStorage.getItem('physicsLab_'+p)||'null');if(o&&o.lessons)old+=Object.keys(o.lessons).length;});});
+  if(old)h+='<p class="muted" style="font-size:.9rem;font-weight:600">🗄️ Progress from the older Physics Lab ('+old+' lessons) is still stored safely on this device. It is not used or changed by this version.</p>';
   h+='<div class="row" style="margin:14px 0"><button class="btn" id="exp" type="button">⬇️ Save a copy of progress</button></div>'
    +'<p class="muted" style="font-size:.85rem;font-weight:600">The copy is a read-only file. Nothing here can erase progress.</p></div>';
   scr().innerHTML=h;onBack(function(){go('home',{});});
@@ -513,7 +516,14 @@ function parent(){
 }
 
 /* ================= start ================= */
+function sortWords(){
+  var idx={};PL.rooms.forEach(function(r,i){idx[r.id]=i;});
+  PL.wordList=PL.wordList.map(function(w,i){return {w:w,i:i};}).sort(function(a,b){
+    var d=(idx[a.w.room]==null?99:idx[a.w.room])-(idx[b.w.room]==null?99:idx[b.w.room]);return d||a.i-b.i;}).map(function(x){return x.w;});
+}
+PL.canStore=safe(function(){localStorage.setItem('plabV2_t','1');localStorage.removeItem('plabV2_t');return true;},false);
 document.addEventListener('DOMContentLoaded',function(){
+  sortWords();
   var last=PL.lastProfile();
   if(last){PL.load(last);go('home',{},true);}
   else{showProfiles();}
