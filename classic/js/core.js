@@ -29,7 +29,7 @@ PL.worldDiscs=function(wid){return PL.discs.filter(function(d){var r=PL.roomById
 PL.roomWords=function(roomId){return PL.wordList.filter(function(w){return w.room===roomId;});};
 
 /* ---------- saves ---------- */
-var KEY='plabNext_';
+var KEY='plabV2_';
 function blank(){return {v:2,name:'',lens:'both',level:'E',asked:0,lastTab:'',disc:{},words:{},streak:{days:0,last:''},wotd:{day:'',id:''},lastDisc:'',made:Date.now()};}
 function fix(d){
   var b=blank();d=d&&typeof d==='object'?d:{};

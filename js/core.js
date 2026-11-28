@@ -29,7 +29,7 @@ PL.worldDiscs=function(wid){return PL.discs.filter(function(d){var r=PL.roomById
 PL.roomWords=function(roomId){return PL.wordList.filter(function(w){return w.room===roomId;});};
 
 /* ---------- saves ---------- */
-var KEY='plabV2_';
+var KEY='plabNext_';
 function blank(){return {v:2,name:'',lens:'both',level:'E',asked:0,lastTab:'',disc:{},words:{},streak:{days:0,last:''},wotd:{day:'',id:''},lastDisc:'',made:Date.now()};}
 function fix(d){
   var b=blank();d=d&&typeof d==='object'?d:{};
@@ -54,7 +54,7 @@ PL.save=function(){
   if(!PL.P)return false;
   try{localStorage.setItem(KEY+PL.pid,JSON.stringify(PL.P));return true;}catch(e){return false;}
 };
-PL.lastProfile=function(){var p=safe(function(){return localStorage.getItem(KEY+'last');},null);return p==='A'||p==='B'?p:null;};
+PL.lastProfile=function(){var p=safe(function(){return localStorage.getItem(KEY+'last');},null);return p==='F'||p==='H'?p:null;};
 PL.patch=function(p,fn){ /* change another profile's saved settings (name, lens) safely */
   if(p===PL.pid&&PL.P){fn(PL.P);PL.save();return;}
   var d=PL.peek(p)||blank();fn(d);safe(function(){localStorage.setItem(KEY+p,JSON.stringify(d));});

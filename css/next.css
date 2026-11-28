@@ -129,7 +129,7 @@ button{font-family:inherit;color:inherit}
 .foot{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 0}
 .whoRow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .whoCard{display:flex;flex-direction:column;align-items:center;gap:4px;width:min(44vw,200px);padding:14px 10px;border:3px solid #6e4326;border-radius:20px;background:linear-gradient(180deg,#fff0d4,#ffe2b0);box-shadow:0 5px 0 #6e4326;cursor:pointer;font-size:1.05rem}
-.whoCard svg{width:84px;height:84px}.whoCard small{color:var(--ink2);font-weight:600}
+.whoCard svg{width:92px;height:100px}.whoCard b{font-size:1.2rem}.whoCard small{color:var(--ink2);font-weight:600}
 .whoCard:active{transform:translateY(4px);box-shadow:0 1px 0 #6e4326}
 .nmIn{width:100%;max-width:300px;font:inherit;font-size:1.2rem;font-weight:700;padding:10px 14px;border-radius:14px;border:3px solid var(--wood2);background:#fff;text-align:center;user-select:text;-webkit-user-select:text}
 .series{text-align:center;margin:6px 0 14px}.series small{display:block;letter-spacing:.14em;color:var(--ink2);font-weight:700;font-size:.78rem}.series b{font-size:1.25rem}
@@ -185,3 +185,6 @@ button{font-family:inherit;color:inherit}
 .cpt.strong .bar2 i{background:#5fa84f}.cpt.growing .bar2 i{background:#3f87c9}.cpt.visit .bar2 i{background:#e5a02f}
 .ev{font-size:.9rem;font-weight:600;color:var(--ink2);line-height:1.4}.sm2{font-size:.9rem;font-weight:500;color:var(--ink2);line-height:1.4;margin-top:4px}
 .card.mis p,.card.try p{margin:6px 0}.talk{font-style:italic}.card.note{font-size:.9rem;font-weight:500;color:var(--ink2)}
+
+.legacy{margin-top:22px;text-align:left;font-size:.95rem}.legacy .lg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.legacy .lg span{flex:1 1 100%;font-weight:700}
+.card.note a{color:#2e6ea8;font-weight:700;text-decoration:underline;-webkit-user-select:auto;user-select:auto}
