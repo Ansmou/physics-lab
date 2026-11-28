@@ -22,6 +22,15 @@ Live at https://ansmou.github.io/physics-lab/
 ## Saves
 New keys only: `plabV2_A`, `plabV2_B` (and `plabV2_last`). The older keys `physicsLab_A` / `physicsLab_B` are never read, changed or removed. The grown-ups page offers a read-only "save a copy" file.
 
+## The story-first version (`/next/`)
+A preview of the next shape of the app, with its own saves (`plabNext_A`, `plabNext_B`, `plabNext_last`), so it never touches the real lab's progress.
+- Khala Zara's rooftop workshop. Each world is a serial: chapters (episodes) unlock in order and end on a cliffhanger.
+- An episode: (riddle warm-up from earlier chapters) → story hook → guess → play with the toy → the words arrive → "But WHY?" → Your Turn → a gadget → cliffhanger.
+- Your Turn uses several question kinds (pick, teach Biscuit, fill the word, dial a number, put in order). Before an answer is judged the child says how sure they are; a confident wrong answer gets a "surprise" message, not a buzzer.
+- Everything a child answers is logged by concept (`js/brain.js`): a mastery estimate, confidence calibration, misconceptions seen, word encounters, and when to revisit. Mr Gurgle's riddles bring older ideas back over days.
+- The **For grown-ups** page (bottom of the workshop) shows strengths and weak spots by topic, wrong ideas to talk about, dinner questions and home experiments, and a copy-able summary.
+- Episode files (`js/ep-*.js`) follow the contract in `_kit/next_check.js` / `js/brain.js` (`NEXT.checkEpisode`). Check with `node _kit/next_check.js --all`; build with `python _kit/next_build.py`.
+
 ## Working on it
 From the hub repo's `_kit` folder:
 - `python plab_build.py` lists the content files in `index.html`, stamps a fresh `?v=` on every file (so phones never mix old and new), re-applies the shared kit, syntax-checks, and runs the content checker.

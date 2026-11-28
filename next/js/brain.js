@@ -1,0 +1,243 @@
+/* Physics Lab next: the "brain" (no screens here, only data and logic).
+   1. registries that content files call: NEXT.episode, NEXT.concept, NEXT.misc
+   2. a checker for episode content (used by the build, never at play time)
+   (the learning model, warm-up picking and the grown-up report are added below in part 2) */
+(function(){
+'use strict';
+var NEXT=window.NEXT=window.NEXT||{};
+NEXT.episodes=[];NEXT.byId={};NEXT.concepts={};NEXT.miscs={};NEXT.errs=[];
+
+NEXT.episode=function(d){
+  if(NEXT.byId[d.id])NEXT.errs.push('duplicate episode '+d.id);
+  NEXT.episodes.push(d);NEXT.byId[d.id]=d;
+};
+/* a concept = one idea a child should understand (a row in the grown-up report)
+   NEXT.concept({id,name,world,room,sum,dinner,home}) */
+NEXT.concept=function(d){
+  if(NEXT.concepts[d.id])NEXT.errs.push('duplicate concept '+d.id);
+  NEXT.concepts[d.id]=d;
+};
+/* a misconception = a very common wrong idea. A wrong answer that is tagged with one lets us say something kind and useful.
+   NEXT.misc({id,c,kid,parent,talk}) */
+NEXT.misc=function(d){
+  if(NEXT.miscs[d.id])NEXT.errs.push('duplicate misconception '+d.id);
+  NEXT.miscs[d.id]=d;
+};
+
+/* ---------- content checker ---------- */
+var TYPES={mc:1,teach:1,fill:1,order:1,num:1};
+NEXT.checkQuestion=function(q,where,PLw){
+  var p=[],t=q.type||'mc',c=q.c;
+  function bad(m){p.push(where+': '+m);}
+  if(q.think){ if(!q.peek)bad('think without peek'); return p; }
+  if(!TYPES[t])bad('unknown type '+t);
+  if(!c)bad('missing concept c');else if(!NEXT.concepts[c])bad('concept "'+c+'" is not registered');
+  if(!q.q)bad('missing q');
+  if(!q.why)bad('missing why');
+  (q.uses||[]).forEach(function(w){if(PLw&&!PLw[w])bad('uses unknown word '+w);});
+  function chkM(m){if(m&&!NEXT.miscs[m])bad('misconception "'+m+'" is not registered');}
+  if(t==='mc'||t==='teach'){
+    if(!q.opts||q.opts.length<3||q.opts.length>4)bad('needs 3 or 4 options');
+    else{
+      if(typeof q.a!=='number'||q.a<0||q.a>=q.opts.length)bad('a must be the index of the right option');
+      q.opts.forEach(function(o,i){var m=typeof o==='object'?o.m:null;chkM(m);if(typeof o==='object'&&!o.t)bad('option '+i+' has no t');if(i===q.a&&m)bad('the right option must not carry a misconception');});
+      var txt=q.opts.map(function(o){return typeof o==='object'?o.t:o;});
+      if(new Set(txt).size!==txt.length)bad('two options are identical');
+    }
+  }else if(t==='fill'){
+    if(String(q.q).split('___').length!==2)bad('q must contain exactly one ___');
+    if(!q.bank||q.bank.length<3||q.bank.length>5)bad('bank needs 3 to 5 items');
+    else{var bt=q.bank.map(function(o){return typeof o==='object'?o.t:o;});
+      if(bt.indexOf(q.a)<0)bad('a must be one of the bank items (the text)');
+      q.bank.forEach(function(o){if(typeof o==='object')chkM(o.m);});}
+  }else if(t==='order'){
+    if(!q.items||q.items.length<3||q.items.length>5)bad('order needs 3 to 5 items');
+  }else if(t==='num'){
+    ['a','min','max','step'].forEach(function(k){if(typeof q[k]!=='number')bad('num needs numeric '+k);});
+    if(typeof q.a==='number'&&(q.a<q.min||q.a>q.max))bad('a outside min..max');
+    if(q.wrong)Object.keys(q.wrong).forEach(function(k){chkM(q.wrong[k]);});
+  }
+  return p;
+};
+NEXT.checkEpisode=function(d,PLw){
+  var p=[],id=d.id||'?';
+  function bad(m){p.push(id+': '+m);}
+  ['id','title','world','room','concepts','words','hook','predict','toyTip','toy','reveal','why','turn','recall','gadget','next'].forEach(function(k){if(d[k]==null)bad('missing '+k);});
+  if(p.length)return p;
+  (d.concepts||[]).forEach(function(c){if(!NEXT.concepts[c])bad('concept "'+c+'" is not registered');});
+  (d.words||[]).forEach(function(w){if(PLw&&!PLw[w])bad('word "'+w+'" is not defined');});
+  function beats(arr,nm){
+    if(!arr||!arr.length){bad(nm+' is empty');return;}
+    arr.forEach(function(b,i){
+      if(!b.say)bad(nm+'['+i+'] has no say');
+      if(b.who&&['zara','sami','noor','gurgle','biscuit','narrator'].indexOf(b.who)<0)bad(nm+'['+i+'] unknown speaker '+b.who);
+      if(typeof b.say==='string'&&b.say.length>240)bad(nm+'['+i+'] is long ('+b.say.length+' chars): split it');
+    });
+  }
+  beats(d.hook,'hook');beats(d.reveal,'reveal');beats(d.next&&d.next.beats,'next.beats');
+  if(d.hook&&d.hook.length<4)bad('hook should have at least 4 beats');
+  if(d.hook&&d.hook.length>9)bad('hook should have at most 9 beats');
+  var pr=d.predict||{};
+  if(!pr.q||!pr.opts||pr.opts.length<2||pr.opts.length>3)bad('predict needs q and 2 or 3 opts');
+  else{var ks=pr.opts.map(function(o){return o.k;});if(ks.indexOf(pr.truth)<0)bad('predict.truth must be one of the opt keys');
+    pr.opts.forEach(function(o){if(!o.icon||!o.label)bad('predict opt needs icon and label');if(o.m&&!NEXT.miscs[o.m])bad('predict misconception "'+o.m+'" is not registered');});
+    if(!pr.c||!NEXT.concepts[pr.c])bad('predict.c must be a registered concept');}
+  if(!d.why||d.why.length<2||d.why.length>4)bad('why needs 2 to 4 entries');
+  (d.why||[]).forEach(function(w,i){if(!w.q||!w.a)bad('why['+i+'] needs q and a');});
+  if(!d.turn||d.turn.length<4||d.turn.length>6)bad('turn needs 4 to 6 questions');
+  var types={};(d.turn||[]).forEach(function(q,i){types[q.think?'think':(q.type||'mc')]=1;NEXT.checkQuestion(q,id+' turn['+i+']',PLw).forEach(function(m){p.push(m);});});
+  if(!(types.fill||types.num||types.order))bad('turn needs at least one fill, num or order question (recall, not only recognising)');
+  if(!types.teach)bad('turn needs at least one teach question (Biscuit)');
+  if(!d.recall||d.recall.length<2||d.recall.length>4)bad('recall needs 2 to 4 questions');
+  (d.recall||[]).forEach(function(q,i){if(q.think)bad('recall['+i+'] cannot be a think question');NEXT.checkQuestion(q,id+' recall['+i+']',PLw).forEach(function(m){p.push(m);});});
+  if(!d.gadget||!d.gadget.id||!d.gadget.name||!d.gadget.line)bad('gadget needs id, name, line');
+  if(!d.next||!d.next.teaser)bad('next.teaser missing');
+  return p;
+};
+
+/* =====================================================================================
+   part 2: the learning model. Everything a child does in a question is logged here, by concept.
+   Saved inside the child's own save (PL.P.brain) under the NEW key family plabNext_.
+   ===================================================================================== */
+var PL=window.PL,DAY=864e5,GAPS=[0,1,3,7,14,30];
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+NEXT.WORLDS=[
+  {id:'mfe',name:'Move, Push & Power',prop:'kite'},{id:'heat',name:'Hot & Tiny',prop:'kettle'},{id:'wave',name:'Waves, Light & Sound',prop:'radio'},
+  {id:'elec',name:'Sparks & Magnets',prop:'lamp'},{id:'atom',name:'Inside the Atom',prop:'atom'},{id:'space',name:'Space',prop:'scope'},{id:'sci',name:'Scientist Skills',prop:'board'}];
+var B=NEXT.B={};
+
+B.store=function(){
+  var P=PL.P;if(!P.brain||typeof P.brain!=='object'||Array.isArray(P.brain))P.brain={};
+  var b=P.brain;['c','m','w','q'].forEach(function(k){if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]={};});
+  if(!Array.isArray(b.log))b.log=[];
+  return b;
+};
+B.conc=function(id){
+  var b=B.store();
+  return b.c[id]||(b.c[id]={n:0,ok:0,p:.2,box:0,due:0,last:0,first:0,pre:[0,0],cf:{g:[0,0],t:[0,0],s:[0,0]}});
+};
+function chance(q){
+  var t=q.type||'mc';
+  if(t==='fill')return 1/Math.max(2,(q.bank||[]).length||3);
+  if(t==='order')return .1;
+  if(t==='num')return .05;
+  return 1/Math.max(2,(q.opts||[]).length||3);
+}
+B.noteMisc=function(id,c){
+  if(!id)return;var b=B.store(),m=b.m[id]||(b.m[id]={n:0,last:0,c:c||''});m.n++;m.last=Date.now();
+};
+/* a word shown to the child inside a question or story (encounters), and a word the child actually had to USE (use / miss) */
+B.met=function(ids){
+  var b=B.store(),now=Date.now();
+  (ids||[]).forEach(function(id){if(!PL.words[id])return;var w=b.w[id]||(b.w[id]={enc:0,use:0,miss:0,last:0});w.enc++;w.last=now;});
+};
+/* record one answer.  q = the question object; res = {ok, conf:'g'|'t'|'s'|null, m, kind:'predict'|'turn'|'recall'|'warm'|'riddle', ep, qid} */
+B.record=function(q,res){
+  var b=B.store(),now=Date.now(),c=q.c,ok=!!res.ok,conf=res.conf||null;
+  if(!c)return;
+  var cc=B.conc(c);
+  if(res.kind==='predict'){cc.pre[1]++;if(ok)cc.pre[0]++;if(res.m)B.noteMisc(res.m,c);PL.save();return;}
+  var mult=conf==='s'?.5:(conf==='g'?1.6:1),g=clamp(chance(q)*mult,.03,.6),s=conf==='s'?.04:(conf==='g'?.2:.1),p=cc.p;
+  p=ok?p*(1-s)/(p*(1-s)+(1-p)*g):p*s/(p*s+(1-p)*(1-g));
+  p=clamp(p+(1-p)*.12,.02,.98);
+  cc.p=p;cc.n++;if(ok)cc.ok++;if(!cc.first)cc.first=now;
+  var k=conf||'t',bucket=cc.cf[k]||(cc.cf[k]=[0,0]);bucket[1]++;if(ok)bucket[0]++;
+  var gap=now-(cc.last||0);
+  if(ok){if(!cc.last||gap>12*36e5)cc.box=Math.min(5,cc.box+1);}else cc.box=Math.max(0,cc.box-1);
+  cc.due=now+GAPS[cc.box]*DAY;cc.last=now;
+  if(!ok&&res.m)B.noteMisc(res.m,c);
+  if(res.qid){var qq=b.q[res.qid]||(b.q[res.qid]={n:0,ok:0,last:0});qq.n++;if(ok)qq.ok++;qq.last=now;}
+  (q.uses||[]).forEach(function(wid){
+    if(!PL.words[wid])return;
+    var w=b.w[wid]||(b.w[wid]={enc:0,use:0,miss:0,last:0});if(ok)w.use++;else w.miss++;w.last=now;
+    if(PL.wstate&&PL.wstate(wid))PL.grade(wid,ok);
+  });
+  b.log.push([now,res.ep||'',c,ok?1:0,conf||'',res.kind||'']);
+  if(b.log.length>400)b.log.splice(0,b.log.length-400);
+  PL.save();
+};
+
+/* how a concept is going */
+B.state=function(id){
+  var b=B.store(),cc=b.c[id];
+  if(!cc||!cc.n)return {id:id,n:0,p:.2,key:'new',label:'Not started'};
+  var key=cc.n<3?'early':(cc.p>=.8&&cc.n>=4?'strong':(cc.p>=.55?'growing':'visit'));
+  return {id:id,n:cc.n,ok:cc.ok,p:cc.p,key:key,label:{early:'Too early to tell',strong:'Strong',growing:'Getting there',visit:'Needs a visit'}[key],last:cc.last};
+};
+B.dueCount=function(){var b=B.store(),now=Date.now(),n=0;for(var k in b.c)if(b.c[k].n&&b.c[k].due<=now)n++;return n;};
+
+/* questions we may ask again: the "recall" items (and, as a back-up, the Your Turn items) of finished episodes */
+B.pool=function(){
+  var out=[];
+  Object.keys(PL.P.done||{}).forEach(function(eid){
+    var d=NEXT.byId[eid];if(!d)return;
+    (d.recall||[]).forEach(function(q,i){out.push({q:q,ep:eid,qid:eid+':r'+i,pri:0});});
+    (d.turn||[]).forEach(function(q,i){if(!q.think)out.push({q:q,ep:eid,qid:eid+':t'+i,pri:1});});
+  });
+  return out;
+};
+/* choose k questions to revisit: weakest and most overdue first, different concepts, nothing asked in the last day */
+B.pick=function(k,exceptEp){
+  var b=B.store(),now=Date.now(),pool=B.pool().filter(function(it){return it.ep!==exceptEp;});
+  pool.forEach(function(it){
+    var cc=b.c[it.q.c],p=cc&&cc.n?cc.p:.2,over=cc&&cc.n?clamp((now-cc.due)/DAY,0,3):0,qq=b.q[it.qid],sinceQ=qq?(now-qq.last)/DAY:99;
+    it.s=(1-p)*2+over*.4+(qq?0:.8)-it.pri*.7-(sinceQ<1?9:(sinceQ<4?1.2:0))+Math.random()*.4;
+  });
+  pool.sort(function(a,c){return c.s-a.s;});
+  var out=[],seen={};
+  pool.forEach(function(it){if(out.length<k&&it.s>-5&&!seen[it.q.c]){out.push(it);seen[it.q.c]=1;}});
+  pool.forEach(function(it){if(out.length<k&&it.s>-5&&out.indexOf(it)<0){out.push(it);}});
+  return out;
+};
+
+/* ---------- the grown-up report ---------- */
+function daysAgo(t){return t?Math.max(0,Math.floor((Date.now()-t)/DAY)):null;}
+function when(t){var d=daysAgo(t);return d===null?'never':(d===0?'today':(d===1?'yesterday':d+' days ago'));}
+B.when=when;
+B.report=function(){
+  var b=B.store(),P=PL.P,now=Date.now(),out={name:P.name||'',worlds:[],cal:{},miscs:[],words:{},week:{},totals:{}};
+  var met={};Object.keys(b.c).forEach(function(k){if(b.c[k].n||b.c[k].pre[1])met[k]=1;});
+  Object.keys(P.done||{}).forEach(function(eid){var d=NEXT.byId[eid];if(d)(d.concepts||[]).forEach(function(c){met[c]=1;});});
+  var sureR=0,sureT=0,gR=0,gT=0,tR=0,tT=0;
+  NEXT.WORLDS.forEach(function(w){
+    var list=[];
+    Object.keys(NEXT.concepts).forEach(function(cid){
+      var c=NEXT.concepts[cid];if(c.world!==w.id||!met[cid])return;
+      var cc=b.c[cid]||{n:0,ok:0,p:.2,cf:{g:[0,0],t:[0,0],s:[0,0]},pre:[0,0]},st=B.state(cid);
+      var sw=(cc.cf.s?cc.cf.s[1]-cc.cf.s[0]:0);
+      sureR+=cc.cf.s?cc.cf.s[0]:0;sureT+=cc.cf.s?cc.cf.s[1]:0;gR+=cc.cf.g?cc.cf.g[0]:0;gT+=cc.cf.g?cc.cf.g[1]:0;tR+=cc.cf.t?cc.cf.t[0]:0;tT+=cc.cf.t?cc.cf.t[1]:0;
+      var ms=[];Object.keys(b.m).forEach(function(mid){if(b.m[mid].c===cid)ms.push(mid);});
+      list.push({id:cid,name:c.name,room:c.room,sum:c.sum,dinner:c.dinner,home:c.home,n:cc.n,ok:cc.ok||0,p:st.p,pct:Math.round(st.p*100),key:st.key,label:st.label,
+        sureWrong:sw,pre:cc.pre||[0,0],last:cc.last||0,lastText:when(cc.last),due:cc.due&&cc.due<=now,miscs:ms});
+    });
+    if(list.length)out.worlds.push({id:w.id,name:w.name,list:list});
+  });
+  out.cal={sureRight:sureR,sureTotal:sureT,guessRight:gR,guessTotal:gT,thinkRight:tR,thinkTotal:tT};
+  Object.keys(b.m).forEach(function(mid){var m=b.m[mid],d=NEXT.miscs[mid];if(!d)return;out.miscs.push({id:mid,c:d.c,cname:(NEXT.concepts[d.c]||{}).name||d.c,parent:d.parent,talk:String(d.talk||'').replace(/^\s*(ask|say|try)\s*:\s*/i,'').replace(/^./,function(ch){return ch.toUpperCase();}),n:m.n,last:m.last,lastText:when(m.last)});});
+  out.miscs.sort(function(a,c){return c.n-a.n||c.last-a.last;});
+  var wid=Object.keys(P.words||{}),once=[],often=0,due=(PL.dueWords?PL.dueWords():[]).filter(function(w){return now-((P.words[w.id]||{}).seen||0)>12*36e5;});
+  wid.forEach(function(id){var w=b.w[id]||{enc:0,use:0};var meets=(w.enc||0)+(w.use||0);if(meets>=4||(w.use||0)>=2)often++;else if(meets<=1&&PL.words[id])once.push(PL.words[id].w);});
+  out.words={collected:wid.length,often:often,once:once.slice(0,12),due:due.slice(0,12).map(function(w){return w.w;}),dueN:due.length};
+  var wk=now-7*DAY,eps=0;Object.keys(P.done||{}).forEach(function(k){if(P.done[k]>wk)eps++;});
+  var q7=0,r7=0;b.log.forEach(function(e){if(e[0]>wk&&e[5]!=='predict'){q7++;r7+=e[3];}});
+  out.week={eps:eps,q:q7,right:r7};
+  out.totals={eps:Object.keys(P.done||{}).length,questions:b.log.length};
+  return out;
+};
+/* a short, plain-English summary a parent can read in 20 seconds (or paste into a message) */
+B.summaryLines=function(r){
+  r=r||B.report();var L=[],nm=r.name||'Your explorer';
+  var all=[];r.worlds.forEach(function(w){w.list.forEach(function(c){all.push(c);});});
+  L.push(nm+' this week: '+r.week.eps+' '+(r.week.eps===1?'story':'stories')+' finished'+(r.week.q?', '+r.week.right+' of '+r.week.q+' questions right':'')+'. '+r.words.collected+' science words collected.');
+  var strong=all.filter(function(c){return c.key==='strong';}),growing=all.filter(function(c){return c.key==='growing';}),visit=all.filter(function(c){return c.key==='visit';}).sort(function(a,c){return a.p-c.p;}),early=all.filter(function(c){return c.key==='early'||c.key==='new';});
+  if(strong.length)L.push('Going well: '+strong.map(function(c){return c.name;}).join('; ')+'.');
+  if(growing.length)L.push('Getting there: '+growing.map(function(c){return c.name;}).join('; ')+'.');
+  if(visit.length)L.push('Worth another look: '+visit.slice(0,3).map(function(c){return c.name+' ('+c.ok+' of '+c.n+' right)';}).join('; ')+'.');
+  if(early.length)L.push('Too early to judge ('+early.length+' topic'+(early.length>1?'s':'')+'): only a few questions answered so far.');
+  if(r.miscs.length){var m=r.miscs[0];L.push('A common wrong idea that showed up'+(m.n>1?' '+m.n+' times':'')+': '+m.parent+' Conversation starter: '+m.talk);}
+  var sw=0;all.forEach(function(c){sw+=c.sureWrong;});
+  if(sw>=2)L.push('There were '+sw+' answers where they felt SURE but were wrong. That is useful: those are the ideas worth talking about.');
+  if(r.words.dueN)L.push(r.words.dueN+' word'+(r.words.dueN===1?' is':'s are')+' ready to be practised again.');
+  return L;
+};
+})();

@@ -7,8 +7,26 @@ PL.word({id:'metre',w:'metre',say:'MEE-tuh',room:'1.1',mean:'The unit we use to 
 PL.word({id:'second',w:'second',say:'SEK-und',room:'1.1',mean:'The unit we use to measure time. About as long as one slow heartbeat.',ex:'It took one second to clap my hands.',ur:'سیکنڈ',formal:'The SI unit of time. Symbol: s.'});
 PL.word({id:'speed',w:'speed',say:'SPEED',room:'1.2',mean:'How much distance something covers in a certain time.',ex:'A cheetah runs at a very high speed.',ur:'رفتار',formal:'Speed is distance travelled per unit time: v = s ÷ t. Measured in metres per second (m/s).'});
 
+/* ---------- the ideas this episode teaches, and the common wrong ideas around them ---------- */
+NEXT.concept({id:'sp-speed',name:'Speed: distance and time',world:'mfe',room:'1.2',
+  sum:'Speed tells how far something goes in each second (distance ÷ time). The faster one covers more distance in the same time.',
+  dinner:'Two cars drive for the same time on the same road. How can you tell which was faster without a speedometer?',
+  home:'Walk across the room at a normal pace while someone times you with a phone. Then walk it again faster. Count the steps and the seconds each time. Which walk had the greater speed, and how do you know?'});
+NEXT.concept({id:'sp-units',name:'Units: metres and seconds',world:'mfe',room:'1.1',
+  sum:'We measure distance in metres and time in seconds, so speed is metres each second.',
+  dinner:'What would you use to measure the length of our street? And how long a song lasts? Which units?',
+  home:'Use a bit of string one metre long (or a metre ruler). Find three things in the house that are about one metre long.'});
+NEXT.misc({id:'sp-more-time-faster',c:'sp-speed',kid:'Careful! Taking MORE time does not make you faster. If two things go the same distance, the one that takes longer is slower.',
+  parent:'Treats a bigger time number as a bigger speed instead of seeing that more time for the same distance means slower.',talk:'If you take longer to walk to school than your friend, who is moving faster?'});
+NEXT.misc({id:'sp-add-not-multiply',c:'sp-speed',kid:'Nearly! Say something goes 3 metres every second for 5 seconds. That is 3 metres, then 3 more, then 3 more… five times. So it is 3 × 5, not 3 + 5.',
+  parent:'Adds the speed and the time instead of multiplying them (distance = speed × time).',talk:'If you save 3 rupees every day, how much do you have after 5 days?'});
+NEXT.misc({id:'sp-further-faster',c:'sp-speed',kid:'Hmm! Going further is not the whole story. You have to compare them over the SAME time (or the same distance).',
+  parent:'Thinks whoever travelled further is faster without checking that the times were equal.',talk:'A snail crawls for an hour and a cheetah runs for one second. Who went further? Who was faster?'});
+NEXT.misc({id:'sp-loud-fast',c:'sp-speed',kid:'Loud is not the same as fast! Speed is only about how much distance you cover in how much time.',
+  parent:'Judges speed by noise or effort instead of by distance and time.',talk:'Is a noisy old lorry faster than a quiet bicycle on a downhill road?'});
+
 NEXT.episode({
-  id:'speed-race',title:'The Great Rooftop Race',
+  id:'speed-race',title:'The Great Rooftop Race',world:'mfe',room:'1.2',concepts:['sp-speed','sp-units'],
   words:['distance','time','metre','second','speed'],
 
   /* 1. the story hook: a problem, not a lesson */
@@ -25,10 +43,10 @@ NEXT.episode({
   /* 2. a guess before the experiment */
   predict:{
     q:'Here is the question. Sami winds his key <b>5 times</b>. Noor winds hers <b>3 times</b>. Who goes further in 5 seconds?',
-    truth:'sami',
+    c:'sp-speed',truth:'sami',
     opts:[{k:'sami',label:'Sami',icon:ART.rickshaw('#e2574c')},{k:'noor',label:'Noor',icon:ART.rickshaw('#3f87c9')},{k:'tie',label:'A tie',icon:'<svg viewBox="0 0 100 100"><text x="50" y="68" font-size="60" text-anchor="middle" fill="#8a5530" font-weight="700">=</text></svg>'}]
   },
-  toyTip:'Wind the keys with the + and − buttons, then press GO! Try different windings. Break something. (Not the plank.)',
+  toyTip:'Wind the keys with the + and − buttons, then press GO! Try different windings. Can you make it a tie? (Do not wind the plank.)',
 
   /* 3. the toy */
   toy:function(api){
@@ -43,6 +61,7 @@ NEXT.episode({
     api.stepper("Noor’s key",1,6,3,function(v){if(st.count>0||(st.t>=0&&!st.done))return;st.nT=v;reset();SFX.wind(v);});
     api.button('🏁 GO!',function(){if(st.count>0||(st.t>=0&&!st.done))return;reset();st.count=3.0;st.beep=4;},'go big');
     api.toggle('🔢 Show me the numbers',function(on){st.num=on;});
+    api.toggle('➡ Show the speed',function(on){st.arr=on;});
     function puff(x,y){st.puffs.push({x:x,y:y,r:3,a:.7,vx:-14-Math.random()*12,vy:-8-Math.random()*8});}
     api.onTick(function(dt){
       if(st.count>0){
@@ -98,6 +117,9 @@ NEXT.episode({
       st.puffs.forEach(function(p){ctx.fillStyle='rgba(255,255,255,'+Math.max(0,p.a)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
       var b1=st.t>=0&&!st.done?Math.sin(st.t*28)*1.2:0,b2=st.t>=0&&!st.done?Math.sin(st.t*31)*1.2:0;
       rick(X0+st.d1*PX,L1+18,'#e2574c',st.rot1,b1);rick(X0+st.d2*PX,L2+18,'#3f87c9',st.rot2,b2);
+      /* "show the speed": an arrow ahead of each rickshaw. Longer arrow = more metres every second */
+      if(st.arr&&st.t>=0&&!st.done){[[st.d1,L1,st.sT*K,'#e2574c'],[st.d2,L2,st.nT*K,'#3f87c9']].forEach(function(a){
+        var ax=X0+a[0]*PX+42;arrow(ax,a[1]-34,ax+a[2]*30,a[1]-34,a[3],6);txt((a[2]).toFixed(1)+' m each second',ax,a[1]-44,17,'#fff','left');});}
       /* flags where they stopped */
       if(st.done){[[st.d1,L1,'#e2574c'],[st.d2,L2,'#3f87c9']].forEach(function(f){var fx=X0+f[0]*PX;ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(fx,f[1]-34);ctx.lineTo(fx,f[1]-62);ctx.stroke();ctx.fillStyle=f[2];ctx.beginPath();ctx.moveTo(fx,f[1]-62);ctx.lineTo(fx+22,f[1]-55);ctx.lineTo(fx,f[1]-48);ctx.fill();if(st.num)txt(f[0].toFixed(1)+' m',fx+26,f[1]-50,18,'#fff','left');});}
       /* the stopwatch */
@@ -113,13 +135,13 @@ NEXT.episode({
   reveal:[
     {who:'zara',face:'happy',holds:{zara:'stopwatch'},say:function(E){
       var p=E.pred;
-      if(p==='sami')return 'You guessed that <b>Sami</b> would go further. And you were right! Five windings push harder than three.';
+      if(p==='sami')return 'You guessed that <b>Sami</b> would go further. And you were right! In our toy, five windings make a faster rickshaw than three.';
       if(p==='noor')return 'You guessed <b>Noor</b>. Not this time! But a guess is exactly how every scientist begins.';
       return 'You guessed a tie. Not this time! But a guess is exactly how every scientist begins.';}},
     {who:'zara',face:'smug',holds:{zara:'stopwatch'},say:'Now look at the plank. Both rickshaws raced for the SAME time: five seconds. The one that went further in that time is the faster one.'},
     {who:'zara',face:'cheer',holds:{zara:'stopwatch'},say:'Scientists have one word for this: {{speed}}. Speed tells us how much {{distance}} you cover in some {{time}}.'},
     {who:'noor',face:'think',say:'So distance is how far. Time is how long. And speed is... how far for each bit of time?'},
-    {who:'zara',face:'cheer',say:'Noor, you read too many books. Correct! We measure distance in {{metre|metres}} and time in {{second|seconds}}. Ten metres in five seconds is two metres every second.'},
+    {who:'zara',face:'cheer',say:'Noor, you read too many books. Correct! We measure distance in {{metre|metres}} and time in {{second|seconds}}. Say a rickshaw goes ten metres in five seconds. That is two metres every second.'},
     {who:'sami',face:'wow',say:'So my rickshaw has a SPEED! Do I get a certificate?'},
     {who:'zara',face:'smug',say:'You get a gadget on my wall. But first, your questions. I can see them forming on your faces.'}
   ],
@@ -133,11 +155,30 @@ NEXT.episode({
 
   /* 6. Your Turn to Play */
   turn:[
-    {q:'A beetle crawls 1 metre in 10 seconds. A snail crawls 1 metre in 20 seconds. Who has the greater speed?',opts:['The beetle','The snail','Neither'],a:0,why:'The beetle covers the same distance in less time.'},
-    {q:'Noor’s rickshaw goes 3 metres every second. How far does it go in 5 seconds?',opts:['8 metres','15 metres','35 metres'],a:1,why:'3 metres, five times: 3 × 5 = 15 metres.'},
-    {think:'Sami says: “My rickshaw is faster because it is LOUDER.” Is he right? Think about it first.',peek:'No! Speed is about distance and time, not noise. A very loud rickshaw can still be slow.'}
+    {c:'sp-speed',q:'A beetle crawls 1 metre in 10 seconds. A snail crawls 1 metre in 20 seconds. Who has the greater {{speed}}?',opts:['The beetle',{t:'The snail',m:'sp-more-time-faster'},'Neither, they are the same'],a:0,uses:['speed'],why:'The beetle covers the same distance in less time, so it is faster.'},
+    {type:'num',c:'sp-speed',q:'A toy rickshaw goes 3 metres every second. How far does it go in 5 seconds?',a:15,unit:'metres',min:0,max:40,step:1,wrong:{'8':'sp-add-not-multiply'},why:'3 metres, five times: 3 × 5 = 15 metres.'},
+    {type:'fill',c:'sp-units',q:'We measure {{distance}} in metres, and we measure {{time}} in ___.',bank:['seconds','speed','kilograms'],a:'seconds',uses:['second'],why:'Time is measured in seconds. The two units together give speed: metres every second.'},
+    {type:'teach',c:'sp-speed',q:'Biscuit asks: “Two rickshaws race for the same 5 seconds. How do I know which one is faster?”',opts:['The one that goes further in that time is faster.',{t:'The louder one is faster.',m:'sp-loud-fast'},{t:'The one that went further is always faster, even if it raced for longer.',m:'sp-further-faster'}],a:0,why:'Same time, so the further one covered more distance each second. Fair races use the SAME time.'},
+    {think:'Sami says: “My rickshaw is faster because it is LOUDER.” Is he right? Think about it first.',peek:'No! Speed is about distance and time, not noise. A very loud rickshaw can still be slow.',c:'sp-speed'}
   ],
 
-  gadget:{id:'rickshaw',name:'Clockwork Rickshaw',line:'Khala Zara hangs the clockwork rickshaw on the wall. “Do not wind it near Mr Gurgle.”'}
+  /* extra questions kept for later warm-ups (different story, same ideas) */
+  recall:[
+    {c:'sp-speed',q:'A cyclist rides 20 metres in 4 seconds. A jogger runs 20 metres in 10 seconds. Who has the greater speed?',opts:['The cyclist',{t:'The jogger, because 10 is bigger',m:'sp-more-time-faster'},'They are the same'],a:0,why:'Same distance, but the cyclist needs less time, so the cyclist is faster.'},
+    {type:'num',c:'sp-speed',q:'A toy car goes 2 metres every second. How many metres does it cover in 6 seconds?',a:12,unit:'metres',min:0,max:30,step:1,wrong:{'8':'sp-add-not-multiply'},why:'2 metres, six times: 2 × 6 = 12 metres.'},
+    {type:'fill',c:'sp-speed',q:'{{speed|Speed}} tells us how much ___ something covers in a certain time.',bank:['distance','weight','colour'],a:'distance',uses:['speed','distance'],why:'Speed is the distance covered in a certain time.'}
+  ],
+
+  gadget:{id:'rickshaw',name:'Clockwork Rickshaw',line:'Khala Zara hangs the clockwork rickshaw on the wall. “Do not wind it near Mr Gurgle.”'},
+
+  /* the cliffhanger: leads into the next episode */
+  next:{teaser:'Something is missing on the roof…',beats:[
+    {who:'narrator',say:'Khala Zara reached for her tool belt to hang up her stopwatch. Her hand found… nothing.'},
+    {who:'zara',face:'worry',say:'My spanner! The blue one with the chipped handle. It was here a minute ago!'},
+    {who:'sami',face:'wow',say:'Khala, look! Chalk pawprints! Tiny ones, going all the way across the roof!'},
+    {who:'gurgle',face:'happy',say:'Hroo.'},
+    {who:'noor',face:'think',say:'Pawprints that small… Biscuit? But why would a cat want a spanner?'},
+    {who:'zara',face:'smug',holds:{zara:'stopwatch'},say:'There is only one way to find out. We follow the trail. And somebody bring the stopwatch.'}
+  ]}
 });
 })();
