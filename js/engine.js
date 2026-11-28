@@ -72,8 +72,11 @@ function askName(){
 
 /* ================= home ================= */
 function home(){
-  var P=PL.P,wd=PL.wordOfDay(),n=PL.collected().length,N=PL.wordList.length;
+  var P=PL.P,n=PL.collected().length,N=PL.wordList.length;
   var h=top('🔬 Physics Lab',false,'<button class="btn sm" id="lvl" type="button">'+(P.level==='E'?'🚀 Explorer':'🧪 Inventor')+'</button>');
+  var ld=P.lastDisc&&PL.discById[P.lastDisc];
+  var nxt=nextDisc(ld&&P.disc[ld.id]?ld:null);
+  var wd=PL.wordOfDay(nxt);
   h+='<div class="wrap">'+(PL.canStore?'':'<div class="hint" role="alert">⚠️ This browser is not saving progress (private mode?). You can still play, but your words will be forgotten when you leave.</div>');
   h+='<div class="hello">Hi '+(P.name?esc(P.name):'explorer')+'! 👋 <button class="btn sm" id="sw" type="button">Switch</button></div>';
   if(wd){
@@ -81,8 +84,6 @@ function home(){
       +'<div class="muted" style="font-size:.9rem;font-weight:600">'+esc(PL.plain(wd.mean))+'</div></div>'
       +'<button class="btn sm" id="wdSay" type="button" aria-label="Hear the word">🔊</button><button class="btn sm gold" data-w="'+wd.id+'" type="button">See</button></div>';
   }
-  var ld=P.lastDisc&&PL.discById[P.lastDisc];
-  var nxt=nextDisc(ld&&P.disc[ld.id]?ld:null);
   if(nxt)h+='<button class="btn go" id="cont" type="button" style="width:100%;margin:6px 0;min-height:52px">'+(ld&&!P.disc[ld.id]?'▶ Continue: ':'▶ Next: ')+nxt.icon+' '+esc(nxt.title)+'</button>';
   h+='<div class="row" style="margin:6px 0"><span class="pill">📚 '+n+' / '+N+' words</span><span class="pill">⭐ '+PL.stars()+'</span>'
     +(P.streak.days>=2?'<span class="pill">🔥 '+P.streak.days+' days</span>':'')+'</div>';
@@ -198,10 +199,10 @@ function disc(p){
   var P=PL.P,w=PL.worldById[(PL.roomById[d.room]||{}).world]||{};
   var D={d:d,step:0,passed:false,tried:0,read:false,newWords:0,tab:''};
   var h=top(d.icon+' '+esc(d.title),true)
-   +'<div class="wrap"><div class="steps" id="steps"></div>'
-   +'<div id="simWrap"><canvas id="simCanvas" aria-label="'+esc(d.title)+' experiment"></canvas></div>'
-   +'<div id="simCap" class="muted" style="text-align:center;font-weight:700;font-size:.92rem;min-height:1.3em" aria-live="polite"></div>'
-   +'<div id="ctrlRow"></div><div id="stepBody"></div><div id="nav" class="row" style="justify-content:center;margin:10px 0"></div></div>';
+   +'<div class="wrap dsc"><div class="steps" id="steps"></div>'
+   +'<div id="simCol"><div id="simWrap"><canvas id="simCanvas" aria-label="'+esc(d.title)+' experiment"></canvas></div>'
+   +'<div id="simCap" class="muted" style="text-align:center;font-weight:700;font-size:.92rem;min-height:1.3em" aria-live="polite"></div></div>'
+   +'<div id="ctlCol"><div id="ctrlRow"></div><div id="stepBody"></div><div id="nav" class="row" style="justify-content:center;margin:10px 0"></div></div></div>';
   scr().innerHTML=h;
   onBack(function(){go('world',{id:w.id});});
   startSim(d);
@@ -263,7 +264,7 @@ function showStep(D,i){
       });
     }else navBtn('I did it! ✅','ok',function(){sFan();done(true);});
   }else if(i===4){
-    stopSim();sim_.style.display='none';$('ctrlRow').style.display='none';$('simCap').style.display='none';
+    stopSim();$('simCol').style.display='none';$('ctrlRow').style.display='none';document.querySelector('.wrap.dsc').classList.add('nosim');
     var items=buildItems(D);
     $('nav').innerHTML='';
     runQuiz(body,items,function(){finish(D);},'Word play');
@@ -477,7 +478,8 @@ function match(box,words,done){
 function parent(){
   var h=top('👨‍👩‍👧 Grown-ups',true)+'<div class="wrap">'
    +'<div class="tip"><b>What this is</b>Physics Lab builds <b>science vocabulary and intuition</b> for Cambridge IGCSE Physics (0625) with play, stories and short word games. '
-   +'It is not exam practice. Exam-style questions and command words come later. Everything stays on this device. No accounts.</div>';
+   +'It is not exam practice. Exam-style questions and command words come later. Everything stays on this device. No accounts.</div>'
+   +'<div class="tip"><b>اردو Urdu meanings</b>The Urdu meanings on the word cards were drafted with AI help and have <b>not</b> been checked by a native speaker yet. They are there to help, not to teach. If one looks wrong, please correct it (the person who looks after this site can fix it).</div>';
   ['A','B'].forEach(function(p){
     var d=(p===PL.pid&&PL.P)?PL.P:PL.peek(p);
     if(!d){h+='<div class="kid"><b>'+(p==='A'?'🧒 Explorer One':'👧 Explorer Two')+'</b><br>Not started yet.</div>';return;}

@@ -80,7 +80,7 @@ h2.sec{margin:18px 0 6px;font-size:1.05rem}
 #ctrlRow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:6px 0;max-width:680px;margin-left:auto;margin-right:auto}
 .ctl{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:6px 10px;min-width:150px;flex:1}
 .ctl label{font-size:.85rem;font-weight:700;color:#35566f}
-.ctl input[type=range]{width:100%;min-height:32px;accent-color:var(--blue)}
+.ctl input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--blue)}
 .ctl .val{font-size:.85rem;font-weight:700;align-self:flex-end}
 .ctl.b{flex:0 0 auto;min-width:0;border:none;background:none;padding:0}
 .tabs{display:flex;gap:8px;margin:6px 0}
@@ -149,3 +149,13 @@ h2.sec{margin:18px 0 6px;font-size:1.05rem}
 .prof small{display:block;font-size:.82rem;color:var(--ink2);font-weight:600}
 @media (max-width:420px){.top{padding-left:58px;padding-right:58px}.worlds{grid-template-columns:1fr 1fr}.world{min-height:124px}}
 @media (min-width:900px){#screen{font-size:1.05rem}}
+
+/* sideways phones and tablets: the experiment on the left, controls and words on the right */
+@media (orientation:landscape) and (min-width:640px){
+  .wrap.dsc{max-width:1120px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:18px;align-items:start}
+  .wrap.dsc #steps{grid-column:1/-1;margin-bottom:2px}
+  .wrap.dsc #simCol{position:sticky;top:62px}
+  .wrap.dsc #simWrap{max-width:min(100%,calc((100vh - 150px)*1.529))}
+  .wrap.dsc.nosim{display:block;max-width:720px}
+  .wrap.dsc #ctrlRow{margin-top:2px}
+}

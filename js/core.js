@@ -84,11 +84,12 @@ PL.collected=function(){return PL.wordList.filter(function(w){return PL.P.words[
 PL.dueWords=function(){var n=Date.now();return PL.collected().filter(function(w){return PL.P.words[w.id].due<=n&&PL.P.words[w.id].box<4;})
   .sort(function(a,b){return PL.P.words[a.id].due-PL.P.words[b.id].due;});};
 PL.knownWords=function(){return PL.collected().filter(function(w){return PL.P.words[w.id].box>=3;});};
-PL.wordOfDay=function(){
+PL.wordOfDay=function(hint){ /* hint: the next discovery, so a new word is a taste of what comes next */
   var P=PL.P,k=PL.today();
   if(P.wotd.day===k&&PL.words[P.wotd.id])return PL.words[P.wotd.id];
   var pick=null,due=PL.dueWords();
   if(due.length)pick=due[0];
+  if(!pick&&hint&&hint.words){hint.words.forEach(function(id){if(!pick&&PL.words[id]&&!P.words[id])pick=PL.words[id];});}
   if(!pick){
     var lastWorld=P.lastDisc&&PL.discById[P.lastDisc]?(PL.roomById[PL.discById[P.lastDisc].room]||{}).world:null;
     var pool=PL.wordList.filter(function(w){return !P.words[w.id]&&(!lastWorld||(PL.roomById[w.room]||{}).world===lastWorld);});
