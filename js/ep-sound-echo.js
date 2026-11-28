@@ -430,7 +430,8 @@ NEXT.episode({
       {who:'gurgle',face:'wow',say:'Hroo!'},
       {who:'sami',face:'wow',say:'Khala! Why is Biscuit CRACKLING? And why are Mr Gurgle’s feathers reaching out for your shawl, as if they want to hold hands?'}
     ],
-    teaser:'Coming soon: Sparks and Magnets'
+    teaser:'Why is Biscuit crackling?',
+    to:'elec-static'
   }
 });
 })();

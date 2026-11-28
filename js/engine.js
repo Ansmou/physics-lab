@@ -7,7 +7,7 @@
 var PL=window.PL,$=PL.$,esc=PL.esc,clamp=PL.clamp,safe=PL.safe,NEXT=window.NEXT,B=NEXT.B;
 var scr=function(){return $('screen');};
 var NAMES={zara:'Khala Zara',sami:'Sami',noor:'Noor',gurgle:'Mr Gurgle',biscuit:'Biscuit',narrator:'The story'};
-var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner',wave:'The Case of the Rainbow Spanner'};
+var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner',wave:'The Case of the Rainbow Spanner',elec:'The Case of the Dancing Compass'};
 var sim={on:false,raf:0,api:null,last:0};
 var typer=null,homeTimer=null;
 
@@ -379,7 +379,7 @@ function askQ(host,q,cx){
     var step=q.step||1,big=(q.max-q.min)>40?step*10:step*5;S.v=q.min;
     body.innerHTML='<div class="numpad"><button class="step" type="button" data-d="-'+big+'" aria-label="Minus '+big+'">−'+big+'</button><button class="step" type="button" data-d="-'+step+'" aria-label="Minus '+step+'">−'+step+'</button><div class="numv"><b id="nv">'+S.v+'</b><span>'+esc(q.unit||'')+'</span></div><button class="step" type="button" data-d="'+step+'" aria-label="Plus '+step+'">+'+step+'</button><button class="step" type="button" data-d="'+big+'" aria-label="Plus '+big+'">+'+big+'</button></div><div style="text-align:center;margin-top:10px"><button class="btn go" id="numOk" type="button">That is my answer ✔</button></div>';
     Array.prototype.forEach.call(body.querySelectorAll('.step'),function(b){b.onclick=function(){
-      if(S.done)return;SFX.tap();S.v=clamp(S.v+(+b.getAttribute('data-d')),q.min,q.max);$('nv').textContent=S.v;cf.hidden=true;};});
+      if(S.done)return;SFX.tap();S.v=Math.round(clamp(S.v+(+b.getAttribute('data-d')),q.min,q.max)*1000)/1000;$('nv').textContent=S.v;cf.hidden=true;};});
     bind('numOk',function(){
       if(S.done)return;
       askConf(function(conf){
