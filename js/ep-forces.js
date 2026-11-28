@@ -331,7 +331,7 @@ NEXT.episode({
       {who:'zara',face:'worry',holds:H,say:'It is HOT! But nobody lit a fire! WHO heated my spanner?'},
       {who:'gurgle',say:'Hroo-hoo-hoo. (Mr Gurgle is whistling. Pigeons cannot whistle. He is trying very hard to look innocent.)'}
     ],
-    teaser:'Coming soon: Hot and Tiny'
+    teaser:'Who heated the spanner, if nobody lit a fire?',to:'hot-particles'
   }
 });
 })();

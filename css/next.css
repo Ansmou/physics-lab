@@ -192,3 +192,5 @@ button{font-family:inherit;color:inherit}
 .whoCard.add{background:linear-gradient(180deg,#f3ead9,#e8dcc4);border-style:dashed}.whoCard .plus{font-size:3rem;line-height:100px;font-weight:700;color:var(--wood2)}
 .addCard{margin:16px auto 0;max-width:420px}.avRow{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .av{width:68px;height:68px;padding:2px;border:3px solid var(--wood2);border-radius:16px;background:var(--paper);cursor:pointer}.av svg{width:100%;height:100%}.av.on{background:#ffd27a;border-color:#c98a22;box-shadow:0 3px 0 #c98a22}
+
+.shelf{overflow-x:auto;-webkit-overflow-scrolling:touch}.shelf>.slot{flex:none}.shelf>.slot:first-child{margin-left:auto}.shelf>.slot:last-child{margin-right:auto}

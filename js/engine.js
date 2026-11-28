@@ -7,7 +7,7 @@
 var PL=window.PL,$=PL.$,esc=PL.esc,clamp=PL.clamp,safe=PL.safe,NEXT=window.NEXT,B=NEXT.B;
 var scr=function(){return $('screen');};
 var NAMES={zara:'Khala Zara',sami:'Sami',noor:'Noor',gurgle:'Mr Gurgle',biscuit:'Biscuit',narrator:'The story'};
-var SERIES={mfe:'The Case of the Missing Spanner'};
+var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner'};
 var sim={on:false,raf:0,api:null,last:0};
 var typer=null,homeTimer=null;
 
@@ -22,6 +22,10 @@ function wordsIn(s){var r=[],m,re=/\{\{([a-z0-9_\-]+)/gi;s=String(s==null?'':s);
 function qWords(q){return wordsIn([q.q,q.why,q.think,q.peek].concat((q.opts||[]).map(function(o){return typeof o==='object'?o.t:o;})).join(' '));}
 function worldEps(wid){return NEXT.episodes.filter(function(e){return e.world===wid;});}
 function nextEpOf(wid){var l=worldEps(wid);for(var i=0;i<l.length;i++)if(!done(l[i].id))return l[i];return null;}
+/* the chapter (in another world) whose cliffhanger leads into this one, if any */
+function leadsFrom(e){return NEXT.episodes.filter(function(x){return x.next&&x.next.to===e.id;})[0]||null;}
+/* a chapter opens when the one before it is done (the first chapter of a world opens when the cliffhanger that leads into it is done) */
+function isOpen(e){var l=worldEps(e.world),i=l.indexOf(e);if(i>0)return done(l[i-1].id);var f=leadsFrom(e);return !f||done(f.id);}
 var AVATARS=['sami','noor','biscuit','gurgle'];
 function nameOf(p){var d=PL.peek(p);return d&&d.name?d.name:'Explorer';}
 function avatarOf(p,i){var d=PL.peek(p);return d&&AVATARS.indexOf(d.avatar)>=0?d.avatar:(p==='H'?'sami':(p==='F'?'noor':AVATARS[(i||0)%2]));}
@@ -98,11 +102,11 @@ function home(){
    +'<div class="foot"><button class="btn sm" id="whoBtn" type="button">👤 '+esc(P.name||'Explorer')+' ▾</button><button class="btn sm" id="guBtn" type="button">📊 For grown-ups</button></div></div>';
   scr().innerHTML=h;
   var stg=$('hstage'),bub=$('bub');stg.appendChild(bub);bub.style.position='absolute';
-  var sh='';for(var i=0;i<6;i++)sh+=gadgets[i]?'<div class="slot has" title="'+esc(gadgets[i])+'">'+ART.gadget(gadgets[i])+'</div>':'<div class="slot">?</div>';
+  var sh='',ns=Math.max(6,gadgets.length+1);for(var i=0;i<ns;i++)sh+=gadgets[i]?'<div class="slot has" title="'+esc(gadgets[i])+'">'+ART.gadget(gadgets[i])+'</div>':'<div class="slot">?</div>';
   $('shelf').innerHTML=sh;
   var c='';
   CRATES.forEach(function(k){
-    var eps=worldEps(k.id),ready=eps.length>0,nx=ready?nextEpOf(k.id):null,doneN=eps.filter(function(e){return done(e.id);}).length;
+    var eps=worldEps(k.id),ready=eps.length>0,nx=ready?nextEpOf(k.id):null;if(nx&&!isOpen(nx))nx=null;var doneN=eps.filter(function(e){return done(e.id);}).length;
     c+='<button class="crate'+(nx?' rec':'')+(ready?'':' soon')+'" type="button" data-c="'+k.id+'">'+(nx?'<span class="tag">'+(doneN?'NEXT':'NEW')+'</span>':'')+ART.prop(k.prop)+'<span>'+esc(k.name)+'</span>'+(ready?'<small>'+doneN+' of '+eps.length+' stories</small>':'<small>soon</small>')+'</button>';
   });
   c+='<button class="crate" type="button" data-c="book">'+ART.prop('book')+'<span>My Word Book</span><small>'+n+' words</small></button>';
@@ -230,12 +234,11 @@ function worldMap(p){
   var w=NEXT.WORLDS.filter(function(x){return x.id===p.id;})[0],eps=worldEps(p.id);
   if(!w||!eps.length){go('home');return;}
   var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>'+esc(w.name)+'</h1></div><div class="panel"><div class="series"><small>THE STORY SO FAR</small><b>'+esc(SERIES[p.id]||w.name)+'</b></div><div class="chapters">';
-  var prevDone=true;
+
   eps.forEach(function(e,i){
-    var dn=done(e.id),open=dn||prevDone,isNext=!dn&&prevDone,prev=i?eps[i-1]:null;
+    var dn=done(e.id),open=dn||isOpen(e),isNext=!dn&&open,prev=i?eps[i-1]:leadsFrom(e);
     h+='<button class="chap'+(dn?' done':'')+(isNext?' next':'')+(open?'':' lock')+'" type="button" data-e="'+e.id+'" data-o="'+(open?1:0)+'"><span class="no">'+(i+1)+'</span><span class="ic">'+(dn?ART.gadget(e.gadget.id):(open?ART.prop(w.prop):'<span class="lk">🔒</span>'))+'</span>'
-      +'<span class="tx"><b>'+esc(e.title)+'</b><small>'+(dn?'✔ Done · '+esc(e.gadget.name):(isNext?(prev&&prev.next?esc(prev.next.teaser):'A new adventure'):'Finish the story before this one first'))+'</small></span></button>';
-    prevDone=dn;
+      +'<span class="tx"><b>'+esc(e.title)+'</b><small>'+(dn?'✔ Done · '+esc(e.gadget.name):(isNext?(prev&&prev.next?esc(prev.next.teaser):'A new adventure'):(prev?'Finish “'+esc(prev.title)+'” first':'Finish the chapter before this one first')))+'</small></span></button>';
   });
   scr().innerHTML=h+'</div></div>';
   bind('back',function(){go('home');});
@@ -567,7 +570,7 @@ function cliff(E){
   E.phase='cliff';E.beats=d.next.beats;E.i=0;$('stg').style.display='';SFX.swish();beat(E);
 }
 function tbc(E){
-  var d=E.d,nx=nextEpOf(d.world);
+  var d=E.d,nx=d.next&&d.next.to?NEXT.byId[d.next.to]:nextEpOf(d.world);
   $('more').hidden=true;
   var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';$('say').className='say narr';
   typeText($('say'),'To be continued…','narrator');
