@@ -407,7 +407,7 @@ NEXT.episode({
       {who:'narrator',say:'At sunset the sky turned orange. Noor sat on the charpai and looked up, never straight at the Sun, because nobody should do that. Then she turned slowly to Zara.'},
       {who:'noor',face:'think',say:'Khala... if one tiny nucleus can hold so much energy, is that how the Sun shines?'}
     ],
-    teaser:'Coming soon: Space'
+    teaser:'Is that how the Sun shines?',to:'space-day'
   }
 });
 })();

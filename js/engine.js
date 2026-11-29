@@ -7,7 +7,7 @@
 var PL=window.PL,$=PL.$,esc=PL.esc,clamp=PL.clamp,safe=PL.safe,NEXT=window.NEXT,B=NEXT.B;
 var scr=function(){return $('screen');};
 var NAMES={zara:'Khala Zara',sami:'Sami',noor:'Noor',gurgle:'Mr Gurgle',biscuit:'Biscuit',narrator:'The story'};
-var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner',wave:'The Case of the Rainbow Spanner',elec:'The Case of the Dancing Compass',atom:'The Case of the Clicking Counter'};
+var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner',wave:'The Case of the Rainbow Spanner',elec:'The Case of the Dancing Compass',atom:'The Case of the Clicking Counter',space:'The Case of the Wandering Light'};
 var sim={on:false,raf:0,api:null,last:0};
 var typer=null,homeTimer=null;
 
@@ -52,16 +52,16 @@ function typeText(el,html,who,cb){
 
 /* ---------- the stage: the rooftop with the cast ---------- */
 var POS={sami:[300,.86],zara:[410,.98],noor:[520,.86]};
-function stageSVG(speaker,faces,holds){
+function stageSVG(speaker,faces,holds,sky){
   faces=faces||{};holds=holds||{};
   if(speaker==='gurgle'||speaker==='biscuit'){
-    return ART.vista({inner:ART.place(speaker,400,334,1.7,faces[speaker]||'happy',null,'speaking')});
+    return ART.vista({sky:sky,inner:ART.place(speaker,400,334,1.7,faces[speaker]||'happy',null,'speaking')});
   }
   var inner=ART.place('sami',POS.sami[0],334,POS.sami[1],faces.sami||'happy',holds.sami===undefined?'rickshaw':holds.sami,speaker==='sami'?'speaking':'')
    +ART.place('zara',POS.zara[0],340,POS.zara[1],faces.zara||'happy',holds.zara===undefined?'mug':holds.zara,speaker==='zara'?'speaking':'')
    +ART.place('noor',POS.noor[0],334,POS.noor[1],faces.noor||'happy',holds.noor,speaker==='noor'?'speaking':'')
    +ART.place('biscuit',572,334,.5,'happy',null,'')+ART.place('gurgle',236,244,.5,'happy',null,'');
-  return ART.vista({inner:inner});
+  return ART.vista({sky:sky,inner:inner});
 }
 /* a burst of confetti over the stage (skipped for people who asked for less motion) */
 function burst(box){
@@ -469,7 +469,7 @@ function beat(E){
   var b=E.beats[E.i];if(!b){endBeats(E);return;}
   var who=b.who||'narrator';
   var faces={};faces[who]=b.face||'happy';if(b.faces)for(var k in b.faces)faces[k]=b.faces[k];
-  $('stg').innerHTML=stageSVG(who,faces,b.holds);
+  $('stg').innerHTML=stageSVG(who,faces,b.holds,b.sky||E.d.sky);
   var w=$('who');w.textContent=NAMES[who];w.className='who '+who;
   var s=$('say');s.className='say'+(who==='narrator'?' narr':'');
   var more=$('more');more.hidden=true;E.typing=true;
