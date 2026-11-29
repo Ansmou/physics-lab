@@ -237,6 +237,8 @@ function worldMap(p){
 
   eps.forEach(function(e,i){
     var dn=done(e.id),open=dn||isOpen(e),isNext=!dn&&open,prev=i?eps[i-1]:leadsFrom(e);
+    /* a world can hold several serials: a chapter with a `serial` that differs from the one before it starts a new case */
+    if(e.serial&&e.serial!==(i&&eps[i-1].serial?eps[i-1].serial:(SERIES[p.id]||w.name)))h+='<div class="series" style="margin:16px 0 8px"><small>A NEW CASE</small><b>'+esc(e.serial)+'</b></div>';
     h+='<button class="chap'+(dn?' done':'')+(isNext?' next':'')+(open?'':' lock')+'" type="button" data-e="'+e.id+'" data-o="'+(open?1:0)+'"><span class="no">'+(i+1)+'</span><span class="ic">'+(dn?ART.gadget(e.gadget.id):(open?ART.prop(w.prop):'<span class="lk">🔒</span>'))+'</span>'
       +'<span class="tx"><b>'+esc(e.title)+'</b><small>'+(dn?'✔ Done · '+esc(e.gadget.name):(isNext?(prev&&prev.next?esc(prev.next.teaser):'A new adventure'):(prev?'Finish “'+esc(prev.title)+'” first':'Finish the chapter before this one first')))+'</small></span></button>';
   });

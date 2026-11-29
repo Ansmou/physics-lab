@@ -469,7 +469,7 @@ NEXT.episode({
 
   gadget:{id:'fairylights',name:'Fairy Lights',line:'Khala Zara hangs a short string of lights over the workshop door. “Three bulbs, each on its own branch. Unscrew one and the others still glow. You may unscrew exactly ONE, Sami. Gently. And then you screw it back.”'},
 
-  /* the end of the serial, and a cliffhanger: leads into a future world, Motors and Dynamos */
+  /* the end of the serial, and a cliffhanger: leads into the next serial of this world, "The Case of the Windy Lights" (Motors and Dynamos) */
   next:{
     beats:[
       {who:'zara',face:'cheer',holds:{zara:'mug',sami:''},say:'Party saved! I put the ten lights on their own branches. Now they glow bright, and one loose bulb cannot spoil the fun. The guests ate every samosa, and Mr Gurgle guarded the last one. Case closed! Chai for people, fish for Biscuit.'},
@@ -477,7 +477,7 @@ NEXT.episode({
       {who:'narrator',say:'Then Noor took the battery off and clipped a tiny bulb to the motor’s wires. She spun the blades by hand, fast. The bulb flickered! Once. Twice. Noor’s mouth fell open.'},
       {who:'noor',face:'wow',say:'Khala! Khala! I did not connect any battery, and the little bulb lit up! The fan is making electricity!'}
     ],
-    teaser:'Coming soon: Motors and Dynamos'
+    teaser:'Is the fan making electricity?'
   }
 });
 })();
