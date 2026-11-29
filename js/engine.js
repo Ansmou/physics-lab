@@ -7,7 +7,7 @@
 var PL=window.PL,$=PL.$,esc=PL.esc,clamp=PL.clamp,safe=PL.safe,NEXT=window.NEXT,B=NEXT.B;
 var scr=function(){return $('screen');};
 var NAMES={zara:'Khala Zara',sami:'Sami',noor:'Noor',gurgle:'Mr Gurgle',biscuit:'Biscuit',narrator:'The story'};
-var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner',wave:'The Case of the Rainbow Spanner',elec:'The Case of the Dancing Compass'};
+var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner',wave:'The Case of the Rainbow Spanner',elec:'The Case of the Dancing Compass',atom:'The Case of the Clicking Counter'};
 var sim={on:false,raf:0,api:null,last:0};
 var typer=null,homeTimer=null;
 

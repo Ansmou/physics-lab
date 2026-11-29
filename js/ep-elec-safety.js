@@ -495,7 +495,7 @@ NEXT.episode({
       {who:'narrator',say:'Later, Noor sat alone with Zara’s magnifying glass. On a white card lay a speck of copper dust, swept up from the workshop floor. She held the glass close, and looked, and looked.'},
       {who:'noor',face:'think',say:'We talked about electrons all week. But what is an electron made of? What is the speck made of?'}
     ],
-    teaser:'Coming soon: Inside the Atom'
+    teaser:'What is a speck of copper made of?',to:'atom-speck'
   }
 });
 })();
