@@ -400,7 +400,7 @@ NEXT.episode({
       {who:'zara',face:'happy',holds:{zara:'mug'},say:'Sami, you have asked “why?” every single day this week, and that is exactly right. But real scientists must be as careful about HOW they find things out as about WHAT they find out.'},
       {who:'noor',face:'smug',say:'Like measuring properly? Fair tests?'}
     ],
-    teaser:'Next: the Rooftop Science Fair'
+    teaser:'Next: the Rooftop Science Fair',to:'sci-measure'
   }
 });
 })();
