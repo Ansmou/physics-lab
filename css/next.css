@@ -207,3 +207,16 @@ button{font-family:inherit;color:inherit}
 .ageBig.a12{background:#8a4fc9}
 .crate .lateIc{font-size:52px;line-height:74px;height:74px}
 .lat .qtext,.latg p{margin:6px 0}
+/* step strip inside a chapter: jump back to any part, forward as far as you have been */
+.stops{display:flex;align-items:center;gap:6px;margin:10px 12px 0}
+.stops[hidden]{display:none}
+.sRow{display:flex;gap:6px;overflow-x:auto;flex:1;padding:4px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sRow::-webkit-scrollbar{display:none}
+.sPill{flex:0 0 auto;font:inherit;font-size:.85rem;font-weight:700;padding:6px 11px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-height:36px}
+.sPill.on{background:var(--gold);box-shadow:0 2px 0 rgba(58,36,24,.35)}
+.sPill.ok{border-color:var(--green)}.sPill.no{border-color:var(--red)}
+.sPill:disabled{opacity:.4;cursor:default;border-style:dashed}
+.sArr{flex:0 0 auto;font:inherit;font-weight:800;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.sArr:disabled{opacity:.3;cursor:default}
+.pracTag{display:inline-block;background:#eaf4ff;border:2px solid var(--blue);border-radius:999px;padding:2px 12px;font-weight:700;margin-bottom:6px}
+.resIc{font-size:2.6rem;line-height:1.2}

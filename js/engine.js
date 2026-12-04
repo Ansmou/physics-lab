@@ -272,11 +272,12 @@ function worldMap(p){
 
   var sug=nextEpOf(p.id);
   eps.forEach(function(e,i){
+    var pg=progOf(e.id),pgS=pg&&pg.s>0?stopList(e)[pg.s]:null,pgs=pgS?pgS.name:'';
     var dn=done(e.id),open=true,isNext=!dn&&sug===e,prev=i?eps[i-1]:leadsFrom(e),ag=ageOf(e);
     /* a world can hold several serials: a chapter with a `serial` that differs from the one before it starts a new case */
     if(e.serial&&e.serial!==(i&&eps[i-1].serial?eps[i-1].serial:(SERIES[p.id]||w.name)))h+='<div class="series" style="margin:16px 0 8px"><small>A NEW CASE</small><b>'+esc(e.serial)+'</b></div>';
     h+='<button class="chap'+(dn?' done':'')+(isNext?' next':'')+(open?'':' lock')+'" type="button" data-e="'+e.id+'" data-o="'+(open?1:0)+'"><span class="no">'+(i+1)+'</span><span class="ic">'+(dn?ART.gadget(e.gadget.id):(open?ART.prop(w.prop):'<span class="lk">🔒</span>'))+'</span>'
-      +'<span class="tx"><b>'+esc(e.title)+(ag>8?' <span class="ageTag a'+ag+'">'+ag+'+</span>':'')+'</b><small>'+(dn?'✔ Done · '+esc(e.gadget.name):(isNext?'⭐ Start here · '+(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'A new adventure')):(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'Jump in any time'))))+'</small></span></button>';
+      +'<span class="tx"><b>'+esc(e.title)+(ag>8?' <span class="ageTag a'+ag+'">'+ag+'+</span>':'')+'</b><small>'+(pgs?'🔖 Carry on from: '+esc(pgs):dn?'✔ Done · '+esc(e.gadget.name):(isNext?'⭐ Start here · '+(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'A new adventure')):(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'Jump in any time'))))+'</small></span></button>';
   });
   scr().innerHTML=h+'</div></div>';
   bind('back',function(){go('home');});
@@ -355,7 +356,8 @@ function askQ(host,q,cx){
   if(t==='teach')h+='<div class="teachRow"><svg viewBox="0 0 100 100" class="mini" aria-hidden="true">'+ART.biscuit('happy')+'</svg><p class="qtext">'+qhtml+'</p></div>';
   else h+='<p class="qtext">'+qhtml+'</p>';
   if(q.hard)h=h.replace('<div class="muted qlab">','<div class="bbTag">⭐ Brain-buster <small>a stretch question: skip it if you like</small></div><div class="muted qlab">');
-  var canLater=t!=='think'&&cx.qid&&cx.kind!=='later';
+  var canLater=t!=='think'&&cx.qid&&cx.kind!=='later'&&!cx.practice;
+  if(cx.practice)h=h.replace('<div class="muted qlab">','<div class="pracTag">🔁 Practice: your first answer is already saved</div><div class="muted qlab">');
   h+='<div class="qbody" id="qbody"></div><div class="conf" id="cf" hidden></div><div class="fb" id="fb"></div><div id="nx"></div>'
    +((canLater||q.hard)?'<div class="qfoot" id="qfoot">'+(q.hard?'<button class="btn sm" id="bbSkip" type="button">Skip this one ▸</button>':'')+(canLater?'<button class="btn sm later" id="later" type="button">🙋 Save it for later: ask '+esc(askWho())+'</button>':'')+'</div>':'')+'</div>';
   host.innerHTML=h;
@@ -379,7 +381,7 @@ function askQ(host,q,cx){
     fb.innerHTML='<div class="fbHead '+(ok?'ok':(conf==='s'?'wow':'no'))+'">'+esc(fbk)+'</div>'+(extra?'<div class="fbAns">'+extra+'</div>':'')+(q.why?'<div class="why">💡 '+PL.fmt(q.why)+'</div>':'');
     if(ok){SFX.ok();if(conf==='s')SFX.sparkle();}else{SFX.almost();}
     if(cx.react)cx.react(ok,conf);
-    B.record(q,{ok:ok,conf:conf,m:m||null,kind:cx.kind,ep:cx.ep,qid:cx.qid});
+    if(!cx.practice)B.record(q,{ok:ok,conf:conf,m:m||null,kind:cx.kind,ep:cx.ep,qid:cx.qid});
     var res={ok:ok,conf:conf,m:m||null};if(cx.done)cx.done(res);
     nextBtn();
   }
@@ -496,7 +498,7 @@ function riddles(){
 /* ---------- the episode player ---------- */
 function shell(title,back,E){
   scr().innerHTML='<div class="ep land" id="ep"><div class="bar"><button class="btn sm" id="back" type="button">◀ Back</button><h1>'+esc(title)+'</h1><span class="pill" id="wc">📚 '+PL.collected().length+'</span></div>'
-   +'<div class="stageBox" id="stg"></div><div class="right"><div class="toyWrap" id="toy" hidden><canvas id="toyCv" aria-label="'+esc(title)+' toy"></canvas><div class="ctrl" id="ctrl"></div></div>'
+   +'<div class="stageBox" id="stg"></div><div class="right"><div class="stops" id="stops" hidden></div><div class="toyWrap" id="toy" hidden><canvas id="toyCv" aria-label="'+esc(title)+' toy"></canvas><div class="ctrl" id="ctrl"></div></div>'
    +'<div class="dlg" id="dlg"><div class="who" id="who"></div><div class="say" id="say"></div><div class="more" id="more" hidden>▶</div></div><div class="panel" id="panel"></div></div></div>';
   bind('back',back);
   $('dlg').onclick=function(){advance(E);};
@@ -504,10 +506,22 @@ function shell(title,back,E){
 }
 function episode(p){
   var d=NEXT.byId[p.id];if(!d){go('home');return;}
-  var E={d:d,phase:'hook',i:0,pred:null,ran:0,last:null,newWords:0,beats:d.hook,turnI:0,qs:[],whyI:0,replay:done(d.id),kind:'ep'};
+  var E={d:d,phase:'hook',i:0,pred:null,ran:0,last:null,newWords:0,beats:d.hook,turnI:0,qa:{},whyI:0,replay:done(d.id),kind:'ep',stop:0,far:0};
+  E.S=stopList(d);if(E.replay)E.far=E.S.length-1;
   shell(d.title,function(){go('world',{id:d.world});},E);
   function start(){var items=E.replay?[]:B.pick(2,d.id);if(items.length)warmPhase(E,items);else hookStart(E);}
-  var ag=ageOf(d);
+  var ag=ageOf(d),pg=progOf(d.id);
+  function restore(){E.far=Math.max(E.far,Math.min(pg.far||0,E.S.length-1));E.pred=pg.pred==null?null:pg.pred;E.guessed=!!pg.g;E.qa=pg.qa||{};}
+  if(pg&&pg.s>0&&pg.s<E.S.length){
+    /* they left this chapter part-way: offer to carry on */
+    $('stg').innerHTML=stageSVG('zara',{zara:'happy'});
+    var w0=$('who');w0.textContent=NAMES.zara;w0.className='who zara';
+    typeText($('say'),'Welcome back! Shall we carry on where you stopped?','zara');
+    $('panel').innerHTML='<div class="card ageCard"><div class="resIc">🔖</div><p><b>You stopped at: '+esc(E.S[pg.s].name)+'</b></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go big" id="resGo" type="button">Carry on ➤</button><button class="btn big" id="resNew" type="button">Start from the beginning</button></div></div>';
+    bind('resGo',function(){stopTyper();restore();goStop(E,Math.min(pg.s,E.far));});
+    bind('resNew',function(){stopTyper();restore();$('panel').innerHTML='';hookStart(E);});
+    return;
+  }
   if(E.replay||ag<=8){start();return;}
   /* chapters for older children say so first; the child decides */
   $('stg').innerHTML=stageSVG('zara',{zara:'think'});
@@ -517,7 +531,66 @@ function episode(p){
   bind('ageGo',function(){stopTyper();$('panel').innerHTML='';start();});
   bind('agePick',function(){go('world',{id:d.world});});
 }
-function hookStart(E){E.phase='hook';E.beats=E.d.hook;E.i=0;stopTyper();var s=$('stg');if(s)s.style.display='';var ep=$('ep');if(ep)ep.classList.remove('asking');beat(E);}
+function hookStart(E){E.phase='hook';E.beats=E.d.hook;E.i=0;stopTyper();var s=$('stg');if(s)s.style.display='';var ep=$('ep');if(ep)ep.classList.remove('asking');atStop(E,'hook');beat(E);}
+
+/* ---------- moving around inside a chapter ----------
+   A chapter is a row of stops: Story, Guess, Try it, What happened, Words, then one stop per question.
+   The child can jump back to any stop, and forward again as far as they have been.
+   Where they are is kept in the profile as P.prog[chapterId] (an added field), so they can carry on later.
+   It is removed when the chapter is finished. */
+function stopList(d){
+  var S=[{k:'hook',name:'The story',lab:'📖 Story'}];
+  if(d.predict)S.push({k:'predict',name:'Your guess',lab:'🤔 Guess'});
+  S.push({k:'toy',name:'The experiment',lab:'🔬 Try it'});
+  S.push({k:'reveal',name:'What happened',lab:'💡 What happened'});
+  S.push({k:'after',name:'The new words',lab:'📚 Words'});
+  (d.turn||[]).forEach(function(q,i){S.push({k:'turn',i:i,name:'Question '+(i+1),lab:'Q'+(i+1)});});
+  return S;
+}
+function stopIdx(E,k,i){for(var n=0;n<E.S.length;n++)if(E.S[n].k===k&&(k!=='turn'||E.S[n].i===i))return n;return 0;}
+function progOf(id){var P=PL.P;return P&&P.prog&&P.prog[id]||null;}
+function saveProg(E){
+  if(E.kind!=='ep'||E.phase==='end'||!E.S)return;var P=PL.P;if(!P)return;
+  P.prog=P.prog||{};P.prog[E.d.id]={s:E.stop,far:E.far,pred:E.pred,g:E.guessed?1:0,qa:E.qa,t:Date.now()};PL.save();
+}
+function atStop(E,k,i){
+  if(E.kind!=='ep'||!E.S)return;
+  E.stop=stopIdx(E,k,i);if(E.stop>E.far)E.far=E.stop;
+  drawStops(E);saveProg(E);
+}
+function drawStops(E){
+  var el=$('stops');if(!el||!E.S)return;el.hidden=false;
+  var inBeats=(E.phase==='hook'||E.phase==='reveal')&&E.i>0;
+  var h='<button class="sArr" id="sPrev" type="button" aria-label="Go back a step"'+(E.stop<=0&&!inBeats?' disabled':'')+'>◀</button><div class="sRow">';
+  E.S.forEach(function(s,n){
+    var a=E.qa&&s.k==='turn'&&E.qa[s.i];
+    h+='<button class="sPill'+(n===E.stop?' on':'')+(a?(a.ok?' ok':' no'):'')+'" type="button" data-n="'+n+'"'+(n>E.far?' disabled':'')+'>'+esc(s.lab)+'</button>';
+  });
+  h+='</div><button class="sArr" id="sNext" type="button" aria-label="Go forward a step"'+(E.stop>=E.far?' disabled':'')+'>▶</button>';
+  el.innerHTML=h;
+  Array.prototype.forEach.call(el.querySelectorAll('.sPill'),function(b){b.onclick=function(){var n=+b.getAttribute('data-n');if(n<=E.far&&n!==E.stop){SFX.tap();goStop(E,n);}};});
+  bind('sPrev',function(){
+    if((E.phase==='hook'||E.phase==='reveal')&&E.i>0){stopTyper();E.typing=false;E.i--;SFX.tap();beat(E);return;}
+    if(E.stop>0){SFX.tap();goStop(E,E.stop-1);}
+  });
+  bind('sNext',function(){if(E.stop<E.far){SFX.tap();goStop(E,E.stop+1);}});
+  var row=el.querySelector('.sRow'),on=el.querySelector('.sPill.on');
+  if(row&&on)row.scrollLeft=Math.max(0,on.offsetLeft-row.offsetLeft-row.clientWidth/2+on.offsetWidth/2);
+}
+function goStop(E,n){
+  var s=E.S[n];if(!s)return;
+  stopSim();stopTyper();E.typing=false;closeSheet();
+  var t=$('toy');if(t)t.hidden=true;var st=$('stg');if(st)st.style.display='';
+  var ep=$('ep');if(ep){ep.classList.remove('toying');ep.classList.remove('asking');}
+  var mo=$('more');if(mo)mo.hidden=true;
+  if(s.k==='hook')hookStart(E);
+  else if(s.k==='predict')predictPhase(E);
+  else if(s.k==='toy')toyPhase(E);
+  else if(s.k==='reveal')revealStart(E);
+  else if(s.k==='after')afterReveal(E);
+  else if(s.k==='turn'){E.phase='turn';E.turnI=s.i;if(ep)ep.classList.add('asking');var w=$('who');w.textContent=NAMES.zara;w.className='who zara';$('say').className='say';typeText($('say'),'Question '+(s.i+1)+'. Take your time.','zara');turnCard(E);}
+}
+function revealStart(E){stopSim();E.phase='reveal';E.beats=E.d.reveal;E.i=0;$('toy').hidden=true;$('stg').style.display='';$('ep').classList.remove('toying');atStop(E,'reveal');beat(E);}
 function beat(E){
   var b=E.beats[E.i];if(!b){endBeats(E);return;}
   var who=b.who||'narrator';
@@ -530,6 +603,7 @@ function beat(E){
   if(who==='gurgle')SFX.coo();if(who==='biscuit')SFX.meow();
   var txt=typeof b.say==='function'?b.say(E):b.say;
   B.met(wordsIn(txt));
+  if(E.S&&(E.phase==='hook'||E.phase==='reveal'))drawStops(E);
   typeText(s,PL.fmt(txt),who,function(){E.typing=false;more.hidden=false;});
   $('panel').innerHTML='<button class="btn sm skip" id="skip" type="button">Skip the story ▸▸</button>';
   bind('skip',function(){stopTyper();E.typing=false;E.i=E.beats.length;endBeats(E);});
@@ -549,35 +623,36 @@ function endBeats(E){
 
 /* predict: a guess before the experiment (logged as a "pre-test": it never counts against the child) */
 function predictPhase(E){
-  var d=E.d,pr=d.predict;E.phase='predict';
+  var d=E.d,pr=d.predict;E.phase='predict';atStop(E,'predict');
   var s=$('say');$('who').textContent=NAMES.zara;$('who').className='who zara';s.className='say';
   $('stg').innerHTML=stageSVG('zara',{zara:'smug'},{zara:'stopwatch'});
   B.met(wordsIn(pr.q));
   typeText(s,PL.fmt(pr.q),'zara');
   var h='<h2>What do you think?</h2><div class="choices">';
-  pr.opts.forEach(function(o){h+='<button class="choice" type="button" data-k="'+o.k+'">'+o.icon+'<span>'+esc(o.label)+'</span></button>';});
-  $('panel').innerHTML=h+'</div>';
+  pr.opts.forEach(function(o){h+='<button class="choice'+(E.guessed&&E.pred===o.k?' picked':'')+'" type="button" data-k="'+o.k+'">'+o.icon+'<span>'+esc(o.label)+'</span></button>';});
+  $('panel').innerHTML=h+'</div>'+(E.guessed?'<p class="muted" style="text-align:center">Your first guess is marked. Tap any answer to go on.</p>':'');
   Array.prototype.forEach.call(document.querySelectorAll('.choice'),function(b){b.onclick=function(){
-    E.pred=b.getAttribute('data-k');SFX.pop();b.classList.add('picked');
-    Array.prototype.forEach.call(document.querySelectorAll('.choice'),function(x){x.onclick=null;});
-    var oo=pr.opts.filter(function(o){return o.k===E.pred;})[0]||{};
-    B.record({c:pr.c,type:'mc',opts:pr.opts},{ok:E.pred===pr.truth,kind:'predict',ep:d.id,m:oo.m||null});
+    var k=b.getAttribute('data-k');SFX.pop();
+    Array.prototype.forEach.call(document.querySelectorAll('.choice'),function(x){x.onclick=null;x.classList.remove('picked');});b.classList.add('picked');
+    var oo=pr.opts.filter(function(o){return o.k===k;})[0]||{};
+    if(!E.guessed){E.pred=k;E.guessed=true;B.record({c:pr.c,type:'mc',opts:pr.opts},{ok:k===pr.truth,kind:'predict',ep:d.id,m:oo.m||null});saveProg(E);}
     typeText($('say'),'Locked in! Let us find out.','zara',function(){setTimeout(function(){SFX.swish();toyPhase(E);},500);});
   };});
 }
 
 /* play with the toy */
 function toyPhase(E){
-  E.phase='toy';$('stg').style.display='none';$('toy').hidden=false;$('ep').classList.add('toying');
+  E.phase='toy';atStop(E,'toy');$('stg').style.display='none';$('toy').hidden=false;$('ep').classList.add('toying');
   $('panel').innerHTML='<div style="text-align:center"><button class="btn go big" id="doneBtn" type="button" disabled>I think I get it! ➤</button></div>';
-  bind('doneBtn',function(){stopSim();E.phase='reveal';E.beats=E.d.reveal;E.i=0;$('toy').hidden=true;$('stg').style.display='';$('ep').classList.remove('toying');SFX.swish();beat(E);});
+  bind('doneBtn',function(){SFX.swish();revealStart(E);});
   startSim(E);
+  if(E.far>E.stop){var db=$('doneBtn');if(db)db.disabled=false;}
   var w=$('who');w.textContent=NAMES.zara;w.className='who zara';$('say').className='say';typeText($('say'),PL.fmt(E.d.toyTip),'zara');
 }
 
 /* after the reveal: the words, then "but WHY?", then Your Turn */
 function afterReveal(E){
-  var d=E.d;E.phase='after';
+  var d=E.d;E.phase='after';E.whyI=0;atStop(E,'after');
   var chips='';E.newWords=0;
   (d.words||[]).forEach(function(id){if(PL.words[id]){if(PL.collect(id))E.newWords++;chips+='<button type="button" class="chip" data-w="'+id+'">'+esc(PL.words[id].w)+'</button>';}});
   var wc=$('wc');if(wc)wc.textContent='📚 '+PL.collected().length;
@@ -594,26 +669,27 @@ function whyNext(E){
   setTimeout(function(){chat.insertAdjacentHTML('beforeend','<div class="msg a"><b>Khala Zara</b>'+PL.fmt(w.a)+'</div>');SFX.ok();chat.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});var b=$('why');if(b){if(E.whyI>=d.why.length){b.disabled=true;b.textContent='That is all the whys!';}else b.textContent='🤔 But WHY again?';}},600);
 }
 function yourTurn(E){
-  E.phase='turn';E.turnI=0;E.qs=[];$('ep').classList.add('asking');
+  E.phase='turn';E.turnI=0;$('ep').classList.add('asking');
   var w=$('who');w.textContent=NAMES.zara;w.className='who zara';typeText($('say'),'Your Turn to Play! Choose, then tell me how sure you are. Scientists always say.','zara');
   turnCard(E);
 }
 function turnCard(E){
   var d=E.d,q=d.turn[E.turnI];
   if(!q){endEpisode(E);return;}
-  react('calm');
-  askQ($('panel'),q,{label:'Your Turn · '+(E.turnI+1)+' of '+d.turn.length,ep:d.id,qid:d.id+':t'+E.turnI,kind:'turn',last:E.turnI+1>=d.turn.length,
+  react('calm');atStop(E,'turn',E.turnI);
+  var ti=E.turnI;E.qa=E.qa||{};
+  askQ($('panel'),q,{label:'Your Turn · '+(ti+1)+' of '+d.turn.length,ep:d.id,qid:d.id+':t'+ti,kind:'turn',last:ti+1>=d.turn.length,practice:!!E.qa[ti],
     react:function(ok,conf){react(ok?'cheer':(conf==='s'?'wow':'think'));},
-    done:function(r){if(!r.skipped)E.qs.push(r);},next:function(){E.turnI++;turnCard(E);}});
+    done:function(r){if(!r.skipped&&!E.qa[ti]){E.qa[ti]={ok:!!r.ok};saveProg(E);drawStops(E);}},next:function(){E.turnI=ti+1;turnCard(E);}});
 }
 function endEpisode(E){
-  var d=E.d,P=PL.P;E.phase='end';
+  var d=E.d,P=PL.P;E.phase='end';if(P.prog&&P.prog[d.id])delete P.prog[d.id];var sp=$('stops');if(sp)sp.hidden=true;
   var first=!P.done||!P.done[d.id];
   P.done=P.done||{};if(first)P.done[d.id]=Date.now();P.gadgets=P.gadgets||[];if(P.gadgets.indexOf(d.gadget.id)<0)P.gadgets.push(d.gadget.id);PL.save();PL.touchStreak();
   SFX.tada();
   var w=$('who');w.textContent=NAMES.zara;w.className='who zara';typeText($('say'),PL.fmt(d.gadget.line),'zara');
   $('stg').innerHTML=stageSVG('zara',{zara:'cheer',sami:'cheer',noor:'cheer'},{zara:'stopwatch'}).replace(/class="pl /g,'class="pl cheering ');burst($('stg'));
-  var n=E.qs.length,right=E.qs.filter(function(r){return r.ok;}).length;
+  var qa=E.qa||{},ks=Object.keys(qa),n=ks.length,right=ks.filter(function(k){return qa[k].ok;}).length;
   $('panel').innerHTML='<div class="card final"><h2>🎉 A new gadget for the workshop!</h2>'+ART.gadget(d.gadget.id)+'<p style="font-weight:700;font-size:1.1rem;margin:6px 0">'+esc(d.gadget.name)+'</p>'
    +(n?'<p class="muted">'+right+' of '+n+' right the first time. Every wrong answer is a clue about what to learn next.</p>':'')+'<button class="btn go big" id="fin" type="button">Hang it on the wall ➤</button></div>';
   bind('fin',function(){cliff(E);});
