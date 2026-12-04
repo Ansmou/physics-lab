@@ -379,7 +379,7 @@ NEXT.episode({
     {type:'num',c:'pd-period',uses:['period'],q:'Sami times a playground swing. He counts every arrival at a side, left OR right, as one swing. He counts 10 arrivals in 20 seconds. What is the real period? Dial the seconds.',
       a:4,unit:'seconds',min:0,max:20,step:1,wrong:{'2':'pd-half-swing','20':'pd-no-divide'},
       why:'One full swing is out AND back. Every arrival at a side is only half a swing, so his 10 arrivals are 5 full swings. 20 seconds divided by 5 swings is 4 seconds. The period is the time for one full swing, not the whole time.'},
-    {type:'num',c:'pd-length',q:'A pendulum with a 225 cm string has a period of 3 seconds. A pendulum with a string 4 times as long (900 cm) would have a period of how many seconds? Dial the seconds.',
+    {type:'num',hard:true,c:'pd-length',q:'A pendulum with a 225 cm string has a period of 3 seconds. A pendulum with a string 4 times as long (900 cm) would have a period of how many seconds? Dial the seconds.',
       a:6,unit:'seconds',min:0,max:15,step:1,wrong:{'12':'pd-double-double','3':'pd-nothing-matters'},
       why:'A longer string takes longer, but not in step. 4 times the string gives only 2 times the period, so 3 s becomes 6 s. A period of 12 s would need a string 16 times as long. And 3 s again would mean the length did not matter, but it does.'}
   ],

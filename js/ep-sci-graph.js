@@ -421,7 +421,7 @@ NEXT.episode({
     {c:'ft-roles',uses:['fair-test'],q:'Noor wants to find out if warm water melts ice faster than cold water. Which plan is a fair test?',
       opts:['The same ice cube in a warm cup and in a cold cup',{t:'A slightly bigger ice cube in the warm cup, the rest the same',m:'ft-small-things'},{t:'The same ice cube in two cups of the same warm water',m:'ft-change-nothing'}],a:0,
       why:'A fair test changes only ONE thing: here, the water temperature. A bigger cube would be a second change, so we could not tell which one did it. Two cups of the same warm water change nothing, so they teach nothing.'},
-    {type:'num',c:'ev-resistance',uses:['volt','ohm'],q:'A 12 volt battery is joined to a 6 ohm resistor. How much current goes round? Dial the amps.',
+    {type:'num',hard:true,c:'ev-resistance',uses:['volt','ohm'],q:'A 12 volt battery is joined to a 6 ohm resistor. How much current goes round? Dial the amps.',
       a:2,unit:'amps',min:0,max:6,step:.5,wrong:{'0.5':'ev-flip'},
       why:'Current = voltage ÷ resistance. 12 volts ÷ 6 ohms = 2 amps. Dividing the wrong way round (6 ÷ 12 = 0.5) cannot be right: more resistance must give a smaller current.'}
   ],

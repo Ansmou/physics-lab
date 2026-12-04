@@ -434,7 +434,7 @@ NEXT.episode({
     {type:'order',c:'tr-ac',uses:['step-up','step-down'],q:'Put the journey of electricity in order, from the power station to the lamp in Sami’s house.',
       items:['The power station makes electricity','A step-up transformer raises the voltage','Long cables carry it at high voltage','A step-down transformer lowers the voltage','The lamp in the house glows'],
       why:'The power station makes the electricity. A step-up transformer raises the voltage, so the long cables carry a small current and waste less energy. Near homes a step-down transformer lowers the voltage again, so lamps can use it.'},
-    {type:'num',c:'tr-turns',uses:['transformer'],q:'Zara’s transformer has 10 turns on coil 1 and 20 turns on coil 2. Coil 1 is joined to the 12 V wavy (a.c.) supply. How many volts does coil 2 give? Dial the volts.',
+    {type:'num',hard:true,c:'tr-turns',uses:['transformer'],q:'Zara’s transformer has 10 turns on coil 1 and 20 turns on coil 2. Coil 1 is joined to the 12 V wavy (a.c.) supply. How many volts does coil 2 give? Dial the volts.',
       a:24,unit:'volts',min:0,max:60,step:2,wrong:{'6':'tr-flip','12':'tr-same-volts'},
       why:'Volts out = 12 V × 20 ÷ 10 = '+fm(vo(10,20))+' V. Turning the ratio upside down (12 × 10 ÷ 20) would give only 6 V. In the toy, 10 turns in and 20 turns out gives the same '+fm(vo(10,20))+' V as 20 in and 40 out.'},
     {c:'tr-ac',uses:['core'],q:'What does the iron ring in a transformer do?',

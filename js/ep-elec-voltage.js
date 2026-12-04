@@ -393,7 +393,7 @@ NEXT.episode({
     {type:'teach',c:'ev-voltage',uses:['voltage'],q:'(Biscuit asks: “Mrrow? Why is a bulb brighter with 2 cells than with 1 cell?”) What do you teach her?',
       opts:[{t:'Two cells hold more electricity, so the light lasts longer',m:'ev-cells-longer'},'Two cells push harder, so more current goes round',{t:'More voltage flows out of two cells into the bulb',m:'ev-v-flows'}],a:1,
       why:'Cells joined in a row add their pushes: 1.5 V + 1.5 V = 3 V. A bigger push makes a bigger current in the same loop, so the bulb is brighter. In the toy, 1 cell gave 1 A and 2 cells gave 2 A with the copper wire.'},
-    {type:'num',c:'ev-resistance',uses:['volt','ohm'],q:'A 6 volt battery is joined to a 3 ohm resistor. How much current goes round? Dial the amps.',
+    {type:'num',hard:true,c:'ev-resistance',uses:['volt','ohm'],q:'A 6 volt battery is joined to a 3 ohm resistor. How much current goes round? Dial the amps.',
       a:2,unit:'amps',min:0,max:6,step:.5,wrong:{'0.5':'ev-flip'},
       why:'Current = voltage ÷ resistance = 6 ÷ 3 = 2 amps. Dividing the other way round (3 ÷ 6) would give a tiny 0.5 amps. With the same battery, a bigger resistance gives a smaller current. In the toy, 6 V and 3 Ω gave 2 A.'},
     {type:'order',c:'ev-resistance',uses:['resistance','ohm'],q:'Each loop has the same 6 volt battery. Put the loops in order, from the MOST current to the LEAST.',

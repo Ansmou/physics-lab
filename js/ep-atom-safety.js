@@ -370,7 +370,7 @@ NEXT.episode({
     {type:'order',c:'sy-ionising',uses:['ionising'],q:'How does a smoke alarm work? Put the steps in order, from the first to the last.',
       items:['A tiny sealed source sends out alpha particles','The particles ionise the air, so a small current flows','Smoke drifts in and the current drops','The drop in current makes the alarm sound'],
       why:'The sealed source ionises the air in a tiny gap, so a small current flows all the time. Smoke gets in the way and the current drops. The alarm notices the drop and sounds. The source is sealed inside, so nobody ever opens a smoke alarm.'},
-    {type:'num',c:'sy-rules',q:'Another source gives 24 units a minute at 1 metre. Zara stands 2 metres away for 2 minutes. What is her dose? Dial the units.',
+    {type:'num',hard:true,c:'sy-rules',q:'Another source gives 24 units a minute at 1 metre. Zara stands 2 metres away for 2 minutes. What is her dose? Dial the units.',
       a:12,unit:'units',min:0,max:48,step:2,wrong:{'24':'sy-dist-half','6':'sy-time-ignore'},
       why:'Twice as far gives a quarter of the rate: 24 ÷ 4 = 6 units a minute. Then dose = rate × time = 6 × 2 = 12 units. (Halving the rate would give 24. And 6 is only the rate, before multiplying by the time.)'},
     {c:'sy-ionising',q:'Noor and Sami argue about rays. Which sentence is true?',

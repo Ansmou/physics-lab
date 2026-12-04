@@ -194,3 +194,16 @@ button{font-family:inherit;color:inherit}
 .av{width:68px;height:68px;padding:2px;border:3px solid var(--wood2);border-radius:16px;background:var(--paper);cursor:pointer}.av svg{width:100%;height:100%}.av.on{background:#ffd27a;border-color:#c98a22;box-shadow:0 3px 0 #c98a22}
 
 .shelf{overflow-x:auto;-webkit-overflow-scrolling:touch}.shelf>.slot{flex:none}.shelf>.slot:first-child{margin-left:auto}.shelf>.slot:last-child{margin-right:auto}
+/* age-friendly additions (2026-12): Brain-buster, save-for-later, age tags */
+.bbTag{display:inline-block;background:#fff1c9;border:2px solid var(--gold);border-radius:999px;padding:2px 12px;font-weight:700;margin-bottom:6px}
+.bbTag small{font-weight:600;color:var(--ink2);margin-left:4px}
+.qfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;padding-top:10px;border-top:2px dashed #e8c79a}
+.qfoot[hidden]{display:none}
+.qfoot .later{background:#eaf4ff;border-color:var(--blue)}
+.ageTag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;color:#fff;background:var(--blue)}
+.ageTag.a12{background:#8a4fc9}
+.ageCard{text-align:center}
+.ageBig{display:inline-block;font-size:2rem;font-weight:800;color:#fff;background:var(--blue);border-radius:18px;padding:4px 18px;margin:4px 0 8px}
+.ageBig.a12{background:#8a4fc9}
+.crate .lateIc{font-size:52px;line-height:74px;height:74px}
+.lat .qtext,.latg p{margin:6px 0}

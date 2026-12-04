@@ -467,7 +467,7 @@ NEXT.episode({
     {c:'sw-relay',uses:['ldr'],q:'Sami joins a lamp, a battery and an LDR in ONE loop, with no relay. What does the lamp do?',
       opts:['It is bright by day and dim in the dark',{t:'It is bright in the dark and dim by day',m:'sw-ldr-direct'},{t:'It shines the same all day, because an LDR is a resistor',m:'sw-fixed'}],a:0,
       why:'By day the LDR has a low resistance, so more current goes round and the lamp is brighter. In the dark the lamp is dim. That is backwards for a dusk lamp, so Zara adds a relay. In the toy, the coil had '+I_SUN+' A in sunshine and '+I_NIGHT+' A at night.'},
-    {type:'num',c:'sw-sensor',uses:['resistance','ohm'],q:'The toy’s loop has a 6 V battery and a 2 ohm coil. On a cloudy day the LDR is 4 ohms. How many amps flow?',
+    {type:'num',hard:true,c:'sw-sensor',uses:['resistance','ohm'],q:'The toy’s loop has a 6 V battery and a 2 ohm coil. On a cloudy day the LDR is 4 ohms. How many amps flow?',
       a:1,unit:'amps',min:0,max:3,step:.5,
       why:'The LDR and the coil are in series, so the ohms add up: 4 + 2 = 6 Ω. Current = 6 V ÷ 6 Ω = 1 amp. That is above '+PULL+' A, so the lever is pulled down and the lamp is OFF. In the toy, Cloudy gave '+I_CLOUD+' A.'}
   ],

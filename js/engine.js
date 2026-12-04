@@ -25,7 +25,37 @@ function nextEpOf(wid){var l=worldEps(wid);for(var i=0;i<l.length;i++)if(!done(l
 /* the chapter (in another world) whose cliffhanger leads into this one, if any */
 function leadsFrom(e){return NEXT.episodes.filter(function(x){return x.next&&x.next.to===e.id;})[0]||null;}
 /* a chapter opens when the one before it is done (the first chapter of a world opens when the cliffhanger that leads into it is done) */
-function isOpen(e){var l=worldEps(e.world),i=l.indexOf(e);if(i>0)return done(l[i-1].id);var f=leadsFrom(e);return !f||done(f.id);}
+/* every world and chapter is open (2026-12: children explore by interest); the map still marks a suggested "start here" chapter */
+function isOpen(e){return !!e;}
+/* the age each chapter suits best (from the age check of 2026-12-04); chapters not listed suit 8+ */
+var AGE={'dt-trail':10,'ramp-roll':10,'mass-weight':10,'density-float':10,'pressure-mud':10,'momentum-crash':12,'energy-tick':10,'power-winch':12,
+  'wave-rope':10,'wave-spectrum':10,'elec-voltage':12,'elec-series':10,'elec-motor':10,'elec-generator':10,'elec-ac':12,'elec-transformer':12,'elec-switches':12,'elec-safety':10,
+  'atom-inside':10,'atom-twins':12,'atom-clicks':10,'atom-rays':10,'atom-halflife':10,'atom-safety':12,'space-season':10,'space-sun':10,'space-stars':10,'space-universe':12,
+  'sci-repeat':10,'sci-pendulum':10,'sci-graph':10,'sci-evidence':10};
+function ageOf(e){return (e&&(e.age||AGE[e.id]))||8;}
+/* "ask a grown-up later": the child parks a question; it shows in their own list and on the grown-ups page.
+   Stored in a NEW profile field P.later = [{qid, ep, t}] (additive; older saves simply have none). Who to ask is a device setting. */
+var ASK_KEY='plabNext_askWho';
+function askWho(){var v=null;try{v=localStorage.getItem(ASK_KEY);}catch(e){}return v||'a grown-up';}
+function laters(){var P=PL.P;if(!P)return [];if(!Array.isArray(P.later))P.later=[];return P.later;}
+function laterAdd(qid,ep){if(!qid)return;var l=laters();if(!l.some(function(x){return x.qid===qid;}))l.push({qid:qid,ep:ep||String(qid).split(':')[0],t:Date.now()});PL.save();}
+function laterDrop(qid){var l=laters();for(var i=l.length-1;i>=0;i--)if(l[i].qid===qid)l.splice(i,1);PL.save();}
+function qById(qid){var m=/^(.+):([tr])(\d+)$/.exec(String(qid||''));if(!m)return null;var d=NEXT.byId[m[1]];if(!d)return null;return (m[2]==='t'?d.turn:d.recall)[+m[3]]||null;}
+function answerText(q){var t=q.type||'mc';if(t==='fill')return q.a;if(t==='num')return q.a+' '+(q.unit||'');if(t==='order')return q.items.join(' → ');var o=q.opts&&q.opts[q.a];return typeof o==='object'?o.t:o;}
+function laterScreen(){
+  stopSim();stopTyper();closeSheet();document.onkeydown=null;
+  var l=laters().filter(function(x){return qById(x.qid);});
+  var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>My questions for later</h1></div><div class="panel">';
+  h+='<div class="card">These are questions you saved to talk about with '+esc(askWho())+'. Try one again any time. When you get it right, it leaves the list.</div>';
+  if(!l.length)h+='<div class="card">Nothing saved right now. Well done!</div>';
+  l.forEach(function(x,i){var q=qById(x.qid),d=NEXT.byId[x.ep];h+='<div class="card lat"><small class="muted">'+esc(d?d.title:'')+'</small><p class="qtext">'+PL.fmt(q.q||'')+'</p><button class="btn sm go" type="button" data-i="'+i+'">Try it again</button><div id="lq'+i+'"></div></div>';});
+  scr().innerHTML=h+'</div>';
+  bind('back',function(){go('home');});
+  Array.prototype.forEach.call(document.querySelectorAll('.lat .btn'),function(b){b.onclick=function(){
+    SFX.tap();var i=+b.getAttribute('data-i'),x=l[i],host=$('lq'+i);b.style.display='none';
+    askQ(host,qById(x.qid),{label:'Trying again',ep:x.ep,qid:x.qid,kind:'later',last:true,done:function(r){if(r.ok)laterDrop(x.qid);},next:function(){laterScreen();}});
+  };});
+}
 var AVATARS=['sami','noor','biscuit','gurgle'];
 function nameOf(p){var d=PL.peek(p);return d&&d.name?d.name:'Explorer';}
 function avatarOf(p,i){var d=PL.peek(p);return d&&AVATARS.indexOf(d.avatar)>=0?d.avatar:(p==='H'?'sami':(p==='F'?'noor':AVATARS[(i||0)%2]));}
@@ -107,16 +137,21 @@ function home(){
   var c='';
   CRATES.forEach(function(k){
     var eps=worldEps(k.id),ready=eps.length>0,nx=ready?nextEpOf(k.id):null;if(nx&&!isOpen(nx))nx=null;var doneN=eps.filter(function(e){return done(e.id);}).length;
-    c+='<button class="crate'+(nx?' rec':'')+(ready?'':' soon')+'" type="button" data-c="'+k.id+'">'+(nx?'<span class="tag">'+(doneN?'NEXT':'NEW')+'</span>':'')+ART.prop(k.prop)+'<span>'+esc(k.name)+'</span>'+(ready?'<small>'+doneN+' of '+eps.length+' stories</small>':'<small>soon</small>')+'</button>';
+    /* every world is open: only worlds already started (or the first world for a brand-new explorer) wobble */
+    var wob=nx&&(doneN>0||(k===CRATES[0]&&!Object.keys(P.done||{}).length));
+    c+='<button class="crate'+(wob?' rec':'')+(ready?'':' soon')+'" type="button" data-c="'+k.id+'">'+(nx?'<span class="tag">'+(doneN?'NEXT':'NEW')+'</span>':'')+ART.prop(k.prop)+'<span>'+esc(k.name)+'</span>'+(ready?'<small>'+doneN+' of '+eps.length+' stories</small>':'<small>soon</small>')+'</button>';
   });
   c+='<button class="crate" type="button" data-c="book">'+ART.prop('book')+'<span>My Word Book</span><small>'+n+' words</small></button>';
   var pool=B.pool().length;
   if(pool){var dc=B.dueCount();c+='<button class="crate'+(dc?' rec':'')+'" type="button" data-c="riddles">'+(dc?'<span class="tag">READY</span>':'')+ART.prop('riddle')+'<span>Mr Gurgle’s Riddles</span><small>'+(dc?'some are ready':'all caught up')+'</small></button>';}
+  var ln=laters().filter(function(x){return qById(x.qid);}).length;
+  if(ln)c+='<button class="crate rec" type="button" data-c="later"><span class="tag">'+ln+'</span><span class="lateIc" aria-hidden="true">🙋</span><span>My questions for later</span><small>ask '+esc(askWho())+'</small></button>';
   $('crates').innerHTML=c;
   Array.prototype.forEach.call(document.querySelectorAll('.crate'),function(b){b.onclick=function(){
     SFX.tap();var id=b.getAttribute('data-c');
     if(id==='book'){go('words');return;}
     if(id==='riddles'){SFX.swish();go('riddles');return;}
+    if(id==='later'){SFX.swish();go('later');return;}
     var eps=worldEps(id);
     if(eps.length){SFX.swish();go('world',{id:id});}
     else{SFX.coo();zaraSay(pickOne(SOON));}
@@ -198,7 +233,7 @@ var cur={s:'home',p:{}};
 function go(s,p){clearInterval(homeTimer);stopSim();stopTyper();closeSheet();cur={s:s,p:p||{}};try{history.pushState({s:s,p:p||{}},'');}catch(e){}render();}
 window.addEventListener('popstate',function(e){clearInterval(homeTimer);stopSim();stopTyper();closeSheet();cur=(e.state&&e.state.s)?{s:e.state.s,p:e.state.p||{}}:{s:'home',p:{}};render();});
 function render(){
-  var fn={home:home,ep:episode,words:wordBook,world:worldMap,riddles:riddles,gu:grownups,who:who}[cur.s]||home;
+  var fn={home:home,ep:episode,words:wordBook,world:worldMap,riddles:riddles,gu:grownups,who:who,later:laterScreen}[cur.s]||home;
   if(cur.s!=='who'&&!PL.P){who();return;}
   fn(cur.p);scr().scrollTop=0;
 }
@@ -235,18 +270,18 @@ function worldMap(p){
   if(!w||!eps.length){go('home');return;}
   var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>'+esc(w.name)+'</h1></div><div class="panel"><div class="series"><small>THE STORY SO FAR</small><b>'+esc(SERIES[p.id]||w.name)+'</b></div><div class="chapters">';
 
+  var sug=nextEpOf(p.id);
   eps.forEach(function(e,i){
-    var dn=done(e.id),open=dn||isOpen(e),isNext=!dn&&open,prev=i?eps[i-1]:leadsFrom(e);
+    var dn=done(e.id),open=true,isNext=!dn&&sug===e,prev=i?eps[i-1]:leadsFrom(e),ag=ageOf(e);
     /* a world can hold several serials: a chapter with a `serial` that differs from the one before it starts a new case */
     if(e.serial&&e.serial!==(i&&eps[i-1].serial?eps[i-1].serial:(SERIES[p.id]||w.name)))h+='<div class="series" style="margin:16px 0 8px"><small>A NEW CASE</small><b>'+esc(e.serial)+'</b></div>';
     h+='<button class="chap'+(dn?' done':'')+(isNext?' next':'')+(open?'':' lock')+'" type="button" data-e="'+e.id+'" data-o="'+(open?1:0)+'"><span class="no">'+(i+1)+'</span><span class="ic">'+(dn?ART.gadget(e.gadget.id):(open?ART.prop(w.prop):'<span class="lk">🔒</span>'))+'</span>'
-      +'<span class="tx"><b>'+esc(e.title)+'</b><small>'+(dn?'✔ Done · '+esc(e.gadget.name):(isNext?(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'A new adventure')):(prev?'Finish “'+esc(prev.title)+'” first':'Finish the chapter before this one first')))+'</small></span></button>';
+      +'<span class="tx"><b>'+esc(e.title)+(ag>8?' <span class="ageTag a'+ag+'">'+ag+'+</span>':'')+'</b><small>'+(dn?'✔ Done · '+esc(e.gadget.name):(isNext?'⭐ Start here · '+(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'A new adventure')):(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'Jump in any time'))))+'</small></span></button>';
   });
   scr().innerHTML=h+'</div></div>';
   bind('back',function(){go('home');});
   Array.prototype.forEach.call(document.querySelectorAll('.chap'),function(b){b.onclick=function(){
-    if(b.getAttribute('data-o')==='1'){SFX.swish();go('ep',{id:b.getAttribute('data-e')});}
-    else{SFX.almost();PL.toast('Finish the chapter before this one first. The story goes in order!');}
+    SFX.swish();go('ep',{id:b.getAttribute('data-e')});
   };});
 }
 
@@ -319,9 +354,19 @@ function askQ(host,q,cx){
   if(t==='fill'){var pr=String(q.q).split('___');qhtml=PL.fmt(pr[0])+'<span class="blank" id="blank">&nbsp;</span>'+PL.fmt(pr[1]||'');}
   if(t==='teach')h+='<div class="teachRow"><svg viewBox="0 0 100 100" class="mini" aria-hidden="true">'+ART.biscuit('happy')+'</svg><p class="qtext">'+qhtml+'</p></div>';
   else h+='<p class="qtext">'+qhtml+'</p>';
-  h+='<div class="qbody" id="qbody"></div><div class="conf" id="cf" hidden></div><div class="fb" id="fb"></div><div id="nx"></div></div>';
+  if(q.hard)h=h.replace('<div class="muted qlab">','<div class="bbTag">⭐ Brain-buster <small>a stretch question: skip it if you like</small></div><div class="muted qlab">');
+  var canLater=t!=='think'&&cx.qid&&cx.kind!=='later';
+  h+='<div class="qbody" id="qbody"></div><div class="conf" id="cf" hidden></div><div class="fb" id="fb"></div><div id="nx"></div>'
+   +((canLater||q.hard)?'<div class="qfoot" id="qfoot">'+(q.hard?'<button class="btn sm" id="bbSkip" type="button">Skip this one ▸</button>':'')+(canLater?'<button class="btn sm later" id="later" type="button">🙋 Save it for later: ask '+esc(askWho())+'</button>':'')+'</div>':'')+'</div>';
   host.innerHTML=h;
   var body=$('qbody'),cf=$('cf'),fb=$('fb');
+  function leave(how){
+    if(S.done)return;S.done=true;var f=$('qfoot');if(f)f.hidden=true;
+    if(how==='later'){laterAdd(cx.qid,cx.ep);SFX.ok();PL.toast('Saved! It is in “My questions for later”.');}else SFX.swish();
+    if(cx.done)cx.done({ok:false,conf:null,m:null,skipped:true});
+    cx.next();
+  }
+  bind('bbSkip',function(){leave('skip');});bind('later',function(){leave('later');});
   function nextBtn(){
     $('nx').innerHTML='<button class="btn go" id="nxb" type="button">'+(cx.last?'Finish ➤':'Next ➤')+'</button>';
     bind('nxb',function(){cx.next();});
@@ -329,7 +374,7 @@ function askQ(host,q,cx){
   }
   /* judge the answer and show what it means */
   function resolve(ok,conf,m,extra){
-    if(S.done)return;S.done=true;cf.hidden=true;
+    if(S.done)return;S.done=true;cf.hidden=true;var qf=$('qfoot');if(qf)qf.hidden=true;
     var fbk=feedback(q,ok,conf,m);
     fb.innerHTML='<div class="fbHead '+(ok?'ok':(conf==='s'?'wow':'no'))+'">'+esc(fbk)+'</div>'+(extra?'<div class="fbAns">'+extra+'</div>':'')+(q.why?'<div class="why">💡 '+PL.fmt(q.why)+'</div>':'');
     if(ok){SFX.ok();if(conf==='s')SFX.sparkle();}else{SFX.almost();}
@@ -461,8 +506,16 @@ function episode(p){
   var d=NEXT.byId[p.id];if(!d){go('home');return;}
   var E={d:d,phase:'hook',i:0,pred:null,ran:0,last:null,newWords:0,beats:d.hook,turnI:0,qs:[],whyI:0,replay:done(d.id),kind:'ep'};
   shell(d.title,function(){go('world',{id:d.world});},E);
-  var items=E.replay?[]:B.pick(2,d.id);
-  if(items.length)warmPhase(E,items);else hookStart(E);
+  function start(){var items=E.replay?[]:B.pick(2,d.id);if(items.length)warmPhase(E,items);else hookStart(E);}
+  var ag=ageOf(d);
+  if(E.replay||ag<=8){start();return;}
+  /* chapters for older children say so first; the child decides */
+  $('stg').innerHTML=stageSVG('zara',{zara:'think'});
+  var w=$('who');w.textContent=NAMES.zara;w.className='who zara';
+  typeText($('say'),ag>=12?'This one is a real brain-stretcher. Big scientists learn it at 12 or older!':'This one has some tricky ideas. It is best for explorers aged 10 and up.','zara');
+  $('panel').innerHTML='<div class="card ageCard"><div class="ageBig a'+ag+'">'+ag+'+</div><p><b>Best for age '+ag+' and up.</b> You can try it now, or pick another story and come back later. Both are good choices.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go big" id="ageGo" type="button">Let’s go ➤</button><button class="btn big" id="agePick" type="button">Pick another story</button></div></div>';
+  bind('ageGo',function(){stopTyper();$('panel').innerHTML='';start();});
+  bind('agePick',function(){go('world',{id:d.world});});
 }
 function hookStart(E){E.phase='hook';E.beats=E.d.hook;E.i=0;stopTyper();var s=$('stg');if(s)s.style.display='';var ep=$('ep');if(ep)ep.classList.remove('asking');beat(E);}
 function beat(E){
@@ -551,7 +604,7 @@ function turnCard(E){
   react('calm');
   askQ($('panel'),q,{label:'Your Turn · '+(E.turnI+1)+' of '+d.turn.length,ep:d.id,qid:d.id+':t'+E.turnI,kind:'turn',last:E.turnI+1>=d.turn.length,
     react:function(ok,conf){react(ok?'cheer':(conf==='s'?'wow':'think'));},
-    done:function(r){E.qs.push(r);},next:function(){E.turnI++;turnCard(E);}});
+    done:function(r){if(!r.skipped)E.qs.push(r);},next:function(){E.turnI++;turnCard(E);}});
 }
 function endEpisode(E){
   var d=E.d,P=PL.P;E.phase='end';
@@ -572,7 +625,8 @@ function cliff(E){
   E.phase='cliff';E.beats=d.next.beats;E.i=0;$('stg').style.display='';SFX.swish();beat(E);
 }
 function tbc(E){
-  var d=E.d,nx=d.next&&d.next.to?NEXT.byId[d.next.to]:nextEpOf(d.world);
+  /* next = the linked chapter, else the next one in this world's story order, else the first unfinished one in this world */
+  var d=E.d,wl=worldEps(d.world),nx=d.next&&d.next.to?NEXT.byId[d.next.to]:(wl[wl.indexOf(d)+1]||nextEpOf(d.world));
   $('more').hidden=true;
   var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';$('say').className='say narr';
   typeText($('say'),'To be continued…','narrator');
@@ -594,6 +648,11 @@ function grownups(p){
   var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>For grown-ups</h1></div><div class="panel gu">';
   h+='<div class="tabs">'+PL.profiles().map(function(x){return '<button type="button" class="tab'+(x===PL.pid?' on':'')+'" data-p="'+x+'">'+esc(nameOf(x))+'</button>';}).join('')+'</div>';
   h+='<div class="card sumc"><h3>'+esc(nm)+' at a glance <button class="btn sm" id="rn" type="button" style="margin-left:8px;min-height:36px;padding:2px 12px">✏ Rename</button></h3><div id="rnBox"></div>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'<button class="btn sm" id="cp" type="button">📋 Copy this summary</button></div>';
+  var ll=laters().filter(function(x){return qById(x.qid);});
+  h+='<h3 class="gh">🙋 Questions saved for later'+(ll.length?' ('+ll.length+')':'')+'</h3>';
+  if(!ll.length)h+='<div class="card">None right now. When a question feels too hard, '+esc(nm)+' can tap “Save it for later” and it will appear here, ready to talk about.</div>';
+  ll.forEach(function(x){var q=qById(x.qid),d=NEXT.byId[x.ep];h+='<div class="card latg"><small class="muted">'+esc(d?d.title:'')+' · saved '+esc(B.when(x.t))+'</small><p><b>'+esc(PL.plain(q.q||''))+'</b></p><p><b>Answer:</b> '+esc(PL.plain(String(answerText(q))))+'</p>'+(q.why?'<p class="sm2">'+esc(PL.plain(q.why))+'</p>':'')+'<button class="btn sm" type="button" data-q="'+esc(x.qid)+'">✔ We talked about it</button></div>';});
+  h+='<div class="card"><b>Who should they ask?</b> The button says “Save it for later: ask <span id="awNow">'+esc(askWho())+'</span>”.<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="awIn" class="nmIn" style="max-width:220px" maxlength="20" autocomplete="off" placeholder="a grown-up" value="'+esc(askWho()==='a grown-up'?'':askWho())+'"><button class="btn sm" id="awOk" type="button">Save</button></div><span class="sm2">For example “Dad”, “Mum” or “my teacher”. Leave it empty for “a grown-up”. It applies to everyone on this device.</span></div>';
   if(!r.worlds.length)h+='<div class="card">Nothing to show yet. After a story and a few questions, each idea will appear here with how it is going.</div>';
   r.worlds.forEach(function(w){
     h+='<h3 class="gh">'+esc(w.name)+'</h3>';
@@ -619,6 +678,8 @@ function grownups(p){
   scr().innerHTML=h+'</div>';
   bind('back',function(){go('home');});
   bind('cp',function(){copyText(lines.join('\n'));});
+  Array.prototype.forEach.call(document.querySelectorAll('.latg .btn'),function(b){b.onclick=function(){SFX.ok();laterDrop(b.getAttribute('data-q'));grownups({});};});
+  bind('awOk',function(){var v=String($('awIn').value||'').replace(/[<>&"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,20);try{if(v)localStorage.setItem(ASK_KEY,v);else localStorage.removeItem(ASK_KEY);}catch(e){}PL.toast('Saved.');$('awNow').textContent=askWho();});
   bind('rn',function(){
     $('rnBox').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="rnIn" class="nmIn" style="max-width:220px" maxlength="14" autocomplete="off" value="'+esc(PL.P.name||'')+'"><button class="btn sm" id="rnOk" type="button">Save name</button></div>';
     $('rnIn').focus();
