@@ -377,7 +377,7 @@ NEXT.episode({
       why:'Both are the same temperature as the hallway. Metal is a conductor, so it carries energy away from your hand faster than wood does.'}
   ],
 
-  gadget:{id:'spoons',name:'Two Spoons',line:'Khala Zara hangs two spoons on the wall, one metal and one wooden. “Metal passes the energy along fast. Wood passes it along slowly. And NO, Sami, the metal one is not for stirring chai.”'},
+  gadget:{id:'spoons',name:'Two Spoons',line:'Back home, Khala Zara hangs two spoons on the wall, one metal and one wooden. “Metal passes the energy along fast. Wood passes it along slowly. And NO, Sami, the metal one is not for stirring chai.”'},
 
   /* the cliffhanger: leads into chapter 8 (convection: the rising kite and the dancing smoke) */
   next:{

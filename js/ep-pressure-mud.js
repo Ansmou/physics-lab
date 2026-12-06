@@ -437,7 +437,7 @@ NEXT.episode({
       why:'A flat line means the distance is not changing, so the thing is not moving at all: it is stationary. A slow mover still creeps upwards, and a steady mover makes a straight, sloping line.'}
   ],
 
-  gadget:{id:'snowshoe',name:'Mud Snowshoe',line:'Khala Zara hangs a wide, flat snowshoe on the wall. “Big feet for soft ground. Sami, you may wear it in the mud. Biscuit would need four.” Mr Gurgle says “Hroo.” (Translation: “A very big plate for samosas.”)'},
+  gadget:{id:'snowshoe',name:'Mud Snowshoe',line:'Back home, Khala Zara hangs a wide, flat snowshoe on the wall. “Big feet for soft ground. Sami, you may wear it in the mud. Biscuit would need four.” Mr Gurgle says “Hroo.” (Translation: “A very big plate for samosas.”)'},
 
   /* the cliffhanger: leads into chapter 8 (the great roof crash) */
   next:{

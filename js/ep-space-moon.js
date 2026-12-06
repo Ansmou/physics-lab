@@ -489,7 +489,7 @@ NEXT.episode({
       why:'The protons (3) decide the element, so it is still the same element. Electrons are negative, so taking one away leaves more plus than minus: the atom is now positive. Neutrons have no charge, so they do not change it.'}
   ],
 
-  gadget:{id:'moonphases',name:'Moon Phase Wheel',line:'Khala Zara pins up a round chart with eight little moons, from a thin slice to a full plate. “A different shape every night, but never a different Moon. And no, Mr Gurgle, it is not a melon.”'},
+  gadget:{id:'moonphases',name:'Moon Phase Wheel',line:'Back home, Khala Zara pins up a round chart with eight little moons, from a thin slice to a full plate. “A different shape every night, but never a different Moon. And no, Mr Gurgle, it is not a melon.”'},
 
   /* the cliffhanger: leads into chapter 4 (Moon phases are explained; the bright light and the crescent look like a pair) */
   next:{

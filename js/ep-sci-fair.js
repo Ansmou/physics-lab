@@ -379,18 +379,18 @@ NEXT.episode({
     {type:'num',c:'sp-speed',uses:['speed','distance','time'],q:'Mr Gurgle flies 5 metres every second. How far does he fly in 4 seconds? Dial the metres.',
       a:20,unit:'metres',min:0,max:40,step:1,wrong:{'9':'sp-add-not-multiply'},
       why:'5 metres, four times: 5 × 4 = 20 metres. Adding (5 + 4 = 9) does not count how many 5-metre steps he took.'},
-    {type:'num',c:'rp-repeat',uses:['mean'],q:'Noor times a toy tortoise crossing the roof three times: 7 s, 9 s and 11 s. What is the mean time? Dial the seconds.',
+    {type:'num',c:'rp-repeat',uses:['mean'],q:'Noor times a toy tortoise crossing the classroom three times: 7 s, 9 s and 11 s. What is the mean time? Dial the seconds.',
       a:9,unit:'seconds',min:0,max:40,step:1,wrong:{'27':'rp-no-divide','11':'rp-pick-best'},
       why:'Add the three times: 7 + 9 + 11 = 27 s. Then divide by 3, the number of times: 27 ÷ 3 = 9 s. The total is not the mean, and the biggest time is not either.'},
     {c:'pd-length',uses:['pendulum'],q:'Noor hangs a stone on a string to make a pendulum. She wants one full swing to take LESS time. What should she change?',
       opts:[{t:'Use a heavier stone',m:'pd-heavy-faster'},'Use a shorter string',{t:'Pull the stone back a little farther',m:'pd-wide-faster'}],a:1,
       why:'A shorter string gives a shorter time for one swing. A heavier stone makes no difference, and neither does a slightly wider swing. The length of the string is what changes the time.'},
-    {c:'dt-gradient',q:'Noor draws a distance-time graph of Mr Gurgle’s walk across the roof. For ten seconds the line is flat. What was he doing?',
+    {c:'dt-gradient',q:'Noor draws a distance-time graph of Mr Gurgle’s walk across the classroom floor. For ten seconds the line is flat. What was he doing?',
       opts:['Standing still',{t:'Walking very slowly',m:'dt-flat-slow'},{t:'Walking along flat ground',m:'dt-picture'}],a:0,
       why:'A flat line means the distance did not change, so he was standing still. Walking slowly would make a gentle slope that still climbs. A graph is not a picture of the ground.'}
   ],
 
-  gadget:{id:'checklist',name:'Fair Test Checklist',line:'Khala Zara pins a long checklist beside the plane launcher. “Change ONE thing. Measure one thing. Keep the rest the same,” she reads. “And a pigeon sitting on the plane is a variable, Mr Gurgle. Kindly get off.”'},
+  gadget:{id:'checklist',name:'Fair Test Checklist',line:'Back home, Khala Zara pins a long checklist beside the plane launcher. “Change ONE thing. Measure one thing. Keep the rest the same,” she reads. “And a pigeon sitting on the plane is a variable, Mr Gurgle. Kindly get off.”'},
 
   /* the cliffhanger: leads into chapter 5, graphs (Gurgle's list of bean heights) */
   next:{

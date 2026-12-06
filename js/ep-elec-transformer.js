@@ -460,7 +460,7 @@ NEXT.episode({
       why:'A transformer cannot make energy, but a higher voltage means a smaller current for the same energy each second. A small current heats the cables less, so less energy is wasted as heat.'}
   ],
 
-  gadget:{id:'transformer',name:'Little Transformer',line:'Khala Zara hangs a small iron ring with two coils of wire on the wall. “Two coils, one ring, and no wire between them. It needs a changing supply, like a.c. A steady battery gives only a flicker. And it is NOT for the wall socket, Sami. Not ever.”'},
+  gadget:{id:'transformer',name:'Little Transformer',line:'Back home, Khala Zara hangs a small iron ring with two coils of wire on the wall. “Two coils, one ring, and no wire between them. It needs a changing supply, like a.c. A steady battery gives only a flicker. And it is NOT for the wall socket, Sami. Not ever.”'},
 
   /* the cliffhanger: leads into chapter 11 (the lamp that switches itself on in the dark) */
   next:{

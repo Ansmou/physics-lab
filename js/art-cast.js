@@ -102,7 +102,7 @@ function tariq(f,hold){
   /* head, grey hair, ears, beard */
   +ears(skin,54)+'<ellipse cx="60" cy="52" rx="27" ry="28" fill="'+skin+'"/>'
   +'<path d="M33 46 Q30 20 60 20 Q90 20 87 46 Q82 32 60 32 Q38 32 33 46Z" fill="#6b6468"/><path d="M42 28 Q52 22 64 24" fill="none" stroke="#d9d4d8" stroke-width="3.5" stroke-linecap="round"/>'
-  +'<path d="M33 50 Q34 88 60 90 Q86 88 87 50 Q84 66 80 70 Q60 82 40 70 Q36 66 33 50Z" fill="'+beard+'"/><path d="M48 84 Q60 90 72 84" fill="none" stroke="#d9d4d8" stroke-width="3" stroke-linecap="round"/>'
+  +'<path d="M33 50 Q34 92 60 96 Q86 92 87 50 Q85 70 81 76 Q60 92 39 76 Q35 70 33 50Z" fill="'+beard+'"/><path d="M49 90 Q60 95 71 90" fill="none" stroke="#d9d4d8" stroke-width="3" stroke-linecap="round"/>'
   +ART.face(f||'happy',60,53,1.0,skin)
   +'<path d="M50 29 Q60 25 70 29" fill="none" stroke="#6b6468" stroke-width="0"/>'
   +'</g>';

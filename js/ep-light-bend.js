@@ -414,7 +414,7 @@ NEXT.episode({
       why:'Light is slower in water than in air. When it slows down at a slant, the ray turns. It does not bounce back: it goes through. Bouncing back is reflection.'}
   ],
 
-  gadget:{id:'straw',name:'Bent Straw',line:'Khala Zara hangs a striped straw in a little glass of water on the wall. “It looks snapped, but it is whole. It is the light that bends. And no, Sami, you may not drink the water. It is for the straw.”'},
+  gadget:{id:'straw',name:'Bent Straw',line:'Back home, Khala Zara hangs a striped straw in a little glass of water on the wall. “It looks snapped, but it is whole. It is the light that bends. And no, Sami, you may not drink the water. It is for the straw.”'},
 
   /* the cliffhanger: leads into chapter 4 (the rainbow in the glass) */
   next:{

@@ -482,7 +482,7 @@ NEXT.episode({
       why:'In a simple loop the current is the same all the way round, because the electrons keep going. The bulb does not use up current. It changes the energy the electrons carry into light and heat.'}
   ],
 
-  gadget:{id:'atomkit',name:'The Atom Kit',line:'Khala Zara hangs the atom board on the wall: red and grey beads packed in a tiny bunch, blue beads on the rings. “The red ones decide who you are,” she says. “The blue ones, counted against the red, decide your charge. And the rest is empty space.” Mr Gurgle pecks the red one. “Hroo.”'},
+  gadget:{id:'atomkit',name:'The Atom Kit',line:'Back home, Khala Zara hangs the atom board on the wall: red and grey beads packed in a tiny bunch, blue beads on the rings. “The red ones decide who you are,” she says. “The blue ones, counted against the red, decide your charge. And the rest is empty space.” Mr Gurgle pecks the red one. “Hroo.”'},
 
   /* the cliffhanger: leads into chapter 3 (two carbon atoms, one of them wobbly) */
   next:{
