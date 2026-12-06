@@ -78,16 +78,17 @@ function wireIcon(mode){
 }
 
 NEXT.episode({
-  id:'elec-motor',title:'The Fan That Spun',world:'elec',serial:'The Case of the Windy Lights',room:'4.5',
+  id:'elec-motor',title:'The Fan That Spun',world:'elec',guest:'tariq',scene:'garage',serial:'The Case of the Windy Lights',room:'4.5',
   concepts:['mt-push','mt-turn'],
   words:['motor','commutator'],
 
   /* 1. the story hook: picks up from the toy fan scene at the end of the party lights chapter. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'The next morning, the little fan motor sat on Zara’s bench, its blades still on. Sami and Noor stood on each side of it with folded arms, like two very small police officers. Biscuit watched from behind a flowerpot.'},
+    {who:'narrator',say:'The next morning, the little fan motor sat on Uncle Tariq’s workbench, its blades still on. Sami and Noor stood on each side of it with folded arms, like two very small police officers. Biscuit watched from behind a flowerpot.'},
     {who:'sami',face:'wow',say:'Khala! Last night the battery made the fan SPIN, and then the spinning lit a bulb! How? Is there a tiny hamster inside, running on a wheel?'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'No hamster. I checked. Twice. Let us start with the first question: how does a battery make the fan spin? The spinning-makes-light question is for later. One mystery at a time, or my chai goes cold.'},
     {who:'noor',face:'think',say:'I peeked through the little holes in its case this morning. There are two magnets and a small bundle of copper wire. Nothing else clever! Copper is not even magnetic. How can that make anything spin?'},
+    {who:'tariq',face:'smug',say:'Magnets and copper, eh? I have mended hundreds of these fans right here in my garage. Watch what a magnet does to a wire with current in it.'},
     {who:'narrator',say:'Zara hung a loose copper wire in the gap between the two poles of a big horseshoe magnet. She joined it to a small battery, a switch and a tiny bulb. The bulb keeps the current small and safe.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Small batteries only! NEVER try this with a wall socket: it is far too strong and very dangerous. Seen from above, the N pole is on the left and the S pole is on the right. The wire hangs between them.'},
     {who:'narrator',say:'Mr Gurgle leaned in for a closer look. Zara moved him back with one finger. “Hroo.” (Translation: “I was only admiring the wire. It is a very nice wire.”)'},
@@ -454,13 +455,13 @@ NEXT.episode({
       why:'Each turn adds 3, so 3 turns give 3 + 3 + 3 = 9. More turns of wire make a bigger push. Stronger magnets and bigger currents do the same.'}
   ],
 
-  gadget:{id:'fan',name:'Toy Fan Motor',line:'Khala Zara hangs the little toy fan motor on the wall, blades and all. “Two magnets, one coil, one split ring and zero hamsters,” she says. “Sami, please do not press a battery on it. Biscuit’s whiskers have suffered enough.”'},
+  gadget:{id:'fan',name:'Toy Fan Motor',line:'Back home, Khala Zara hangs the little toy fan motor on the wall, blades and all. “Two magnets, one coil, one split ring and zero hamsters,” she says. “Sami, please do not press a battery on it. Biscuit’s whiskers have suffered enough.”'},
 
   /* the cliffhanger: leads into chapter 8 (the bulb that glows with no battery). Do NOT explain it here */
   next:{
     beats:[
       {who:'zara',face:'smug',holds:{zara:'mug'},say:'First question solved! Now my own experiment. I will bolt this little motor onto the pinwheel mount on the roof, to see what the wind does to it. And I will hang a tiny bulb on its wires. Sami, the bulb is yours. Guard it!'},
-      {who:'narrator',say:'Zara bolted the motor onto the pinwheel mount, hung the tiny bulb on its two wires, and went downstairs for chai. The roof was quiet. The pinwheel hung still. The bulb was dark. Mr Gurgle watched it as if it owed him a biscuit.'},
+      {who:'narrator',scene:'roof',say:'Back home, Zara bolted the motor onto the pinwheel mount, hung the tiny bulb on its two wires, and went downstairs for chai. The roof was quiet. The pinwheel hung still. The bulb was dark. Mr Gurgle watched it as if it owed him a biscuit.'},
       {who:'narrator',say:'A while later a breeze came over the rooftops. The pinwheel began to turn, slowly, then faster. Sami, running up the stairs with a biscuit, stopped so suddenly that the biscuit kept going without him.'},
       {who:'sami',face:'wow',say:'KHALA! The wind is whirling the pinwheel, and the tiny bulb is GLOWING! There is no battery anywhere! Khala! Who switched on my bulb?'}
     ],

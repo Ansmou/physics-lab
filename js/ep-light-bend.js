@@ -419,8 +419,8 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 4 (the rainbow in the glass) */
   next:{
     beats:[
-      {who:'narrator',scene:'roof',say:'The next evening, back home, the Sun sank low and turned golden. Zara had left the glass of water on the windowsill and gone to find more chai. (Never look straight at the Sun. It can hurt your eyes!)'},
-      {who:'narrator',say:'Golden sunlight slid sideways through the glass of water. And on the wall, right beside the window, something small and glowing appeared: red, orange, yellow, green, blue. Biscuit sat down in front of it and stared.'},
+      {who:'narrator',scene:'library',say:'The next evening Noor dragged everyone to the library to look up bending light. Zara had left the glass of water on the windowsill and gone to find a book. (Never look straight at the Sun. It can hurt your eyes!)'},
+      {who:'narrator',say:'Golden sunlight slid sideways through the big window and the glass of water. And on a bookshelf, right beside the window, something small and glowing appeared: red, orange, yellow, green, blue. Biscuit sat down in front of it and stared.'},
       {who:'sami',face:'wow',say:'The rainbow! It is the SAME one! But there is no spanner here...'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Hmm. Only a glass of water, a beam of sunlight, and a rainbow. And light bends when it goes into water. Let us look MUCH more closely.'}
     ],

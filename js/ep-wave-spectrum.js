@@ -52,13 +52,13 @@ function waveIcon(cycles,col){
 }
 
 NEXT.episode({
-  id:'wave-spectrum',title:'The Invisible Colours',world:'wave',guest:'leila',room:'3.3',
+  id:'wave-spectrum',title:'The Invisible Colours',world:'wave',guest:'leila',room:'3.3',scene:'school',
   concepts:['ws-spectrum','ws-uses'],
   words:['electromagnetic','ultraviolet','microwave','radio-wave','x-ray'],
 
   /* 1. the story hook: picks up from the rainbow chapter. A problem, not a lesson. */
   hook:[
-    {who:'narrator',say:'The little rainbow glowed on the wall. Sami held his thermometer just beyond its red edge, where there was no colour at all, only plain wall. (We look at the wall, never straight at the Sun.) The red line began to creep up.'},
+    {who:'narrator',say:'The little rainbow glowed on the wall. Sami held the lab thermometer just beyond its red edge, where there was no colour at all, only plain wall. (We look at the wall, never straight at the Sun.) The red line began to creep up.'},
     {who:'sami',face:'wow',say:'Khala! There is NO colour here, only wall. But the thermometer keeps climbing! Something invisible is warm!'},
     {who:'noor',face:'smug',say:'Or the wall is just warm, Sami. Or the thermometer is broken. A scientist always checks the easy answers first.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Remember the hot spanner? The Sun’s warmth crossed space as {{infrared}}. Our eyes cannot see it, but skin and thermometers can feel it. It sits just beyond red. So the rainbow goes on, past what our eyes can see!'},
@@ -425,14 +425,14 @@ NEXT.episode({
       why:'Only visible light can be seen by our eyes. The other six are invisible: radio waves, microwaves, infrared, ultraviolet, X-rays and gamma rays.'}
   ],
 
-  gadget:{id:'spectrum',name:'Wave Family Strip',line:'Khala Zara pins a long strip of seven names to the wall. “The wave family photo,” she says. “Only one member is showing off in colour. The other six are shy.”'},
+  gadget:{id:'spectrum',name:'Wave Family Strip',line:'Back home, Khala Zara pins a long strip of seven names to the wall. “The wave family photo,” she says. “Only one member is showing off in colour. The other six are shy.”'},
 
   /* the cliffhanger: leads into chapter 6 (sound, the echo on the tank) */
   next:{
     beats:[
-      {who:'narrator',say:'The evening glowed gold. “We solved the rainbow!” Sami shouted. Noor punched the air. Zara raised her chai mug. Biscuit pretended she had known all along.'},
+      {who:'narrator',scene:'station',say:'The evening glowed gold at the railway station. “We solved the rainbow!” Sami shouted. Noor punched the air. Zara raised her chai mug. Biscuit pretended she had known all along.'},
       {who:'gurgle',face:'cheer',say:'Hrooo-HROOO!'},
-      {who:'narrator',say:'Mr Gurgle had puffed out his chest on the water tank, and that was his proud coo. A moment later the very same coo came back from the next building. Late, and a little quieter.'},
+      {who:'narrator',say:'Mr Gurgle had puffed out his chest on the station clock, and that was his proud coo. A moment later the very same coo came back from the far end of the platform. Late, and a little quieter.'},
       {who:'sami',face:'worry',say:'Khala... is something copying Mr Gurgle?'}
     ],
     teaser:'A coo that comes back late…'

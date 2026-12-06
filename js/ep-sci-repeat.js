@@ -79,17 +79,17 @@ function tapeIcon(kind){
 }
 
 NEXT.episode({
-  id:'sci-repeat',title:'Again and Again',world:'sci',room:'S.2',
+  id:'sci-repeat',title:'Again and Again',world:'sci',scene:'playground',room:'S.2',
   concepts:['rp-repeat','rp-anomaly'],
   words:['mean','anomaly'],
 
   /* 1. the story hook: continues from Sami's second throw (3.9 m) and his cry "Which is the real number?!". A problem, not a lesson. */
   hook:[
-    {who:'narrator',say:'Sami stared at the tape measure as if it had told a fib. First 4.2 m, now 3.9 m. Same plane, same Sami, same roof. Biscuit sniffed the tape. “Mrrow.” (Translation: “Do not look at me.”)'},
+    {who:'narrator',say:'Sami stared at the tape measure as if it had told a fib. First 4.2 m, now 3.9 m. Same plane, same Sami, same playground. Biscuit sniffed the tape. “Mrrow.” (Translation: “Do not look at me.”)'},
     {who:'noor',face:'smug',say:'Easy. Keep the first number. It came first, so it is the real one. The second throw does not count.'},
     {who:'sami',face:'think',say:'But I threw the second one just as hard! And if I keep the bigger number, my poster looks much better. Why would I write the smaller one?'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Here is a secret of science. Every measurement wobbles a little, because hands, eyes and planes are never exactly the same twice. So a scientist does not trust just ONE number. And she never picks the one she likes best.'},
-    {who:'narrator',say:'Mr Gurgle nodded wisely from the water tank. “Hroo.” (Translation: “I always pick the biggest bean.”) Zara gave him a long look. He found something very interesting to peck on the tank.'},
+    {who:'narrator',say:'Mr Gurgle nodded wisely from the top of the slide. “Hroo.” (Translation: “I always pick the biggest bean.”) Zara gave him a long look. He found something very interesting to peck on the slide.'},
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:'New plan. Throw the plane three more times, so you have FIVE numbers. Write down EVERY number, even the ones you do not like. Then we find the one number that tells the truth. Noor, you hold the tape.'},
     {who:'narrator',say:'Sami threw. Noor read the tape from straight above (no {{parallax}} mistakes, she said, three times). Biscuit chased the plane every time and caught it zero times. The table filled up: four close numbers, and one very strange one.'},
     {who:'sami',face:'wow',say:'Khala, look at my table! Which number goes on my poster? The best one? The first one? Or some NEW number that I never threw?'}
@@ -388,7 +388,7 @@ NEXT.episode({
     {c:'mz-reading',uses:['parallax'],q:'Sami reads a jug that holds exactly 100 ml of water. He looks DOWN at the water from above. What does his reading come out as?',
       opts:[{t:'Exactly 100 ml: he looks carefully from above',m:'mz-look-down'},{t:'Less than 100 ml: the water seems lower'},'More than 100 ml: the water seems higher'],a:2,
       why:'From above, the line from your eye crosses the scale at a higher mark, so the water seems higher. That is {{parallax}}. The water has not moved. To read the true 100 ml, put your eye level with the water.'},
-    {c:'ss-tilt',q:'Sami asks why the roof feels so cold in December. What is the real reason?',
+    {c:'ss-tilt',q:'Sami asks why the playground feels so cold in December. What is the real reason?',
       opts:[{t:'The Earth is much farther away from the Sun in winter',m:'ss-closer'},{t:'The Sun itself shines less brightly in winter',m:'ss-hotter-sun'},'Our half of the Earth is tilted away from the Sun'],a:2,
       why:'Earth’s axis is tilted, so in December our half leans away from the Sun. The Sun is lower, the days are shorter and the sunlight is spread out. The distance changes very little, and the Sun shines about the same all year.'},
     {c:'wr-measure',uses:['wavelength','frequency'],q:'Sami shakes a long skipping rope twice as fast as before, with the same size of shake. The waves still run at the same speed. What happens to the waves?',
@@ -399,12 +399,12 @@ NEXT.episode({
       why:'Current is the same all the way round a simple loop. The electrons keep going round. It is the energy they carry that the lamp changes into light and heat.'}
   ],
 
-  gadget:{id:'stopwatch',name:'The Stopwatch',line:'Khala Zara hangs a silver stopwatch on the wall, next to the tape measure. “One number can wobble. Many numbers tell the truth. Repeat, find the mean, and say out loud which result you left out. And no, Mr Gurgle, it is not an egg timer.”'},
+  gadget:{id:'stopwatch',name:'The Stopwatch',line:'Back home, Khala Zara hangs a silver stopwatch on the wall, next to the tape measure. “One number can wobble. Many numbers tell the truth. Repeat, find the mean, and say out loud which result you left out. And no, Mr Gurgle, it is not an egg timer.”'},
 
   /* the cliffhanger: leads into chapter 3 (starts from Zara's "Your thumb is slow.") */
   next:{
     beats:[
-      {who:'narrator',say:'Sami copied his poster in huge letters. It took four pens. Meanwhile Noor hung her pendulum (a toy pigeon on a string) from the clothesline pole, stopwatch in hand. “My turn! I will time ONE swing.”'},
+      {who:'narrator',scene:'garage',say:'Sami copied his poster in four pens. Meanwhile, in the garage workshop, Noor hung her pendulum (a toy pigeon on a string) from a beam, stopwatch in hand. “My turn! I will time ONE swing.”'},
       {who:'noor',face:'smug',say:'Start, stop: 2.2 seconds. Again: 1.9 seconds. Again: 2.1 seconds. Why does it keep changing?! The pigeon swings the same way every time!'},
       {who:'zara',face:'smug',holds:{zara:'mug'},say:'Noor, now you know how Sami felt. Three tries, three answers. But this wobble has another cause. It is not the pigeon. You are the problem. <b>Your thumb is slow.</b>'},
       {who:'noor',face:'wow',say:'My THUMB?!'}

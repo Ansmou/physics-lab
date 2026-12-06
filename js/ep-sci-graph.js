@@ -86,18 +86,18 @@ function gIcon(kind){
 }
 
 NEXT.episode({
-  id:'sci-graph',title:'Dots and Lines',world:'sci',guest:'amna',room:'S.3',
+  id:'sci-graph',title:'Dots and Lines',world:'sci',guest:'amna',scene:'library',room:'S.3',
   concepts:['gr-plot','gr-fit'],
   words:['line-of-best-fit','proportional'],
 
   /* 1. the story hook: continues straight from "A list hides patterns. A picture shows them." A problem, not a lesson */
   hook:[
-    {who:'narrator',scene:'roof',say:'On the roof, Zara pinned Gurgle’s long list of numbers beside the big sheet of paper. It looked like a very boring shopping list. Mr Gurgle puffed out his chest. “Hroo.” (Translation: “Please start clapping. I am a famous scientist now.”)'},
+    {who:'narrator',scene:'library',say:'In the library, Zara pinned Gurgle’s long list of numbers up. It looked like a boring shopping list. Mr Gurgle puffed out his chest. “Hroo.” (Translation: “Please start clapping. I am a famous scientist now.”)'},
     {who:'sami',face:'think',say:'But Khala, how can a picture show a pattern? The numbers are the numbers! If I draw them, they are still just numbers.'},
-    {who:'amna',face:'smug',say:'Hello again! I came round with the fair rosettes. I tell my class: a graph is a picture that talks. So let us make it talk!'},
+    {who:'amna',face:'smug',say:'Hello again! I came by with the fair rosettes. I tell my class: a graph is a picture that talks. So let us make it talk!'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Remember Biscuit’s pawprint graph? One dot for each number. Time, or the thing you change, goes along the bottom. The thing you measure goes up the side. Gurgle’s list is long, so let us practise on something smaller first.'},
     {who:'narrator',say:'Sami threw his paper plane six times. Each throw had a longer run-up (the steps he took before it): 1 step, then 2, 3, 4, 5 and 6. Noor measured every flight with a tape. Her list, in metres: 0.8, 2.3, 3.3, 4.2, 7.0, 5.7.'},
-    {who:'narrator',say:'On the fifth throw, Biscuit pounced on the plane and sent it skidding across the whole roof. “Mrrow.” (Translation: “Seven metres? You are welcome.”)'},
+    {who:'narrator',say:'On the fifth throw, Biscuit pounced on the plane and sent it skidding under the reading tables. “Mrrow.” (Translation: “Seven metres? You are welcome.”)'},
     {who:'sami',face:'cheer',say:'Easy! Make a dot for each number, then join the dots, one to the next, like in my colouring book. A zigzag through every dot!'},
     {who:'noor',face:'think',say:'Or draw one quick line from the first dot to the last? Fewer scribbles. Khala, which one is right? Or is it neither?'}
   ],
@@ -413,7 +413,7 @@ NEXT.episode({
 
   /* extra questions used later as spaced warm-ups (earlier chapters only; they must make sense without the toy) */
   recall:[
-    {c:'dt-gradient',q:'Mr Gurgle flies at a steady speed for 10 seconds. Then he lands on the water tank and sits still for 10 seconds. What does his distance-time graph look like?',
+    {c:'dt-gradient',q:'Mr Gurgle flies at a steady speed for 10 seconds. Then he lands on a branch and sits still for 10 seconds. What does his distance-time graph look like?',
       opts:[{t:'A rising line, then a line that dips down',m:'dt-picture'},'A rising line, then a flat line',{t:'A rising line, then a slower climb',m:'dt-flat-slow'}],a:1,
       why:'Flying at a steady speed gives a straight, rising line. Sitting still means the distance does not change, so the line goes flat. A graph is a record of how far and when, so it never dips just because he rests.'},
     {type:'num',c:'rp-repeat',uses:['mean'],q:'Sami rolls a marble down a ramp four times and Noor times it: 3 s, 4 s, 4 s and 5 s. What is the mean time? Dial the seconds.',
@@ -427,12 +427,12 @@ NEXT.episode({
       why:'Current = voltage ÷ resistance. 12 volts ÷ 6 ohms = 2 amps. Dividing the wrong way round (6 ÷ 12 = 0.5) cannot be right: more resistance must give a smaller current.'}
   ],
 
-  gadget:{id:'plot',name:'Dot Board',line:'Khala Zara hangs a board with dots and a red line on the wall. “A list hides it. A picture shows it. The line tells the story, and an odd dot tells you where to look. Biscuit, you may NOT sit on the odd dot.”'},
+  gadget:{id:'plot',name:'Dot Board',line:'Back home, Khala Zara hangs a board with dots and a red line on the wall. “A list hides it. A picture shows it. The line tells the story, and an odd dot tells you where to look. Biscuit, you may NOT sit on the odd dot.”'},
 
   /* the cliffhanger: the Gold Seed numbers look too good (hand-over to chapter 6) */
   next:{
     beats:[
-      {who:'narrator',say:'That afternoon Noor plotted Gurgle’s list on the big sheet, one dot for each day. Mr Gurgle watched with his chest puffed out. The dots climbed from the corner in one tidy row, like children waiting in line for chai.'},
+      {who:'narrator',scene:'roof',say:'That afternoon, back on the roof, Noor plotted Gurgle’s list on the big sheet, one dot for each day. Mr Gurgle watched with his chest puffed out. The dots climbed from the corner in one tidy row, like children waiting in line for chai.'},
       {who:'noor',face:'cheer',say:'A perfect straight line! Day 1 is 1.0 cm, day 2 is 2.0 cm, all the way to 10.0 cm on day 10. Every dot sits exactly on the line of best fit. Gold Seed beans really do grow!'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Hm. Every single dot exactly on the line. Not one wobble. Remember how Sami’s plane dots wandered? Those results are too good. Real measurements wobble.'},
       {who:'sami',face:'wow',say:'Khala... did Gurgle <b>cheat</b>?'}

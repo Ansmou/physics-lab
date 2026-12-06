@@ -92,7 +92,7 @@ function orbIcon(kind){
 }
 
 NEXT.episode({
-  id:'space-planets',title:'The Wandering Light',world:'space',room:'6.1',sky:'dusk',
+  id:'space-planets',title:'The Wandering Light',world:'space',scene:'playground',room:'6.1',sky:'dusk',
   concepts:['pt-solar','pt-wander'],
   words:['planet','solar-system'],
 
@@ -100,7 +100,7 @@ NEXT.episode({
   hook:[
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Close, Sami! The old Greek word is “planetes”, which means wanderer. We say <b>{{planet}}</b>: a big round world that goes round the Sun and wanders across the pattern of the stars.'},
     {who:'noor',face:'smug',say:'The Sun has eight, in order outwards: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. With the Sun, they make the {{solar-system|Solar System}}. So Earth is a wanderer too, Sami. You are riding one without a ticket.'},
-    {who:'narrator',say:'Biscuit pressed all four paws on the roof, just in case. Mr Gurgle looked at his feet, then at the sky, then at his feet again. “Hroo.” (Translation: “Nobody asked me if I wanted to live on a wanderer.”)'},
+    {who:'narrator',say:'Biscuit pressed all four paws on the ground, just in case. Mr Gurgle looked at his feet, then at the sky, then at his feet again. “Hroo.” (Translation: “Nobody asked me if I wanted to live on a wanderer.”)'},
     {who:'sami',face:'wow',say:'EIGHT?! Then which one is OUR light, Khala? And why does it come out at dusk, and never at midnight?'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Good detective questions. My cards say the same every evening. The light sits low in the west, near where the Sun went down. It sets a few hours after the Sun. It is never up at midnight.'},
     {who:'noor',face:'think',say:'My star book says some planets stay close to the Sun in our sky, and some wander right across it. Why would planets be so different?'},
@@ -399,7 +399,7 @@ NEXT.episode({
       var p=E.pred,head;
       head=p==='inside'?'You guessed <b>inside Earth’s ring</b>, and you were right!':(p==='outside'?'You guessed <b>outside Earth’s ring</b>. Not this time!':'You guessed <b>round the Earth</b>. Not this time!');
       return head+' Venus’s ring is INSIDE Earth’s ring. Seen from Earth, a planet on an inside ring can only get so far from the Sun in our sky. In the toy, Venus never gets past <b>46°</b>.';}},
-    {who:'noor',face:'smug',say:'It is like Biscuit running round and round Sami on a short rope. From across the roof she looks to be on his left, then on his right, but never far from him. In the toy, Mercury stays within <b>23°</b>.'},
+    {who:'noor',face:'smug',say:'It is like Biscuit running round and round Sami on a short rope. From across the playground she looks to be on his left, then on his right, but never far from him. In the toy, Mercury stays within <b>23°</b>.'},
     {who:'zara',face:'cheer',say:'So our wandering light is <b>Venus</b>, the “evening star”! Months later it shows before sunrise, as the “morning star”. But it is NOT a star. It is a {{planet}} almost as big as Earth, wrapped in thick white cloud.'},
     {who:'sami',face:'wow',say:'But Mars, Jupiter and Saturn are planets too! Why are they not stuck near the Sun?'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Their rings are OUTSIDE Earth’s ring. Earth can pass between them and the Sun. Then they sit on the far side of the sky, up at midnight. In the toy, each reaches 180° within one year. Only inside rings stay close to the Sun.'},
@@ -446,20 +446,21 @@ NEXT.episode({
     {c:'ss-tilt',q:'It is a cold December night, and Mr Gurgle puffs up his feathers. Sami says: “We are far from the Sun now.” What is the real reason for winter?',
       opts:[{t:'The Earth is much farther from the Sun in December',m:'ss-closer'},'Our half of the Earth is tilted away from the Sun',{t:'The Sun burns less hot in winter than in summer',m:'ss-hotter-sun'}],a:1,
       why:'In December our half of the Earth leans away from the Sun. So the noon Sun is low and the days are short. The Sun does not burn less hot, and the distance hardly changes: Earth is a little closer in early January.'},
-    {c:'sd-shadow',uses:['rotation'],q:'At sunset the Sun seems to sink behind the water tank. What is really happening?',
-      opts:['The Earth turns, so our roof turns away from the Sun',{t:'The Sun moves round the Earth and drops out of sight',m:'sd-sun-goes-round'},{t:'The Earth goes once round the Sun, which takes one day',m:'sd-orbit-day'}],a:0,
-      why:'The Earth makes one rotation every 24 hours. Our roof turns away from the Sun, so the Sun seems to sink. The Sun does not move round us. One trip round the Sun takes a whole year, not a day.'},
-    {c:'hc-materials',uses:['conductor'],q:'On a cold morning Sami touches a metal railing and a wooden bench on the roof. Both stood outside all night. The metal feels colder. Why?',
+    {c:'sd-shadow',uses:['rotation'],q:'At sunset the Sun seems to sink behind the school building. What is really happening?',
+      opts:['The Earth turns, so our side of the Earth turns away from the Sun',{t:'The Sun moves round the Earth and drops out of sight',m:'sd-sun-goes-round'},{t:'The Earth goes once round the Sun, which takes one day',m:'sd-orbit-day'}],a:0,
+      why:'The Earth makes one rotation every 24 hours. Our side of the Earth turns away from the Sun, so the Sun seems to sink. The Sun does not move round us. One trip round the Sun takes a whole year, not a day.'},
+    {c:'hc-materials',uses:['conductor'],q:'On a cold morning Sami touches a metal railing and a wooden bench in the playground. Both stood outside all night. The metal feels colder. Why?',
       opts:[{t:'Metal is really at a lower temperature than wood',m:'hc-metal-colder'},{t:'Wood warms up because it makes its own heat',m:'hc-insulator-makes-heat'},'Metal takes thermal energy from his hand faster'],a:2,
       why:'After a night outside, the metal and the wood are at the same temperature. Metal is a good conductor, so it carries thermal energy away from a warm hand faster, and feels colder. Wood does not make heat of its own.'}
   ],
 
-  gadget:{id:'orrery',name:'Marble Orrery',line:'Khala Zara hangs the marble orrery on the wall, with a bicycle bell for the Sun. “Eight wanderers, one Sun, and one rule: the farther out, the longer the year. And Sami, the marbles are on loan.”'},
+  gadget:{id:'orrery',name:'Marble Orrery',line:'Back home, Khala Zara hangs the marble orrery on the wall, with a bicycle bell for the Sun. “Eight wanderers, one Sun, and one rule: the farther out, the longer the year. And Sami, the marbles are on loan.”'},
 
   /* the cliffhanger: leads into chapter 5 ("The Star Next Door"). The telescope is pointed at the evening light only, with a grown-up, never at the Sun. */
   next:{
     beats:[
-      {who:'narrator',say:'Case closed: the wandering light is Venus! The Sun had long set. Zara aimed her telescope at the evening light and nowhere else, and stood right beside Sami. A telescope must NEVER point at the Sun: it can hurt eyes in a blink.'},
+      {who:'narrator',scene:'station',say:'Case closed: the wandering light is Venus! Next evening, on the station platform with its wide west view, Zara aimed her telescope at the evening light and nowhere else.'},
+      {who:'narrator',say:'She stood right beside Sami. A telescope must NEVER point at the Sun: it can hurt eyes in a blink.'},
       {who:'sami',face:'wow',say:'A tiny CRESCENT, like a baby Moon! So Venus makes no light of its own. The SUN is lighting it! ...Mr Gurgle, move your head, it is still MY turn!'},
       {who:'noor',face:'think',say:'A crescent means Venus only bounces sunlight, like the Moon. And that takes us back to my very first question, Sami: the one I asked on the charpai.'},
       {who:'sami',face:'think',say:'The Sun lights a planet millions of kilometres away?! Khala... so what IS the Sun?'}

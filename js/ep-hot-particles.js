@@ -443,9 +443,9 @@ NEXT.episode({
   next:{
     beats:[
       {who:'zara',face:'smug',holds:{zara:'mug'},say:'Hot means fast particles. Good. But WHO gave my spanner’s particles all that energy? We will find out. First: parathas with mango pickle for everybody! Sami, fetch the jar.'},
-      {who:'narrator',say:'Right on time, up the stairs came the smell of hot parathas. Auntie Shirin runs the chai and snack stall downstairs. She was carrying a big, steaming tray.'},
+      {who:'narrator',say:'Right on time, up the stairs came the smell of hot parathas. Auntie Shirin runs the chai and snack stall in the bazaar. She was carrying a big, steaming tray.'},
       {who:'shirin',face:'happy',say:'Salaam, little scientists! Fresh from my stall. But I forgot the pickle, so Sami, bring your jar!'},
-      {who:'narrator',say:'Sami fetched the jar. It had a shiny metal lid. Zara twisted it. Nothing. She twisted harder, until her face turned the colour of the pickle. The lid did not move, like a very shy turtle.'},
+      {who:'narrator',scene:'bazaar',say:'Auntie Shirin led everyone down to her stall in the bazaar. The jar had a shiny metal lid. Zara twisted it. Nothing. She twisted harder, until her face went pickle-coloured. The lid did not move, like a very shy turtle.'},
       {who:'narrator',say:'So Noor held the jar and Sami pulled the lid. Then Zara pulled Sami. Then the whole tug-of-war team pulled Zara, pigeons and all. The lid did not move. Not even a tiny bit.'},
       {who:'gurgle',face:'smug',say:'Hroo.'}
     ],

@@ -1,4 +1,4 @@
-/* Physics Lab: chapter 6 of 6, "The Echo on the Tank" (sound, pitch, loudness and echoes). World 3 "Waves, Light & Sound", room 3.4.
+/* Physics Lab: chapter 6 of 6, "The Echo on the Platform" (sound, pitch, loudness and echoes). World 3 "Waves, Light & Sound", room 3.4.
    The finale of the serial "The Case of the Rainbow Spanner". Story first, then the toy, then the words. */
 (function(){
 /* ---------- the words this episode introduces ---------- */
@@ -54,19 +54,19 @@ function timeIcon(txt,col){
 }
 
 NEXT.episode({
-  id:'sound-echo',title:'The Echo on the Tank',world:'wave',guest:'leila',room:'3.4',
+  id:'sound-echo',title:'The Echo on the Platform',world:'wave',guest:'leila',room:'3.4',scene:'station',
   concepts:['se-sound','se-echo'],
   words:['vibration','pitch','loudness','echo'],
 
   /* 1. the story hook: picks up from the rainbow chapter. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Everyone was still cheering “We solved the rainbow!” Mr Gurgle climbed on top of the black water tank, puffed out his chest and gave his proudest coo. “Hroo-oo-oo!” A moment later, the same coo came back from the next building. Late.'},
-    {who:'sami',face:'wow',say:'Khala! Somebody is COPYING Mr Gurgle! A spy pigeon, on the next roof! It waits until he finishes, and then it copies him. How rude!'},
+    {who:'narrator',say:'Everyone was still cheering “We solved the rainbow!” Mr Gurgle climbed on top of the station clock, puffed out his chest and gave his proudest coo. “Hroo-oo-oo!” A moment later, the same coo came back from across the tracks. Late.'},
+    {who:'sami',face:'wow',say:'Khala! Somebody is COPYING Mr Gurgle! A spy pigeon, on the far platform! It waits until he finishes, and then it copies him. How rude!'},
     {who:'gurgle',face:'worry',say:'Hroo.'},
     {who:'noor',face:'think',say:'Mr Gurgle is very upset. Nobody copies him. I looked through the binoculars (a small telescope for two eyes), and there is NO bird. There is only one huge, flat wall with no windows.'},
     {who:'zara',face:'think',holds:{zara:'stopwatch'},say:'No bird, only a wall? Then let us test the wall. Sami, one big clap at it, please. Everybody listen.'},
-    {who:'narrator',say:'CLAP! A moment later, the wall clapped back, soft and late: clap. Biscuit shot onto the charpai with her fur all fluffed up. Mr Gurgle did not even turn round.'},
-    {who:'sami',face:'wow',say:'THE WALL CLAPPED! Khala, walls cannot clap! Walls cannot do anything! They just stand there and hold up the roof!'},
+    {who:'narrator',say:'CLAP! A moment later, the wall clapped back, soft and late: clap. Biscuit shot onto the bench with her fur all fluffed up. Mr Gurgle did not even turn round.'},
+    {who:'sami',face:'wow',say:'THE WALL CLAPPED! Khala, walls cannot clap! Walls cannot do anything! They just stand there and hold up the station!'},
     {who:'leila',face:'happy',say:'Ha! Echoes! I hear them in our stairwell when I practise. My drum always comes back a little late.'},
     {who:'zara',face:'smug',holds:{zara:'stopwatch'},say:'A copy that is always late. Very strange. My clap-stopwatch starts when it hears a clap and stops when it hears the copy. If the wall were twice as far, how late would the copy be? Guess first!'}
   ],
@@ -323,16 +323,16 @@ NEXT.episode({
       ctx.fillStyle='rgba(212,160,144,.45)';
       [[100,176,34],[134,160,26],[164,186,40],[212,168,30],[270,190,38],[320,172,28],[354,188,44],[412,164,34]].forEach(function(b){ctx.fillRect(b[0],b[1],b[2],GY-b[1]);});
       cloud(180,132,.9);cloud(316,118,.7);cloud(430,142,.8);
-      /* the rooftop floor */
-      ctx.fillStyle='#d98b5f';ctx.fillRect(0,GY,520,340-GY);
-      ctx.fillStyle='#c97a4e';ctx.fillRect(0,GY,520,5);
-      ctx.strokeStyle='#c97a4e';ctx.lineWidth=2;for(i=0;i<8;i++){ctx.beginPath();ctx.moveTo(i*80,GY+5);ctx.lineTo(i*80-20,340);ctx.stroke();}
+      /* the station platform, with its yellow safety line */
+      ctx.fillStyle='#a9b0b6';ctx.fillRect(0,GY,520,340-GY);
+      ctx.fillStyle='#f2c230';ctx.fillRect(0,GY,520,5);
+      ctx.strokeStyle='#959ca3';ctx.lineWidth=2;for(i=0;i<8;i++){ctx.beginPath();ctx.moveTo(i*80,GY+5);ctx.lineTo(i*80-20,340);ctx.stroke();}
       /* the big hard wall of the next building */
       drawWall(wx);
-      /* the water tank, with Mr Gurgle on top (behind Sami) */
+      /* the platform sign, with Mr Gurgle on top (behind Sami) */
       ctx.fillStyle='#6b7480';ctx.fillRect(12,134,5,GY-134);ctx.fillRect(56,134,5,GY-134);
-      ctx.fillStyle='#37474f';rr2(6,98,62,38,10);ctx.fill();
-      ctx.fillStyle='#455a64';rr2(10,102,54,9,4);ctx.fill();
+      ctx.fillStyle='#2c5aa0';rr2(6,98,62,38,6);ctx.fill();
+      ctx.fillStyle='#fff';rr2(14,112,46,8,3);ctx.fill();
       /* the sound, and the air it moves */
       drawRings();
       drawAir();
@@ -422,13 +422,13 @@ NEXT.episode({
       why:'Very loud sounds have big vibrations, and they can hurt ears whether the pitch is high or low. A high note can be quiet. So never shout or blow a whistle close to anyone’s ear.'}
   ],
 
-  gadget:{id:'bell',name:'Little Brass Bell',line:'Khala Zara hangs a little brass bell by the door. “Ring it, then touch the rim. Feel the tickle? That is the vibration. Hold it still and the sound stops. And Sami, no ringing at midnight.”'},
+  gadget:{id:'bell',name:'Little Brass Bell',line:'Back home, Khala Zara hangs a little brass bell by the door. “Ring it, then touch the rim. Feel the tickle? That is the vibration. Hold it still and the sound stops. And Sami, no ringing at midnight.”'},
 
   /* the end of the serial, and a cliffhanger: leads into a future world, Sparks and Magnets */
   next:{
     beats:[
       {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! A rainbow from a glass of water, invisible rays beyond red, and an echo from a wall. Mr Gurgle has even made a friend: he coos at the wall, and it coos back. Chai for the people, and a fish treat for Biscuit!'},
-      {who:'narrator',say:'That evening Biscuit rubbed against Zara’s woolly shawl. CRACKLE! Tiny sparks flickered in her fur. Then Zara walked past Mr Gurgle. All his feathers stood straight up, as if somebody had blown him up like a balloon.'},
+      {who:'narrator',scene:'roof',say:'That evening, back home, Biscuit rubbed against Zara’s woolly shawl. CRACKLE! Tiny sparks flickered in her fur. Then Zara walked past Mr Gurgle. All his feathers stood straight up, as if somebody had blown him up like a balloon.'},
       {who:'gurgle',face:'wow',say:'Hroo!'},
       {who:'sami',face:'wow',say:'Khala! Why is Biscuit CRACKLING? And why are Mr Gurgle’s feathers reaching out for your shawl, as if they want to hold hands?'}
     ],

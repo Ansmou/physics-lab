@@ -68,13 +68,13 @@ function nailIcon(hang,closed){
 var ICON_NONE=nailIcon(false,true),ICON_ON=nailIcon(true,true),ICON_STAY=nailIcon(true,false);
 
 NEXT.episode({
-  id:'elec-electromagnet',title:'The Wire That Pulled',world:'elec',room:'4.5',
+  id:'elec-electromagnet',title:'The Wire That Pulled',world:'elec',room:'4.5',scene:'playground',
   concepts:['em-field','em-electromagnet'],
   words:['electromagnet','coil','core'],
 
   /* 1. the story hook: picks up from the pointing needle. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Lamp OFF: the compass needle pointed north. The kids carried it all over the roof, and it always pointed the same way. Then Sami flicked the lamp switch ON. The needle swung sideways, wobbled and stopped. OFF: it swung back.'},
+    {who:'narrator',say:'Lamp OFF: the compass needle pointed north. The kids carried it all round the playground, and it always pointed the same way. Then Sami flicked the lamp switch ON. The needle swung sideways, wobbled and stopped. OFF: it swung back.'},
     {who:'noor',face:'think',say:'There is NO magnet in that wire! It is only copper and electricity. Copper is not a magnetic material. I tried my fridge magnet on it, and it did not even stick.'},
     {who:'sami',face:'wow',say:'Then the needle is shy of the lamp! It runs away every time the light comes on!'},
     {who:'narrator',say:'Biscuit sat beside the compass like a very serious scientist, then patted the lamp switch with her paw. The needle swung. Mr Gurgle said “Hroo.” Biscuit now believes she is magic.'},
@@ -473,12 +473,12 @@ NEXT.episode({
       why:'With the same current, more turns add up more of the little magnetic fields, so the electromagnet is stronger. More current would help too.'}
   ],
 
-  gadget:{id:'nail',name:'Nail Electromagnet',line:'Khala Zara hangs a big iron nail wrapped in copper wire on the wall. “Not a magnet until you switch it on,” she says. “Like Sami, who only wakes up when somebody opens the biscuit tin.”'},
+  gadget:{id:'nail',name:'Nail Electromagnet',line:'Back home, Khala Zara hangs a big iron nail wrapped in copper wire on the wall. “Not a magnet until you switch it on,” she says. “Like Sami, who only wakes up when somebody opens the biscuit tin.”'},
 
   /* the cliffhanger: leads into chapter 5 (the pencil that made everything weaker) */
   next:{
     beats:[
-      {who:'narrator',say:'That evening Zara joined her nail electromagnet, Mr Gurgle’s night lamp, a switch and one battery in a single loop. Switch ON: the lamp glowed, and the nail grabbed eight paperclips. Switch OFF: plink, plink, they all fell.'},
+      {who:'narrator',scene:'school',say:'Next day at school, Zara joined her nail electromagnet, Mr Gurgle’s night lamp, a switch and one battery in a single loop. Switch ON: the lamp glowed, and the nail grabbed eight paperclips. Switch OFF: plink, plink, they all fell.'},
       {who:'noor',face:'smug',say:'My turn! The black stick inside a pencil, the lead, is made of graphite (soft black stuff), and it lets current through too. I will swap a piece of the copper wire for a long thin pencil lead.'},
       {who:'narrator',say:'Click. The lamp glowed only a faint orange. The nail let go of nearly all its paperclips. Only two still clung on, swaying.'},
       {who:'sami',face:'wow',say:'Same battery! Why is everything weaker now? What did the pencil do?'}

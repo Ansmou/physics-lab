@@ -414,7 +414,7 @@ NEXT.episode({
   /* the cliffhanger: Sami's second throw (hand-over to chapter 2) */
   next:{
     beats:[
-      {who:'narrator',say:'Zara laid the long tape along the roof: zero at the start, eyes straight on. The plane had landed at 4.2 metres. Sami wrote on his poster: “MY PLANE FLIES 4.2 m!” He underlined it twice.'},
+      {who:'narrator',scene:'playground',say:'Next morning, on the playground, Zara laid the long tape along the ground: zero at the start, eyes straight on. The plane had landed at 4.2 metres. Sami wrote on his poster: “MY PLANE FLIES 4.2 m!” He underlined it twice.'},
       {who:'zara',face:'smug',holds:{zara:'mug'},say:'From ONE throw? Hmm. Throw it again, Sami.'},
       {who:'narrator',say:'Sami shrugged and threw again. The plane wobbled, dipped and landed. Noor stretched the tape, eyes straight on, and read it carefully: 3.9 metres. Mr Gurgle looked at the poster. “Hroo.”'},
       {who:'sami',face:'worry',say:'Three point nine?! But it was four point two! Which one is the REAL number?!'}

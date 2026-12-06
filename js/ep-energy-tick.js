@@ -77,13 +77,13 @@ function crateIcon(kind){
 }
 
 NEXT.episode({
-  id:'energy-tick',title:'The Ticking Crate',world:'mfe',serial:'The Case of the Ticking Crate',room:'1.7',
+  id:'energy-tick',title:'The Ticking Crate',world:'mfe',scene:'museum',serial:'The Case of the Ticking Crate',room:'1.7',
   concepts:['en-store','en-work'],
   words:['energy','work','joule'],
 
   /* 1. the story hook: picks up at the tick-tock. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Nobody dared to touch the crate. It went on ticking, steady as a sleepy heartbeat. Mr Gurgle edged along the wall and hid behind the washing, with one eye peeping out.'},
+    {who:'narrator',say:'Nobody dared to touch the crate, not even in the quiet museum hall. It went on ticking, steady as a sleepy heartbeat. Mr Gurgle edged along the wall and hid behind a big model engine, with one eye peeping out.'},
     {who:'sami',face:'worry',say:'Energy? What IS energy, Khala? Nobody pushed the crate. Nobody touched it. Nobody fed it. Is there a very small drummer in there?'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'A drummer would want chai. Energy is the stuff that makes things happen. It lets things move, glow, get warm and make sounds. Nothing happens without it. So the crate must be getting some, from somewhere.'},
     {who:'sami',face:'cheer',say:'FISH! Biscuit runs about all day because she eats fish. Maybe the crate is full of fish!'},
@@ -426,12 +426,12 @@ NEXT.episode({
       why:'Acceleration is how much the speed changes every second. The speed grows by 3 m/s each second: 3, 6, 9. So the acceleration is 3 m/s². The 9 is only the speed at the end.'}
   ],
 
-  gadget:{id:'pulley',name:'Rope-and-Pulley Lift',line:'Khala Zara hangs a little pulley on the wall, with a rope and a tiny red crate. “Pull the rope down, and the crate goes up,” she says. “Never stand underneath it. Mr Gurgle, you are not a tiny red crate. No sitting on the rope.”'},
+  gadget:{id:'pulley',name:'Rope-and-Pulley Lift',line:'Back home, Khala Zara hangs a little pulley on the wall, with a rope and a tiny red crate. “Pull the rope down, and the crate goes up,” she says. “Never stand underneath it. Mr Gurgle, you are not a tiny red crate. No sitting on the rope.”'},
 
   /* the cliffhanger: leads into chapter 10 (the winch with the label 30 W) */
   next:{
     beats:[
-      {who:'zara',face:'smug',holds:{zara:'mug'},say:'Now the crate cannot stay down here, where Biscuit sits on it and Mr Gurgle pecks it. It goes UP, onto the high shelf in the workshop, 2 metres above the floor. Out of reach until Friday. And nobody climbs on it!'},
+      {who:'zara',face:'smug',holds:{zara:'mug'},scene:'garage',say:'Now the crate cannot stay down here, where Biscuit sits on it and Mr Gurgle pecks it. Bilal Bhai’s garage has a strong high shelf, 2 metres above the floor. It goes UP there. Out of reach until Friday. And nobody climbs on it!'},
       {who:'narrator',say:'They ran the rope over the pulley. Everyone stood well back, never under the crate. Zara clicked her stopwatch. Sami pulled and puffed like a very small steam engine. Clunk! On the shelf: 60 newtons, 2 metres, '+J_CRATE+' joules stored.'},
       {who:'noor',face:'wow',say:'Khala! Look what I found in the junk box: an old winch. It is a little motor that winds up a rope. And it has a label on it: “30 W”.'},
       {who:'sami',face:'wow',say:'Watt? WHAT?'}

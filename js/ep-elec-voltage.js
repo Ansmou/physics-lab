@@ -63,7 +63,7 @@ function dialIcon(u,col){
 }
 
 NEXT.episode({
-  id:'elec-voltage',title:'The Dim Bulb',world:'elec',room:'4.2',
+  id:'elec-voltage',title:'The Dim Bulb',world:'elec',room:'4.2',scene:'school',
   concepts:['ev-voltage','ev-resistance'],
   words:['voltage','volt','resistance','ohm','resistor'],
 
@@ -74,7 +74,7 @@ NEXT.episode({
     {who:'narrator',say:'Biscuit pounced on the six fallen paperclips and dragged them to her basket. “Mrrow.” (Translation: “These are mine now.”) Mr Gurgle looked at his dim lamp. “Hroo.” (Translation: “That is not a night light. That is a night gloom.”)'},
     {who:'noor',face:'think',say:'Nothing is broken. The loop is still a full circle, and pencil lead is a {{conductor}}, so the current still goes round. But there is LESS of it. Why would a conductor make the current smaller?'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Good question, Noor. The battery is the same, so the pencil lead must make it HARDER for the charges to get through. But how much harder? I need my meter, and my other spanner to open its box.'},
-    {who:'narrator',say:'Zara patted her pockets, then her tool belt, then the whole roof. The other spanner was in her hand. Nobody said a word. Sami coughed. Biscuit examined her paw very carefully.'},
+    {who:'narrator',say:'Zara patted her pockets, then her tool belt, then the whole science room. The other spanner was in her hand. Nobody said a word. Sami coughed. Biscuit examined her paw very carefully.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'My little meter shows the {{current}} in {{ampere|amps}}. Mr Gurgle’s night lamp takes only 0.3 amps, and a big push could break it. So I built a test loop with a tough bulb, and its numbers are bigger.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'My test loop has 2 cells (small batteries joined in a row) and a short copper wire. The meter reads <b>2 amps</b>. With the pencil lead in it, the loop is <b>4 times</b> harder to get through. Guess first!'}
   ],
@@ -423,13 +423,13 @@ NEXT.episode({
       why:'A lone wire has almost no resistance. With almost no ohms, current = voltage ÷ resistance gives a huge current, and the wire and battery get hot. Always keep a bulb or a resistor in the loop.'}
   ],
 
-  gadget:{id:'meter',name:'Little Meter',line:'Khala Zara hangs a little round meter on the wall, with a paper label in her writing: “1 cell = 1.5 V.” “Count the cells, add the numbers, and you know the push. And Sami: never, ever touch wires to the wall socket.”'},
+  gadget:{id:'meter',name:'Little Meter',line:'Back home, Khala Zara hangs a little round meter on the wall, with a paper label in her writing: “1 cell = 1.5 V.” “Count the cells, add the numbers, and you know the push. And Sami: never, ever touch wires to the wall socket.”'},
 
   /* the cliffhanger: leads into chapter 6 (the party lights) */
   next:{
     beats:[
-      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Mystery solved: the pencil lead was a resistor! Now, a party on the roof. I will string ten little fairy-light bulbs one after another along ONE loop of wire, and clip on the battery.'},
-      {who:'narrator',say:'She hung the ten bulbs from the water tank to the washing line, like beads on one string. Click! They all lit up. They shone softly, a bit dimly. Mr Gurgle looked at them. “Hroo.” (Translation: “Acceptable.”)'},
+      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Mystery solved: the pencil lead was a resistor! Now, a party tonight on our roof. I will string ten little fairy-light bulbs one after another along ONE loop of wire, and clip on the battery.'},
+      {who:'narrator',scene:'roof',say:'That evening she hung the ten bulbs from the water tank to the washing line, like beads on one string. Click! They all lit up. They shone softly, a bit dimly. Mr Gurgle looked at them. “Hroo.” (Translation: “Acceptable.”)'},
       {who:'narrator',say:'Sami wanted to see what was inside a bulb. He unscrewed just ONE. Click! Every single light went out. The whole roof was dark, and a very quiet Biscuit sat in the dark.'},
       {who:'noor',face:'wow',say:'Khala! He broke the party!'}
     ],

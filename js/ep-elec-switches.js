@@ -61,7 +61,7 @@ function dialIcon(u,col){
 }
 
 NEXT.episode({
-  id:'elec-switches',title:'The Lamp That Thinks',world:'elec',serial:'The Case of the Windy Lights',room:'4.3',
+  id:'elec-switches',title:'The Lamp That Thinks',world:'elec',scene:'kitchen',serial:'The Case of the Windy Lights',room:'4.3',
   concepts:['sw-sensor','sw-relay'],
   words:['ldr','thermistor','relay'],
 
@@ -74,7 +74,7 @@ NEXT.episode({
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Good clue, Noor! Remember the pencil lead? A part with a big {{resistance}} holds the {{current}} back. What if a part changed its resistance when LIGHT falls on it? Here is a little disc with a wiggly track.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'My test loop has a 6 volt battery, the disc and a coil of wire (the coil has a job later). In bright sunshine the meter reads <b>2 amps</b>. Sami, do NOT look at the Sun to check. Watch the meter!'},
     {who:'narrator',say:'Biscuit sat beside the meter and gave her answer. “Mrrow.” (Translation: “Fish.” She says that about everything.)'},
-    {who:'sami',face:'wow',say:'Then the sun goes down and the roof gets dark. Does the meter go UP, stay the SAME, or go DOWN? And how can that switch a whole lamp? Guess first!'}
+    {who:'sami',face:'wow',say:'Then the sun goes down and the kitchen gets dark. Does the meter go UP, stay the SAME, or go DOWN? And how can that switch a whole lamp? Guess first!'}
   ],
 
   /* 2. a guess before the experiment */
@@ -488,17 +488,17 @@ NEXT.episode({
       why:'The usual kind of thermistor has a LOW resistance when it is hot. As the fridge warms up, the resistance falls and the current rises, which a circuit can use to sound a warning.'}
   ],
 
-  gadget:{id:'nightlight',name:'Dusk Lamp',line:'Khala Zara hangs a little round night light on the wall, with a paper label: “I switch ON when it is dark.” “Not like Sami,” she says. “He only switches on when somebody says the word chai.”'},
+  gadget:{id:'nightlight',name:'Dusk Lamp',line:'Back home, Khala Zara hangs a little round night light on the wall, with a paper label: “I switch ON when it is dark.” “Not like Sami,” she says. “He only switches on when somebody says the word chai.”'},
 
   /* the cliffhanger: leads into chapter 12 (the cracked cable) */
   next:{
     beats:[
-      {who:'narrator',say:'At sunset the relay clicked and the dusk lamp came on all by itself. Nobody touched a switch. Sami cheered so loudly that Mr Gurgle fell off the charpai. Biscuit looked at the lamp, then the sun, then Sami, and ignored all three.'},
-      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'It works! A lamp that thinks, and I can finally drink my chai in peace. Now I want a BIGGER lamp for the middle of the roof. Sami, please fetch the old lamp cable from the junk box.'},
-      {who:'narrator',say:'Sami dragged out a long, dusty cable. Its plastic cover was cracked, and a little bare copper showed through the crack. It was NOT plugged into anything. It just lay on the floor. Mr Gurgle waddled over and pecked towards the shiny copper.'},
+      {who:'narrator',say:'At sunset the relay clicked and the dusk lamp came on all by itself. Nobody touched a switch. Sami cheered so loudly that Mr Gurgle fell off his stool. Biscuit looked at the lamp, then the sun, then Sami, and ignored all three.'},
+      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'It works! A lamp that thinks, and I can finally drink my chai in peace. Now I want a BIGGER lamp for the roof. Let us raid Uncle Tariq’s junk box for an old cable.'},
+      {who:'narrator',scene:'garage',say:'In Uncle Tariq’s garage, Sami dragged out a long, dusty cable. Its plastic cover was cracked, and bare copper showed. It was NOT plugged into anything. It just lay on the floor. Mr Gurgle waddled over and pecked towards the shiny copper.'},
       {who:'zara',face:'worry',say:'STOP! Nobody touches that!'}
     ],
-    teaser:'Next: a cracked cable on the roof, and a loud “STOP!”…'
+    teaser:'Next: a cracked cable in the garage, and a loud “STOP!”…'
   }
 });
 })();

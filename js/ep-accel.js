@@ -45,20 +45,20 @@ NEXT.misc({id:'ac-zero-zero',c:'ac-accel',
   talk:'Ask: when you start to run from standing still, is your speed zero for a moment? Is your speed already changing? So is the acceleration zero?'});
 
 NEXT.episode({
-  id:'ramp-roll',title:'The Runaway Spanner',world:'mfe',room:'1.2',guest:'bilal',
+  id:'ramp-roll',title:'The Runaway Spanner',world:'mfe',room:'1.2',guest:'bilal',scene:'playground',
   concepts:['ac-accel','ac-decel'],
   words:['acceleration','deceleration','velocity'],
 
   /* 1. the story hook: a problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Last time, something metal went RATTLE-RATTLE down the old wooden ramp on the roof. Now it was rolling faster and faster. And it was wearing a scarf.'},
+    {who:'narrator',say:'Last time, something metal went RATTLE-RATTLE down the big playground slide. Now it was rolling faster and faster. And it was wearing a scarf.'},
     {who:'sami',face:'wow',say:'That is Khala’s missing spanner! And that is Mr Gurgle’s stolen scarf! The spanner is rolling like a wheel!'},
-    {who:'zara',face:'worry',holds:{zara:'mug'},say:'My best spanner! Not my OTHER spanner. My other spanner is a spoon. Somebody stop it before it reaches the water tank!'},
-    {who:'narrator',say:'Up the stairs came a man in blue overalls. Bilal Bhai fixes rickshaws in the bazaar, and he was bringing back Khala’s tea tin. He stopped. He stared at the rolling spanner.'},
+    {who:'zara',face:'worry',holds:{zara:'mug'},say:'My best spanner! Not my OTHER spanner. My other spanner is a spoon. Somebody stop it before it reaches the sandpit!'},
+    {who:'narrator',say:'Across the playground came a man in blue overalls. Bilal Bhai fixes rickshaws in the bazaar, and he was bringing back Khala’s tea tin. He stopped. He stared at the rolling spanner.'},
     {who:'bilal',face:'wow',say:'Salaam, everyone! Is that a spanner rolling by itself? I heard the clang all the way from the street.'},
     {who:'noor',face:'think',say:'It is not rolling at one steady {{speed}}. It is getting faster and faster. Where will it STOP?'},
     {who:'biscuit',face:'cheer',say:'Mrrow!'},
-    {who:'zara',face:'smug',holds:{zara:'mug'},say:'Biscuit says she will catch it. Biscuit says that about everything, even the moon. We will use SCIENCE. My practice ramp has the same sand and Mr Gurgle’s nest as the roof. Find how its speed changes, and we will know where it stops.'},
+    {who:'zara',face:'smug',holds:{zara:'mug'},say:'Biscuit says she will catch it. Biscuit says that about everything, even the moon. We will use SCIENCE. My practice ramp has the same sand and the same twig nest. Find how its speed changes, and we will know where it stops.'},
     {who:'sami',face:'worry',say:'But how does the speed change? By the SAME amount every second? Or by more and more? I cannot tell just by looking!'}
   ],
 
@@ -351,15 +351,15 @@ NEXT.episode({
       why:'On a smooth slope, a heavy car and an empty car of the same kind gain speed at about the same rate. Heavy does not mean faster.'}
   ],
 
-  gadget:{id:'ramp',name:'Practice Ramp',line:'Khala Zara hangs a tiny ramp on the wall, with a scarf-wrapped spoon on top. “My other spanner,” she says. “It finally has a job.”'},
+  gadget:{id:'ramp',name:'Practice Ramp',line:'Back home, Khala Zara hangs a tiny ramp on the wall, with a scarf-wrapped spoon on top. “My other spanner,” she says. “It finally has a job.”'},
 
   /* the cliffhanger: leads into episode 4 (a tug of war about forces) */
   next:{
     beats:[
-      {who:'narrator',say:'While we were measuring, the real spanner kept rolling. It shot off the ramp, zoomed across the sand and went CRASH into the nest behind the water tank.'},
+      {who:'narrator',say:'While we were measuring, the real spanner kept rolling. It shot off the slide, zoomed across the sand and went CRASH into Mr Gurgle’s nest, a heap of twigs he had dragged all the way from the roof.'},
       {who:'gurgle',face:'smug',say:'Hroo.'},
       {who:'sami',face:'wow',say:'He just sat on it! Very calmly! On Khala’s best spanner! And he will not move!'},
-      {who:'zara',face:'smug',holds:{zara:'mug'},say:'He would sit on a thunderstorm if it kept his feet warm. Chai did not work. Asking nicely did not work. Then we will have to PULL it out. Together.'}
+      {who:'zara',face:'smug',holds:{zara:'mug'},say:'He would sit on a thunderstorm if it kept his feet warm. Chai did not work. Asking nicely did not work. Then we will have to PULL it out. Together. Pick up the nest, everyone. We are going home to the roof!',scene:'roof'}
     ],
     teaser:'One spanner, one very stubborn pigeon and a very long rope…'
   }

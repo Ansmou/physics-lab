@@ -7,7 +7,7 @@ PL.word({id:'magnet',w:'magnet',say:'MAG-net',room:'4.1',mean:'An object that pu
 PL.word({id:'magnetic',w:'magnetic',say:'mag-NET-ik',room:'4.1',mean:'Able to be pulled by a magnet. Iron and steel are magnetic. Copper, aluminium, wood and plastic are not.',ex:'A steel paperclip is magnetic, so the magnet picks it up.',root:'From “magnet”. “Magnetic” means “like a magnet” or “pulled by a magnet”.',ur:'مقناطیسی',formal:'A magnetic material is attracted by a magnet. The magnetic metals are iron, steel (which is mostly iron), nickel and cobalt. Most other materials, including copper, aluminium, wood, glass and plastic, are not magnetic.'});
 PL.word({id:'pole',w:'pole',say:'POHL',room:'4.1',mean:'One of the two ends of a magnet, where its pull and push are strongest. One end is the north pole (N) and the other is the south pole (S).',ex:'The red end of the bar magnet is its north pole.',root:'From the Greek "polos", which means the pin that something turns on. The Earth has two poles too, at the very top and the very bottom.',ur:'قطب',formal:'A magnet has two poles, a north pole and a south pole. Like poles repel each other and unlike poles attract. The magnetic effect is strongest near the poles. A pole cannot be separated from the other one: cutting a magnet in half makes two smaller magnets, each with two poles.'});
 PL.word({id:'magnetic-field',w:'magnetic field',say:'mag-NET-ik FEELD',room:'4.1',mean:'The invisible space around a magnet where it can push or pull on other magnets and on magnetic things. You cannot see it, but you can see what it does.',ex:'The compass needle swung round because it was inside the magnet’s magnetic field.',root:'A “field” is an open area, like a cricket field. A magnetic field is an invisible area full of magnetic push and pull.',ur:'مقناطیسی میدان',formal:'A magnetic field is a region where a magnet or a magnetic material feels a force. We draw it with field lines that leave the north pole of a magnet and enter the south pole. The closer the lines are, the stronger the field. The direction of the field at a point is the direction in which the north end of a compass needle points there.'});
-PL.word({id:'compass',w:'compass',say:'KUM-pus',room:'4.1',mean:'A tiny magnet on a pin that can spin freely. It lines up with the magnetic field around it, so it shows which way north is.',ex:'Sami used the compass to find north on the roof.',root:'From an old word that means "to measure with steps". Sailors used compasses to find their way across the sea.',ur:'قطب نما',formal:'A magnetic compass has a small magnet, the needle, that is free to turn. It lines up with the magnetic field it is in. Far from other magnets, the Earth’s magnetic field makes the needle point north. Near a magnet, the needle lines up with that magnet’s field instead.'});
+PL.word({id:'compass',w:'compass',say:'KUM-pus',room:'4.1',mean:'A tiny magnet on a pin that can spin freely. It lines up with the magnetic field around it, so it shows which way north is.',ex:'Sami used the compass to find north in the park.',root:'From an old word that means "to measure with steps". Sailors used compasses to find their way across the sea.',ur:'قطب نما',formal:'A magnetic compass has a small magnet, the needle, that is free to turn. It lines up with the magnetic field it is in. Far from other magnets, the Earth’s magnetic field makes the needle point north. Near a magnet, the needle lines up with that magnet’s field instead.'});
 
 /* ---------- the ideas ---------- */
 NEXT.concept({id:'mg-poles',name:'Magnets: poles, pushes, pulls and what sticks',world:'elec',room:'4.1',
@@ -68,7 +68,7 @@ function pIcon(ang){
 }
 
 NEXT.episode({
-  id:'elec-magnet',title:'The Pointing Needle',world:'elec',room:'4.1',
+  id:'elec-magnet',title:'The Pointing Needle',world:'elec',room:'4.1',scene:'park',
   concepts:['mg-poles','mg-field'],
   words:['magnet','magnetic','pole','magnetic-field','compass'],
 
@@ -77,7 +77,7 @@ NEXT.episode({
     {who:'narrator',say:'Click, click! Sami flipped the switch of Mr Gurgle’s night lamp: ON, OFF, ON, OFF. Each time, the needle of Khala Zara’s old compass jumped and wobbled, as if it were dancing to a drum.'},
     {who:'sami',face:'wow',say:'Khala, your compass is DANCING! But what IS a compass? It looks like a little clock with only one hand.'},
     {who:'gurgle',face:'happy',say:'Hroo. (Mr Gurgle turned round twice, then pointed his beak at the chai. That is not north, Mr Gurgle. That is breakfast.)'},
-    {who:'zara',face:'think',holds:{zara:'mug'},say:'Stop flipping, Sami, before the poor needle gets dizzy! A compass shows which way north is. Carry it all round the roof, and the needle always settles pointing the same way.'},
+    {who:'zara',face:'think',holds:{zara:'mug'},say:'Stop flipping, Sami, before the poor needle gets dizzy! A compass shows which way north is. Carry it all round the park, and the needle always settles pointing the same way.'},
     {who:'noor',face:'smug',say:'I know that. I read it. But the page about HOW is under Biscuit, and Biscuit will not move. She has chosen that page as her bed.'},
     {who:'sami',face:'wow',say:'But how does a needle KNOW where north is? It has no eyes! It has no battery! Maybe a tiny bird lives inside and shouts “this way, this way!”'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'No bird. Let us find out with proper tools: a bar magnet, my tray of odd things, and a little cart on wheels. Rule one: magnets never go in mouths, and they stay away from phones, watches and cards.'},
@@ -508,7 +508,7 @@ NEXT.episode({
     {who:'biscuit',face:'smug',say:'Mrrow. (Biscuit’s fish magnet sticks to the fridge. It does not stick to a real fish. She is very disappointed.)'},
     {who:'zara',face:'cheer',say:'The space around a magnet where it can push or pull is its {{magnetic-field|magnetic field}}. The field lines (switch them on!) leave the north pole and enter the south pole. They crowd together near the poles, where the pull is strongest.'},
     {who:'zara',face:'think',say:'A needle is a magnet too. Its red end is pulled towards a blue end and pushed away from a red end. So it lines up with the {{magnetic-field|magnetic field}} it sits in. Near the bar magnet, that field is much stronger than the Earth’s.'},
-    {who:'zara',face:'smug',holds:{zara:'mug'},say:'Far from the bar magnet, the Earth’s field wins. Take the magnet away and the needle points north anywhere on the roof. The whole Earth acts like a giant magnet with its own field. Sailors used this long ago to cross the sea.'}
+    {who:'zara',face:'smug',holds:{zara:'mug'},say:'Far from the bar magnet, the Earth’s field wins. Take the magnet away and the needle points north anywhere in the park. The whole Earth acts like a giant magnet with its own field. Sailors used this long ago to cross the sea.'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */
@@ -557,12 +557,12 @@ NEXT.episode({
       why:'Close to the magnet, the magnet’s field is much stronger than the Earth’s, so the needle lines up with it. When the magnet moves away, the needle swings back to north.'}
   ],
 
-  gadget:{id:'compass',name:'Brass Compass',line:'Khala Zara hangs the old brass compass on the wall by the door. “It knows where north is, if no magnet is near,” she says. “Which is more than Sami knows. Sami thinks north is wherever the biryani is.”'},
+  gadget:{id:'compass',name:'Brass Compass',line:'Back home, Khala Zara hangs the old brass compass on the wall by the door. “It knows where north is, if no magnet is near,” she says. “Which is more than Sami knows. Sami thinks north is wherever the biryani is.”'},
 
   /* the cliffhanger: leads into chapter 4 (the wire that pulled) */
   next:{
     beats:[
-      {who:'narrator',say:'Back at the bench, the lamp was OFF. The needle pointed north. The kids carried the compass all over the roof, with the lamp wire trailing behind it like a long tail. Biscuit chased the tail. North, north, north!'},
+      {who:'narrator',scene:'playground',say:'At the playground, the lamp was OFF. The needle pointed north. The kids carried the compass past the swings and the slide, with the lamp wire trailing behind it like a long tail. Biscuit chased the tail. North, north, north!'},
       {who:'sami',face:'wow',say:'It never changes its mind! Now watch. Lamp ON!'},
       {who:'narrator',say:'Click! The needle swung away from north and wobbled. Click! OFF, and it swung straight back. ON: away. OFF: back. Mr Gurgle’s head went left and right, left and right.'},
       {who:'noor',face:'think',say:'There is no magnet in that wire. It is only copper and electricity!'}

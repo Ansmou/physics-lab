@@ -475,7 +475,7 @@ NEXT.episode({
   next:{
     beats:[
       {who:'narrator',say:'They crashed trolleys all afternoon. Red hit blue. Blue hit red. A spring popped them apart. At last Zara wrote the numbers on the wall, Noor yawned, and the whole roof went quiet. Even Mr Gurgle stopped scratching.'},
-      {who:'narrator',say:'Then, from inside the crate, came a very small sound. Tick... tock... tick... tock. Biscuit’s fur stood straight up, and her tail puffed out like a balloon.'},
+      {who:'narrator',scene:'museum',say:'Then they set off for the museum. Suddenly, from inside the crate, came a very small sound. Tick... tock... tick... tock. Biscuit’s fur stood straight up, and her tail puffed out like a balloon.'},
       {who:'sami',face:'wow',say:'Khala... the crate is ticking. Is it... ALIVE?'},
       {who:'zara',face:'think',say:'Alive? I doubt it, Sami. But something in there is running all by itself. Tick after tick, and nobody is pushing it. Where does it get its energy from?'}
     ],

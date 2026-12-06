@@ -363,7 +363,7 @@ NEXT.episode({
     {type:'teach',c:'ft-roles',q:'(Biscuit asks: “Mrrow? I want to test big paper against small paper. I will give the big plane the HARD spring. A spring is a tiny thing, yes?”) What do you teach her?',
       opts:['No. Keep the spring the same for both planes',{t:'Yes. A spring is too small a thing to matter',m:'ft-small-things'},{t:'No. Use the same paper for both, so nothing differs',m:'ft-change-nothing'}],a:0,
       why:'On the bench, a hard spring gave 3.0 m more, even more than the big sheet (2.0 m). So the spring is NOT too small to matter. To test the paper, change only the paper. Same paper for both would test nothing.'},
-    {c:'ft-fair',q:'Noor paints one of two matching paper boats red. Both cross the water tank. Only the colour is different. Both take exactly 10 seconds. What does this show?',
+    {c:'ft-fair',q:'Noor paints one of two matching paper boats red. Both cross the pond. Only the colour is different. Both take exactly 10 seconds. What does this show?',
       opts:[{t:'The test went wrong, because red should win',m:'ft-expected-answer'},'Colour made no difference in this test',{t:'Red is better, but the water hid it',m:'ft-colour-matters'}],a:1,
       why:'Only the colour was different, and the boats took the same time. So colour made no difference in this test. A fair test tells the truth even when it is a surprise. A tie is a real answer, not a broken test.'},
     {type:'order',c:'ft-fair',q:'Sami wants to test whether the PAPER SIZE changes how far a plane flies. Put his steps in order.',
@@ -398,7 +398,7 @@ NEXT.episode({
       {who:'narrator',say:'Sami swapped the colours, just to be sure: the big plane blue, the small plane red. The big plane still flew farther. He sighed. “My paint has no superpowers.” Biscuit curled up in the paint box and agreed.'},
       {who:'narrator',say:'A loud flapping! Mr Gurgle landed on the lab table and dropped a crumpled paper on Zara’s lap. It was covered in scribbled numbers, with a feather stuck on. “Hroo.” (Translation: “My fair entry. Gold Seed beans. You are welcome.”)'},
       {who:'noor',face:'think',say:'These must be the heights of his Gold Seed beans. But it is just a long list of numbers. I cannot see any pattern in a list. Can you?'},
-      {who:'zara',face:'smug',holds:{zara:'mug'},say:'A list hides patterns. A picture shows them. I will pin it on the chalkboard, so we can all see it. And Mr Gurgle, please do NOT sit on the numbers.'}
+      {who:'zara',face:'smug',holds:{zara:'mug'},say:'A list hides patterns. A picture shows them. I will pin it up in the library, so we can all see it. And Mr Gurgle, please do NOT sit on the numbers.'}
     ],
     teaser:'What is hiding in Gurgle’s list?'
   }

@@ -94,14 +94,14 @@ function sheetIcon(kind,label,col){
 }
 
 NEXT.episode({
-  id:'space-universe',title:'The Expanding Sky',world:'space',guest:'yusuf',room:'6.2',sky:'night',
+  id:'space-universe',title:'The Expanding Sky',world:'space',guest:'yusuf',scene:'park',room:'6.2',sky:'night',
   concepts:['un-galaxy','un-expand'],
   words:['galaxy','universe','big-bang','red-shift'],
 
   /* 1. the story hook: starts from Sami's "What is that cloudy stripe?" A problem, not a lecture. */
   hook:[
     {who:'narrator',say:'Nobody spoke. Even Mr Gurgle lifted his head to stare at the pale stripe. “Hroo.” (Translation: “Has that always been up there? Nobody tells me anything.”)'},
-    {who:'yusuf',face:'wow',say:'That pale stripe is the Milky Way! At the club we only see it from the darkest places. Your roof has a lovely dark patch tonight.'},
+    {who:'yusuf',face:'wow',say:'That pale stripe is the Milky Way! At the club we only see it from the darkest places. This park has a lovely dark patch tonight.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'A good detective does not guess, Sami. A good detective looks. Take my binoculars and follow the stripe slowly. (The night sky only, remember. Never the Sun, not even through binoculars.)'},
     {who:'sami',face:'cheer',say:'It is not a cloud, it is STARS! Thousands and thousands, so close together that they blur. I tried to count them. I got to nine.'},
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:'We live inside a huge family of stars, called a {{galaxy}}. The stripe is us looking along it. Ours is the Milky Way: hundreds of billions of stars, about 100 000 {{light-year|light-years}} across. The Sun is just one of them.'},
@@ -378,7 +378,7 @@ NEXT.episode({
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
-    {c:'wr-measure',uses:['wavelength'],q:'On the roof rope, Sami measures the distance from the top of one wave to the top of the next. What is he measuring?',
+    {c:'wr-measure',uses:['wavelength'],q:'On a long rope, Sami measures the distance from the top of one wave to the top of the next. What is he measuring?',
       opts:[{t:'The amplitude: how tall the wave is',m:'wr-amp-wavelength'},'The wavelength: crest to crest','The frequency: how many waves pass each second'],a:1,
       why:'The distance from one crest to the next is the wavelength. The amplitude is how high the wave goes above the rest line, and the frequency counts how many waves pass every second.'},
     {c:'ws-spectrum',uses:['wavelength'],q:'Noor lines up three kinds of waves from the same family. Which has the LONGEST wavelength?',
@@ -392,13 +392,13 @@ NEXT.episode({
       why:'The Sun is a star, and a star makes its own light. Venus and the Moon make none. They only bounce sunlight back to us, which is why each of them can look like a crescent.'}
   ],
 
-  gadget:{id:'galaxy',name:'Spiral Galaxy',line:'Khala Zara pins a swirly picture of a spiral galaxy beside her telescope. “Out in one arm is a small yellow star. Its third planet has a roof, a charpai and a very surprised pigeon.” Mr Gurgle looked hard. “Hroo.” (Translation: “I cannot find my nest.”)'},
+  gadget:{id:'galaxy',name:'Spiral Galaxy',line:'Back home, Khala Zara pins a swirly picture of a spiral galaxy beside her telescope. “Out in one arm is a small yellow star. Its third planet has a park, a blanket and a very surprised pigeon.” Mr Gurgle looked hard. “Hroo.” (Translation: “I cannot find my nest.”)'},
 
   /* the end of the whole serial, and a cliffhanger into the next world (the Rooftop Science Fair). No `to` field: the engine owner wires it. */
   next:{
     beats:[
-      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed, detectives! The wandering light was Venus, our neighbour planet, shining with borrowed sunlight. We began with one bright dot and ended with the whole Universe. All that, from one roof.'},
-      {who:'narrator',say:'The roof was quiet at last. Sami lay on the charpai with Biscuit curled on his tummy, looking up at the stars, his eyes nearly closed. Mr Gurgle was already asleep. “Hroo-hroo.” (Translation: “Do not wake me for the Big Bang.”)'},
+      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed, detectives! The wandering light was Venus, our neighbour planet, shining with borrowed sunlight. We began with one bright dot and ended with the whole Universe. All that, from one blanket on the grass.'},
+      {who:'narrator',say:'The park was quiet at last. Sami lay on the blanket with Biscuit curled on his tummy, looking up at the stars, his eyes nearly closed. Mr Gurgle was already asleep. “Hroo-hroo.” (Translation: “Do not wake me for the Big Bang.”)'},
       {who:'zara',face:'happy',holds:{zara:'mug'},say:'Sami, you have asked “why?” every single day this week, and that is exactly right. But real scientists must be as careful about HOW they find things out as about WHAT they find out.'},
       {who:'noor',face:'smug',say:'Like measuring properly? Fair tests?'}
     ],

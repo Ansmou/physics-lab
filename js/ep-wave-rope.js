@@ -357,8 +357,8 @@ NEXT.episode({
   next:{
     beats:[
       {who:'zara',face:'smug',holds:{zara:'mug'},say:'You asked “a wave of WHAT?”, Sami. Light needs no rope and no water. It can even cross empty space. We cannot hold it like a rope, but we CAN steer it. Watch the wall.'},
-      {who:'narrator',say:'The evening sun turned the roof orange. (Never look straight at the Sun!) Zara held up her shiny spanner, away from everyone’s eyes. A bright spot of light danced on the wall, and Biscuit chased it very seriously.'},
-      {who:'narrator',say:'Zara tilted the spanner, just a little. The spot of light JUMPED across the wall. Biscuit skidded, spun round, and sat down as if she had meant to.'},
+      {who:'narrator',scene:'playground',say:'Zara led everyone down to the playground. The evening sun turned the slide orange. (Never look straight at the Sun!) Her shiny spanner threw a bright spot of light, and Biscuit chased it very seriously.'},
+      {who:'narrator',say:'Zara tilted the spanner, just a little. The spot of light JUMPED across the slide. Biscuit skidded, spun round, and sat down as if she had meant to.'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Hmm. Why does the light jump when I tilt the spanner? And where will it land next?'}
     ],
     teaser:'Coming next: a spot of light that jumps…'

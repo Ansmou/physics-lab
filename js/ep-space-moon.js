@@ -494,7 +494,7 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 4 (Moon phases are explained; the bright light and the crescent look like a pair) */
   next:{
     beats:[
-      {who:'narrator',scene:'roof',say:'Back on the roof, the thin Moon and the bright light hung low in the west, close together, like a pair of lamps. Noor spread Zara’s evening cards on the charpai, one for every night the light had shone, and added a card for tonight.'},
+      {who:'narrator',scene:'playground',say:'On the way home they stopped at the playground. The thin Moon and the bright light hung low in the west, like a pair of lamps. Noor spread Zara’s evening cards on a bench, one for every night, and added tonight’s.'},
       {who:'noor',face:'think',say:'Look! My book says the Moon races across the stars: a bit more than a fist-width each night. It goes all the way round in 27 days. But on the cards the bright light drifts slowly, its own way. And it never twinkles.'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Stars keep their pattern. This one wanders. The old word for a wanderer is...'},
       {who:'sami',face:'wow',say:'A wanderer? A... wanderer-star?'}

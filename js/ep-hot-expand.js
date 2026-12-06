@@ -68,13 +68,13 @@ function ringIcon(kind){
 }
 
 NEXT.episode({
-  id:'hot-expand',title:'The Stuck Jar Lid',world:'heat',guest:'shirin',room:'2.2',
+  id:'hot-expand',title:'The Stuck Jar Lid',world:'heat',guest:'shirin',room:'2.2',scene:'bazaar',
   concepts:['hx-expand','hx-uses'],
   words:['expand','contract'],
 
   /* 1. the story hook: a problem, not a lesson (it picks up from chapter 5) */
   hook:[
-    {who:'narrator',holds:H,say:'The tug-of-war team lay in a heap on the roof: Zara, Sami, Noor and a lot of pigeons. The mango pickle jar sat in the middle, with its shiny metal lid. It had not moved at all.'},
+    {who:'narrator',holds:H,say:'The tug-of-war team lay in a heap in front of Auntie Shirin’s stall: Zara, Sami, Noor and a lot of pigeons. The mango pickle jar sat in the middle, with its shiny metal lid. It had not moved at all.'},
     {who:'noor',face:'smug',holds:H,say:'Pulling did not work. So I will use TECHNIQUE. Turn it LEFT to loosen it. I read about it in a book.'},
     {who:'narrator',holds:H,say:'Noor twisted the clever way. Her face went red. Sami twisted too. His face went redder. Mr Gurgle pecked at the lid: clink, clink. The lid did not care. Zara watched, holding the still-warm spanner in a cloth.'},
     {who:'zara',face:'think',holds:H,say:'I would use my other spanner, but my other spanner is only a spoon. Biscuit, any ideas?'},
@@ -385,7 +385,7 @@ NEXT.episode({
       why:'Cooling makes things take up less room. That is called contracting: the particles jiggle less and move a little closer together.'}
   ],
 
-  gadget:{id:'jar',name:'Pickle Jar Lid',line:'Khala Zara hangs the pickle jar on the wall, with its lid just resting on top. “For hot-water emergencies,” she says. “And Biscuit, the pickle is NOT for cats.”'},
+  gadget:{id:'jar',name:'Pickle Jar Lid',line:'Back home, Khala Zara hangs the pickle jar on the wall, with its lid just resting on top. “For hot-water emergencies,” she says. “And Biscuit, the pickle is NOT for cats.”'},
 
   /* the cliffhanger: leads into chapter 7 (conduction) */
   next:{

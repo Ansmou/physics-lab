@@ -76,7 +76,7 @@ function shieldIcon(kind){
 }
 
 NEXT.episode({
-  id:'atom-rays',title:'Three Kinds of Rays',world:'atom',room:'5.2',
+  id:'atom-rays',title:'Three Kinds of Rays',world:'atom',scene:'garage',room:'5.2',
   concepts:['ry-stop','ry-what'],
   words:['alpha-particle','beta-particle','gamma-ray'],
 
@@ -458,7 +458,7 @@ NEXT.episode({
       why:'Invisible waves can still do harm. Too much ultraviolet burns skin, and too much X-ray harms the cells inside us. That is why we use hats, sun cream and careful doctors.'}
   ],
 
-  gadget:{id:'shields',name:'The Three Doors',line:'Khala Zara paints three shields on the workshop wall: a sheet of paper, a strip of aluminium and a thick block of lead. “Three doors,” she says. “Alpha gets stuck at the paper door. Beta gets stuck at the metal door. Gamma needs a very thick door.” Mr Gurgle pecked the lead one. It is not tasty.'},
+  gadget:{id:'shields',name:'The Three Doors',line:'Back home, Khala Zara paints three shields on the wall: a sheet of paper, a strip of aluminium and a thick block of lead. “Three doors,” she says. “Alpha gets stuck at the paper door. Beta gets stuck at the metal door. Gamma needs a very thick door.” Mr Gurgle pecked the lead one. It is not tasty.'},
 
   /* the cliffhanger: leads into chapter 6 (the half-life game) */
   next:{

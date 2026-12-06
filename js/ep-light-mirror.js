@@ -66,15 +66,15 @@ var ICON_EQ=mirrorIcon(arrowSvg(22,26,50,72,'#f29a4a')+arrowSvg(50,72,80,26,'#f2
 var ICON_STOP=mirrorIcon(arrowSvg(22,26,48,66,'#f29a4a')+'<circle cx="50" cy="72" r="10" fill="#ffd34d" opacity=".9"/>');
 
 NEXT.episode({
-  id:'light-mirror',title:'The Flashing Spanner',world:'wave',room:'3.2',
+  id:'light-mirror',title:'The Flashing Spanner',world:'wave',room:'3.2',scene:'playground',
   concepts:['lm-reflect','lm-image'],
   words:['ray','reflection','normal','image'],
 
   /* 1. the story hook: picks up from the dancing spot of light. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'The little spot of light still hopped across the roof. Biscuit stalked it with her belly low and her tail twitching. Sami grabbed Khala Zara’s shiny spanner and grinned.'},
-    {who:'sami',face:'wow',say:'Watch me! I will aim the spot at Mr Gurgle’s nest. The Sun is going down and the nest is in the dark shade. I will be a lighthouse!'},
-    {who:'narrator',say:'He tilted the spanner. The spot jumped onto the wall. He tilted it back. It jumped onto Noor’s book. One more tilt, and it landed on Zara’s chai. “My chai has a spotlight now,” said Zara.'},
+    {who:'narrator',say:'The little spot of light still hopped across the playground. Biscuit stalked it with her belly low and her tail twitching. Sami grabbed Khala Zara’s shiny spanner and grinned.'},
+    {who:'sami',face:'wow',say:'Watch me! I will aim the spot at Mr Gurgle’s nest box. The Sun is going down and the box is in the dark shade. I will be a lighthouse!'},
+    {who:'narrator',say:'He tilted the spanner. The spot jumped onto the slide. He tilted it back. It jumped onto Noor’s book. One more tilt, and it landed on Zara’s chai. “My chai has a spotlight now,” said Zara.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Stop! Rule one: never flash a mirror at anyone’s eyes. Not Noor’s, not Biscuit’s, not Mr Gurgle’s. And nobody looks straight at the Sun. Aim only at things, like a nest.'},
     {who:'noor',face:'smug',say:'I read about this. Light bounces off shiny things. But the page about WHERE it bounces is stuck together with jam. I am very cross with that book.'},
     {who:'biscuit',face:'smug',say:'Mrrow. (Biscuit has decided the spot is a very fast mouse. She does not care about angles. She cares about dinner.)'},
@@ -499,7 +499,7 @@ NEXT.episode({
       why:'An image in a mirror is swapped left to right. A word painted backwards looks the right way round in a mirror, so the driver ahead can read it.'}
   ],
 
-  gadget:{id:'mirror',name:'Flat Mirror',line:'Khala Zara hangs a small flat mirror on the wall. “Not another spanner, Sami,” she says. “It shows me when my hair looks like a nest. Today it does.”'},
+  gadget:{id:'mirror',name:'Flat Mirror',line:'Back home, Khala Zara hangs a small flat mirror on the wall. “Not another spanner, Sami,” she says. “It shows me when my hair looks like a nest. Today it does.”'},
 
   /* the cliffhanger: leads into chapter 3 (the bent spanner in the glass of water) */
   next:{

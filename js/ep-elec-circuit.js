@@ -61,18 +61,19 @@ var ICON={
 };
 
 NEXT.episode({
-  id:'elec-circuit',title:'The Lamp That Would Not Light',world:'elec',room:'4.2',
+  id:'elec-circuit',title:'The Lamp That Would Not Light',world:'elec',guest:'tariq',room:'4.2',scene:'garage',
   concepts:['ec-loop','ec-current'],
   words:['circuit','current','ampere','battery','switch'],
 
   /* 1. the story hook: picks up from the crackling cat. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Mr Gurgle is the bravest pigeon on the roof, but he does not like the dark. He never says so. He only says “Hroo,” very quietly, whenever the lights go out. So Khala Zara built him a night lamp.'},
+    {who:'narrator',say:'Mr Gurgle is the bravest pigeon in town, but he does not like the dark. He never says so. He only says “Hroo,” very quietly, whenever the lights go out. So Khala Zara built him a night lamp, and brought it to Uncle Tariq’s garage.'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'One small battery, one switch, one bulb and some wire. A spark is one quick jump, and then it is gone. A lamp needs a steady flow. Watch, Mr Gurgle. Goodbye, dark!'},
     {who:'narrator',say:'Zara flipped the switch. Click. Nothing happened. She flipped it off and on again. Click, click. Still nothing. Biscuit looked at the dark bulb, then at Zara, as if to say, “Is this the big plan?”'},
     {who:'sami',face:'wow',say:'Khala, Mr Gurgle’s lamp is broken! The battery is flat! Or the bulb is dead! Or the switch is just being lazy!'},
-    {who:'noor',face:'think',say:'The battery is new, and so is the bulb. But look at the wire. A piece is missing! And there is a shiny orange wire in Mr Gurgle’s nest, woven in like a very fancy twig.'},
+    {who:'noor',face:'think',say:'The battery is new, and so is the bulb. But look at the wire. A piece is missing! And there is a shiny orange wire in Mr Gurgle’s nest box, woven in like a very fancy twig.'},
     {who:'gurgle',face:'worry',say:'Hroo.'},
+    {who:'tariq',face:'think',say:'Hmm. In my garage I say it this way: electricity needs a whole road to run round. Find where the road is broken.'},
     {who:'sami',face:'cheer',say:'Easy! We fill the gap with a rubber band. It stretches, so it fits any gap!'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Maybe. In my tool belt I have a metal paperclip, a rubber band and a plastic spoon. (My other spanner would work too, but I still cannot find it.) Which one will light the lamp?'}
   ],
@@ -412,13 +413,13 @@ NEXT.episode({
       why:'In a simple loop, the same current goes through every part. The bulb changes the energy that the electrons carry into light and heat, but the electrons carry on round to the battery.'}
   ],
 
-  gadget:{id:'bulb',name:'Little Glass Bulb',line:'Khala Zara hangs a small glass bulb on the wall. “Look at the thin wire inside. It glows only when the loop is complete. And one rule: never join the two ends of a battery with one bare wire, because it gets hot. Wall sockets are for grown-ups, Sami.”'},
+  gadget:{id:'bulb',name:'Little Glass Bulb',line:'Back home, Khala Zara hangs a small glass bulb on the wall. “Look at the thin wire inside. It glows only when the loop is complete. And one rule: never join the two ends of a battery with one bare wire, because it gets hot. Wall sockets are for grown-ups, Sami.”'},
 
   /* the cliffhanger: leads into chapter 3 (the pointing needle) */
   next:{
     beats:[
       {who:'narrator',say:'Zara switched OFF first, then bent a metal paperclip across the gap and flipped ON. Click! The lamp glowed yellow, and the nest turned golden. Mr Gurgle sighed “Hroo-oo-oo” and closed one eye. Only one. The other kept watching the lamp.'},
-      {who:'narrator',say:'Later, Zara switched the lamp OFF to save the battery. On the bench beside it lay her old compass. Long ago she had coiled the lamp wire round it a few times, to keep the wire tidy. Its little needle lay perfectly still.'},
+      {who:'narrator',scene:'park',say:'Next day in the park, Zara switched the lamp OFF. On the picnic bench beside it lay her old compass. Long ago she had coiled the lamp wire round it a few times, to keep the wire tidy. Its little needle lay perfectly still.'},
       {who:'narrator',say:'Sami flipped the switch ON. The lamp glowed, and the needle jumped, wobbled and settled. He flipped it OFF. The needle jumped back. ON: jump! OFF: jump! Biscuit’s tail went up like a question mark.'},
       {who:'sami',face:'wow',say:'Khala, your compass is dancing!'}
     ],

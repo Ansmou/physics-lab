@@ -487,7 +487,7 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 3 (two carbon atoms, one of them wobbly) */
   next:{
     beats:[
-      {who:'narrator',scene:'roof',say:'The grey counter clicked all the way home: click... click-click... click. Back on the roof, Zara took a piece of chalk and drew two atoms on the wall. Each had 6 protons in the middle. One nucleus had 6 grey neutrons. The other had 8.'},
+      {who:'narrator',scene:'library',say:'The grey counter clicked all the way to the library next door: click... click-click... click. By a big chalkboard, Zara drew two atoms in chalk. Each had 6 protons in the middle. One nucleus had 6 grey neutrons. The other had 8.'},
       {who:'noor',face:'think',say:'Six red ones each. So... are they both carbon?'},
       {who:'zara',face:'smug',holds:{zara:'mug'},say:'Twins. But one twin is a bit wobbly.'},
       {who:'sami',face:'wow',say:'Wobbly?!'}

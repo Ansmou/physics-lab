@@ -95,7 +95,7 @@ function predIcon(kind){
 }
 
 NEXT.episode({
-  id:'space-sun',title:'The Star Next Door',world:'space',room:'6.2',sky:'dusk',
+  id:'space-sun',title:'The Star Next Door',world:'space',scene:'station',room:'6.2',sky:'dusk',
   concepts:['su-star','su-fusion'],
   words:['star','fusion'],
 
@@ -485,12 +485,12 @@ NEXT.episode({
       why:'Ultraviolet is invisible, but too much of it burns skin and harms eyes. You cannot feel a sunburn starting. It comes from ultraviolet, not from heat, so it can happen on cool days too. Shade and sun cream protect us.'}
   ],
 
-  gadget:{id:'sunball',name:'Sun Ball',line:'Khala Zara hangs a round golden lamp on the wall and writes under it: “Our star, next door. 109 Earths wide, 15 million degrees inside, about 8 minutes away by light. Look at the lamp, Sami, NEVER at the real thing.” Biscuit sits under the lamp. It is warm.'},
+  gadget:{id:'sunball',name:'Sun Ball',line:'Back home, Khala Zara hangs a round golden lamp on the wall and writes under it: “Our star, next door. 109 Earths wide, 15 million degrees inside, about 8 minutes away by light. Look at the lamp, Sami, NEVER at the real thing.” Biscuit sits under the lamp. It is warm.'},
 
   /* the cliffhanger: leads into chapter 6 (Sami: "Then why are they so tiny?") */
   next:{
     beats:[
-      {sky:'night',who:'narrator',say:'The sky had turned dark purple. Mr Gurgle finally climbed off Biscuit. Above the water tank, tiny lights blinked on, one by one. Sami counted: one, two, three... seven. Biscuit counted with her tail.'},
+      {sky:'night',who:'narrator',scene:'river',say:'The last train left. They walked to the river, where the sky had turned dark purple. Mr Gurgle climbed off Biscuit. Over the water, tiny lights blinked on, one by one. Sami counted: one, two, three... seven. Biscuit counted with her tail.'},
       {sky:'night',who:'zara',face:'happy',holds:{zara:'mug'},say:'Look up, both of you. Those little lights are suns, too.'},
       {sky:'night',who:'sami',face:'wow',say:'SUNS?! Then why are they so tiny?'},
       {sky:'night',who:'zara',face:'smug',holds:{zara:'mug'},say:'Because they are very, very far away. How far? That is the next question.'}

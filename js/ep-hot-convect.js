@@ -49,19 +49,19 @@ var ICON_UP=boxIcon(pth('M28 66 V32 M21 40 L28 31 L35 40','#e2574c')+pth('M50 66
 var ICON_STILL=boxIcon('<g fill="#e8dcc6" stroke="#8a5530" stroke-width="2.5"><circle cx="28" cy="36" r="6"/><circle cx="50" cy="30" r="6"/><circle cx="72" cy="38" r="6"/><circle cx="34" cy="62" r="6"/><circle cx="58" cy="56" r="6"/><circle cx="76" cy="64" r="6"/></g>');
 
 NEXT.episode({
-  id:'hot-convect',title:'The Kite That Rose',world:'heat',room:'2.3',
+  id:'hot-convect',title:'The Kite That Rose',world:'heat',scene:'park',room:'2.3',
   concepts:['hv-convection','hv-where'],
   words:['convection','fluid'],
 
   /* 1. the story hook: picks up from the spoon chapter. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Everyone stared up. The smoke from Khala Zara’s stove curled and swirled, and Sami’s kite crept higher. Biscuit watched from the charpai, well away from the stove. Her head went round with the smoke, and she tipped off.'},
+    {who:'narrator',say:'Everyone stared up. The smoke from Khala Zara’s stove curled and swirled, and Sami’s kite crept higher. Biscuit watched from a park bench, well away from the stove. Her head went round with the smoke, and she tipped off.'},
     {who:'sami',face:'wow',say:'Khala, my kite is STILL climbing! Nobody is holding it, and there is no wind at all. Is it magic?'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Not magic. Magic is just science that has not finished its chai. There is a reason. Something is pushing that kite up.'},
-    {who:'narrator',say:'Away from the stove, Mr Gurgle sat on a warm roof tile. He fluffed up his feathers until he looked like a round grey cushion with a beak. He closed his eyes.'},
+    {who:'narrator',say:'Away from the stove, Mr Gurgle sat on a warm paving stone. He fluffed up his feathers until he looked like a round grey cushion with a beak. He closed his eyes.'},
     {who:'gurgle',face:'happy',say:'Hroo.'},
     {who:'noor',face:'think',say:'Wait. Smoke goes up. The kite goes up. And the spanner was hot. Maybe the stove warmed the air, and the air carried the heat all the way to the spanner!'},
-    {who:'zara',face:'think',holds:{zara:'mug'},say:'A clever guess! But my stove is here, and Mr Gurgle’s nest is far away behind the tank. First we must find out what warm air really DOES. To my glass box!'},
+    {who:'zara',face:'think',holds:{zara:'mug'},say:'A clever guess! But my stove is here, and Mr Gurgle’s nest is far away behind the water tank on the roof. First we must find out what warm air really DOES. To my glass box!'},
     {who:'sami',face:'worry',say:'But why does smoke go UP? Why not sideways, or down? And what does the cool air do while the warm air is busy going up?'}
   ],
 
@@ -311,7 +311,7 @@ NEXT.episode({
     {who:'zara',face:'cheer',say:'Warm goes up, cools, sinks and comes back to the heater. Round and round! That loop is a {{convection|convection current}}. It happens in any {{fluid}}, which means a liquid or a gas, like air or water.'},
     {who:'zara',face:'think',say:'Now the wax. Its dots only wiggle on the spot, because a {{solid}} cannot flow. A little colour creeps along, but nothing goes round. So there is no convection in a solid.'},
     {who:'sami',face:'wow',say:'So that is why my kite climbed! The stove warmed the air above it, and the warm air floated up and took the kite along. And the smoke is only a passenger in that rising air!'},
-    {who:'zara',face:'think',holds:{zara:'mug'},say:'Now, my spanner. Could warm air carry the stove’s heat to it? No. The stove’s warm air goes straight UP into the sky, not along the roof to the nest. Convection is a clue, but not the whole answer.'}
+    {who:'zara',face:'think',holds:{zara:'mug'},say:'Now, my spanner. Could warm air carry the stove’s heat to it? No. The stove’s warm air goes straight UP into the sky, not all the way back across town to the nest. Convection is a clue, but not the whole answer.'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */
@@ -335,7 +335,7 @@ NEXT.episode({
     {c:'hv-where',q:'Zara’s workshop is cold. She wants it to warm up quickly. Where is the best place for the heater?',
       opts:[{t:'High up, near the ceiling',m:'hv-heater-top'},{t:'Anywhere, it makes no difference',m:'hv-heater-top'},'Low down, near the floor'],a:2,
       why:'Warm air rises. A heater low down warms the air, the warm air floats up, and cooler air slides in to be warmed. The whole room gets warm. A heater near the ceiling would only warm the ceiling.'},
-    {type:'num',c:'hv-where',uses:['fluid'],q:'Zara has five things on the roof: milk, a block of butter, a steel spoon, the air by the stove, and juice. How many of them can have a convection current?',
+    {type:'num',c:'hv-where',uses:['fluid'],q:'Zara has five things at the picnic: milk, a block of butter, a steel spoon, the air by the stove, and juice. How many of them can have a convection current?',
       a:3,unit:'things',min:0,max:5,step:1,wrong:{'4':'hv-solid-conv','5':'hv-solid-conv'},
       why:'Convection needs something that can flow. Milk, juice and air are fluids, so that is three. The butter and the spoon are solids, so their particles cannot move around.'},
     {think:'Why do you think a fridge has its freezer box at the TOP? Think about where the cold air goes.',peek:'The air next to the freezer box gets cold. Cold air is heavier for its size, so it sinks and flows down over the food. Warmer air rises up to the freezer box to be cooled. That loop keeps the whole fridge cold.',c:'hv-where'}
@@ -357,12 +357,12 @@ NEXT.episode({
       why:'Cool air is heavier for its size than warm air, so it sinks down the window and spreads over the floor. That is why your feet feel cold first.'}
   ],
 
-  gadget:{id:'pinwheel',name:'Paper Pinwheel',line:'Khala Zara hangs a paper pinwheel above a hot mug of chai. It spins all by itself when warm air rises past it. “Do not blow on it, Sami. That is cheating.”'},
+  gadget:{id:'pinwheel',name:'Paper Pinwheel',line:'Back home, Khala Zara hangs a paper pinwheel above a hot mug of chai. It spins all by itself when warm air rises past it. “Do not blow on it, Sami. That is cheating.”'},
 
   /* the cliffhanger: leads into chapter 9 (radiation) */
   next:{
     beats:[
-      {who:'narrator',say:'Later, the afternoon grew hot and still. Biscuit sat on the shady side of the roof and stared at the old black water tank. She stared and stared. She did not blink once.'},
+      {who:'narrator',scene:'roof',say:'Later, they went back home. The afternoon grew hot and still. Biscuit sat on the shady side of the roof and stared at the old black water tank. She stared and stared. She did not blink once.'},
       {who:'narrator',say:'Zara walked over and touched the tank’s black lid with one quick fingertip. “OUCH!” She snatched her hand back. The lid was very hot, and Mr Gurgle’s nest sat right up against it.'},
       {who:'zara',face:'worry',say:'Nobody touch that lid! And nobody lit a fire here either. There is no stove, no flame and no wind. So WHO is heating this tank?'},
       {who:'sami',face:'wow',say:'Khala... look up. The Sun is 150 million kilometres away, and there is almost nothing in between! How does its heat get all the way down here?'}

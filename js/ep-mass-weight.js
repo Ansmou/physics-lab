@@ -3,7 +3,7 @@
    Story first, then the toy, then the words. */
 (function(){
 /* ---------- the words this episode introduces ---------- */
-PL.word({id:'mass',w:'mass',say:'MASS',room:'1.3',mean:'How much stuff something is made of. We measure it in kilograms (kg). It stays the same on Earth, on the Moon and on Jupiter.',ex:'Biscuit has a mass of 3 kg, on the roof or on the Moon.',root:'From a Latin word, “massa”, which means a lump or a heap. Mass tells you how big the lump of stuff is.',ur:'کمیت',formal:'Mass is a measure of the amount of matter in an object. It is measured in kilograms (kg). It does not change when the object moves to a place where gravity is stronger or weaker. A balance compares masses. Mass is also a measure of how much an object resists a change in its motion.'});
+PL.word({id:'mass',w:'mass',say:'MASS',room:'1.3',mean:'How much stuff something is made of. We measure it in kilograms (kg). It stays the same on Earth, on the Moon and on Jupiter.',ex:'Biscuit has a mass of 3 kg, at the station or on the Moon.',root:'From a Latin word, “massa”, which means a lump or a heap. Mass tells you how big the lump of stuff is.',ur:'کمیت',formal:'Mass is a measure of the amount of matter in an object. It is measured in kilograms (kg). It does not change when the object moves to a place where gravity is stronger or weaker. A balance compares masses. Mass is also a measure of how much an object resists a change in its motion.'});
 PL.word({id:'weight',w:'weight',say:'WAYT',room:'1.3',mean:'The pull of gravity on something. It is a force, so we measure it in newtons (N). On Earth, every kilogram of mass weighs about 10 newtons.',ex:'A crate with a mass of 6 kg has a weight of 60 N on Earth.',root:'From an old English word that meant how heavy something is. Scientists now keep it for one job: the pull of gravity.',ur:'وزن',formal:'Weight is the force of gravity on an object: weight = mass × gravitational field strength (W = m × g). It is measured in newtons (N), with a spring balance (a newton meter). The gravitational field strength is about 10 N/kg on Earth (9.8 N/kg more exactly), about 1.6 N/kg on the Moon and about 25 N/kg at the cloud tops of Jupiter. Weight changes from place to place. Mass does not.'});
 PL.word({id:'gravity',w:'gravity',say:'GRAV-ih-tee',room:'1.3',mean:'The pull of a planet or a moon on everything near it. It pulls things towards the centre of the planet. It is why things fall down.',ex:'Gravity pulled the dropped biscuit down to the floor, and Biscuit the cat got there first.',root:'From the Latin “gravis”, which means heavy.',ur:'کششِ ثقل',formal:'Gravity is the pull that a planet, a moon or a star has on objects near it. Near the surface it pulls objects towards the centre of the planet. The gravitational field strength is the pull on each kilogram: about 10 N/kg on Earth, about 1.6 N/kg on the Moon. How strong the pull is depends on how much mass the planet or moon has, and also on how far you are from its centre.'});
 
@@ -68,19 +68,19 @@ function gaugeIcon(kgSame,nSame){
 }
 
 NEXT.episode({
-  id:'mass-weight',title:'The Heavy Parcel',world:'mfe',serial:'The Case of the Ticking Crate',room:'1.3',
+  id:'mass-weight',title:'The Heavy Parcel',world:'mfe',scene:'station',serial:'The Case of the Ticking Crate',room:'1.3',
   opener:'A mystery parcel arrives for Khala Zara…',
   concepts:['mw-mass','mw-weight'],
   words:['mass','weight','gravity'],
 
   /* 1. the story hook: a new case, a mystery crate, and two numbers that do not match */
   hook:[
-    {who:'narrator',say:'Monday morning, on the roof. A delivery rider puffed up the stairs with a wooden crate. He dropped it with a THUD, shouted “Sign here!” and ran off, as if the crate might bite.'},
+    {who:'narrator',say:'Monday morning, at the railway station. A porter puffed along the platform with a wooden crate. He dropped it with a THUD, shouted “Sign here!” and ran for his train, as if the crate might bite.'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'A new case! Read the label: <b>FOR KHALA ZARA. FROM PROFESSOR PENDULUM. MASS 6 kg. DO NOT OPEN UNTIL FRIDAY.</b> Professor Pendulum is an old friend. He never sends a normal parcel.'},
     {who:'sami',face:'wow',say:'Friday?! That is FOUR days away! Khala, let me shake it! What if it rattles? What if it is a robot? What if it is a very small elephant?'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'No shaking! A good detective measures first. We can learn a lot without opening it. Question one: how heavy is it? Sami, lift it. Bend your knees and keep your back straight.'},
-    {who:'narrator',say:'Sami lifted. His face went red, then purple, then a bit green. “OOF! It is HEAVY! My arms are noodles!” Mr Gurgle watched from the charpai (the rope bed). “Hroo.” (Translation: “Better you than me.”)'},
-    {who:'narrator',say:'Arms are not a measuring tool, so Zara hung the crate on her big spring balance. It measures a pull, in {{newton|newtons}}. The spring stretched and stretched, and the needle stopped at <b>60</b>. Sami flopped onto the rope bed, on purpose.'},
+    {who:'narrator',say:'Sami lifted. His face went red, then purple, then a bit green. “OOF! It is HEAVY! My arms are noodles!” Mr Gurgle watched from the station bench. “Hroo.” (Translation: “Better you than me.”)'},
+    {who:'narrator',say:'Arms are not a measuring tool, so Zara hung the crate on her big spring balance. It measures a pull, in {{newton|newtons}}. The spring stretched and stretched, and the needle stopped at <b>60</b>. Sami flopped onto the bench, on purpose.'},
     {who:'noor',face:'think',say:'But the label says <b>6 kilograms</b> (kg, like on shop scales), and the spring balance says <b>60 newtons</b>. Six or sixty? And in my book, things feel lighter on the Moon. Would the crate be lighter there too?'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Good questions! We cannot post the crate to the Moon (Biscuit would want to come). So I made twin boxes of sand. One hangs on my spring balance. One sits on my beam balance, a see-saw that compares it with 1 kg bricks. Guess first!'}
   ],
@@ -414,17 +414,17 @@ NEXT.episode({
       why:'The picture stays still, so the two forces are balanced. The string pulls up with exactly 15 N, as hard as the Earth pulls down. A still thing still has forces on it.'}
   ],
 
-  gadget:{id:'scales',name:'Balance Scales',line:'Khala Zara hangs a little pair of scales on the wall. “It compares masses: bricks on one pan, the thing on the other. It says the same on the Moon. For weight, use my spring balance. And Mr Gurgle, you are not a brick.”'},
+  gadget:{id:'scales',name:'Balance Scales',line:'Back home, Khala Zara hangs a little pair of scales on the wall. “It compares masses: bricks on one pan, the thing on the other. It says the same on the Moon. For weight, use my spring balance. And Mr Gurgle, you are not a brick.”'},
 
   /* the cliffhanger: leads into chapter 6 (the crate falls into the rain-water tank and floats) */
   next:{
     beats:[
-      {who:'zara',face:'happy',holds:{zara:'mug'},say:'Good work, detectives. Case notes: mass 6 kg, weight 60 N. The crate must not sit in this hot sun all week. Sami, put it down in the shade by the rain-water tank. Walk slowly, and nobody goes near the roof’s edge.'},
-      {who:'narrator',say:'Sami set the crate on the tank’s wide rim, where the shade was. Then Biscuit jumped on top, to see what the fuss was about. The crate wobbled. And wobbled. And…'},
-      {who:'narrator',say:'SPLASH! Biscuit leaped away and landed on her paws. (Cats do that.) The crate bobbed on the water, with half of it under the surface.'},
+      {who:'zara',face:'happy',holds:{zara:'mug'},say:'Good work, detectives. Case notes: mass 6 kg, weight 60 N. The crate must not sit on a hot platform all week. We will carry it to the shady riverbank behind the station. Walk slowly, and nobody goes near the water’s edge.',scene:'river'},
+      {who:'narrator',say:'Sami set the crate on the old wooden boat by the bank, where the shade was. Then Biscuit jumped on top, to see what the fuss was about. The crate wobbled. And wobbled. And…'},
+      {who:'narrator',say:'SPLASH! The crate tipped off the boat and Biscuit leaped away, landing on her paws. (Cats do that.) The crate bobbed on the river, with half of it under the surface.'},
       {who:'sami',face:'wow',say:'It weighs 60 newtons and it FLOATS?! But heavy things sink!'}
     ],
-    teaser:'Next: the crate goes for a swim…'
+    teaser:'Next: the crate goes for a swim in the river…'
   }
 });
 })();

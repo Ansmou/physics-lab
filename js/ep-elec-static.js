@@ -421,14 +421,14 @@ NEXT.episode({
       why:'Rubbing the jumper against his hair moves electrons. When enough charge has piled up, the electrons jump back across tiny gaps and make little sparks and crackles. Nothing is burning.'}
   ],
 
-  gadget:{id:'balloon',name:'Rubbed Balloon',line:'Khala Zara rubs a red balloon on her shawl and holds it to the wall. It stays up with no tape and no glue. “Static,” she says. “A little pull, and no hook needed.” Biscuit stares at it for an hour, waiting for it to fall.'},
+  gadget:{id:'balloon',name:'Rubbed Balloon',line:'Back home, Khala Zara rubs a red balloon on her shawl and holds it to the wall. It stays up with no tape and no glue. “Static,” she says. “A little pull, and no hook needed.” Biscuit stares at it for an hour, waiting for it to fall.'},
 
   /* the cliffhanger: leads into chapter 2 (the lamp that would not light) */
   next:{
     beats:[
       {who:'zara',face:'cheer',holds:{zara:'mug'},say:'So a spark is one quick jump of charge. Zip, and it is gone. To light a lamp steadily you need a steady flow of charge, not one jump. The charge must keep moving, round and round.'},
-      {who:'narrator',say:'Zara dug into her tool belt and took out a little lamp: a small battery, a switch, a bulb and some wire. She built it for Mr Gurgle’s nest, so he is not scared of the dark. (He says he is not scared. He is a little scared.)'},
-      {who:'narrator',say:'“A small battery only,” said Zara. “Wires never go near a wall socket. Never, ever.” She pressed the switch. Click. The little bulb stayed dark. Mr Gurgle peeped out of his nest. “Hroo?”'},
+      {who:'narrator',scene:'garage',say:'At Uncle Tariq’s garage, Zara took a little lamp from her tool belt: a small battery, a switch, a bulb and wire. She built it for Mr Gurgle’s nest box, so he is not scared of the dark. (He says he is not scared. He is a little scared.)'},
+      {who:'narrator',say:'“A small battery only,” said Zara. “Wires never go near a wall socket. Never, ever.” She pressed the switch. Click. The little bulb stayed dark. Mr Gurgle peeped out of his nest box. “Hroo?”'},
       {who:'sami',face:'worry',say:'Khala, Mr Gurgle’s lamp is broken!'}
     ],
     teaser:'Coming next: a lamp that will not light…'

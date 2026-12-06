@@ -73,20 +73,20 @@ function predIcon(kind){
 }
 
 NEXT.episode({
-  id:'atom-safety',title:'Safe and Useful',world:'atom',guest:'meher',room:'5.2',
+  id:'atom-safety',title:'Safe and Useful',world:'atom',guest:'meher',scene:'garage',room:'5.2',
   concepts:['sy-ionising','sy-rules'],
   words:['ionising'],
 
   /* 1. the story hook: starts from Zara's NO. A problem, not a lecture */
   hook:[
-    {who:'narrator',say:'Zara’s NO was so loud that Biscuit shot under the charpai and Mr Gurgle dropped his crumb. Sami’s hand froze in the air, just over the red line. Zara swept capsule C into the lead box with her tongs. Clunk went the lid.'},
+    {who:'narrator',say:'Zara’s NO was so loud that Biscuit shot under the workbench and Mr Gurgle dropped his crumb. Sami’s hand froze in the air, just over the red line. Zara swept capsule C into the lead box with her tongs. Clunk went the lid.'},
     {who:'zara',face:'worry',say:'Sami, I am not cross. I am scared FOR you. These capsules are for trained grown-ups only, with tongs, lead boxes and rules. No child ever touches them, keeps them, or goes looking for things like them. Never.'},
     {who:'sami',face:'worry',say:'But Khala, it was a plain little silver capsule! It was not glowing or smoking or anything. How can something so boring be dangerous?'},
     {who:'noor',face:'smug',say:'{{radioactive|Radioactive}} does not mean glowing, Sami. That is mostly in cartoons. Real radioactive things look quite ordinary. We cannot see, hear or smell the rays. Only a {{geiger-counter|Geiger counter}} can tell.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Noor is right, and that is the puzzle: our eyes cannot judge this danger, so we use rules and numbers. Mrs Bhatti collects the capsules tomorrow. Tonight I check capsule C’s seal: 1 metre away, for about 4 minutes.'},
-    {who:'meher',face:'think',say:'I heard the shout from the stairs! Dr Meher, from the museum. Zara asked me to pop by tonight. We never trust our eyes with rays. We trust badges and counters.'},
+    {who:'meher',face:'think',say:'I heard the shout from the door! Dr Meher, from the museum. Zara asked me to pop by tonight. We never trust our eyes with rays. We trust badges and counters.'},
     {who:'sami',face:'wow',say:'You will stand so CLOSE to it, Khala? Will you become radioactive too? Will you glow in the dark? Biscuit could use you as a night-light!'},
-    {who:'narrator',say:'Biscuit peeked out and looked at Zara very carefully. Mr Gurgle hopped to the far corner of the roof, as far away as he could get. “Hroo.” (Translation: “I am only practising my distance. For science.”)'},
+    {who:'narrator',say:'Biscuit peeked out and looked at Zara very carefully. Mr Gurgle hopped to the far corner of the garage, as far away as he could get. “Hroo.” (Translation: “I am only practising my distance. For science.”)'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'No glowing, I promise! But rays WILL reach me, so I wear this badge. It adds up my dose: how much of the rays my body takes in. My limit for one job is 20 units (toy numbers, to keep sums easy).'}
   ],
 
@@ -349,7 +349,7 @@ NEXT.episode({
     {who:'meher',face:'smug',say:'At the museum we say it in three words: time, distance, shield. Keep the time short, the distance long, and put something thick in the way.'},
     {who:'sami',face:'wow',say:'But Khala, why do the rays hurt at all? I cannot see them or feel them. And you promised that nobody will glow!'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Nobody glows, and being near a sealed capsule does not make you radioactive. But alpha, beta and gamma rays are {{ionising}}: they knock {{electron|electrons}} out of {{atom|atoms}}. A big dose can harm the tiny living cells in our bodies.'},
-    {who:'noor',face:'smug',say:'So is the roof dangerous, with all its clicks? No! Danger depends on the DOSE. The tiny natural {{background-radiation|background}} dose is normal and harmless, like a little sunshine. A big dose is like a sunburn.'},
+    {who:'noor',face:'smug',say:'So is our home dangerous, with all its clicks? No! Danger depends on the DOSE. The tiny natural {{background-radiation|background}} dose is normal and harmless, like a little sunshine. A big dose is like a sunburn.'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'Used with great care, ionising rays are very useful. Smoke alarms, hospitals and paper factories all use them. But NEVER open or take apart a smoke alarm. Give an old one to a grown-up.'},
     {who:'meher',face:'happy',say:'And never go looking for sources, children. If you ever find a strange metal capsule, do not touch it. Tell a grown-up straight away.'}
   ],
@@ -400,14 +400,14 @@ NEXT.episode({
       why:'Distance = speed × time. 4 metres every second for 6 seconds is 4 × 6 = 24 metres. Adding the numbers (4 + 6) would not tell us how many 4-metre steps she took.'}
   ],
 
-  gadget:{id:'badge',name:'Dose Badge',line:'Khala Zara pins her dose badge on the wall with a card: “Less time, more distance, shielding in the way. The badge counts what I take in, and I always check it.” Under it she adds: “Sami, this badge is for trained grown-ups. You wear a smile, and you stay behind the red line.”'},
+  gadget:{id:'badge',name:'Dose Badge',line:'Back home, Khala Zara pins her dose badge on the wall with a card: “Less time, more distance, shielding in the way. The badge counts what I take in, and I always check it.” Under it she adds: “Sami, this badge is for trained grown-ups. You wear a smile, and you stay behind the red line.”'},
 
   /* the end of the whole serial, and a cliffhanger: leads into a future world, Space. No `to` field. */
   next:{
     beats:[
       {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! The clicking counter was never broken. It was listening to atoms in rocks, in air, in bananas, even in us: tiny, harmless {{background-radiation|background radiation}}. Mrs Bhatti collects her capsules tomorrow.'},
       {who:'narrator',say:'Next day Mrs Bhatti came with her dose badge. She carried the lead box away, all three capsules inside. The counter went back on the shelf, still clicking about 24 a minute. “Hello, click,” said Sami. “Hello, click.”'},
-      {who:'narrator',say:'At sunset the sky turned orange. Noor sat on the charpai and looked up, never straight at the Sun, because nobody should do that. Then she turned slowly to Zara.'},
+      {who:'narrator',scene:'roof',sky:'dusk',say:'At sunset the sky turned orange. Noor climbed up to the roof, sat on the charpai and looked up, never straight at the Sun, because nobody should do that. Then she turned slowly to Zara.'},
       {who:'noor',face:'think',say:'Khala... if one tiny nucleus can hold so much energy, is that how the Sun shines?'}
     ],
     teaser:'Is that how the Sun shines?',to:'space-day'

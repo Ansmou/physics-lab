@@ -85,19 +85,19 @@ function whenIcon(kind,label,col){
 }
 
 NEXT.episode({
-  id:'space-stars',title:'Lights from Long Ago',world:'space',guest:'yusuf',room:'6.2',sky:'night',
+  id:'space-stars',title:'Lights from Long Ago',world:'space',guest:'yusuf',scene:'river',room:'6.2',sky:'night',
   concepts:['st-lightyear','st-life'],
   words:['light-year','nebula'],
 
   /* 1. the story hook: continues from "Because they are very, very far away. How far? That is the next question." */
   hook:[
-    {who:'narrator',say:'More stars came out, and then more. The fairy lights from the party still glowed on the clothesline, so only the brightest stars showed. Biscuit stood on her hind legs on the charpai and tried to pat one. She missed. The star did not mind.'},
-    {who:'narrator',say:'Mr Gurgle watched her from the water tank. “Hroo.” (Translation: “It is not a firefly, madam.”)'},
+    {who:'narrator',say:'More stars came out, and then more. The lanterns on the little boat still glowed, so only the brightest stars showed. Biscuit stood on her hind legs on the bank and tried to pat one. She missed. The star did not mind.'},
+    {who:'narrator',say:'Mr Gurgle watched her from the boat. “Hroo.” (Translation: “It is not a firefly, madam.”)'},
     {who:'yusuf',face:'happy',say:'Hello again! I came over from the astronomy club with my star chart. A star is a long way off. But how long is long? Let us find out!'},
     {who:'sami',face:'think',say:'Khala, you said “how far” is the next question. So how far IS a star? As far as the airport? As far as Lahore?'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Let us climb a ladder of distances. The Moon is about 384 000 km away. Light is the fastest thing there is: 300 000 km every second. So moonlight reaches us in about 1.3 seconds.'},
     {who:'noor',face:'smug',say:'Easy. The Sun is about 150 million km away, so its light takes about 8 minutes. Khala, may I do the next rung too? I have read three books about ladders.'},
-    {who:'zara',face:'cheer',say:'Next rung: the nearest star after the Sun. Its light also runs at 300 000 km every second. How long does it need to reach our roof?'},
+    {who:'zara',face:'cheer',say:'Next rung: the nearest star after the Sun. Its light also runs at 300 000 km every second. How long does it need to reach us?'},
     {who:'sami',face:'wow',say:'An hour? A day? A week? My clockwork rickshaw could go that far by tomorrow, if somebody winds it up!'},
     {who:'biscuit',face:'think',say:'Mrrow! (Translation: “Stars are not far. I will fetch one. Open the door.”)'}
   ],
@@ -245,9 +245,11 @@ NEXT.episode({
     /* ---------- scene 1: far-away light ---------- */
     function pp(f){return {x:AX+DX*f,y:AY+DY*f};}
     function drawRoof(){
-      ctx.fillStyle='#c98a4f';ctx.fillRect(0,250,520,90);
-      ctx.fillStyle='#a8683a';ctx.fillRect(0,250,520,6);
-      rr2(14,212,62,40,9);ctx.fillStyle='#1b2350';ctx.fill();            /* the water tank, dark against the sky */
+      /* the riverbank at night: dark grass, the river, and a little boat */
+      ctx.fillStyle='#24452f';ctx.fillRect(0,250,520,90);
+      ctx.fillStyle='#1d3a26';ctx.fillRect(0,250,520,6);
+      ctx.fillStyle='#1b2a5a';ctx.fillRect(0,300,520,40);
+      rr2(20,286,70,14,6);ctx.fillStyle='#3a2a1d';ctx.fill();
     }
     function drawStar(){
       var f=st.f,fl;
@@ -428,7 +430,7 @@ NEXT.episode({
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
-    {c:'ss-tilt',q:'It is December. Why is it winter on Sami’s roof?',
+    {c:'ss-tilt',q:'It is December. Why is it winter where Sami lives?',
       opts:[{t:'The Earth is much farther from the Sun in winter',m:'ss-closer'},{t:'The Sun burns cooler in winter, so it warms us less',m:'ss-hotter-sun'},'Our half of the Earth is leaning away from the Sun'],a:2,
       why:'The tilted axis keeps pointing the same way, so in December our half leans away from the Sun. The Sun is lower and the days are short. The Earth is not much farther away: it is actually closest to the Sun in early January. And the Sun shines almost the same all year.'},
     {c:'pt-solar',q:'Saturn is far from the Sun. How long is a year on Saturn, compared with a year on Earth?',
@@ -442,14 +444,14 @@ NEXT.episode({
       why:'In empty space every wave in the electromagnetic family travels at the same speed: about 300 000 km every second. Radio waves and light differ in wavelength, not in speed.'}
   ],
 
-  gadget:{id:'starmap',name:'Star Map',line:'Khala Zara pins a dark blue star map on the wall. “Every dot is a sun, and every twinkle is old light that left long ago. So you are reading a very old letter.” Mr Gurgle pecked the map. “Hroo.” (Translation: “Where is the cricket score?”)'},
+  gadget:{id:'starmap',name:'Star Map',line:'Back home, Khala Zara pins a dark blue star map on the wall. “Every dot is a sun, and every twinkle is old light that left long ago. So you are reading a very old letter.” Mr Gurgle pecked the map. “Hroo.” (Translation: “Where is the cricket score?”)'},
 
   /* the cliffhanger: leads into chapter 7 (starts from the cloudy stripe) */
   next:{
     beats:[
-      {who:'zara',face:'happy',holds:{zara:'mug'},say:'Enough ladders for one night. Our party lights are too bright. They hide the faint stars. Watch, and give your eyes a few minutes to get used to the dark.'},
-      {who:'narrator',say:'Zara flicked the switch. The fairy lights went out. The roof fell dark, and hundreds more stars came out, more than anyone could count. Mr Gurgle said nothing, which for him is normal.'},
-      {who:'narrator',say:'Then Biscuit’s ears went up. Across the sky, from the water tank to the far rooftops, lay a long, pale, cloudy stripe. It looked like spilled milk.'},
+      {who:'zara',face:'happy',holds:{zara:'mug'},say:'Enough ladders for one night. Our boat lanterns are too bright. They hide the faint stars. Watch, and give your eyes a few minutes to get used to the dark.'},
+      {who:'narrator',say:'The boatman blew out his lanterns. The riverbank fell dark, and hundreds more stars came out, more than anyone could count. Mr Gurgle said nothing, which for him is normal.'},
+      {who:'narrator',scene:'park',say:'They walked on to the dark park. There Biscuit’s ears went up. Across the sky, from the trees to the far hills, lay a long, pale, cloudy stripe. It looked like spilled milk.'},
       {who:'sami',face:'wow',say:'Khala... what is that cloudy stripe?'}
     ],
     teaser:'Next: what is that cloudy stripe?'

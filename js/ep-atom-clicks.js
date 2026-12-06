@@ -526,7 +526,7 @@ NEXT.episode({
     beats:[
       {who:'narrator',say:'Sami now said “hello” to every click. “Hello, Kevin! Hello, Kevin’s cousin!” Then the doorbell went DING-DONG, and a delivery rider panted up with a small, very heavy grey box. Its walls were lined with lead, a soft grey metal.'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'It is from Mrs Bhatti, my friend the science teacher. Her note says: “Zara, three sealed capsules A, B and C, three different kinds of rays. I forgot to write down which is which! Grown-ups only. Keep the lead lid on.”'},
-      {who:'zara',face:'smug',say:'Time to sort them out, with tongs, behind the red line. Radioactive things are for trained grown-ups, never for children, not even very curious ones.'},
+      {who:'zara',face:'smug',scene:'garage',say:'Time to sort them out in the workshop downstairs, with tongs, behind the red line. Radioactive things are for trained grown-ups, never for children, not even very curious ones.'},
       {who:'sami',face:'wow',say:'Which is which?'}
     ],
     teaser:'Next: three sealed capsules...'

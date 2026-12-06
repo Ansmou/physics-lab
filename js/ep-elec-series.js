@@ -476,7 +476,7 @@ NEXT.episode({
   next:{
     beats:[
       {who:'zara',face:'cheer',holds:{zara:'mug',sami:''},say:'Party saved! I put the ten lights on their own branches. Now they glow bright, and one loose bulb cannot spoil the fun. The guests ate every samosa, and Mr Gurgle guarded the last one. Case closed! Chai for people, fish for Biscuit.'},
-      {who:'narrator',say:'Late that night, when the guests had gone home, Noor found the little motor from an old toy fan. She clipped a battery to it. ZZZZZ! The blades spun round and blew on Biscuit’s whiskers. Biscuit gave her a very long look.'},
+      {who:'narrator',scene:'garage',say:'Next morning, in Uncle Tariq’s garage, Noor found the little motor from an old toy fan. She clipped a battery to it. ZZZZZ! The blades spun round and blew on Biscuit’s whiskers. Biscuit gave her a very long look.'},
       {who:'narrator',say:'Then Noor took the battery off and clipped a tiny bulb to the motor’s wires. She spun the blades by hand, fast. The bulb flickered! Once. Twice. Noor’s mouth fell open.'},
       {who:'noor',face:'wow',say:'Khala! Khala! I did not connect any battery, and the little bulb lit up! The fan is making electricity!'}
     ],

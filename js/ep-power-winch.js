@@ -74,17 +74,17 @@ function swIcon(label,frac,col,plus){
 }
 
 NEXT.episode({
-  id:'power-winch',title:'The Lazy Winch',world:'mfe',guest:'bilal',serial:'The Case of the Ticking Crate',room:'1.7',
+  id:'power-winch',title:'The Lazy Winch',world:'mfe',guest:'bilal',scene:'garage',serial:'The Case of the Ticking Crate',room:'1.7',
   concepts:['pw-power','pw-efficiency'],
   words:['power','watt','efficiency'],
 
   /* 1. the story hook: starts at the label "30 W". A problem, not a lesson. */
   hook:[
-    {who:'narrator',say:'Sami lay flat on the workshop floor like a squashed chapati, well away from the shelf. Up on the high shelf the crate sat safely, 2 metres off the ground. Biscuit sniffed his ear to check he was still alive. “Mrrow?”'},
+    {who:'narrator',say:'Sami lay flat on the garage floor like a squashed chapati, well away from the shelf. Up on the high shelf the crate sat safely, 2 metres off the ground. Biscuit sniffed his ear to check he was still alive. “Mrrow?”'},
     {who:'zara',face:'smug',holds:{zara:'stopwatch'},say:'Twelve seconds. I timed you. You lifted 60 {{newton|newtons}} up 2 metres, so you did 120 {{joule|joules}} of {{work}}, Sami. Next time bend your knees and ask a grown-up for heavy things. (I am the grown-up. Biscuit is not.)'},
     {who:'noor',face:'smug',say:'I have been staring at that label. We know kilograms, newtons and joules, but a plain <b>W</b>? I have read forty books and not one of them told me. I do not like not knowing things.'},
     {who:'narrator',say:'Mr Gurgle hopped onto the winch and read the label very carefully. “Hroo.” (Translation: “W stands for WING. I knew it.”)'},
-    {who:'bilal',face:'happy',say:'A 30 W winch! I use one at my stand to lift rickshaw engines. It is slow, but it never gets tired.'},
+    {who:'bilal',face:'happy',say:'A 30 W winch! I use one in this garage to lift rickshaw engines. It is slow, but it never gets tired.'},
     {who:'sami',face:'wow',say:'Khala, does 30 W mean this rusty little winch is STRONGER than me? It looks far too lazy to lift anything. But right now I am a squashed chapati, so maybe even a lazy winch can beat me.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Detectives test, they do not guess from labels. We lower the crate and lift it again, the same 2 metres, with the winch. My BIG winch, labelled 60 W, lives in my other shed, next to my other spanner. And NEVER stand under a lifted crate!'},
     {who:'sami',face:'think',say:'Same crate, same 2 metres, but a winch does the pulling. Will it take MORE than my twelve seconds, the SAME, or LESS? Biscuit says she is not telling.'}
@@ -481,7 +481,7 @@ NEXT.episode({
       why:'The two pulls go in opposite directions, so they fight each other. Take the smaller from the bigger: 80 − 50 = 30 N, towards Team Red. You would add the pulls only if both teams pulled the SAME way.'}
   ],
 
-  gadget:{id:'clock',name:'Pendulum Clock',line:'Khala Zara hangs Professor Pendulum’s clock on the workshop wall. “Tick, tock. A clock measures TIME, and power is work divided by time: no clock, no watts. And a good detective always measures first. Thank you, Professor!”'},
+  gadget:{id:'clock',name:'Pendulum Clock',line:'Back home, Khala Zara hangs Professor Pendulum’s clock on the wall. “Tick, tock. A clock measures TIME, and power is work divided by time: no clock, no watts. And a good detective always measures first. Thank you, Professor!”'},
 
   /* the final cliffhanger: the serial ends. Friday morning, the crate is opened. No `to` field. */
   next:{

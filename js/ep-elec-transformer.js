@@ -465,7 +465,7 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 11 (the lamp that switches itself on in the dark) */
   next:{
     beats:[
-      {who:'narrator',say:'Back on the roof that evening, it grew dark, and the party lights were still OFF. The night before, they had stayed ON until sunrise. Sami had forgotten twice. He was too busy teaching Biscuit to say “transformer”. “Mrrow.”'},
+      {who:'narrator',scene:'kitchen',say:'That evening, Auntie Shirin’s kitchen window grew dark, and the party lights were still OFF. The night before, they had stayed ON until sunrise. Sami had forgotten twice. He was too busy teaching Biscuit to say “transformer”. “Mrrow.”'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Sami, you keep forgetting the party lights. I am tired of being the light switch! I want a lamp that switches ITSELF on when it gets dark, and off again when it gets bright.'},
       {who:'sami',face:'wow',say:'A lamp with EYES?'}
     ],

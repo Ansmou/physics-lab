@@ -172,13 +172,13 @@ NEXT.episode({
   gadget:{id:'rickshaw',name:'Clockwork Rickshaw',line:'Khala Zara hangs the clockwork rickshaw on the wall. “Do not wind it near Mr Gurgle.”'},
 
   /* the cliffhanger: leads into the next episode */
-  next:{teaser:'Something is missing on the roof…',beats:[
+  next:{teaser:'Something is missing, and a trail leads to the park…',beats:[
     {who:'narrator',say:'Khala Zara reached for her tool belt to hang up her stopwatch. Her hand found… nothing.'},
     {who:'zara',face:'worry',say:'My spanner! The blue one with the chipped handle. It was here a minute ago!'},
-    {who:'sami',face:'wow',say:'Khala, look! Chalk pawprints! Tiny ones, going all the way across the roof!'},
+    {who:'sami',face:'wow',say:'Khala, look! Chalk pawprints! Tiny ones, going across the roof and down the stairs!'},
     {who:'gurgle',face:'happy',say:'Hroo.'},
     {who:'noor',face:'think',say:'Pawprints that small… Biscuit? But why would a cat want a spanner?'},
-    {who:'zara',face:'smug',holds:{zara:'stopwatch'},say:'There is only one way to find out. We follow the trail. And somebody bring the stopwatch.'}
+    {who:'zara',face:'smug',holds:{zara:'stopwatch'},say:'There is only one way to find out. We follow the trail. And somebody bring the stopwatch.',scene:'park'}
   ]}
 });
 })();

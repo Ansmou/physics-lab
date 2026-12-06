@@ -88,7 +88,7 @@ function pendIcon(kind){
 }
 
 NEXT.episode({
-  id:'sci-pendulum',title:'The Swinging Pigeon',world:'sci',room:'S.2',
+  id:'sci-pendulum',title:'The Swinging Pigeon',world:'sci',scene:'garage',room:'S.2',
   concepts:['pd-period','pd-length'],
   words:['pendulum','period'],
 
@@ -400,14 +400,14 @@ NEXT.episode({
       why:'Frequency counts how many waves pass a point every second, and it is measured in hertz. Three up-and-down shakes every second make 3 hertz. The height of a wave is its amplitude, not its frequency.'}
   ],
 
-  gadget:{id:'pendulum',name:'The Pigeon Pendulum',line:'Khala Zara hangs a little pendulum from the workshop beam. “One full swing, out and back, is its period. Time twenty swings and divide, and your thumb hardly matters. Heavy or light, it keeps the same beat. And no, Mr Gurgle, you are NOT a good test weight.”'},
+  gadget:{id:'pendulum',name:'The Pigeon Pendulum',line:'Back home, Khala Zara hangs a little pendulum from a beam. “One full swing, out and back, is its period. Time twenty swings and divide, and your thumb hardly matters. Heavy or light, it keeps the same beat. And no, Mr Gurgle, you are NOT a good test weight.”'},
 
   /* the cliffhanger: leads into chapter 4 (Sami’s red plane and Zara’s “what ELSE did you change?”) */
   next:{
     beats:[
-      {who:'narrator',say:'Noor wrote: “The period depends on the length of the string, not on the mass.” Then feet pounded up the stairs. Sami burst onto the roof with a red paper plane, a blue one and a very big grin.'},
+      {who:'narrator',say:'Noor wrote: “The period depends on the length of the string, not on the mass.” Then feet pounded across the floor. Sami burst into the garage with a red paper plane, a blue one and a very big grin.'},
       {who:'sami',face:'cheer',say:'I painted my plane RED and it flew farther than the blue one! I threw them both! Red planes are FASTER, Khala. I am going to win the Golden Spanner!'},
-      {who:'narrator',say:'Zara took the two planes and held them side by side. Biscuit sniffed at them. The red plane was bigger than the blue one. It was cut from the big sheet of paper, and the blue one from the small sheet.'},
+      {who:'narrator',scene:'school',say:'Zara took the two planes to Ms Amna’s school lab and held them side by side. Biscuit sniffed at them. The red plane was bigger than the blue one. It was cut from the big sheet of paper, and the blue one from the small sheet.'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Sami… what ELSE did you change?'}
     ],
     teaser:'Next: the Fair Test'

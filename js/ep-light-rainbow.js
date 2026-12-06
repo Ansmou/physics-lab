@@ -137,17 +137,17 @@ function icoGlass(){
 }
 
 NEXT.episode({
-  id:'light-rainbow',title:'The Rainbow in the Glass',world:'wave',room:'3.2',
+  id:'light-rainbow',title:'The Rainbow in the Glass',world:'wave',room:'3.2',scene:'library',
   concepts:['lr-disperse','lr-mystery'],
   words:['dispersion','spectrum','prism'],
 
   /* 1. the story hook: picks up at the glass of water on the windowsill. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Everyone crowded round the windowsill. Golden evening light slid sideways through Mr Gurgle’s glass of water, and the tiny rainbow glowed on the wall beside it. (Look at the wall, never straight at the Sun!)'},
+    {who:'narrator',say:'Everyone crowded round the library windowsill. Golden evening light slid sideways through Mr Gurgle’s glass of water, and the tiny rainbow glowed on the wall beside it. (Look at the wall, never straight at the Sun!)'},
     {who:'sami',face:'think',say:'Khala’s spanner is in her hand, nowhere near this light. So the spanner is NOT making this rainbow. Is it?'},
     {who:'noor',face:'smug',say:'The spanner aimed the sunlight at the wall before, remember? Shiny things do strange tricks. My suspects: the spanner, the window and the wall. I read nine books about rainbows. None mention a pigeon’s glass.'},
     {who:'narrator',say:'Biscuit pounced on the red stripe on the wall. Her paw landed on plain wall. Mr Gurgle stood in front of his glass and spread both wings. “Hroo.” It was HIS glass, and he was not a suspect.'},
-    {who:'zara',face:'smug',holds:{zara:'mug'},say:'Four suspects, then: the spanner, the window, the wall and the glass of water. We test them in my dark corner. Rule one: look at the wall, never at the Sun. Rule two: never flash a shiny thing at eyes.'},
+    {who:'zara',face:'smug',holds:{zara:'mug'},say:'Four suspects, then: the spanner, the window, the wall and the glass of water. We test them in the quiet corner by the shelves. Rule one: look at the wall, never at the Sun. Rule two: never flash a shiny thing at eyes.'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'A thin sunbeam comes through a gap in the curtain and bounces off my spanner. Then it can go through a window pane, a glass of water, or a glass triangle. The wall at the end is plain.'},
     {who:'sami',face:'worry',say:'But sunlight is WHITE! Where would seven colours come from? Which suspect is playing tricks? And what is it doing to the light?'}
   ],
@@ -460,12 +460,12 @@ NEXT.episode({
       why:'A flat shiny surface only bounces light. It does not bend each colour by a different amount, so white light stays white.'}
   ],
 
-  gadget:{id:'prism',name:'Glass Prism',line:'Khala Zara hangs a small glass prism in the window. When the evening sun hits it, tiny rainbows dance on the wall. Mr Gurgle watches them for an hour. “Hroo,” he says. It means “more, please.”'},
+  gadget:{id:'prism',name:'Glass Prism',line:'Back home, Back home, Khala Zara hangs a small glass prism in the window. When the evening sun hits it, tiny rainbows dance on the wall. Mr Gurgle watches them for an hour. “Hroo,” he says. It means “more, please.”'},
 
   /* the cliffhanger: leads into chapter 5 (the invisible colours, infrared) */
   next:{
     beats:[
-      {who:'narrator',say:'The little rainbow still glowed on the wall. Sami was not finished with it. He fetched Zara’s chai thermometer and crept up very quietly. (We look at the wall, never straight at the Sun.)'},
+      {who:'narrator',scene:'school',say:'Next day at school, Ms Amna taped a prism rainbow to the wall. Sami was not finished with rainbows. He borrowed the lab thermometer and crept up very quietly. (We look at the wall, never straight at the Sun.)'},
       {who:'sami',face:'think',say:'The colours are spread out on the wall. But what is just past the red edge? Plain wall? Let me check with the thermometer.'},
       {who:'narrator',say:'He held the thermometer just beyond the red edge, where the wall showed no colour at all. The red line began to creep up. One degree. Then two. Sami’s eyes went as round as rotis.'},
       {who:'sami',face:'wow',say:'Khala! There is NO colour here, but it is getting WARM! Something invisible is warm!'}

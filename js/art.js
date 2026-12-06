@@ -230,8 +230,9 @@ ART.zara=function(f,hold){return dress(zaraBase(f,hold),'zara');};
 ART.sami=function(f,hold){return dress(samiBase(f,hold),'sami');};
 ART.noor=function(f,hold){return dress(noorBase(f,hold),'noor');};
 
-/* ---------- the vista (800 x 340): rooftop by default, plus kitchen, bazaar, school, museum, park ---------- */
+/* ---------- the vista (800 x 340): rooftop by default, plus kitchen, bazaar, school, museum, park, garage, station, river, library, playground ---------- */
 var UID=0;
+var SCENES2={garage:1,station:1,river:1,library:1,playground:1};
 function R(x,y,w,h,f,rx,ex){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(rx?' rx="'+rx+'"':'')+(ex?' '+ex:'')+'/>';}
 function C(x,y,r,f,ex){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(ex?' '+ex:'')+'/>';}
 function E(x,y,rx,ry,f,ex){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"'+(ex?' '+ex:'')+'/>';}
@@ -450,21 +451,116 @@ function parkScene(S){
   for(k=0;k<6;k++)h+=C(540+k*24,300+(k%2)*8,4,['#e2574c','#ffd166','#c2467d','#fff','#f08a3c','#9b7ed8'][k])+C(540+k*24,300+(k%2)*8,1.6,'#ffd166');
   return h;
 }
+function spanner(x,y,len,col){return '<g transform="translate('+x+' '+y+')">'+R(-3,0,6,len,col,3)+C(0,0,7,col)+R(-3,-8,6,9,'#cfd6d9')+C(0,len,6,col)+'</g>';}
+function wheel(x,y,r,tc){return C(x,y,r,'none','stroke="'+(tc||'#2b2f36')+'" stroke-width="5"')+C(x,y,r-5,'none','stroke="#aab4bd" stroke-width="1.5" stroke-dasharray="3 5"')+C(x,y,4,'#8e9aa6');}
+function garageScene(S){
+  var h='',x,y,d='',cols=['#c0c8d0','#e2574c','#3f87c9','#f6c445','#aab4bd'];
+  h+=R(0,0,800,262,'#cfd6d9')+R(0,170,800,92,'#b7c0c4');
+  for(x=0;x<=800;x+=50)d+='M'+x+' 0 V170 ';
+  h+=L(d,'#bcc5c9',2)+R(0,166,800,8,'#e2574c');
+  h+=R(150,16,460,92,'#e6c88f',8,'stroke="#a8683a" stroke-width="4"');
+  for(x=0;x<8;x++)h+=spanner(176+x*28,30,40+(x%3)*10,cols[x%5]);
+  for(x=0;x<5;x++)h+=R(404+x*38,34,12,44,'#e2574c',3)+R(408+x*38,26,4,10,'#6b7480');
+  h+=P('M0 262 H800 V340 H0Z','#9aa0a6')+R(0,254,800,10,'#6b7480');
+  for(x=0;x<8;x++)h+=L('M'+(x*110+20)+' 340 L'+(x*110+60)+' 266','#8c9298',3,'opacity=".5"');
+  /* workbench (left) */
+  h+=R(8,206,126,12,'#d9a05a',3)+R(14,218,10,44,WOODD)+R(118,218,10,44,WOODD)+R(14,238,114,8,WOOD)
+    +R(22,186,24,20,'#6b7480',3)+R(18,180,32,8,'#8e9aa6',3)+R(90,196,30,10,'#e2574c',3)+R(98,190,14,8,'#c4433a',2)+R(58,198,22,8,'#c9b98a',2);
+  /* bicycle with the front wheel off (right) */
+  h+=wheel(752,244,24)+L('M752 244 L726 214 L706 244 M726 214 H756 L752 244 M756 214 L764 202 M756 202 H772 M718 208 H734','#e2574c',4)
+    +C(706,244,5,'#8e9aa6')+wheel(668,258,16,'#6b7480')+R(660,232,8,10,'#e2574c',2);
+  return h;
+}
+function stationScene(S){
+  var h=skyRect(S)+clouds(S),x;
+  for(x=0;x<9;x++)h+=R(x*100+10,170-(x%3)*14,64,100,'#b7a8c7',0,'opacity=".6"');
+  h+=R(0,222,800,40,'#8d99a6');
+  /* the train carriage on the track at the back */
+  h+=R(80,128,640,110,'#3f87c9',14)+R(80,196,640,12,'#e2574c')+R(80,222,640,8,'#2b3a4a');
+  for(x=0;x<6;x++)h+=R(108+x*100,146,64,40,'#d7eefa',6,'stroke="#fff" stroke-width="4"')+R(108+x*100,146,64,8,'#9ed0ea');
+  for(x=0;x<8;x++)h+=C(110+x*80,244,9,'#2b2f36')+C(110+x*80,244,3,'#aab4bd');
+  h+=R(0,258,800,8,'#6b7480');
+  /* platform */
+  h+=R(0,262,800,78,'#c8ccd2')+R(0,262,800,6,'#e8ebee')+R(0,276,800,8,'#ffd166');
+  for(x=0;x<16;x++)h+=L('M'+(x*56)+' 290 V340','#b3b8c0',2);
+  /* big clock on a post (right) */
+  h+=R(742,74,12,194,'#4a5563')+C(748,40,34,'#fff','stroke="#4a5563" stroke-width="6"')
+    +L('M748 40 V18 M748 40 L764 48','#2b2f36',4)+C(748,40,3,'#e2574c')+L('M748 10 v4 M748 66 v4 M718 40 h4 M774 40 h4','#2b2f36',2);
+  /* bench (left) */
+  h+=R(10,242,104,8,WOOD,2)+R(10,222,104,8,WOOD,2)+R(14,222,6,50,WOODD)+R(104,222,6,50,WOODD);
+  /* signboard on a post */
+  h+=R(138,206,8,60,'#4a5563')+R(120,196,44,22,'#2b6cb0',4)+R(126,203,32,3,'#fff')+R(126,209,22,3,'#fff');
+  return h;
+}
+function riverScene(S){
+  var h=skyRect(S)+clouds(S),k,rx;
+  h+=P('M0 190 Q140 140 300 186 T620 178 T800 170 V232 H0Z','#9ad47e')+P('M0 206 Q220 182 440 206 T800 196 V240 H0Z','#7fc46a');
+  h+=R(0,214,800,86,'#5fb0d8')+R(0,214,800,6,'#8ccbe8');
+  for(k=0;k<9;k++)h+=L('M'+(k*92+20)+' '+(236+(k%3)*18)+' q12 -6 24 0 t24 0','#e7f6fc',2.5,'opacity=".7"');
+  /* footbridge at the back right */
+  h+=P('M660 222 Q720 170 800 192 V204 Q720 184 660 234Z','#8a5530')+R(660,214,140,7,WOOD,2);
+  for(k=0;k<5;k++)h+=R(676+k*28,186+(k<2?(2-k)*4:0),5,28,WOODD);
+  h+=L('M664 192 Q730 150 800 176','#8a5530',4)+R(690,226,8,18,WOODD)+R(770,226,8,18,WOODD);
+  /* a little wooden boat on the water (left) */
+  h+=E(120,288,64,5,'#3f93bd','opacity=".5"')+P('M46 250 H196 Q180 280 150 282 H92 Q60 280 46 250Z','#a8683a')+P('M46 250 H196 L192 257 H50Z','#8a5530')+R(118,204,5,46,'#6b4a2a')+P('M123 208 L170 246 H123Z','#fff6dc')+L('M62 266 H180','#8a5530',2,'opacity=".6"');
+  /* near bank */
+  h+=P('M0 296 Q200 280 400 298 T800 290 V340 H0Z','#7fc46a')+R(0,306,800,34,'#6fb85c');
+  for(k=0;k<14;k++)h+=L('M'+(k*60+20)+' '+(318+(k%3)*8)+' l4 -8 l4 8','#4f9a48',2.5);
+  /* reeds at both sides */
+  for(k=0;k<7;k++){rx=16+k*9+(k%2?10:-8);h+=L('M'+(14+k*9)+' 316 Q'+(10+k*9+(k%2?6:-6))+' '+(262-k%3*12)+' '+rx+' '+(236-k%3*12),'#4f8a3a',3)+E(rx,232-k%3*12,3,9,'#8a5530');}
+  for(k=0;k<6;k++){rx=702+k*10+(k%2?8:-6);h+=L('M'+(700+k*10)+' 316 Q'+(698+k*10+(k%2?6:-6))+' '+(272-k%3*10)+' '+rx+' '+(248-k%3*10),'#4f8a3a',3)+E(rx,244-k%3*10,3,9,'#8a5530');}
+  return h;
+}
+function libraryScene(S){
+  var h='',x,y,cols=['#e2574c','#3f87c9','#f6c445','#2fae6b','#9b7ed8','#f08a3c','#c2467d'];
+  h+=R(0,0,800,262,'#f0dfb8')+R(0,150,800,112,'#e2c993')+R(0,146,800,8,'#a8683a');
+  h+=winSvg(300,26,200,84,S,'#9b7ed8')+R(286,108,228,8,'#b9824a',3);
+  for(y=0;y<2;y++)for(x=0;x<10;x++)h+=R(x*80,262+y*40,80,40,(x+y)%2?'#c98f55':'#b9824a')+L('M'+(x*80)+' '+(262+y*40)+' H'+(x*80+80),'#9a6b3c',2);
+  h+=R(0,254,800,10,WOODD)+E(380,312,150,20,'#c2467d','opacity=".3"');
+  function shelf(x0){
+    var s=R(x0,18,108,246,'#8a5530',6)+R(x0+8,26,92,230,'#6b4125'),r,i,by,bx,bw,bh;
+    for(r=0;r<5;r++){
+      by=26+r*46;bx=x0+10;
+      for(i=0;i<8;i++){bw=7+((i*5+r*3)%5);bh=28+((i*7+r*5)%12);s+=R(bx,by+42-bh,bw,bh,cols[(i+r*2)%7],1);bx+=bw+1;}
+      s+=R(x0+8,by+42,92,4,'#a8683a');
+    }
+    return s;
+  }
+  h+=shelf(0)+shelf(692);
+  /* globe on a stand */
+  h+=R(655,244,34,8,WOODD,3)+R(669,214,6,32,WOODD)+C(672,190,26,'#3f87c9')+P('M656 180 q10 -8 16 2 q-2 10 -10 8 q-6 6 -6 -10Z','#7fc46a')+P('M676 186 q12 -4 14 8 q-6 12 -12 4Z','#7fc46a')+L('M650 206 Q672 220 696 172','#a8683a',3);
+  return h;
+}
+function playgroundScene(S){
+  var h=skyRect(S)+clouds(S),k;
+  h+=P('M0 214 Q160 176 320 210 T640 204 T800 190 V260 H0Z','#a8dd8a')+R(0,240,800,100,'#8fcf7a');
+  for(k=0;k<14;k++)h+=L('M'+(k*60+14)+' '+(290+(k%3)*18)+' l4 -8 l4 8','#5fa856',2.5);
+  /* swings (far left) */
+  h+=L('M6 266 L40 100 L74 266 M146 266 L112 100 L78 266','#e2574c',7)+L('M40 100 H112','#c4433a',9)+L('M28 108 V222 M52 108 V222 M100 108 V222 M124 108 V222','#6b7480',2)+R(22,222,36,7,'#3f87c9',3)+R(94,222,36,7,'#f6c445',3);
+  /* sandpit (left) */
+  h+=E(176,318,46,12,'#a8683a')+E(176,316,42,9,'#f1d58a')+R(168,304,16,10,'#e2574c',3);
+  /* see-saw (right of centre, low) */
+  h+=P('M600 300 L614 268 L628 300Z','#6b7480')+P('M556 252 L690 284 L688 292 L554 260Z','#f6c445','stroke="#c9a02a" stroke-width="2"')+L('M566 258 v-12 h10','#6b7480',3)+L('M682 284 v-12 h-10','#6b7480',3)+C(556,264,6,'#2b2f36');
+  /* slide (far right) */
+  h+=L('M762 100 V268 M796 100 V268','#6b7480',6)+L('M762 130 H796 M762 160 H796 M762 190 H796 M762 220 H796 M762 250 H796','#6b7480',4)
+    +R(752,92,50,8,'#3f87c9',3)+P('M754 104 L736 140 Q716 210 692 268 H736 Q756 220 766 150Z','#f6c445','stroke="#c9a02a" stroke-width="3"');
+  return h;
+}
 ART.vistaInner=function(o){
   o=o||{};
   var ctx=ART.ctx||{},scene=o.scene||ctx.scene||'roof',world=o.world||ctx.world||null,uid=++UID;
-  if(scene!=='roof'&&scene!=='kitchen'&&scene!=='bazaar'&&scene!=='school'&&scene!=='museum'&&scene!=='park')scene='roof';
+  if(scene!=='roof'&&scene!=='kitchen'&&scene!=='bazaar'&&scene!=='school'&&scene!=='museum'&&scene!=='park'&&!SCENES2[scene])scene='roof';
   var S=skyParts(o,scene==='roof'?world:null,scene,uid),h;
-  if(scene==='kitchen'||scene==='school'||scene==='museum'){
+  if(scene==='kitchen'||scene==='school'||scene==='museum'||scene==='garage'||scene==='library'){
     /* indoors: the sky is only seen through a window (kitchen, school) */
-    h='<defs><linearGradient id="'+S.id+'" x1="0" y1="0" x2="0" y2="1">'+S.gs+'</linearGradient></defs>'+(scene==='kitchen'?kitchenScene(S):scene==='school'?schoolScene(S):museumScene(S));
+    h='<defs><linearGradient id="'+S.id+'" x1="0" y1="0" x2="0" y2="1">'+S.gs+'</linearGradient></defs>'+(scene==='kitchen'?kitchenScene(S):scene==='school'?schoolScene(S):scene==='garage'?garageScene(S):scene==='library'?libraryScene(S):museumScene(S));
     if(scene!=='museum'&&S.sky==='night')h+='<rect width="800" height="340" fill="#0b1030" opacity=".18"/>';
     return h+(o.inner||'');
   }
-  h=scene==='bazaar'?bazaarScene(S):scene==='park'?parkScene(S):roofScene(o,world,S);
+  h=scene==='bazaar'?bazaarScene(S):scene==='park'?parkScene(S):scene==='station'?stationScene(S):scene==='river'?riverScene(S):scene==='playground'?playgroundScene(S):roofScene(o,world,S);
   return h+S.over+(o.inner||'');
 };
-var PLACE_LABEL={roof:'Khala Zara’s rooftop workshop',kitchen:'A cosy kitchen',bazaar:'A busy bazaar',school:'A classroom',museum:'A museum hall',park:'A sunny park'};
+var PLACE_LABEL={roof:'Khala Zara’s rooftop workshop',kitchen:'A cosy kitchen',bazaar:'A busy bazaar',school:'A classroom',museum:'A museum hall',park:'A sunny park',garage:'A busy workshop',station:'A railway platform',river:'A riverbank',library:'A quiet library',playground:'A playground'};
 ART.vista=function(o){
   o=o||{};
   var sc=o.scene||(ART.ctx&&ART.ctx.scene)||'roof';

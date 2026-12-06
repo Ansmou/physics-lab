@@ -72,18 +72,18 @@ function jugIcon(woodAt,stoneAt){
 }
 
 NEXT.episode({
-  id:'density-float',title:'The Floating Crate',world:'mfe',serial:'The Case of the Ticking Crate',room:'1.4',
+  id:'density-float',title:'The Floating Crate',world:'mfe',scene:'river',serial:'The Case of the Ticking Crate',room:'1.4',
   concepts:['dn-density','dn-float'],
   words:['volume','density'],
 
   /* 1. the story hook: picks up at the floating crate. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'The crate rocked on the water like a big square duck. Zara tapped the lid with the long washing pole. Dry! Biscuit stared at the crate as if it had said something rude about her whiskers.'},
+    {who:'narrator',say:'The crate rocked on the water like a big square duck. Zara tapped the lid with the long boat pole. Dry! Biscuit stared at the crate as if it had said something rude about her whiskers.'},
     {who:'sami',face:'wow',say:'A stone sinks. A spoon sinks. My shoe sinks! This crate is heavier than all of them, and it floats. Maybe the water likes it. Maybe the water is broken!'},
     {who:'noor',face:'smug',say:'Obviously the crate is made of wood, and wood floats. It is in a book. Next question, please.'},
-    {who:'narrator',say:'Just then Mr Gurgle landed on the rim of the tank. He dropped a pebble in. Plink! It sank at once. Then he dropped a feather. It floated. “Hroo.” That is the closest Mr Gurgle has ever come to doing an experiment.'},
+    {who:'narrator',say:'Just then Mr Gurgle landed on the old boat’s rim. He dropped a pebble in. Plink! It sank at once. Then he dropped a feather. It floated. “Hroo.” That is the closest Mr Gurgle has ever come to doing an experiment.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'A tiny pebble sinks, but a crate with a mass of 6 kg floats. So “heavy things sink” cannot be the rule. And “wood floats” is only a guess about what is inside.'},
-    {who:'zara',face:'smug',holds:{zara:'mug'},say:'A good detective measures before guessing. We cannot open the crate, but we can test blocks in my measuring jug. Nobody leans over the open tank, ever. Jug on the bench, please!'},
+    {who:'zara',face:'smug',holds:{zara:'mug'},say:'A good detective measures before guessing. We cannot open the crate, but we can test blocks in my measuring jug. Nobody leans over the river, ever. Jug on the flat rock, please!'},
     {who:'sami',face:'worry',say:'But what DECIDES? Which things float and which things sink? And why does the crate sit half in the water, not on top and not at the bottom?'}
   ],
 
@@ -395,7 +395,7 @@ NEXT.episode({
         outlined(String(tg),JX+JW+9,lvl+6,'#1f5fa6',18,'left');
         txt('water',JX+JW+10,JY0-JH-10,17,GREY,'left');txt('(cm³)',JX+JW+10,JY0-JH+8,17,GREY,'left');
       }else{
-        outlined('roof tank',JX-12,JY0-JH+8,'#3d4750',17,'right');
+        outlined('test tank',JX-12,JY0-JH+8,'#3d4750',17,'right');
       }
       drawPanel(P);
       /* titles and hints */
@@ -468,13 +468,13 @@ NEXT.episode({
       why:'The speed grows by 3 m/s every second, so the acceleration is 3 m/s². The 9 is only the speed after 3 seconds. It is not the acceleration.'}
   ],
 
-  gadget:{id:'jug',name:'Measuring Jug',line:'Khala Zara hangs a measuring jug on the wall, with one pebble resting in the water. “Never guess whether something floats,” she says. “Measure its density. Mr Gurgle will still argue. But he is a pigeon.”'},
+  gadget:{id:'jug',name:'Measuring Jug',line:'Back home, Khala Zara hangs a measuring jug on the wall, with one pebble resting in the water. “Never guess whether something floats,” she says. “Measure its density. Mr Gurgle will still argue. But he is a pigeon.”'},
 
   /* the cliffhanger: leads into chapter 7 (the crate in the mud) */
   next:{
     beats:[
-      {who:'narrator',say:'Zara steered the crate to the low corner of the tank with the washing pole. Nobody leaned over the water. Then she lifted it out herself, knees bent, back straight. “Heavy things are lifted like this,” she said.'},
-      {who:'zara',face:'happy',holds:{zara:'mug'},say:'Wet outside, dry inside, I hope. It can dry in the sun for an hour. Then Bilal Bhai will take it to the bazaar, so we can check the lid. What could possibly go wrong?'},
+      {who:'narrator',say:'Zara hooked the crate with the boat pole and steered it to the low bank. Nobody leaned over the water. Then she lifted it out herself, knees bent, back straight. “Heavy things are lifted like this,” she said.'},
+      {who:'zara',face:'happy',holds:{zara:'mug'},say:'Wet outside, dry inside, I hope. It can dry on the bank for an hour. Then Bilal Bhai will take it to the bazaar, so we can check the lid. What could possibly go wrong?'},
       {who:'bilal',face:'happy',scene:'bazaar',say:'Hop on, everybody! My rickshaw has room. The yard behind my stand is soft after the rain, so mind your step.'},
       {who:'narrator',say:'Sami set the crate down in the yard, on its four little wooden feet. Squelch. Slowly, the crate sank into the mud, until it stood in four deep holes.'},
       {who:'narrator',say:'Sami stepped next to it in his shoes: only shallow prints. Biscuit, who had hopped into the rickshaw too, trotted past: tiny prints.'},

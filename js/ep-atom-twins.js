@@ -70,7 +70,7 @@ function nucIcon(p,n,lab){
 }
 
 NEXT.episode({
-  id:'atom-twins',title:'The Atom Twins',world:'atom',room:'5.1',
+  id:'atom-twins',title:'The Atom Twins',world:'atom',scene:'library',room:'5.1',
   concepts:['tw-twins','tw-mass'],
   words:['isotope','mass-number'],
 
@@ -80,7 +80,7 @@ NEXT.episode({
     {who:'noor',face:'smug',say:'And “twins”? Twins are two PEOPLE. Give an atom two more neutrons and what do you get? Carbon? Something new? A biscuit?'},
     {who:'narrator',say:'Biscuit heard her name and opened one eye. She looked for a biscuit. She found only chalk. She closed the eye again, very offended. “Mrrow.”'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'Wobbly comes later, Sami. A detective does not guess, Noor. A detective checks. So I added a tray to my atom kit: red beads are protons, grey beads are neutrons. Noor may be amazed.'},
-    {who:'sami',face:'wow',say:'Can I add ten neutrons? A hundred? Can I make an atom as big as the water tank? Please say yes!'},
+    {who:'sami',face:'wow',say:'Can I add ten neutrons? A hundred? Can I make an atom as big as the library? Please say yes!'},
     {who:'zara',face:'think',say:'Sorry, Sami. A {{nucleus}} is picky. Only some mixes of {{proton|protons}} and {{neutron|neutrons}} are real, so my kit holds only those. And some of those are, well, a bit wobbly.'},
     {who:'narrator',say:'Click... click-click... click, said the old counter. Mr Gurgle landed on the kit and sat on all the grey beads. “Hroo.” (Translation: “Nest.”) Nobody argued. It is very hard to argue with a pigeon.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'So here is our puzzle. Carbon is 6 red beads and 6 grey beads. I add TWO more grey beads, and nothing else. What kind of atom do we get?'}
@@ -411,14 +411,14 @@ NEXT.episode({
       why:'The lamp does not use up the current. The electrons keep going round the whole loop, so the current is the same everywhere. The lamp changes some of the energy the electrons carry into light and heat.'}
   ],
 
-  gadget:{id:'twins',name:'Atom Twins Board',line:'Khala Zara hangs a little board with two carbon atoms side by side. Both have six red protons. One has six grey neutrons and the other has eight. “Same element, different twins. The one with eight is the wobbly one.”'},
+  gadget:{id:'twins',name:'Atom Twins Board',line:'Back home, Khala Zara hangs a little board with two carbon atoms side by side. Both have six red protons. One has six grey neutrons and the other has eight. “Same element, different twins. The one with eight is the wobbly one.”'},
 
   /* the cliffhanger: leads into chapter 4 (the counter clicks everywhere) */
   next:{
     beats:[
       {who:'noor',face:'think',say:'Khala, wobbly nuclei throw out tiny pieces one day. And this counter listens for tiny pieces. That must be where the clicks come from! But then... where are the wobbly atoms? Near us?'},
-      {who:'zara',face:'smug',holds:{zara:'mug'},say:'A very good guess, Noor. To find out, someone would have to carry the counter around and listen. And that someone must NOT be... Sami! Sami, put that down! And keep away from the edge!'},
-      {who:'narrator',say:'Too late. Sami was already running round the roof with the counter held high, like a torch. It clicked by the water tank. It clicked by the charpai. It clicked EVERYWHERE.'},
+      {who:'zara',face:'smug',holds:{zara:'mug'},say:'A very good guess, Noor. To find out, someone would have to carry the counter around and listen. And that someone must NOT be... Sami! Sami, put that down! Do NOT run with it on the stairs!'},
+      {who:'narrator',scene:'roof',say:'Too late. Sami was already out of the door, up the stairs and running round the roof with the counter held high, like a torch. It clicked by the water tank. It clicked by the charpai. It clicked EVERYWHERE.'},
       {who:'sami',face:'wow',say:'KHALA! We are SURROUNDED!'}
     ],
     teaser:'Next: the counter clicks everywhere…'

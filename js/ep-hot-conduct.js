@@ -383,8 +383,8 @@ NEXT.episode({
   next:{
     beats:[
       {who:'noor',face:'think',holds:H,say:'So the spanner got hot at the nest end, because something hot touched it there? But the nest is only twigs and straw, and those are insulators. What was hot enough?'},
-      {who:'narrator',holds:H,scene:'roof',say:'Before anyone could answer, Auntie Shirin sent them back up to the roof with a pot of chai. Khala Zara lit the little stove again. A thin ribbon of smoke rose. It did not drift sideways. It went straight UP.'},
-      {who:'narrator',holds:H,say:'The smoke curled. It swirled. It danced. Over the next roof, a boy was flying a red kite. He stood still, but the kite kept climbing and climbing. There was no wind at all.'},
+      {who:'narrator',holds:H,scene:'park',say:'Before anyone could answer, Auntie Shirin sent them to the park with a flask of chai. Khala Zara lit her little camping stove on the grass. A thin ribbon of smoke rose. It did not drift sideways. It went straight UP.'},
+      {who:'narrator',holds:H,say:'The smoke curled. It swirled. It danced. Further along the path, a boy was flying a red kite. He stood still, but the kite kept climbing and climbing. There was no wind at all.'},
       {who:'sami',face:'wow',holds:H,say:'Khala! That kite is climbing and the boy is not even running! What is pushing it up?'}
     ],
     teaser:'Coming next: a kite that climbs with no wind…'

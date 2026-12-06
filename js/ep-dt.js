@@ -38,14 +38,14 @@ NEXT.misc({id:'dt-steep-far',c:'dt-gradient',
 function gIcon(path){return '<svg viewBox="0 0 100 100"><path d="M16 12 V84 H90" fill="none" stroke="#8a5530" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="#e2574c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
 
 NEXT.episode({
-  id:'dt-trail',title:'The Pawprint Trail',world:'mfe',room:'1.2',
+  id:'dt-trail',title:'The Pawprint Trail',world:'mfe',scene:'park',room:'1.2',
   concepts:['dt-graph','dt-gradient'],
   words:['graph','gradient','stationary','constant'],
 
   /* 1. the story hook: a problem, not a lesson */
   hook:[
-    {who:'narrator',say:'The spanner was gone. In its place was a trail of chalky pawprints, wandering across the rooftop like a very confused treasure map.'},
-    {who:'noor',face:'smug',say:'Orange fur on the clothesline. Pawprints the size of a samosa. It is Biscuit. Case closed. I will have my tea now.'},
+    {who:'narrator',say:'The spanner was gone. In its place was a trail of chalky pawprints, wandering across the park grass like a very confused treasure map.'},
+    {who:'noor',face:'smug',say:'Orange fur on the park bench. Pawprints the size of a samosa. It is Biscuit. Case closed. I will have my tea now.'},
     {who:'zara',face:'worry',holds:{zara:'mug'},say:'First my other spanner. Now THIS spanner. Soon I will need a third spanner just to find the other two.'},
     {who:'biscuit',face:'worry',say:'Mrrow. Mrrrrow!'},
     {who:'sami',face:'wow',say:'She says she did NOT do it! And the trail is strange. Tiny steps here, giant jumps there, and then one big chalky blob.'},
@@ -253,7 +253,7 @@ NEXT.episode({
       if(p==='slow')return 'You guessed a slow climb. Not quite! A sleeping cat is not walking slowly. She is not walking at all, so the line goes sideways.';
       return 'You guessed the line dips. Not this time! Biscuit only walks forwards, so her line never falls. When she naps, it goes sideways.';}},
     {who:'zara',face:'cheer',holds:{zara:'stopwatch'},say:'The picture on the chalkboard is called a {{graph}}. {{time|Time}} runs along the bottom. {{distance|Distance}} climbs up the side. Each chalk dot shows where Biscuit was at that second.'},
-    {who:'noor',face:'think',say:'So the line is not a drawing of the roof? It is not a hill? It only shows how far she had gone, second by second?'},
+    {who:'noor',face:'think',say:'So the line is not a drawing of the park? It is not a hill? It only shows how far she had gone, second by second?'},
     {who:'zara',face:'smug',say:'Right, Noor. A graph is a record, not a picture. Now look at the slopes. A steep climb is a sprint. A gentle climb is a stroll. That steepness has a name: the {{gradient}}.'},
     {who:'zara',face:'cheer',say:'Check the sprint. 6 {{metre|metres}} in 2 {{second|seconds}} is 3 metres every second. The stroll is 1 metre every second. A bigger gradient means a bigger {{speed}}!'},
     {who:'sami',face:'wow',say:'But what about the flat bit? Was Biscuit going super, super slowly?'},
@@ -283,7 +283,7 @@ NEXT.episode({
     {c:'dt-graph',q:'Zayd draws a distance-time graph of his walk to the shop. Where does he write the time?',opts:[{t:'Up the side of the graph',m:'dt-axes'},'Along the bottom of the graph','On the line itself'],a:1,why:'Time goes along the bottom. Distance goes up the side.'},
     {type:'fill',c:'dt-gradient',uses:['gradient'],q:'How steep a graph line is has a special name: the ___.',bank:['gradient','graph','constant'],a:'gradient',why:'The steepness of a line is called its gradient. On a distance-time graph, the gradient is the speed.'},
     {type:'num',c:'dt-gradient',q:'A toy rickshaw has a straight line on a graph. It travels 12 metres in 4 seconds. How many metres does it go every second?',a:3,unit:'metres every second',min:0,max:12,step:1,wrong:{'4':'dt-axes'},why:'Speed is distance ÷ time: 12 metres ÷ 4 seconds = 3 metres every second. That is also the gradient of the line.'},
-    {c:'dt-gradient',q:'Mr Gurgle sits on the water tank for 10 seconds. What does his line look like for those 10 seconds?',opts:[{t:'It climbs slowly',m:'dt-flat-slow'},{t:'It dips down',m:'dt-picture'},'It stays flat'],a:2,why:'Sitting still means the distance does not change, so the line is flat. He is stationary.'}
+    {c:'dt-gradient',q:'Mr Gurgle sits on the park bench for 10 seconds. What does his line look like for those 10 seconds?',opts:[{t:'It climbs slowly',m:'dt-flat-slow'},{t:'It dips down',m:'dt-picture'},'It stays flat'],a:2,why:'Sitting still means the distance does not change, so the line is flat. He is stationary.'}
   ],
 
   gadget:{id:'chalkboard',name:'Chalkboard Graph',line:'Khala Zara hangs the chalkboard on the wall. “Steep means fast. Flat means stopped. Straight means steady. And nobody tell Biscuit I borrowed her nap.”'},
@@ -291,12 +291,12 @@ NEXT.episode({
   /* 8. the cliffhanger */
   next:{
     beats:[
-      {who:'narrator',say:'Biscuit was innocent, and she knew it. She went off to claim a fish treat as an apology. But the trail was not finished. The last prints had three toes, and they stopped at the top of the old wooden ramp.'},
+      {who:'narrator',scene:'playground',say:'Biscuit was innocent, and she knew it. She went off to claim a fish treat as an apology. But the trail was not finished. The last prints had three toes, and they stopped at the top of the big playground slide.'},
       {who:'gurgle',face:'worry',say:'Hroo...'},
-      {who:'zara',face:'wow',say:'Mr Gurgle. Why are you standing so close to the ramp? And what is that rattling noise?'},
-      {who:'narrator',say:'RATTLE! CLANG! Something heavy and metal began to roll down the ramp. Slowly at first. Then faster. And FASTER...'}
+      {who:'zara',face:'wow',say:'Mr Gurgle. Why are you standing so close to the slide? And what is that rattling noise?'},
+      {who:'narrator',say:'RATTLE! CLANG! Something heavy and metal began to roll down the slide. Slowly at first. Then faster. And FASTER...'}
     ],
-    teaser:'Something heavy is rolling down the ramp…'
+    teaser:'Something heavy is rolling down the slide…'
   }
 });
 })();

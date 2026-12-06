@@ -82,7 +82,7 @@ function trayIcon(lit,label,col){
 }
 
 NEXT.episode({
-  id:'atom-halflife',title:'The Half-Life Game',world:'atom',room:'5.2',
+  id:'atom-halflife',title:'The Half-Life Game',world:'atom',scene:'garage',room:'5.2',
   concepts:['hl-random','hl-half'],
   words:['half-life'],
 
@@ -385,13 +385,13 @@ NEXT.episode({
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
-    {c:'dt-gradient',q:'Noor draws a distance-time graph for her paper boat crossing the water tank. The line is a straight, steep slope. What does that tell us?',
+    {c:'dt-gradient',q:'Noor draws a distance-time graph for her paper boat crossing the pond. The line is a straight, steep slope. What does that tell us?',
       opts:[{t:'The boat sailed up a steep hill',m:'dt-picture'},'The boat moved fast, at a steady speed',{t:'The boat went further than all the others',m:'dt-steep-far'}],a:1,
       why:'A steeper line means more distance in each second, so a bigger speed. A straight line means the speed stays the same. A graph is a record of how far and when, not a picture of a hill.'},
     {c:'ck-random',q:'Sami counts the clicks on the roof. He gets 18 in one minute and 31 in the next, with nothing new nearby. What does that tell us?',
       opts:['Normal: clicks are random, so counts jump about',{t:'The counter is faulty: a good one repeats the same count',m:'ck-one-count'},{t:'A radioactive source must have been hidden close by',m:'ck-needs-source'}],a:0,
       why:'Clicks come at random moments, so the count in one minute jumps about. On the roof it can be anything from about 15 to 35. That is why Zara counts for several minutes and takes the average. A source close by would give hundreds of clicks a minute.'},
-    {c:'hp-temp',q:'A cup of chai cools down on the roof. What changes about the particles in it?',
+    {c:'hp-temp',q:'A cup of chai cools down on the workbench. What changes about the particles in it?',
       opts:['On average they move more slowly',{t:'They get smaller as the chai cools',m:'hp-particles-grow'},{t:'Some of the particles leave, so there are fewer',m:'hp-more-particles'}],a:0,
       why:'Temperature tells how fast the particles move, on average. Cooling takes energy away, so they move more slowly. They keep their size and their number.'},
     {c:'ry-stop',uses:['alpha-particle','beta-particle','gamma-ray'],q:'Zara tests a mystery capsule. A sheet of paper changes nothing. A thin sheet of aluminium cuts the clicks to background. Which kind of ray is it?',
@@ -399,7 +399,7 @@ NEXT.episode({
       why:'Paper stops alpha, so it is not alpha. Gamma goes through thin aluminium and needs thick lead to cut it down. A ray that paper cannot stop but thin aluminium can is beta. The biggest lump, alpha, is stopped soonest, not last.'}
   ],
 
-  gadget:{id:'dice',name:'Decay Dice',line:'Khala Zara hangs a big wooden dice on the wall. “One roll: nobody can say what it will be. A hundred rolls: I can tell you about how many will be a 1, 2 or 3. Atoms are the same. And no, Mr Gurgle, it is not an egg.”'},
+  gadget:{id:'dice',name:'Decay Dice',line:'Back home, Khala Zara hangs a big wooden dice on the wall. “One roll: nobody can say what it will be. A hundred rolls: I can tell you about how many will be a 1, 2 or 3. Atoms are the same. And no, Mr Gurgle, it is not an egg.”'},
 
   /* the cliffhanger: leads into chapter 7 (starts from Zara's NO) */
   next:{

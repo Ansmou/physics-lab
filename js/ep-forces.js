@@ -58,7 +58,7 @@ NEXT.episode({
 
   /* 1. the story hook: a problem, not a lesson */
   hook:[
-    {who:'narrator',holds:H,say:'Behind the water tank, Mr Gurgle sat on his nest. Under him, somewhere, was Khala Zara’s missing spanner. It had crashed in earlier. Now he would not move.'},
+    {who:'narrator',holds:H,say:'Back on the roof, behind the water tank, Mr Gurgle sat on his nest. Under him, somewhere, was Khala Zara’s missing spanner. It had crashed in earlier. Now he would not move.'},
     {who:'zara',face:'think',holds:H,say:'Mr Gurgle, that spanner is mine. Please stand up. I will give you a whole roti.'},
     {who:'gurgle',say:'Hroo.'},
     {who:'zara',face:'smug',holds:H,say:'He said no. He also said something rude about my roti. I will not repeat it. Fetch the rope!'},
