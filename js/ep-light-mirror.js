@@ -505,7 +505,7 @@ NEXT.episode({
   next:{
     beats:[
       {who:'narrator',say:'The day was nearly over. Zara collected her tools. The spanner was covered in fingerprints from all that aiming, so she wiped it clean.'},
-      {who:'narrator',say:'On the windowsill stood Mr Gurgle’s drinking glass, full of water. “A quick rinse,” said Zara. She dipped the spanner into the glass.'},
+      {who:'narrator',scene:'park',say:'Next day everyone went for a picnic in the park. On the blanket stood Mr Gurgle’s drinking glass, full of water. “A quick rinse,” said Zara. She dipped the spanner into the glass.'},
       {who:'narrator',say:'The spanner looked bent. It looked as if it had snapped in two, right at the water.'},
       {who:'sami',face:'wow',say:'KHALA! You broke your spanner!'}
     ],

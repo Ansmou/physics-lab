@@ -58,13 +58,13 @@ function rayIcon(end){
 }
 
 NEXT.episode({
-  id:'light-bend',title:'The Bent Straw',world:'wave',room:'3.2',
+  id:'light-bend',title:'The Bent Straw',world:'wave',room:'3.2',scene:'park',
   concepts:['lb-refract','lb-seen'],
   words:['refraction','medium','transparent'],
 
   /* 1. the story hook: picks up from the flashing spanner. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'The spanner looked SNAPPED! Khala Zara had dipped it into the clear glass of water on the windowsill, to rinse it. Under the water it bent sideways, like a broken biscuit. Mr Gurgle stared. It was HIS drinking glass.'},
+    {who:'narrator',say:'The spanner looked SNAPPED! Khala Zara had dipped it into the clear glass of water on the picnic blanket, to rinse it. Under the water it bent sideways, like a broken biscuit. Mr Gurgle stared. It was HIS drinking glass.'},
     {who:'sami',face:'wow',say:'KHALA! You snapped your spanner! It was not me. I was standing over here the whole time. Mostly.'},
     {who:'narrator',say:'Zara lifted the spanner out. It was perfectly straight. She dipped it in again: SNAP, bent! She lifted it out: straight! Biscuit watched the glass with great suspicion, then dipped one paw in. The paw looked bent too.'},
     {who:'gurgle',face:'worry',say:'Hroo.'},
@@ -419,7 +419,7 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 4 (the rainbow in the glass) */
   next:{
     beats:[
-      {who:'narrator',say:'The next evening the Sun sank low and turned golden. Zara had left the glass of water on the windowsill and gone to find more chai. (Never look straight at the Sun. It can hurt your eyes!)'},
+      {who:'narrator',scene:'roof',say:'The next evening, back home, the Sun sank low and turned golden. Zara had left the glass of water on the windowsill and gone to find more chai. (Never look straight at the Sun. It can hurt your eyes!)'},
       {who:'narrator',say:'Golden sunlight slid sideways through the glass of water. And on the wall, right beside the window, something small and glowing appeared: red, orange, yellow, green, blue. Biscuit sat down in front of it and stared.'},
       {who:'sami',face:'wow',say:'The rainbow! It is the SAME one! But there is no spanner here...'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Hmm. Only a glass of water, a beam of sunlight, and a rainbow. And light bends when it goes into water. Let us look MUCH more closely.'}

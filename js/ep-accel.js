@@ -45,7 +45,7 @@ NEXT.misc({id:'ac-zero-zero',c:'ac-accel',
   talk:'Ask: when you start to run from standing still, is your speed zero for a moment? Is your speed already changing? So is the acceleration zero?'});
 
 NEXT.episode({
-  id:'ramp-roll',title:'The Runaway Spanner',world:'mfe',room:'1.2',
+  id:'ramp-roll',title:'The Runaway Spanner',world:'mfe',room:'1.2',guest:'bilal',
   concepts:['ac-accel','ac-decel'],
   words:['acceleration','deceleration','velocity'],
 
@@ -54,6 +54,8 @@ NEXT.episode({
     {who:'narrator',say:'Last time, something metal went RATTLE-RATTLE down the old wooden ramp on the roof. Now it was rolling faster and faster. And it was wearing a scarf.'},
     {who:'sami',face:'wow',say:'That is Khala’s missing spanner! And that is Mr Gurgle’s stolen scarf! The spanner is rolling like a wheel!'},
     {who:'zara',face:'worry',holds:{zara:'mug'},say:'My best spanner! Not my OTHER spanner. My other spanner is a spoon. Somebody stop it before it reaches the water tank!'},
+    {who:'narrator',say:'Up the stairs came a man in blue overalls. Bilal Bhai fixes rickshaws in the bazaar, and he was bringing back Khala’s tea tin. He stopped. He stared at the rolling spanner.'},
+    {who:'bilal',face:'wow',say:'Salaam, everyone! Is that a spanner rolling by itself? I heard the clang all the way from the street.'},
     {who:'noor',face:'think',say:'It is not rolling at one steady {{speed}}. It is getting faster and faster. Where will it STOP?'},
     {who:'biscuit',face:'cheer',say:'Mrrow!'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Biscuit says she will catch it. Biscuit says that about everything, even the moon. We will use SCIENCE. My practice ramp has the same sand and Mr Gurgle’s nest as the roof. Find how its speed changes, and we will know where it stops.'},
@@ -298,8 +300,10 @@ NEXT.episode({
     {who:'zara',face:'cheer',say:'This change of speed every second has a name: {{acceleration}}. If the speed grows by 2 {{metre|metres}} per {{second}}, every second, the acceleration is 2 m/s². Say it: “two metres per second, per second”.'},
     {who:'noor',face:'think',say:'So acceleration is NOT the speed itself. It is how much the {{speed}} changes in one second. I knew that. I read it in a book. Okay, I read it five minutes ago.'},
     {who:'zara',face:'happy',say:'Well done, Noor. And a steeper ramp means a bigger acceleration. That is why the spanner is so much faster at the bottom of a steep ramp.'},
+    {who:'bilal',face:'happy',say:'Just like my bazaar hill! A steep road makes a rickshaw speed up fast. A gentle road, slowly.'},
     {who:'sami',face:'wow',say:'And on the sand the speedometer went DOWN! The red flags count the seconds on the sand. On steepness 3 it said 6, 4, 2, 0. It lost the same amount every second, too!'},
     {who:'zara',face:'cheer',say:'Slowing down is a change of speed too. We call it {{deceleration}}. The sand takes away 2 m/s every second, so its deceleration is 2 m/s². It is acceleration that takes speed away.'},
+    {who:'bilal',face:'think',say:'That is what my brakes do! Good brakes take lots of speed away every second. That is a big deceleration.'},
     {who:'zara',face:'smug',say:'One more word: {{velocity}}. It is speed with a direction, like “6 m/s down the ramp”. No homework on that one. Mr Gurgle will remind us later.'}
   ],
 

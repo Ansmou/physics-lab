@@ -75,18 +75,19 @@ NEXT.misc({id:'pr-same-depth',c:'pr-liquid',
   talk:'Ask: “Why do your ears feel more at the bottom of the deep end than the shallow end? What is above you in each place?”'});
 
 NEXT.episode({
-  id:'pressure-mud',title:'The Crate in the Mud',world:'mfe',serial:'The Case of the Ticking Crate',room:'1.8',
+  id:'pressure-mud',title:'The Crate in the Mud',world:'mfe',scene:'bazaar',guest:'bilal',serial:'The Case of the Ticking Crate',room:'1.8',
   concepts:['pr-force-area','pr-liquid'],
   words:['pressure','pascal'],
 
   /* 1. the story hook: picks up at the muddy crate. A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Biscuit sniffed into one of the four deep holes round the crate’s feet. Mud stuck to her nose. Mr Gurgle watched from the fence. “Hroo.” (Translation: “Detective Biscuit has found the mud. Case closed.”)'},
+    {who:'narrator',say:'Biscuit sniffed into one of the four deep holes round the crate’s feet. Mud stuck to her nose. Mr Gurgle watched from a lamp post. “Hroo.” (Translation: “Detective Biscuit has found the mud. Case closed.”)'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Good question, Sami. A good detective measures first. Three suspects stood in this mud: the crate, you and Biscuit. Let us measure each one. How heavy are they?'},
     {who:'noor',face:'smug',say:'{{weight|Weight}} is a {{force}}, so we use {{newton|newtons}}. Each kilogram weighs about 10 newtons. The crate is 6 kg: 60 newtons. Sami is 25 kg: 250 newtons. Biscuit is 3 kg: 30 newtons. (Biscuit says it is all fluff.)'},
+    {who:'bilal',face:'think',say:'Hmm! My rickshaw is far heavier than the crate. It rolls through this very mud and never sinks. Why, I wonder?'},
     {who:'narrator',say:'Noor drew round the feet on squared paper. Each square is 1 cm wide and 1 cm tall. The number of squares is the <b>area</b> on the mud. Sami’s shoes: 200 squares. The crate’s four feet: 20. Biscuit’s four paws: 20, after much wriggling.'},
     {who:'sami',face:'worry',say:'The crate has 60 newtons on 20 squares. I have 250 newtons on 200 squares. I am heavier AND I do not sink! Biscuit is lighter than the crate, and her prints are tiny. Nothing makes sense!'},
-    {who:'zara',face:'smug',holds:{zara:'mug'},say:'It will make sense soon. The mud is like a very soft cushion. Noor, fetch the flat board from the junk box: it covers 200 squares. Stand the crate on it, not on its four little feet. (My other spanner would have solved this already.)'},
+    {who:'zara',face:'smug',holds:{zara:'mug'},say:'It will make sense soon. The mud is like a very soft cushion. Noor, fetch the flat board from Bilal’s junk box: it covers 200 squares. Stand the crate on it, not on its four little feet. (My other spanner would have solved this.)'},
     {who:'sami',face:'wow',say:'Will the crate sink as deep as before, a lot less, or even more? I cannot guess! Mr Gurgle, what do you think? “Hroo.” That is no help at all.'}
   ],
 
@@ -385,6 +386,7 @@ NEXT.episode({
     {who:'sami',face:'wow',say:'My shoes are BIG, so my weight is spread out! And Biscuit has only half the crate’s weight on the same 20 squares, so she presses half as hard!'},
     {who:'zara',face:'smug',say:'Same area, double the weight: double the pressure. Same weight, ten times the area: one tenth of the pressure. On the board the crate gave only <b>'+P_BOARD+' N per cm²</b>, not '+P_CRATE+'. (The toy draws dents bigger than real mud.)'},
     {who:'zara',face:'cheer',say:'Nails, needles and sharp knives have tiny tips, so even a small push makes a huge pressure. Snowshoes, tractor tyres and camel feet have big areas, so they spread the weight. Snowshoes do not make you lighter: you weigh the same.'},
+    {who:'bilal',face:'cheer',say:'So THAT is why my rickshaw has wide tyres! Same weight, bigger area, less pressure. No sinking in the bazaar mud!'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Scientists measure pressure in {{pascal|pascals}}. One pascal is 1 newton on every square METRE. A square metre is 10 000 cm², so 1 N per cm² is <b>10 000 pascals</b>. The crate pressed with '+PA_CRATE+' pascals. Sami: '+PA_SAMI+'.'},
     {who:'zara',face:'smug',say:'In the toy tank, the gauge reads 1 N per cm² at 1 m, 3 at 3 m and 5 at 5 m. Up, sideways or down: the same. Only the depth counts. So a dam, a wall that holds back a lake, is thick at the bottom.'}
   ],
@@ -408,7 +410,7 @@ NEXT.episode({
     {type:'teach',c:'pr-force-area',uses:['pressure'],q:'(Biscuit asks: “Mrrow? In the snowy mountains, people strap wide snowshoes on their boots. Why?”) What do you teach her?',
       opts:[{t:'Snowshoes make a person weigh a lot less',m:'pr-snowshoe-lighter'},'They spread the weight over a bigger area',{t:'A wide shoe presses harder, so it grips the snow',m:'pr-bigger-area'}],a:1,
       why:'A snowshoe spreads the same weight over a bigger area. Each square centimetre of snow gets a smaller push, so the person sinks less. The person still weighs exactly the same. A wide shoe presses LESS on each square centimetre, not more.'},
-    {type:'num',c:'pr-force-area',uses:['pressure'],q:'Mr Gurgle weighs 4 N. His two feet touch the roof on 2 cm² altogether. What is the pressure under his feet, in N per cm²?',
+    {type:'num',c:'pr-force-area',uses:['pressure'],q:'Mr Gurgle weighs 4 N. His two feet touch the ground on 2 cm² altogether. What is the pressure under his feet, in N per cm²?',
       a:2,unit:'N per cm²',min:0,max:12,step:1,wrong:{'8':'pr-multiply'},
       why:'Pressure = force ÷ area = 4 ÷ 2 = 2 N per cm². Multiplying (4 × 2 = 8) would make a bigger foot press harder, and that is the wrong way round.'},
     {c:'pr-liquid',uses:['pressure'],q:'Zara hangs the pressure gauge 2 m down, facing up. It reads 2 N per cm². She turns it to face sideways and lowers it to 4 m. What does it read now?',
@@ -440,7 +442,8 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 8 (the great roof crash) */
   next:{
     beats:[
-      {who:'narrator',say:'Zara laid two wide boards on the mud, so everybody could walk to the crate without sinking. Slurp! Out it came from its four holes. Then they strapped the crate onto the old rooftop trolley and wheeled it to the ramp.'},
+      {who:'narrator',say:'Zara laid two wide boards on the mud, so everybody could walk to the crate without sinking. Slurp! Out it came from its four holes. Bilal Bhai lifted it onto his rickshaw. Brrm, brrm! Everyone rode home.'},
+      {who:'narrator',scene:'roof',say:'Back on the roof, they strapped the crate onto the old trolley and wheeled it to the ramp.'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Here we are at the top of the ramp, the one the runaway spanner rolled down. Sami, hold the trolley. I will fetch the brake rope. And NOBODY stands at the bottom of the ramp!'},
       {who:'narrator',say:'Sami held the trolley. He held it very well. Then his nose itched. He let go to scratch it, for one second. The trolley rolled. Then it rolled faster. Then it rolled very fast indeed. CRASH!'},
       {who:'sami',face:'worry',say:'Khala, come quick! The trolley hit the garden cart, they hooked together, and now they are rolling away, creak, creak. Is the crate all right?'}

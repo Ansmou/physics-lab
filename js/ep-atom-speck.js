@@ -575,7 +575,8 @@ NEXT.episode({
       {who:'narrator',say:'That evening Zara climbed down from the loft (the storage room under the roof) with a dusty grey box. It had a little tube on a cable, and a speaker. “My old Geiger counter!” she said, and put in fresh batteries.'},
       {who:'narrator',say:'Click... click-click... click. Nothing was near it. Nobody touched it. Biscuit’s fur stood up. Mr Gurgle pecked the dial to see if it was a biscuit. Click. “Hroo.”'},
       {who:'sami',face:'worry',say:'It is BROKEN! It is clicking at nothing at all!'},
-      {who:'zara',face:'think',holds:{zara:'mug'},say:'Or it is listening to something inside atoms that we cannot hear. To find out, we must look INSIDE an atom.'}
+      {who:'zara',face:'think',holds:{zara:'mug'},say:'Or it is listening to something inside atoms that we cannot hear. To find out, we must look INSIDE an atom.'},
+      {who:'zara',face:'happy',say:'Tomorrow we take the counter to the city museum. Dr Meher works there, and she knows atoms better than anyone I know.'}
     ],
     teaser:'An old grey box that clicks all by itself…'
   }

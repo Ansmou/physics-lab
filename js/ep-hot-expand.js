@@ -68,7 +68,7 @@ function ringIcon(kind){
 }
 
 NEXT.episode({
-  id:'hot-expand',title:'The Stuck Jar Lid',world:'heat',room:'2.2',
+  id:'hot-expand',title:'The Stuck Jar Lid',world:'heat',guest:'shirin',room:'2.2',
   concepts:['hx-expand','hx-uses'],
   words:['expand','contract'],
 
@@ -79,6 +79,7 @@ NEXT.episode({
     {who:'narrator',holds:H,say:'Noor twisted the clever way. Her face went red. Sami twisted too. His face went redder. Mr Gurgle pecked at the lid: clink, clink. The lid did not care. Zara watched, holding the still-warm spanner in a cloth.'},
     {who:'zara',face:'think',holds:H,say:'I would use my other spanner, but my other spanner is only a spoon. Biscuit, any ideas?'},
     {who:'biscuit',face:'think',say:'Mrrow.'},
+    {who:'shirin',face:'wow',say:'Hot water on a stuck lid? Every cook knows that trick! But I never knew WHY it works.'},
     {who:'zara',face:'cheer',holds:H,say:'Biscuit looks at the jar, then at the kettle, then at the jar. She means: hot water! Clever cat. Stand back, children. Only a grown-up uses the kettle. I pour hot water on the lid for one minute, then twist it with a cloth.'},
     {who:'sami',face:'wow',holds:H,say:'POP! It opened so easily! The hot water made the lid loose. Did the lid get BIGGER? Khala, was the spanner bigger when it was hot, too?'},
     {who:'zara',face:'think',holds:H,say:'Maybe a tiny bit! But real changes are far too small to see. So I made a toy with an old metal ball and ring. It shows the change 100 times bigger. Cold, the ball just fits. Will it fit when HOT?'}
@@ -332,6 +333,7 @@ NEXT.episode({
     {who:'zara',face:'smug',holds:H,say:'In the toy, at 20 degrees the ball is 80 wide and the hole is 84. At 100 degrees the ball grows to about 88: too fat! When something takes up more room, we say it {{expand|expands}}.'},
     {who:'zara',face:'cheer',holds:H,say:'Now the ring. Heat it, and the hole grows from 84 to about 92. Every part of the ring grows, even the hole, like a hot bangle. So the cold ball drops through easily.'},
     {who:'zara',face:'smug',holds:H,say:'The jar lid works the same way. Hot water warms the metal lid, and it expands a little more than the glass under it. Like the ring’s hole, the inside of the lid gets wider, so its grip gets loose. POP!'},
+    {who:'shirin',face:'happy',say:'So that is why my pickle lids pop open in hot water! The metal grows a tiny bit bigger. Now I know!'},
     {who:'zara',face:'happy',holds:H,say:'Press Cool both and the ball and ring get smaller again. Getting smaller when it cools has a name: {{contract|to contract}}. Heat makes things expand. Cooling makes them contract.'},
     {who:'zara',face:'smug',holds:H,say:'The tiny {{particle|particles}} do NOT get bigger. Switch on Show the particles: they stay the same size. A higher {{temperature}} makes them jiggle harder and push a little further apart. Dotted rings show where they sat when cold.'},
     {who:'zara',face:'cheer',holds:H,say:'That is why railway tracks and bridges have small gaps: room to expand in the sun. It is also how a thermometer works: the red liquid expands up the tube. Gases expand the most, solids the least.'},
@@ -388,7 +390,7 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 7 (conduction) */
   next:{
     beats:[
-      {who:'narrator',holds:H,say:'That evening Zara made chai to celebrate the open jar. (Chai is for people. Biscuit got a fish treat.) Sami was in charge of stirring. He grabbed the metal spoon left in the pot.'},
+      {who:'narrator',holds:H,scene:'kitchen',say:'That evening Auntie Shirin invited everyone down to her stall kitchen for chai, to celebrate the open jar. Sami was in charge of stirring. He grabbed the metal spoon left in the pot.'},
       {who:'sami',face:'worry',holds:H,say:'OUCH! OUCH! OUCH! Hot, hot, HOT! The spoon bit me!'},
       {who:'noor',face:'smug',holds:H,say:'I am stirring with the wooden spoon, thank you. Same pot. Same chai. No ouch. I did not even need a cloth.'},
       {who:'sami',face:'think',holds:H,say:'But the spoon was only sitting in the pot! Why does the metal one burn my hand and the wooden one does not?'}

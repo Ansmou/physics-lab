@@ -462,7 +462,8 @@ NEXT.episode({
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Now we know why it blinks. But our pinwheel makes only a few volts, and its push keeps swapping direction. Noor’s tablet will not charge from that. Noor, how does your tablet charge at home?'},
       {who:'narrator',say:'Noor ran downstairs and came back carrying her tablet charger in both hands, like a birthday cake. It was a small white brick, and it was NOT plugged in. She held it up so everyone could read the label.'},
       {who:'noor',face:'wow',say:'Look! INPUT 230 V. OUTPUT 5 V. The wall socket gives 230 volts, but my tablet wants only 5 volts. So something inside this little brick turns big volts into small volts!'},
-      {who:'sami',face:'wow',say:'Big volts into small volts, inside a TINY box? There is no giant battery in there! Is there a tiny wizard? Can we open it?'}
+      {who:'sami',face:'wow',say:'Big volts into small volts, inside a TINY box? There is no giant battery in there! Is there a tiny wizard? Can we open it?'},
+      {who:'tariq',face:'happy',scene:'bazaar',say:'Open it? Ha! Not at my shop, little champion. Come to my stall in the bazaar. I mend chargers all day, and I will show you what a charger is hiding.'}
     ],
     teaser:'Coming next: a little box that shrinks volts…'
   }

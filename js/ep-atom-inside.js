@@ -76,16 +76,17 @@ var ICON_GREY=ico('<circle cx="50" cy="52" r="31" fill="#9aa6b0" stroke="#5d6b7c
 var ICON_BLUE=ico('<circle cx="50" cy="52" r="38" fill="none" stroke="#9db4c8" stroke-width="3" stroke-dasharray="5 6"/><circle cx="81" cy="30" r="14" fill="#2a7fc9" stroke="#17539a" stroke-width="3"/><ellipse cx="77" cy="25" rx="4" ry="5" fill="#fff" opacity=".5"/>');
 
 NEXT.episode({
-  id:'atom-inside',title:'Inside the Atom',world:'atom',room:'5.1',
+  id:'atom-inside',title:'Inside the Atom',world:'atom',guest:'meher',scene:'museum',room:'5.1',
   concepts:['ni-parts','ni-count'],
   words:['nucleus','proton','neutron'],
 
   /* 1. the story hook: picks up from the clicking counter and Zara's "we must look INSIDE an atom". A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'The grey counter was still clicking in the corner. Sometimes two clicks came close together, and sometimes none came for a long time. Mr Gurgle sat beside it and looked very cross. “Hroo.” (Translation: “It talks and says nothing. Rude.”)'},
+    {who:'narrator',say:'The grey counter sat on a table in the city museum’s atom corner, still clicking. Mr Gurgle sat beside it and looked very cross. “Hroo.” (Translation: “It talks and says nothing. Rude.”)'},
+    {who:'meher',face:'happy',say:'Welcome! I am Dr Meher, and I look after the atoms in this museum. A counter that clicks by itself? Lovely! Tell me, what is bothering you?'},
     {who:'sami',face:'worry',say:'Khala, how do we look INSIDE an {{atom}}? Even your zoom machine only showed tiny balls. An atom is too small to see! How can anyone look inside something that nobody can look at?'},
-    {who:'zara',face:'smug',holds:{zara:'mug'},say:'We build a model. A model is a simple copy or picture of something too small, too big or too far to see. Engineers build model bridges before they build the real one. Wait here.'},
-    {who:'narrator',say:'Zara fetched a dusty biscuit tin from the loft and opened it with her other spanner. The lid said ATOM KIT. Inside: red beads, grey beads, blue beads and a ring board. Mr Gurgle pecked a red bead. “Hroo.” (Translation: “Not a berry.”)'},
+    {who:'zara',face:'smug',holds:{zara:'mug'},say:'We build a model. A model is a simple copy or picture of something too small, too big or too far to see. Engineers build model bridges before they build the real one. Dr Meher, may we see your kit?'},
+    {who:'narrator',say:'Dr Meher fetched a dusty tin from a cupboard and popped the lid with a coin. The lid said ATOM KIT. Inside: red beads, grey beads, blue beads and a ring board. Mr Gurgle pecked a red bead. “Hroo.” (Translation: “Not a berry.”)'},
     {who:'noor',face:'smug',say:'My book has a picture of an atom. There is a ball in the middle, and tiny balls go round it, like planets round the Sun. I bet an atom looks exactly like that.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'A good picture, but only a picture! Look: two red and two grey beads in the middle, and two blue beads on the ring. That is helium, the gas in party balloons.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Now a puzzle. If I add just ONE bead to the helium, it turns into lithium, a soft metal found inside some batteries. Which bead do I add: red, grey or blue?'},
@@ -431,7 +432,8 @@ NEXT.episode({
     {who:'zara',face:'think',say:'Now the electrons. Take one away, and the helium has 2 plus but only 1 minus, so it turns positive. Add one, and it turns negative. Rubbing a balloon moves electrons only. The protons stay locked in the middle.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'And the grey beads? A neutron has no charge, so it changes neither the element nor the charge. But it is as heavy as a proton, and an electron is about 2000 times lighter. So nearly all the heavy stuff of an atom sits in the nucleus.'},
     {who:'zara',face:'cheer',say:'Now the Pea picture! If the nucleus were a pea (1 cm), the atom would be about 1 km across: ten football pitches! That is 100 000 times wider. In between is only empty space, like Sami’s school bag on Monday.'},
-    {who:'zara',face:'happy',holds:{zara:'mug'},say:'Noor, your book picture is a model: useful, but not a photo. Real electrons are not tiny planets on rails, and my kit draws the middle far too big. My kit also lets you build ANY neutron mix. Real atoms are fussier. More soon!'}
+    {who:'zara',face:'happy',holds:{zara:'mug'},say:'Noor, your book picture is a model: useful, but not a photo. Real electrons are not tiny planets on rails, and my kit draws the middle far too big. My kit also lets you build ANY neutron mix. Real atoms are fussier. More soon!'},
+    {who:'meher',face:'smug',say:'Every picture of an atom in this museum is a model. Scientists keep making better ones. So never stop asking Sami’s kind of question!'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */
@@ -485,7 +487,7 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 3 (two carbon atoms, one of them wobbly) */
   next:{
     beats:[
-      {who:'narrator',say:'All the while the grey counter kept clicking: click... click-click... click. Then Zara took a piece of chalk and drew two atoms on the wall. Each had 6 protons in the middle. One nucleus had 6 grey neutrons. The other had 8.'},
+      {who:'narrator',scene:'roof',say:'The grey counter clicked all the way home: click... click-click... click. Back on the roof, Zara took a piece of chalk and drew two atoms on the wall. Each had 6 protons in the middle. One nucleus had 6 grey neutrons. The other had 8.'},
       {who:'noor',face:'think',say:'Six red ones each. So... are they both carbon?'},
       {who:'zara',face:'smug',holds:{zara:'mug'},say:'Twins. But one twin is a bit wobbly.'},
       {who:'sami',face:'wow',say:'Wobbly?!'}

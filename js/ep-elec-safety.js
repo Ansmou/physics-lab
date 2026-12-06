@@ -75,7 +75,7 @@ function predIcon(kind){
 }
 
 NEXT.episode({
-  id:'elec-safety',title:'The Cracked Cable',world:'elec',serial:'The Case of the Windy Lights',room:'4.4',
+  id:'elec-safety',title:'The Cracked Cable',world:'elec',guest:'tariq',serial:'The Case of the Windy Lights',room:'4.4',
   concepts:['sf-fuse','sf-earth'],
   words:['fuse','short-circuit','earth-wire'],
 
@@ -88,6 +88,7 @@ NEXT.episode({
     {who:'zara',face:'think',holds:{zara:'mug'},say:'It is true that, unplugged, no current flows in it right now. But my rule is: never touch a damaged cable, and never plug it in. I will put it in a box with a DANGER card. A crack can turn into real danger later.'},
     {who:'noor',face:'smug',say:'The plastic cover is an {{insulator}}. It keeps the copper inside, away from fingers and from other wires. The crack lets the copper out. It is a fence with a hole in it. A fence for electricity!'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'This cable was made for {{mains}}, the strong electricity from a wall socket. It pushes with about 230 volts, far more than our cells. Never play with it. Only a grown-up electrician (a trained expert) mends mains wiring.'},
+    {who:'tariq',face:'smug',say:'I came up to admire your new lamp, and now I see that cable! Mains is my job, Sami. My first rule is Zara’s rule: damaged cable, hands off.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'So let us only pretend, on a screen. Our model toaster has a pretend 12 volt power supply (like a battery) and easy numbers. A tiny safety part called a fuse sits in its loop. Two bare wires in its cracked cable touch. Guess what happens!'}
   ],
 
@@ -490,7 +491,8 @@ NEXT.episode({
   /* the end of the serial, and a cliffhanger: leads into a future world, Inside the Atom */
   next:{
     beats:[
-      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! I will take the cracked cable to an electrician, and it will never be plugged in again. And look up: the windy lights now run on wind power! The pinwheel spins, a small current flows, and the lamps glow. No wall socket!'},
+      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! I will give the cracked cable to Uncle Tariq, and it will never be plugged in again. And look up: the windy lights now run on wind power! The pinwheel spins, a small current flows, and the lamps glow. No wall socket!'},
+      {who:'tariq',face:'happy',say:'Leave it with me, Zara. I will make it safe and bring you a good new cable. And I will tell every neighbour about your little fuse hero!'},
       {who:'narrator',say:'Biscuit sat on Zara’s DANGER card, so it now said only “DAN”. Nobody on the roof knew a Dan. Mr Gurgle watched the lamps swing in the wind. “Hroo.” (Translation: “Finally, a light that does not need a plug.”)'},
       {who:'narrator',say:'Later, Noor sat alone with Zara’s magnifying glass. On a white card lay a speck of copper dust, swept up from the workshop floor. She held the glass close, and looked, and looked.'},
       {who:'noor',face:'think',say:'We talked about electrons all week. But what is an electron made of? What is the speck made of?'}

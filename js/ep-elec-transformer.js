@@ -66,17 +66,19 @@ function lampIcon(g,label,col){
 }
 
 NEXT.episode({
-  id:'elec-transformer',title:'The Charger Brick',world:'elec',serial:'The Case of the Windy Lights',room:'4.5',
+  id:'elec-transformer',title:'The Charger Brick',world:'elec',guest:'tariq',scene:'bazaar',serial:'The Case of the Windy Lights',room:'4.5',
   concepts:['tr-turns','tr-ac'],
   words:['transformer','step-up','step-down'],
 
   /* 1. the story hook: picks up from the blinking bulb. A problem, not a lesson. Nobody opens the brick or plugs anything in. */
   hook:[
+    {who:'narrator',say:'Uncle Tariq’s stall in the bazaar was full of wires, plugs and old radios. Noor put her charger brick on his counter. Sami grabbed a screwdriver. Mr Gurgle perched on a stack of boxes, watching the shop like a tiny guard.'},
+    {who:'tariq',face:'worry',say:'Whoa, Sami, put it down! I have fixed chargers for twenty years, and I still never open one that is plugged in. That is expert work.'},
     {who:'zara',face:'worry',say:'Sami, NO! Nobody opens a charger, ever. It plugs into wall power, the {{mains}}: 230 {{volt|volts}}. That can hurt people badly. We only READ the label. It is not plugged in, and it stays that way.'},
     {who:'narrator',say:'Noor hugged her brick to her chest, like a baby. Biscuit patted it once with her paw and walked away. Mr Gurgle sat on Zara’s other spanner. “Hroo.” (Translation: “I am not hiding it. I am warming it.”)'},
     {who:'sami',face:'wow',say:'But 230 is nearly fifty times bigger than 5, and the brick is TINY! How can a little box turn 230 volts into 5 volts?'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'A tablet is as fussy as Sami at dinner: not too little, not too much, only the exact right amount. Inside the brick is a clever part called a {{transformer}}. I cannot show you the real one.'},
-    {who:'zara',face:'smug',holds:{zara:'mug'},say:'So I built a safe copy: two coils of wire on one iron ring, a small 12 volt supply, and a 6 volt lamp. The supply swaps direction, like our pinwheel. Wall power makes 50 full swings every second.'},
+    {who:'zara',face:'smug',holds:{zara:'mug'},say:'So Uncle Tariq and I built a safe copy: two coils of wire on one iron ring, a small 12 volt supply, and a 6 volt lamp. The supply swaps direction, like our pinwheel. Wall power makes 50 full swings every second.'},
     {who:'zara',face:'happy',say:'My copy swaps slowly, so you can watch. Its lamp is a special one that stays glowing between swaps, so it does not blink. Now, a puzzle for the toy.'},
     {who:'sami',face:'think',say:'Coil 1 has 20 turns of wire. Coil 2 has only 10. Will the lamp get more volts than the supply, the same, or fewer? I cannot guess! Biscuit, what do you think?'}
   ],
@@ -463,7 +465,7 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 11 (the lamp that switches itself on in the dark) */
   next:{
     beats:[
-      {who:'narrator',say:'That evening the roof grew dark, and the party lights were still OFF. The night before, they had stayed ON until sunrise. Sami had forgotten twice. He was too busy teaching Biscuit to say “transformer”. “Mrrow.”'},
+      {who:'narrator',say:'Back on the roof that evening, it grew dark, and the party lights were still OFF. The night before, they had stayed ON until sunrise. Sami had forgotten twice. He was too busy teaching Biscuit to say “transformer”. “Mrrow.”'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Sami, you keep forgetting the party lights. I am tired of being the light switch! I want a lamp that switches ITSELF on when it gets dark, and off again when it gets bright.'},
       {who:'sami',face:'wow',say:'A lamp with EYES?'}
     ],

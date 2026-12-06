@@ -73,7 +73,7 @@ function predIcon(kind){
 }
 
 NEXT.episode({
-  id:'atom-safety',title:'Safe and Useful',world:'atom',room:'5.2',
+  id:'atom-safety',title:'Safe and Useful',world:'atom',guest:'meher',room:'5.2',
   concepts:['sy-ionising','sy-rules'],
   words:['ionising'],
 
@@ -84,6 +84,7 @@ NEXT.episode({
     {who:'sami',face:'worry',say:'But Khala, it was a plain little silver capsule! It was not glowing or smoking or anything. How can something so boring be dangerous?'},
     {who:'noor',face:'smug',say:'{{radioactive|Radioactive}} does not mean glowing, Sami. That is mostly in cartoons. Real radioactive things look quite ordinary. We cannot see, hear or smell the rays. Only a {{geiger-counter|Geiger counter}} can tell.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Noor is right, and that is the puzzle: our eyes cannot judge this danger, so we use rules and numbers. Mrs Bhatti collects the capsules tomorrow. Tonight I check capsule C’s seal: 1 metre away, for about 4 minutes.'},
+    {who:'meher',face:'think',say:'I heard the shout from the stairs! Dr Meher, from the museum. Zara asked me to pop by tonight. We never trust our eyes with rays. We trust badges and counters.'},
     {who:'sami',face:'wow',say:'You will stand so CLOSE to it, Khala? Will you become radioactive too? Will you glow in the dark? Biscuit could use you as a night-light!'},
     {who:'narrator',say:'Biscuit peeked out and looked at Zara very carefully. Mr Gurgle hopped to the far corner of the roof, as far away as he could get. “Hroo.” (Translation: “I am only practising my distance. For science.”)'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'No glowing, I promise! But rays WILL reach me, so I wear this badge. It adds up my dose: how much of the rays my body takes in. My limit for one job is 20 units (toy numbers, to keep sums easy).'}
@@ -345,10 +346,12 @@ NEXT.episode({
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Why? Dose = dose rate × time. The rate is how fast the dose piles up, in units a minute. It works like {{speed}} × {{time}} = {{distance}}. At 1 m the rate is 16 units a minute, so 4 minutes gives 16 × 4 = 64.'},
     {who:'noor',face:'smug',say:'Distance won this round! The rays spread out in every direction, so twice as far means only a QUARTER reach you. The toy’s rate is 16, then 4, then 1 unit a minute at 1 m, 2 m and 4 m.'},
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Lead helps too. In our toy each sheet HALVES the rate. At 1 m it is 16, 8, 4, 2 units a minute with 0, 1, 2, 3 sheets. Never zero! (A real shield depends on its thickness.) Rules: less TIME, more DISTANCE, SHIELDING.'},
+    {who:'meher',face:'smug',say:'At the museum we say it in three words: time, distance, shield. Keep the time short, the distance long, and put something thick in the way.'},
     {who:'sami',face:'wow',say:'But Khala, why do the rays hurt at all? I cannot see them or feel them. And you promised that nobody will glow!'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Nobody glows, and being near a sealed capsule does not make you radioactive. But alpha, beta and gamma rays are {{ionising}}: they knock {{electron|electrons}} out of {{atom|atoms}}. A big dose can harm the tiny living cells in our bodies.'},
     {who:'noor',face:'smug',say:'So is the roof dangerous, with all its clicks? No! Danger depends on the DOSE. The tiny natural {{background-radiation|background}} dose is normal and harmless, like a little sunshine. A big dose is like a sunburn.'},
-    {who:'zara',face:'happy',holds:{zara:'mug'},say:'Used with great care, ionising rays are very useful. Smoke alarms, hospitals and paper factories all use them. But NEVER open or take apart a smoke alarm. Give an old one to a grown-up.'}
+    {who:'zara',face:'happy',holds:{zara:'mug'},say:'Used with great care, ionising rays are very useful. Smoke alarms, hospitals and paper factories all use them. But NEVER open or take apart a smoke alarm. Give an old one to a grown-up.'},
+    {who:'meher',face:'happy',say:'And never go looking for sources, children. If you ever find a strange metal capsule, do not touch it. Tell a grown-up straight away.'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */

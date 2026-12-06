@@ -85,7 +85,7 @@ function whenIcon(kind,label,col){
 }
 
 NEXT.episode({
-  id:'space-stars',title:'Lights from Long Ago',world:'space',room:'6.2',sky:'night',
+  id:'space-stars',title:'Lights from Long Ago',world:'space',guest:'yusuf',room:'6.2',sky:'night',
   concepts:['st-lightyear','st-life'],
   words:['light-year','nebula'],
 
@@ -93,6 +93,7 @@ NEXT.episode({
   hook:[
     {who:'narrator',say:'More stars came out, and then more. The fairy lights from the party still glowed on the clothesline, so only the brightest stars showed. Biscuit stood on her hind legs on the charpai and tried to pat one. She missed. The star did not mind.'},
     {who:'narrator',say:'Mr Gurgle watched her from the water tank. “Hroo.” (Translation: “It is not a firefly, madam.”)'},
+    {who:'yusuf',face:'happy',say:'Hello again! I came over from the astronomy club with my star chart. A star is a long way off. But how long is long? Let us find out!'},
     {who:'sami',face:'think',say:'Khala, you said “how far” is the next question. So how far IS a star? As far as the airport? As far as Lahore?'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Let us climb a ladder of distances. The Moon is about 384 000 km away. Light is the fastest thing there is: 300 000 km every second. So moonlight reaches us in about 1.3 seconds.'},
     {who:'noor',face:'smug',say:'Easy. The Sun is about 150 million km away, so its light takes about 8 minutes. Khala, may I do the next rung too? I have read three books about ladders.'},
@@ -390,6 +391,7 @@ NEXT.episode({
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Now look at the toy’s clock. At 10 light-years the light is 10 years old. At 100 it is 100 years old, and at 1000 it is 1000. So you see a far star as it WAS when its light set off. Looking far away is looking back in time.'},
     {who:'sami',face:'worry',say:'Khala! If a star 1000 light-years away blew up tonight, nobody on Earth would see it for 1000 years?'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'Yes: the news is still on its way. (Stars last millions of years or more, so nearly all are still there.) But stars do change. A star is born in a {{nebula}}, a cloud of gas and dust, pulled together by {{gravity}} until {{fusion}} starts.'},
+    {who:'yusuf',face:'wow',say:'At the club we say a telescope is a time machine. The light you see tonight left the star long ago. You are looking at the past!'},
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Our Sun is about 4.6 billion years old, with about 5 billion to go. (A billion is a thousand million.) Then it will swell into a red giant and shrink to a small white dwarf. It will not explode, Sami.'},
     {who:'noor',face:'smug',say:'A star with 10 times the Sun’s {{mass}} uses fuel much faster: about 20 million years in the toy, against about 10 billion. It ends in a supernova, a huge explosion. The toy squeezes time and lists only simple stages.'}
   ],

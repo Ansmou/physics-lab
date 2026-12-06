@@ -52,7 +52,7 @@ function rodIcon(col){
 }
 
 NEXT.episode({
-  id:'hot-conduct',title:'Metal Spoon, Wooden Spoon',world:'heat',room:'2.3',
+  id:'hot-conduct',title:'Metal Spoon, Wooden Spoon',world:'heat',room:'2.3',scene:'kitchen',guest:'shirin',
   concepts:['hc-conduction','hc-materials'],
   words:['thermal-energy','conduction','conductor','insulator'],
 
@@ -62,6 +62,7 @@ NEXT.episode({
     {who:'sami',face:'wow',holds:H,say:'Khala! Only the BOTTOM of the spoon was in the chai! The handle was up in the air, far from the flame! How did the heat get all the way up there?'},
     {who:'noor',face:'smug',holds:H,say:'My wooden spoon sat in the same chai for the same time. Its handle is as cool as a cucumber. So some spoons let the heat through and some do not. Obviously.'},
     {who:'narrator',holds:H,say:'Mr Gurgle hopped onto the metal handle. “HROO!” He shot into the air and landed on the wooden handle instead. He stayed there, looking very wise.'},
+    {who:'shirin',face:'smug',say:'That is why my cooking spoons have wooden handles! Every cook learns it. But do you know WHY?'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Hmm. This reminds me of my spanner. Afterwards I checked it with my chai thermometer. The end that sat in the nest was the HOTTEST end. The handle end was cooler.'},
     {who:'noor',face:'think',holds:H,say:'So the heat went in at the nest end, and then crept along the spanner towards the handle? The way it crept up Sami’s spoon?'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Maybe! Let us test it. Here are four rods: copper, iron, glass and wood. Same size, same flame. Each has a row of wax dots that melt when the heat gets there.'},
@@ -382,7 +383,7 @@ NEXT.episode({
   next:{
     beats:[
       {who:'noor',face:'think',holds:H,say:'So the spanner got hot at the nest end, because something hot touched it there? But the nest is only twigs and straw, and those are insulators. What was hot enough?'},
-      {who:'narrator',holds:H,say:'Before anyone could answer, Khala Zara lit the chai stove again. A thin ribbon of smoke rose from it. It did not drift sideways. It went straight UP.'},
+      {who:'narrator',holds:H,scene:'roof',say:'Before anyone could answer, Auntie Shirin sent them back up to the roof with a pot of chai. Khala Zara lit the little stove again. A thin ribbon of smoke rose. It did not drift sideways. It went straight UP.'},
       {who:'narrator',holds:H,say:'The smoke curled. It swirled. It danced. Over the next roof, a boy was flying a red kite. He stood still, but the kite kept climbing and climbing. There was no wind at all.'},
       {who:'sami',face:'wow',holds:H,say:'Khala! That kite is climbing and the boy is not even running! What is pushing it up?'}
     ],

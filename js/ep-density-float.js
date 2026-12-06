@@ -474,8 +474,10 @@ NEXT.episode({
   next:{
     beats:[
       {who:'narrator',say:'Zara steered the crate to the low corner of the tank with the washing pole. Nobody leaned over the water. Then she lifted it out herself, knees bent, back straight. “Heavy things are lifted like this,” she said.'},
-      {who:'zara',face:'happy',holds:{zara:'mug'},say:'Wet outside, dry inside, I hope. It can dry in the sun for an hour. Sami, please put it on the vegetable patch, far from the roof edge. The soil is soft, so be gentle. What could possibly go wrong?'},
-      {who:'narrator',say:'Sami set the crate down on its four little wooden feet. Squelch. Slowly, the crate sank into the mud, until it stood in four deep holes. Sami stepped next to it in his shoes: only shallow prints. Biscuit trotted past: tiny prints.'},
+      {who:'zara',face:'happy',holds:{zara:'mug'},say:'Wet outside, dry inside, I hope. It can dry in the sun for an hour. Then Bilal Bhai will take it to the bazaar, so we can check the lid. What could possibly go wrong?'},
+      {who:'bilal',face:'happy',scene:'bazaar',say:'Hop on, everybody! My rickshaw has room. The yard behind my stand is soft after the rain, so mind your step.'},
+      {who:'narrator',say:'Sami set the crate down in the yard, on its four little wooden feet. Squelch. Slowly, the crate sank into the mud, until it stood in four deep holes.'},
+      {who:'narrator',say:'Sami stepped next to it in his shoes: only shallow prints. Biscuit, who had hopped into the rickshaw too, trotted past: tiny prints.'},
       {who:'sami',face:'wow',say:'The crate is MUCH lighter than me. Why does it sink in and I do not?'}
     ],
     teaser:'Next: the crate in the mud…'

@@ -77,7 +77,7 @@ function bulbsIcon(mode){
 }
 
 NEXT.episode({
-  id:'elec-series',title:'The Party Lights',world:'elec',room:'4.3',
+  id:'elec-series',title:'The Party Lights',world:'elec',guest:'tariq',room:'4.3',
   concepts:['sr-series','sr-parallel'],
   words:['series','parallel','branch'],
 
@@ -88,6 +88,7 @@ NEXT.episode({
     {who:'sami',face:'worry',holds:{sami:''},say:'I only took out ONE! The other nine are still right here, still joined to the wire! Why did ALL of them go out?'},
     {who:'narrator',holds:{sami:''},say:'Sami screwed the bulb back in. CLICK! All ten lights glowed again, but only dimly, like sleepy fireflies (small insects that glow). Mr Gurgle looked less cross. Biscuit said “Mrrow”, which means: where are my fish treats?'},
     {who:'noor',face:'think',holds:{sami:''},say:'Dim, and all or nothing. But in our kitchen at home, one bulb can burn out (stop working) and the other lights stay on. Why is Khala’s string so different?'},
+    {who:'tariq',face:'smug',holds:{sami:''},say:'Evening, everyone! I am Uncle Tariq, the electrician from down the lane. I brought spare bulbs. Ha! I see this at every party. Zara, tell them the secret.'},
     {who:'zara',face:'think',holds:{zara:'mug',sami:''},say:'Same bulbs, same wire, same little battery box. So the secret is not the bulbs. It is how I joined them. All ten sit one after another in a single loop, like beads on one thread.'},
     {who:'zara',face:'smug',holds:{zara:'mug',sami:''},say:'So let us try a different way. My test board has three bulbs. This time EACH bulb gets its own wire path back to the battery. Then Sami may unscrew one again. But first, YOU guess!'},
     {who:'sami',face:'wow',holds:{sami:''},say:'What will the other two bulbs do? Will they go dark, like before? Or will something new happen?'}
@@ -417,8 +418,10 @@ NEXT.episode({
       var tail=L.sawPath?'You saw it: break one branch, and the rest keep going.':'Break one branch, and the rest keep going.';
       return 'Now {{parallel}}! Each bulb sits on its own {{branch}}: a separate path joined straight to the battery. Each branch gets the full '+VB+' V, so each bulb glows as bright as it would alone. '+tail;}},
     {who:'zara',face:'smug',holds:{zara:'mug',sami:''},say:'The current splits where the wires meet (a junction). In the toy, each branch takes '+A1+' A: '+VB+' V pushing through a '+RB+' {{ohm}} bulb. Three branches need '+A1+' + '+A1+' + '+A1+' = <b>'+TP3+' A</b> from the battery. The branches add up.'},
+    {who:'tariq',face:'happy',holds:{sami:''},say:'That is how I wire every house in this lane, Sami. Each room gets its own branch. One bad bulb never puts out the whole house.'},
     {who:'sami',face:'wow',holds:{sami:''},say:'So THAT is why at home I can switch off the hall light and the kitchen light stays on! Every lamp has its own branch! Khala, our whole house is a giant parallel circuit!'},
-    {who:'zara',face:'cheer',holds:{zara:'mug',sami:''},say:'Yes! House lights are in parallel. Mains, the power from wall sockets, is far stronger than a battery: never touch sockets or bare wires! The toy uses easy numbers and 4 bulbs at most. The real party string has 10 tiny bulbs.'}
+    {who:'zara',face:'cheer',holds:{zara:'mug',sami:''},say:'Yes! House lights are in parallel. Mains, the power from wall sockets, is far stronger than a battery: never touch sockets or bare wires! The toy uses easy numbers and 4 bulbs at most. The real party string has 10 tiny bulbs.'},
+    {who:'tariq',face:'think',holds:{sami:''},say:'Zara is right. Sockets and bare wires are grown-up work. I trained for years before I touched mains. A battery string is the safe way to learn.'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */

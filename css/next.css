@@ -220,3 +220,14 @@ button{font-family:inherit;color:inherit}
 .sArr:disabled{opacity:.3;cursor:default}
 .pracTag{display:inline-block;background:#eaf4ff;border:2px solid var(--blue);border-radius:999px;padding:2px 12px;font-weight:700;margin-bottom:6px}
 .resIc{font-size:2.6rem;line-height:1.2}
+
+/* speech bubbles over the speaker on the stage */
+.sbub{animation:bubpop .28s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none}
+@keyframes bubpop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.sbub .bdots{display:none}
+.stageBox.typing .sbub .bdots{display:block}
+.stageBox.typing .sbub .bem{display:none}
+.sbub .bd{animation:bubdot .9s ease-in-out infinite}
+.sbub .bd.d2{animation-delay:.15s}.sbub .bd.d3{animation-delay:.3s}
+@keyframes bubdot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.sbub,.sbub .bd{animation:none!important}}

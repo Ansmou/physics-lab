@@ -52,7 +52,7 @@ function waveIcon(cycles,col){
 }
 
 NEXT.episode({
-  id:'wave-spectrum',title:'The Invisible Colours',world:'wave',room:'3.3',
+  id:'wave-spectrum',title:'The Invisible Colours',world:'wave',guest:'leila',room:'3.3',
   concepts:['ws-spectrum','ws-uses'],
   words:['electromagnetic','ultraviolet','microwave','radio-wave','x-ray'],
 
@@ -64,6 +64,7 @@ NEXT.episode({
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Remember the hot spanner? The Sun’s warmth crossed space as {{infrared}}. Our eyes cannot see it, but skin and thermometers can feel it. It sits just beyond red. So the rainbow goes on, past what our eyes can see!'},
     {who:'narrator',say:'Zara aimed the TV remote at her old phone camera and pressed a button. A purple spark blinked on the screen! The remote sends infrared to the TV. Our eyes miss it, but the phone camera catches it.'},
     {who:'narrator',say:'Biscuit held up her toy fish to the remote, to see if the fish could see it too. The fish saw nothing. It is a toy fish. Biscuit looked at it as if it had let her down.'},
+    {who:'leila',face:'wow',say:'Invisible waves? My little radio uses them! Radio waves carry the music through the air, and nobody sees a thing.'},
     {who:'zara',face:'cheer',say:'So the rainbow is only the slice our EYES can see. It belongs to a whole family of waves, and most of the family is invisible: radio waves, X-rays and more. Let us meet them all!'},
     {who:'sami',face:'worry',say:'A whole family! But who has the LONGEST wave? Who has the shortest? And does the biggest one go the fastest?'}
   ],

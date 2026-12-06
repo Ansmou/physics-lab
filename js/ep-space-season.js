@@ -377,7 +377,8 @@ NEXT.episode({
     beats:[
       {who:'narrator',say:'Every evening that week they climbed to the roof after sunset. Zara marked a cross on her card where the bright light sat among the first stars. It was always there, silver and steady, but each cross sat in a slightly different place.'},
       {who:'narrator',say:'On the eighth evening a thin silver curl hung in the west, right beside the bright light. It looked like a clipped fingernail. Biscuit stared at it and licked her lips. “Mrrow.” (Translation: “Is that a fish?”)'},
-      {who:'sami',face:'wow',say:'Khala, the Moon has been eaten! Who ate the Moon?'}
+      {who:'sami',face:'wow',say:'Khala, the Moon has been eaten! Who ate the Moon?'},
+      {who:'zara',face:'happy',scene:'park',say:'Let us find out. Grab the blanket! The park has the widest sky in the neighbourhood.'}
     ],
     teaser:'Who ate the Moon?'
   }

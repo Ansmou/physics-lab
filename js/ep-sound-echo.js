@@ -54,7 +54,7 @@ function timeIcon(txt,col){
 }
 
 NEXT.episode({
-  id:'sound-echo',title:'The Echo on the Tank',world:'wave',room:'3.4',
+  id:'sound-echo',title:'The Echo on the Tank',world:'wave',guest:'leila',room:'3.4',
   concepts:['se-sound','se-echo'],
   words:['vibration','pitch','loudness','echo'],
 
@@ -67,6 +67,7 @@ NEXT.episode({
     {who:'zara',face:'think',holds:{zara:'stopwatch'},say:'No bird, only a wall? Then let us test the wall. Sami, one big clap at it, please. Everybody listen.'},
     {who:'narrator',say:'CLAP! A moment later, the wall clapped back, soft and late: clap. Biscuit shot onto the charpai with her fur all fluffed up. Mr Gurgle did not even turn round.'},
     {who:'sami',face:'wow',say:'THE WALL CLAPPED! Khala, walls cannot clap! Walls cannot do anything! They just stand there and hold up the roof!'},
+    {who:'leila',face:'happy',say:'Ha! Echoes! I hear them in our stairwell when I practise. My drum always comes back a little late.'},
     {who:'zara',face:'smug',holds:{zara:'stopwatch'},say:'A copy that is always late. Very strange. My clap-stopwatch starts when it hears a clap and stops when it hears the copy. If the wall were twice as far, how late would the copy be? Guess first!'}
   ],
 
@@ -367,6 +368,7 @@ NEXT.episode({
       var won=(L.won&&L.wonD)?' You used it to find a hidden wall at '+L.wonD+' m!':'';
       return 'The echo goes to the wall AND back. A wall 165 m away: 165 m there plus 165 m back is 330 m, which takes exactly 1 second. So <b>distance = 330 × time ÷ 2</b>. Always halve!'+won;}},
     {who:'zara',face:'think',say:'Every sound starts with a {{vibration}}, a fast shake back and forth. More shakes each second (a higher {{frequency}}) make a higher {{pitch}}. Bigger shakes (a bigger {{amplitude}}) make a {{loudness|louder}} sound.'},
+    {who:'leila',face:'think',say:'That is why a short flute pipe sounds high and a big drum sounds low. Fast shakes make high notes. Slow shakes make low ones.'},
     {who:'zara',face:'smug',say:function(E){
       var L=E.last||{};
       var seen=(L.vp||L.vl)?'You saw it: a higher pitch squeezed the rings closer. A louder clap made them thicker. The echo time stayed the same.':'In the toy, a higher pitch squeezes the rings closer and a louder clap makes them thicker, but the echo time stays the same.';

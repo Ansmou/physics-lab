@@ -86,14 +86,15 @@ function gIcon(kind){
 }
 
 NEXT.episode({
-  id:'sci-graph',title:'Dots and Lines',world:'sci',room:'S.3',
+  id:'sci-graph',title:'Dots and Lines',world:'sci',guest:'amna',room:'S.3',
   concepts:['gr-plot','gr-fit'],
   words:['line-of-best-fit','proportional'],
 
   /* 1. the story hook: continues straight from "A list hides patterns. A picture shows them." A problem, not a lesson */
   hook:[
-    {who:'narrator',say:'Zara pinned Gurgle’s long list of numbers beside the big sheet of paper. It looked like a very boring shopping list. Mr Gurgle puffed out his chest. “Hroo.” (Translation: “Please start clapping. I am a famous scientist now.”)'},
+    {who:'narrator',scene:'roof',say:'On the roof, Zara pinned Gurgle’s long list of numbers beside the big sheet of paper. It looked like a very boring shopping list. Mr Gurgle puffed out his chest. “Hroo.” (Translation: “Please start clapping. I am a famous scientist now.”)'},
     {who:'sami',face:'think',say:'But Khala, how can a picture show a pattern? The numbers are the numbers! If I draw them, they are still just numbers.'},
+    {who:'amna',face:'smug',say:'Hello again! I came round with the fair rosettes. I tell my class: a graph is a picture that talks. So let us make it talk!'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Remember Biscuit’s pawprint graph? One dot for each number. Time, or the thing you change, goes along the bottom. The thing you measure goes up the side. Gurgle’s list is long, so let us practise on something smaller first.'},
     {who:'narrator',say:'Sami threw his paper plane six times. Each throw had a longer run-up (the steps he took before it): 1 step, then 2, 3, 4, 5 and 6. Noor measured every flight with a tape. Her list, in metres: 0.8, 2.3, 3.3, 4.2, 7.0, 5.7.'},
     {who:'narrator',say:'On the fifth throw, Biscuit pounced on the plane and sent it skidding across the whole roof. “Mrrow.” (Translation: “Seven metres? You are welcome.”)'},

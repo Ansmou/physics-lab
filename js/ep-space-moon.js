@@ -90,18 +90,20 @@ function icoShrink(){
 }
 
 NEXT.episode({
-  id:'space-moon',title:'The Moon’s Faces',world:'space',room:'6.1',sky:'dusk',
+  id:'space-moon',title:'The Moon’s Faces',world:'space',guest:'yusuf',scene:'park',room:'6.1',sky:'dusk',
   concepts:['sm-phase','sm-eclipse'],
   words:['phase','eclipse'],
 
   /* 1. the story hook: continues from Sami's "Who ate the Moon?". A problem, not a lesson. */
   hook:[
+    {who:'yusuf',face:'happy',say:'Hi! I am Yusuf, from the astronomy club. We meet in this park when the sky is clear. I saved you a good spot. Look, a thin Moon!'},
     {who:'narrator',say:'Everybody looked up at the thin silver curve, right beside the bright steady light. Mr Gurgle looked hardest. “Hroo.” (Translation: “Is that a slice of melon? Is it for me?”)'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'Nobody ate the Moon, Sami. A very hungry sky is a funny idea, though. About two and a half weeks ago the Moon was a big round plate. Tonight it is a thin slice. In less than two weeks it will be a plate again.'},
     {who:'sami',face:'wow',say:'Does the Moon SHRINK, Khala? And then grow back? Like Biscuit after a bath? She goes so small and sad!'},
     {who:'biscuit',face:'worry',say:'Mrrow! (Translation: “Nobody say the word BATH.”)'},
-    {who:'noor',face:'smug',say:'I know this one! It is the Earth’s shadow. The shadow slides over the Moon and hides a part of it. I read it in a book. Case closed. Where is my chai?'},
+    {who:'noor',face:'smug',say:'I know this one! It is the Earth’s shadow. The shadow slides over the Moon and hides a part of it. I read it in a book. Case closed. Where is my snack?'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Lovely guess, Noor. But a good detective tests every guess. Two clues first. The Moon goes round the Earth. And it makes no light of its own: like my spanner, it only bounces the Sun’s light.'},
+    {who:'yusuf',face:'think',say:'At the club we keep a Moon diary. Draw the Moon each night and you will see the shape change. Guess first, though!'},
     {who:'sami',face:'think',say:'The Sun lights it, and it goes round the Earth. So what changed since last time? Noor says shadow. I say shrink. Mr Gurgle says melon.'}
   ],
 
@@ -492,7 +494,7 @@ NEXT.episode({
   /* the cliffhanger: leads into chapter 4 (Moon phases are explained; the bright light and the crescent look like a pair) */
   next:{
     beats:[
-      {who:'narrator',say:'That night the thin Moon and the bright light hung low in the west, close together, like a pair of lamps. Noor spread Zara’s evening cards on the charpai, one for every night the light had shone, and added a card for tonight.'},
+      {who:'narrator',scene:'roof',say:'Back on the roof, the thin Moon and the bright light hung low in the west, close together, like a pair of lamps. Noor spread Zara’s evening cards on the charpai, one for every night the light had shone, and added a card for tonight.'},
       {who:'noor',face:'think',say:'Look! My book says the Moon races across the stars: a bit more than a fist-width each night. It goes all the way round in 27 days. But on the cards the bright light drifts slowly, its own way. And it never twinkles.'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Stars keep their pattern. This one wanders. The old word for a wanderer is...'},
       {who:'sami',face:'wow',say:'A wanderer? A... wanderer-star?'}

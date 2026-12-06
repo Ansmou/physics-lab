@@ -94,7 +94,7 @@ function potIcon(kind,label,col){
 }
 
 NEXT.episode({
-  id:'sci-evidence',title:'Claims and Evidence',world:'sci',room:'S.3',
+  id:'sci-evidence',title:'Claims and Evidence',world:'sci',guest:'amna',room:'S.3',
   concepts:['ce-evidence','ce-conclusion'],
   words:['evidence','conclusion','hypothesis'],
 
@@ -339,10 +339,12 @@ NEXT.episode({
     {who:'noor',face:'think',say:'So where did Gurgle’s result come from? In the toy, his own set-up gave Gold <b>10 cm</b> and plain <b>4 cm</b>. The Gold pots had sunshine. The plain pots sat in the dim corner. The LIGHT was different, not only the seed.'},
     {who:'sami',face:'wow',say:'The sun did all the work, and the Gold Seed just sat there looking shiny! Plants use light to make their food. In the toy, plain pots in the sun beat Gold pots in the dim corner: <b>9 cm against 4 cm</b>. Poor Gold Seed!'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'That is why a {{fair-test|fair test}} changes only ONE thing. Gurgle changed two: the seed AND the light. We could not tell which one mattered. More pots would not fix that. They help against flukes, but not against an unfair test.'},
+    {who:'amna',face:'smug',say:'Good scientists ask: who measured it, how many times, and was it fair? I put those three questions on the wall of my classroom.'},
     {who:'zara',face:'cheer',say:'A claim is what somebody says. To believe it we need {{evidence}}: measurements from a fair test, with several pots, read carefully. Gurgle’s evidence was weak: the tallest beans, measured once, with a bent ruler, in unfair light.'},
     {who:'noor',face:'smug',say:'Now we can write a {{conclusion}}: what the evidence shows, and how sure we are. Ours: “In this test, with beans and 3 pots each, Gold Seed made no difference.” It must not say more than that.'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'Noor’s idea, “sunlight makes beans grow taller”, is a {{hypothesis}}: an idea we can test. In the toy, the same Gold Seed grew <b>9 cm</b> in the sun and <b>4 cm</b> in the dim corner. For these beans, the evidence agrees with the idea.'},
-    {who:'zara',face:'happy',holds:{zara:'mug'},say:'So, did Gurgle cheat? No. He made honest mistakes, and anybody can. A cheat hides or changes results on purpose. A good scientist shows ALL the results, even the ones that go against her idea.'}
+    {who:'zara',face:'happy',holds:{zara:'mug'},say:'So, did Gurgle cheat? No. He made honest mistakes, and anybody can. A cheat hides or changes results on purpose. A good scientist shows ALL the results, even the ones that go against her idea.'},
+    {who:'amna',face:'happy',say:'Well done, all of you. Honest mistakes are how science grows. Mr Gurgle, you may keep your ribbon, and next year, a fair test!'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */

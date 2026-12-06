@@ -65,7 +65,7 @@ function ropeIcon(kind){
 }
 
 NEXT.episode({
-  id:'wave-rope',title:'The Wobbling Rope',world:'wave',room:'3.1',
+  id:'wave-rope',title:'The Wobbling Rope',world:'wave',guest:'leila',room:'3.1',
   concepts:['wr-wave','wr-measure'],
   words:['wave','amplitude','wavelength','frequency','hertz'],
 
@@ -75,6 +75,7 @@ NEXT.episode({
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Here is a clue, children. Rainbows are all about light. And light is a <b>wave</b>.'},
     {who:'sami',face:'wow',say:'A wave? Like at the sea? A wave of WHAT? Water? There is no water in a spanner! Is the light wet?'},
     {who:'noor',face:'smug',say:'Obviously a wave is water, Sami. The sea sends big waves up the beach. They carry the water to the shore. It is in a book. With a picture.'},
+    {who:'leila',face:'happy',say:'Hi! I am Leila, from the flat upstairs. I heard thumping and came to look. Waves? I play with those every day!'},
     {who:'narrator',say:'Khala Zara dragged a very long rope out from under the charpai. “Spare rope. For emergencies.” Nobody asked what kind. She tied one end to the water tank, far across the roof, and gave the other end to Sami.'},
     {who:'narrator',say:'Noor tied her bright ribbon on the rope. Mr Gurgle hopped on for a better view. “Hroo.” Sami gave one big shake. FLUMP! A bump ran along the rope, and Mr Gurgle shot up like a very surprised cushion.'},
     {who:'sami',face:'wow',say:'Khala! My bump ran all the way along the rope! But the rope in my hand stayed in my hand! So what travelled?'},
@@ -300,6 +301,7 @@ NEXT.episode({
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:function(E){
       var n=nums(E.last);
       return 'Now count the ribbon. It bobbed <b>'+times(n.hz)+'</b> in one second. The number of whole waves passing a point each second is the {{frequency}}. We count it in {{hertz|hertz (Hz)}}. So that was <b>'+n.hz+' Hz</b>.';}},
+    {who:'leila',face:'cheer',say:'Frequency is my whole life! A flute note shakes many times a second, so it is high. A big drum shakes slowly, so it is low.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:function(E){
       var n=nums(E.last);
       return 'Every time, the front of the wave reached the 9 m flag in 1.5 s. That is a {{speed}} of 6 m/s, however you shook. The rope sets the speed. Speed = frequency × wavelength: '+n.hz+' × '+n.lam+' = 6. So a faster shake makes shorter waves.';}}

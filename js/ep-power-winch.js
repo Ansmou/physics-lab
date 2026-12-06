@@ -74,7 +74,7 @@ function swIcon(label,frac,col,plus){
 }
 
 NEXT.episode({
-  id:'power-winch',title:'The Lazy Winch',world:'mfe',serial:'The Case of the Ticking Crate',room:'1.7',
+  id:'power-winch',title:'The Lazy Winch',world:'mfe',guest:'bilal',serial:'The Case of the Ticking Crate',room:'1.7',
   concepts:['pw-power','pw-efficiency'],
   words:['power','watt','efficiency'],
 
@@ -84,6 +84,7 @@ NEXT.episode({
     {who:'zara',face:'smug',holds:{zara:'stopwatch'},say:'Twelve seconds. I timed you. You lifted 60 {{newton|newtons}} up 2 metres, so you did 120 {{joule|joules}} of {{work}}, Sami. Next time bend your knees and ask a grown-up for heavy things. (I am the grown-up. Biscuit is not.)'},
     {who:'noor',face:'smug',say:'I have been staring at that label. We know kilograms, newtons and joules, but a plain <b>W</b>? I have read forty books and not one of them told me. I do not like not knowing things.'},
     {who:'narrator',say:'Mr Gurgle hopped onto the winch and read the label very carefully. “Hroo.” (Translation: “W stands for WING. I knew it.”)'},
+    {who:'bilal',face:'happy',say:'A 30 W winch! I use one at my stand to lift rickshaw engines. It is slow, but it never gets tired.'},
     {who:'sami',face:'wow',say:'Khala, does 30 W mean this rusty little winch is STRONGER than me? It looks far too lazy to lift anything. But right now I am a squashed chapati, so maybe even a lazy winch can beat me.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Detectives test, they do not guess from labels. We lower the crate and lift it again, the same 2 metres, with the winch. My BIG winch, labelled 60 W, lives in my other shed, next to my other spanner. And NEVER stand under a lifted crate!'},
     {who:'sami',face:'think',say:'Same crate, same 2 metres, but a winch does the pulling. Will it take MORE than my twelve seconds, the SAME, or LESS? Biscuit says she is not telling.'}
@@ -428,6 +429,7 @@ NEXT.episode({
     {who:'zara',face:'cheer',say:'The unit of power is the {{watt}}, written W, after James Watt, who made steam engines better. One watt is one joule of work every second. Sami: 10 W. Small winch: 120 ÷ 4 = <b>30 W</b>, just like its label. Big winch: <b>60 W</b>.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'So the label <b>30 W</b> means: 30 joules of lifting work every second. A watt is not a push: every lifter here pulls with about 60 N, the crate’s weight. And it is not energy, which is in joules. Power is how FAST.'},
     {who:'sami',face:'smug',say:'So the winch is not STRONGER than me. It is just QUICKER! I said it was lazy, but it needed only 4 seconds. Did the squashed chapati say something silly?'},
+    {who:'bilal',face:'think',say:'Ha! Machines are like that. My winch gets warm and hums too. Warm gears mean some energy leaks away as heat.'},
     {who:'zara',face:'think',say:'Not in speed, but it has a lazy side. It hummed and got warm. We measured the energy going IN: <b>200 J</b> for the small winch. But the crate gained only <b>120 J</b> of height energy. Where did the other <b>80 J</b> go?'},
     {who:'noor',face:'smug',say:'Into the air as {{thermal-energy|heat}} and sound: the hum and the warm gears. It was not destroyed. It spread out where we cannot use it. Useful ÷ in = 120 ÷ 200 = 0.6, or <b>60%</b>. That is the winch’s {{efficiency}}.'},
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:'In the toy, oil cut the waste: 150 J in, 30 J wasted, so <b>80%</b>. The gears turn at a fixed speed there, so the time stayed 4 s and the power 30 W. The big winch: 60 W, but 240 J in, only <b>50%</b>. More watts, less tidy!'}

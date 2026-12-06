@@ -96,18 +96,19 @@ function predIcon(kind){
 }
 
 NEXT.episode({
-  id:'sci-fair',title:'The Fair Test',world:'sci',room:'S.1',
+  id:'sci-fair',title:'The Fair Test',world:'sci',guest:'amna',scene:'school',room:'S.1',
   concepts:['ft-fair','ft-roles'],
   words:['variable','fair-test'],
 
   /* 1. the story hook: continues from Zara's question "what ELSE did you change?". A problem, not a lecture */
   hook:[
+    {who:'amna',face:'happy',say:'Welcome to the school lab! I am Ms Amna, the science teacher, and the fair is on Friday. Zara told me about Sami’s red plane. First question, Sami: what ELSE did you change?'},
     {who:'sami',face:'wow',say:'Nothing else! Only the colour. I painted it myself, look, my fingers are still red. Red is the colour of FAST things: fire engines, race cars, chillies.'},
     {who:'noor',face:'smug',say:'Chillies do not fly, Sami. They just make you run for water. And look at your planes: the red one is a whole sheet of paper. The blue one is only half a sheet.'},
     {who:'sami',face:'worry',say:'It is only some extra paper! A little bit does not count! Khala, tell her!'},
     {who:'narrator',say:'Mr Gurgle hopped onto the red plane and sat there like a proud captain. “Hroo.” (Translation: “I am on Sami’s side. Red is a very nice colour to sit on.”) Biscuit sat on the blue plane. Nobody had asked her side.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'A detective does not argue. A detective tests. But a test must be FAIR, like a cricket match. You cannot give one team twelve players and then say they are the better team.'},
-    {who:'zara',face:'cheer',say:'So for the fair I built a toy plane launcher, with simple toy rules. A spring throws the plane, gentle or hard, the same every time. No tired arms, no wind. A tape shows how far it flies. It stands far from the roof edge.'},
+    {who:'zara',face:'cheer',say:'So for the fair I built a toy plane launcher, with simple toy rules. A spring throws the plane, gentle or hard, the same every time. No tired arms, no wind. A tape shows how far it flies. Ms Amna cleared a long table for it.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Plane A is blue, with the small sheet and the gentle spring. You set up plane B. The checklist (a list of things to check) shows a green light if your test is fair. First, change ONLY the colour.'},
     {who:'sami',face:'think',say:'Same paper, same spring, only the colour different. I say red wins. Noor says it will be a tie. Pick one, then let us throw!'}
   ],
@@ -337,6 +338,7 @@ NEXT.episode({
     {who:'sami',face:'worry',say:'But my red plane DID fly farther at home! If it was not the paint, what made it win?'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Look at the checklist. Your red plane ALSO used the big sheet. On my toy bench, with the same spring, a big sheet gave B <b>6.0 m</b>, in red or in blue. That is <b>2.0 m</b> more than A. Real planes are messier: test them.'},
     {who:'zara',face:'cheer',say:'You changed TWO things at once, so you could not tell which one mattered. Anything that can change in a test is a {{variable}}. A {{fair-test|fair test}} changes only ONE variable and keeps all the others the same.'},
+    {who:'amna',face:'think',say:'In my class we say it like a song: change ONE thing, measure ONE thing, keep everything else the same. Now write that in your notebook!'},
     {who:'noor',face:'smug',say:'In the paper test, you CHANGE the paper: the <b>independent</b> variable. You MEASURE the distance, which depends on the paper: the <b>dependent</b> variable. You KEEP colour and spring the same: the <b>control</b> variables.'},
     {who:'sami',face:'think',say:'But the spring is only a little push. Is that not too small to matter?'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'On the bench, with only the spring different, B flew <b>7.0 m</b>, which is <b>3.0 m</b> more than A. That beats the big sheet. Never guess which variables are small. Keep ALL the others the same.'}
@@ -394,7 +396,7 @@ NEXT.episode({
   next:{
     beats:[
       {who:'narrator',say:'Sami swapped the colours, just to be sure: the big plane blue, the small plane red. The big plane still flew farther. He sighed. “My paint has no superpowers.” Biscuit curled up in the paint box and agreed.'},
-      {who:'narrator',say:'A loud flapping! Mr Gurgle landed on the charpai and dropped a crumpled paper on Zara’s lap. It was covered in scribbled numbers, with a feather stuck on. “Hroo.” (Translation: “My fair entry. Gold Seed beans. You are welcome.”)'},
+      {who:'narrator',say:'A loud flapping! Mr Gurgle landed on the lab table and dropped a crumpled paper on Zara’s lap. It was covered in scribbled numbers, with a feather stuck on. “Hroo.” (Translation: “My fair entry. Gold Seed beans. You are welcome.”)'},
       {who:'noor',face:'think',say:'These must be the heights of his Gold Seed beans. But it is just a long list of numbers. I cannot see any pattern in a list. Can you?'},
       {who:'zara',face:'smug',holds:{zara:'mug'},say:'A list hides patterns. A picture shows them. I will pin it on the chalkboard, so we can all see it. And Mr Gurgle, please do NOT sit on the numbers.'}
     ],

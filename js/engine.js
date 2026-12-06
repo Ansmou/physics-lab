@@ -6,14 +6,26 @@
 'use strict';
 var PL=window.PL,$=PL.$,esc=PL.esc,clamp=PL.clamp,safe=PL.safe,NEXT=window.NEXT,B=NEXT.B;
 var scr=function(){return $('screen');};
-var NAMES={zara:'Khala Zara',sami:'Sami',noor:'Noor',gurgle:'Mr Gurgle',biscuit:'Biscuit',narrator:'The story'};
+var NAMES=(function(){
+  var base={zara:'Khala Zara',sami:'Sami',noor:'Noor',gurgle:'Mr Gurgle',biscuit:'Biscuit',narrator:'The story'};
+  /* guests from ART.cast (loaded before this file; guarded in case it is missing) answer to their own name, else their id */
+  return new Proxy(base,{get:function(t,k){
+    if(typeof k!=='string'||k in t)return t[k];
+    var c=window.ART&&ART.cast&&ART.cast[k];return c&&c.name?c.name:(k==='toJSON'?undefined:k);
+  }});
+})();
+/* where the story is happening: the stage state (world, place, guest on stage); on=false means the plain rooftop */
+var ST={on:false,world:null,scene:'roof',guest:null};
+function stageOn(d){ST.on=true;ST.world=d.world||null;ST.scene=d.scene||'roof';ST.guest=d.guest||null;}
+function stageOff(){ST.on=false;ST.world=null;ST.scene='roof';ST.guest=null;if(window.ART)ART.ctx={world:null,scene:'roof'};}
+function isGuest(id){return !!(id&&window.ART&&ART.cast&&ART.cast[id]);}
 var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner',wave:'The Case of the Rainbow Spanner',elec:'The Case of the Dancing Compass',atom:'The Case of the Clicking Counter',space:'The Case of the Wandering Light',sci:'The Case of the Too-Good Results'};
 var sim={on:false,raf:0,api:null,last:0};
 var typer=null,homeTimer=null;
 
 /* ---------- small helpers ---------- */
 function stopSim(){sim.on=false;if(sim.raf)cancelAnimationFrame(sim.raf);sim.raf=0;if(sim.api&&sim.api.cleanup)safe(function(){sim.api.cleanup();});sim.api=null;}
-function stopTyper(){if(typer){clearInterval(typer.timer);typer=null;}}
+function stopTyper(){if(typer){clearInterval(typer.timer);typer=null;}var g=$('stg');if(g)g.classList.remove('typing');}
 function bind(id,fn){var e=$(id);if(e)e.onclick=function(ev){SFX.tap();fn(ev);};return e;}
 function shuffle(a){return PL.shuffle(a);}
 function done(id){return !!(PL.P.done&&PL.P.done[id]);}
@@ -63,6 +75,7 @@ function avatarOf(p,i){var d=PL.peek(p);return d&&AVATARS.indexOf(d.avatar)>=0?d
 /* typewriter with a little voice per character (tap to finish a line at once) */
 function typeText(el,html,who,cb){
   stopTyper();el.innerHTML=html;
+  var stg0=$('stg');if(stg0&&ST.on)stg0.classList.add('typing');
   var nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
   while((n=w.nextNode())){nodes.push({n:n,t:n.nodeValue});n.nodeValue='';}
   var ni=0,ci=0,tick=0,fin=false;
@@ -82,16 +95,39 @@ function typeText(el,html,who,cb){
 
 /* ---------- the stage: the rooftop with the cast ---------- */
 var POS={sami:[300,.86],zara:[410,.98],noor:[520,.86]};
+var POS4={sami:[252,.62],zara:[333,.72],noor:[412,.62],guest:[497,.72],biscuit:[550,.34],gurgle:[583,.34]};
+var EMO={happy:'😄',think:'🤔',wow:'❗',cheer:'🎉',smug:'😏'};
+/* a comic speech bubble over a speaker's head: three bouncing dots while typing, an emoji when the line is done (CSS swaps them) */
+function bubbleSVG(cx,tipY,face,side){
+  var w=64,h=44,x=clamp(cx,226+w/2,574-w/2),by=tipY-12-h;if(by<6)by=6;
+  var tx=clamp(cx,x-w/2+14,x+w/2-14);
+  if(side){x=cx;by=tipY;tx=x-w/2;}
+  var emo=EMO[face]||'💬';
+  return '<g class="sbub" style="transform-origin:'+Math.round(tx)+'px '+Math.round(by+h+10)+'px">'
+   +'<path d="M'+(x-w/2+10)+' '+by+' H'+(x+w/2-10)+' Q'+(x+w/2)+' '+by+' '+(x+w/2)+' '+(by+10)+' V'+(by+h-10)+' Q'+(x+w/2)+' '+(by+h)+' '+(x+w/2-10)+' '+(by+h)+' H'+(tx+8)+' L'+tx+' '+(by+h+10)+' L'+(tx-4)+' '+(by+h)+' H'+(x-w/2+10)+' Q'+(x-w/2)+' '+(by+h)+' '+(x-w/2)+' '+(by+h-10)+' V'+(by+10)+' Q'+(x-w/2)+' '+by+' '+(x-w/2+10)+' '+by+'Z" fill="#fff" stroke="#3b2a1d" stroke-width="3" stroke-linejoin="round"/>'
+   +'<g class="bdots" fill="#3b2a1d"><circle class="bd d1" cx="'+(x-14)+'" cy="'+(by+h/2)+'" r="4.5"/><circle class="bd d2" cx="'+x+'" cy="'+(by+h/2)+'" r="4.5"/><circle class="bd d3" cx="'+(x+14)+'" cy="'+(by+h/2)+'" r="4.5"/></g>'
+   +'<text class="bem" x="'+x+'" y="'+(by+h/2+9)+'" text-anchor="middle" font-size="26">'+emo+'</text></g>';
+}
 function stageSVG(speaker,faces,holds,sky){
   faces=faces||{};holds=holds||{};
+  var scene=ST.on?ST.scene:'roof',world=ST.on?ST.world:null;
+  ART.ctx={world:world,scene:scene};
+  var vo=function(inner){return ART.vista({sky:sky,world:world,scene:scene,inner:inner});};
+  var bub=ST.on&&speaker&&speaker!=='narrator';
   if(speaker==='gurgle'||speaker==='biscuit'){
-    return ART.vista({sky:sky,inner:ART.place(speaker,400,334,1.7,faces[speaker]||'happy',null,'speaking')});
+    return vo(ART.place(speaker,400,334,1.7,faces[speaker]||'happy',null,'speaking')+(bub?bubbleSVG(520,140,faces[speaker]||'happy',true):''));
   }
-  var inner=ART.place('sami',POS.sami[0],334,POS.sami[1],faces.sami||'happy',holds.sami===undefined?'rickshaw':holds.sami,speaker==='sami'?'speaking':'')
-   +ART.place('zara',POS.zara[0],340,POS.zara[1],faces.zara||'happy',holds.zara===undefined?'mug':holds.zara,speaker==='zara'?'speaking':'')
-   +ART.place('noor',POS.noor[0],334,POS.noor[1],faces.noor||'happy',holds.noor,speaker==='noor'?'speaking':'')
-   +ART.place('biscuit',572,334,.5,'happy',null,'')+ART.place('gurgle',236,244,.5,'happy',null,'');
-  return ART.vista({sky:sky,inner:inner});
+  var g=isGuest(speaker)?speaker:(ST.on&&isGuest(ST.guest)?ST.guest:null);
+  var P=g?POS4:POS,b=g?POS4.biscuit:[572,.5],gu=g?POS4.gurgle:[236,.5];
+  var inner='',head={};
+  function put(who,y,f,hold){var q=P[who];inner+=ART.place(who,q[0],y,q[1],f,hold,speaker===who?'speaking':'');head[who]=[q[0],y-196*q[1]];}
+  put('sami',334,faces.sami||'happy',holds.sami===undefined?'rickshaw':holds.sami);
+  put('zara',340,faces.zara||'happy',holds.zara===undefined?'mug':holds.zara);
+  put('noor',334,faces.noor||'happy',holds.noor);
+  if(g){var gs=(ART.cast[g]&&ART.cast[g].scale)||POS4.guest[1];inner+=ART.place(g,POS4.guest[0],334,gs,faces[g]||'happy',null,speaker===g?'speaking':'');head[g]=[POS4.guest[0],334-196*gs];}
+  inner+=ART.place('biscuit',b[0],334,b[1],'happy',null,'')+(g?ART.place('gurgle',gu[0],334,gu[1],'happy',null,''):ART.place('gurgle',gu[0],244,gu[1],'happy',null,''));
+  if(bub&&head[speaker])inner+=bubbleSVG(head[speaker][0],head[speaker][1]-4,faces[speaker]||'happy');
+  return vo(inner);
 }
 /* a burst of confetti over the stage (skipped for people who asked for less motion) */
 function burst(box){
@@ -230,8 +266,8 @@ function who(){
 
 /* ---------- navigation ---------- */
 var cur={s:'home',p:{}};
-function go(s,p){clearInterval(homeTimer);stopSim();stopTyper();closeSheet();cur={s:s,p:p||{}};try{history.pushState({s:s,p:p||{}},'');}catch(e){}render();}
-window.addEventListener('popstate',function(e){clearInterval(homeTimer);stopSim();stopTyper();closeSheet();cur=(e.state&&e.state.s)?{s:e.state.s,p:e.state.p||{}}:{s:'home',p:{}};render();});
+function go(s,p){clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();cur={s:s,p:p||{}};try{history.pushState({s:s,p:p||{}},'');}catch(e){}render();}
+window.addEventListener('popstate',function(e){clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();cur=(e.state&&e.state.s)?{s:e.state.s,p:e.state.p||{}}:{s:'home',p:{}};render();});
 function render(){
   var fn={home:home,ep:episode,words:wordBook,world:worldMap,riddles:riddles,gu:grownups,who:who,later:laterScreen}[cur.s]||home;
   if(cur.s!=='who'&&!PL.P){who();return;}
@@ -458,6 +494,7 @@ function askQ(host,q,cx){
 /* ---------- Mr Gurgle's riddles: older ideas come back, dressed as a different little puzzle ---------- */
 var INTRO=['Mr Gurgle blocks the door with one wing. Riddle first. Story after.','Hroo. (Translation: “Answer my riddles, or no stopwatch.”)','Mr Gurgle has hidden the key under his tail feathers. He will give it back for a correct riddle.','A feather floats down with a note: “RIDDLES. Then you may pass. Signed, Gurgle.”'];
 function warmPhase(E,items){
+  stageOff();
   E.phase='warm';E.warm={items:items,i:0,ok:0};$('ep').classList.add('asking');
   $('stg').style.display='';$('stg').innerHTML=stageSVG('gurgle',{gurgle:'happy'});
   var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';$('say').className='say narr';SFX.coo();
@@ -508,6 +545,7 @@ function episode(p){
   var d=NEXT.byId[p.id];if(!d){go('home');return;}
   var E={d:d,phase:'hook',i:0,pred:null,ran:0,last:null,newWords:0,beats:d.hook,turnI:0,qa:{},whyI:0,replay:done(d.id),kind:'ep',stop:0,far:0};
   E.S=stopList(d);if(E.replay)E.far=E.S.length-1;
+  stageOn(d);
   shell(d.title,function(){go('world',{id:d.world});},E);
   function start(){var items=E.replay?[]:B.pick(2,d.id);if(items.length)warmPhase(E,items);else hookStart(E);}
   var ag=ageOf(d),pg=progOf(d.id);
@@ -531,7 +569,7 @@ function episode(p){
   bind('ageGo',function(){stopTyper();$('panel').innerHTML='';start();});
   bind('agePick',function(){go('world',{id:d.world});});
 }
-function hookStart(E){E.phase='hook';E.beats=E.d.hook;E.i=0;stopTyper();var s=$('stg');if(s)s.style.display='';var ep=$('ep');if(ep)ep.classList.remove('asking');atStop(E,'hook');beat(E);}
+function hookStart(E){stageOn(E.d);E.phase='hook';E.beats=E.d.hook;E.i=0;stopTyper();var s=$('stg');if(s)s.style.display='';var ep=$('ep');if(ep)ep.classList.remove('asking');atStop(E,'hook');beat(E);}
 
 /* ---------- moving around inside a chapter ----------
    A chapter is a row of stops: Story, Guess, Try it, What happened, Words, then one stop per question.
@@ -579,7 +617,7 @@ function drawStops(E){
 }
 function goStop(E,n){
   var s=E.S[n];if(!s)return;
-  stopSim();stopTyper();E.typing=false;closeSheet();
+  stopSim();stopTyper();E.typing=false;closeSheet();ST.scene=E.d.scene||'roof';
   var t=$('toy');if(t)t.hidden=true;var st=$('stg');if(st)st.style.display='';
   var ep=$('ep');if(ep){ep.classList.remove('toying');ep.classList.remove('asking');}
   var mo=$('more');if(mo)mo.hidden=true;
@@ -595,6 +633,7 @@ function beat(E){
   var b=E.beats[E.i];if(!b){endBeats(E);return;}
   var who=b.who||'narrator';
   var faces={};faces[who]=b.face||'happy';if(b.faces)for(var k in b.faces)faces[k]=b.faces[k];
+  ST.scene=E.d.scene||'roof';for(var q=0;q<=E.i;q++)if(E.beats[q]&&E.beats[q].scene)ST.scene=E.beats[q].scene;
   $('stg').innerHTML=stageSVG(who,faces,b.holds,b.sky||E.d.sky);
   var w=$('who');w.textContent=NAMES[who];w.className='who '+who;
   var s=$('say');s.className='say'+(who==='narrator'?' narr':'');
@@ -615,6 +654,7 @@ function advance(E){
   SFX.tap();E.i++;beat(E);
 }
 function endBeats(E){
+  ST.scene=E.d.scene||'roof';
   $('more').hidden=true;
   if(E.phase==='hook')predictPhase(E);
   else if(E.phase==='reveal')afterReveal(E);

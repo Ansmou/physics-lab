@@ -94,13 +94,14 @@ function sheetIcon(kind,label,col){
 }
 
 NEXT.episode({
-  id:'space-universe',title:'The Expanding Sky',world:'space',room:'6.2',sky:'night',
+  id:'space-universe',title:'The Expanding Sky',world:'space',guest:'yusuf',room:'6.2',sky:'night',
   concepts:['un-galaxy','un-expand'],
   words:['galaxy','universe','big-bang','red-shift'],
 
   /* 1. the story hook: starts from Sami's "What is that cloudy stripe?" A problem, not a lecture. */
   hook:[
     {who:'narrator',say:'Nobody spoke. Even Mr Gurgle lifted his head to stare at the pale stripe. “Hroo.” (Translation: “Has that always been up there? Nobody tells me anything.”)'},
+    {who:'yusuf',face:'wow',say:'That pale stripe is the Milky Way! At the club we only see it from the darkest places. Your roof has a lovely dark patch tonight.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'A good detective does not guess, Sami. A good detective looks. Take my binoculars and follow the stripe slowly. (The night sky only, remember. Never the Sun, not even through binoculars.)'},
     {who:'sami',face:'cheer',say:'It is not a cloud, it is STARS! Thousands and thousands, so close together that they blur. I tried to count them. I got to nine.'},
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:'We live inside a huge family of stars, called a {{galaxy}}. The stripe is us looking along it. Ours is the Milky Way: hundreds of billions of stars, about 100 000 {{light-year|light-years}} across. The Sun is just one of them.'},
@@ -341,6 +342,7 @@ NEXT.episode({
     {who:'sami',face:'wow',say:'And the dots do not run at all! The CLOTH stretches and carries them! But Khala, the far galaxies are SO far away. How can anybody know they are going away?'},
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:'We read their light! Light is a wave. It crosses stretching space for a very long time, so its waves get stretched too. A longer {{wavelength}} slides the colours towards the red end of the {{spectrum}}. That is {{red-shift}}.'},
     {who:'noor',face:'smug',say:'Look at the strip! The dark stripe is an atom’s fingerprint. In a lab it sits in the blue. After the stretch, the 1-step galaxy’s stripe ends in the green, but the 4-step galaxy’s ends deep in the red. Farther means more red-shift.'},
+    {who:'yusuf',face:'smug',say:'My club leader says every telescope is a window on the past. Every time we look farther, we learn more. Keep looking up!'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'The toy is a model, a simple picture. One step is about a billion light-years, and billions of years pass in 4 seconds. The cloth is flat, but real space has three directions. Real space also holds far more galaxies. The pattern is real.'}
   ],
 

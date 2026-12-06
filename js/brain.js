@@ -70,7 +70,7 @@ NEXT.checkEpisode=function(d,PLw){
     if(!arr||!arr.length){bad(nm+' is empty');return;}
     arr.forEach(function(b,i){
       if(!b.say)bad(nm+'['+i+'] has no say');
-      if(b.who&&['zara','sami','noor','gurgle','biscuit','narrator'].indexOf(b.who)<0)bad(nm+'['+i+'] unknown speaker '+b.who);
+      if(b.who&&['zara','sami','noor','gurgle','biscuit','narrator','bilal','shirin','leila','tariq','meher','yusuf','amna'].indexOf(b.who)<0&&!(typeof ART!=='undefined'&&ART.cast&&ART.cast[b.who]))bad(nm+'['+i+'] unknown speaker '+b.who);
       if(typeof b.say==='string'&&b.say.length>240)bad(nm+'['+i+'] is long ('+b.say.length+' chars): split it');
     });
   }
