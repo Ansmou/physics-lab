@@ -144,7 +144,7 @@ B.record=function(q,res){
   if(q.hard&&!ok)p=(p0+p)/2;
   p=clamp(p+(1-p)*.12,.02,.98);
   cc.p=p;cc.n++;if(ok)cc.ok++;if(!cc.first)cc.first=now;
-  var k=conf||'t',bucket=cc.cf[k]||(cc.cf[k]=[0,0]);bucket[1]++;if(ok)bucket[0]++;
+  if(conf){var bucket=cc.cf[conf]||(cc.cf[conf]=[0,0]);bucket[1]++;if(ok)bucket[0]++;}
   var gap=now-(cc.last||0);
   if(ok){if(!cc.last||gap>12*36e5)cc.box=Math.min(5,cc.box+1);}else cc.box=Math.max(0,cc.box-1);
   cc.due=now+GAPS[cc.box]*DAY;cc.last=now;
