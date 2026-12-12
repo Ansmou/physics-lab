@@ -817,6 +817,7 @@ function againCard(E){
 function stepsHTML(steps,blank,filled){
   return '<ol class="wkSteps">'+(steps||[]).map(function(s,i){
     if(i===blank&&!filled)return '<li class="wkBlank">❓ <b>Your job:</b> work out this step below.</li>';
+    if(typeof blank==='number'&&i>blank&&!filled)return '<li class="wkLater">… comes after your step</li>';
     return '<li'+(i===blank?' class="wkFilled"':'')+'>'+PL.fmt(s)+'</li>';}).join('')+'</ol>';
 }
 function workedStart(E){
