@@ -373,7 +373,12 @@ function startSim(E){
 /* ---------- the question card: one place for every kind of question ----------
    types: mc, teach (Biscuit), fill (word bank), num (dial a number), order (tap in order), think (not scored)
    Before the answer is judged the child says how sure they are (guess / think so / sure).
-   cx = {label, ep, qid, kind, last, react(ok,conf), done(res), next()} */
+   HINT AND RETRY: a wrong FIRST answer to mc/teach/fill/num is not revealed yet. The child gets a short hint (q.hint, else the
+   misconception text of the wrong choice, else a gentle nudge) and one more try, without the "how sure?" step.
+   Only the FIRST attempt is recorded (B.record, cx.done), exactly as before; the second try is never recorded.
+   q.transfer:true shows a "New situation!" tag (the same idea in a new everyday setting).
+   cx = {label, ep, qid, kind, last, react(ok,conf), done(res), next(), practice (not recorded, with a tag; cx.tag = its text),
+         free (not recorded, no "how sure?", no save-for-later: worked examples and the ready check), noRetry, onEnd(ok)} */
 var CONF_TXT={g:'🤷 Just guessing',t:'🤔 I think so',s:'😎 Totally sure'};
 function feedback(q,ok,conf,m){
   var h,md=m&&NEXT.miscs[m];
@@ -386,25 +391,36 @@ function feedback(q,ok,conf,m){
   }
   return h;
 }
+/* the hint after a wrong first try: the question's own hint, else the misconception text, else a gentle nudge */
+function hintFor(q,t,m,v){
+  if(q.hint)return q.hint;
+  var md=m&&NEXT.miscs[m];if(md&&md.kid)return md.kid;
+  if(t==='num'&&typeof v==='number'&&typeof q.a==='number'&&v!==q.a)return (v>q.a?'Your number is too big.':'Your number is too small.')+' '+'Look again at the numbers in the question. Which job do you need to do with them?';
+  if(t==='fill')return 'Read the whole sentence again with each word in the gap. Which one makes it true?';
+  if(t==='teach')return 'Read each answer slowly. Which one is true every time, not just sometimes?';
+  return 'Read the question again slowly. Which words in it matter most?';
+}
 function askQ(host,q,cx){
-  var t=q.think?'think':(q.type||'mc'),S={done:false,pick:null,v:null,errs:0};
-  B.met(qWords(q));
+  var t=q.think?'think':(q.type||'mc'),S={done:false,pick:null,v:null,errs:0,second:false,conf:null,v1:null};
+  var quiet=cx.free||cx.practice,canRetry=!cx.noRetry&&(t==='mc'||t==='teach'||t==='fill'||t==='num')&&q.a!=null;
+  if(!cx.free&&!cx.again)B.met(qWords(q));
   var h='<div class="card qc'+(t==='teach'?' teach':'')+'"><div class="muted qlab">'+esc(cx.label||'')+'</div>';
   var qhtml=PL.fmt(q.q||q.think||'');
   if(t==='fill'){var pr=String(q.q).split('___');qhtml=PL.fmt(pr[0])+'<span class="blank" id="blank">&nbsp;</span>'+PL.fmt(pr[1]||'');}
-  if(t==='teach')h+='<div class="teachRow"><svg viewBox="0 0 100 100" class="mini" aria-hidden="true">'+ART.biscuit('happy')+'</svg><p class="qtext">'+qhtml+'</p></div>';
+  if(t==='teach')h+='<div class="teachRow">'+'<svg viewBox="0 0 100 100" class="mini" aria-hidden="true">'+ART.biscuit('happy')+'</svg>'+'<p class="qtext">'+qhtml+'</p></div>';
   else h+='<p class="qtext">'+qhtml+'</p>';
   if(q.hard)h=h.replace('<div class="muted qlab">','<div class="bbTag">⭐ Brain-buster <small>a stretch question: skip it if you like</small></div><div class="muted qlab">');
-  var canLater=t!=='think'&&cx.qid&&cx.kind!=='later'&&!cx.practice;
-  if(cx.practice)h=h.replace('<div class="muted qlab">','<div class="pracTag">🔁 Practice: your first answer is already saved</div><div class="muted qlab">');
+  if(q.transfer)h=h.replace('<div class="muted qlab">','<div class="newTag">🌍 New situation! <small>the same idea, somewhere new</small></div><div class="muted qlab">');
+  if(cx.practice)h=h.replace('<div class="muted qlab">','<div class="pracTag">🔁 '+esc(cx.tag||'Practice: your first answer is already saved')+'</div><div class="muted qlab">');
+  var canLater=t!=='think'&&cx.qid&&cx.kind!=='later'&&!quiet;
   h+='<div class="qbody" id="qbody"></div><div class="conf" id="cf" hidden></div><div class="fb" id="fb"></div><div id="nx"></div>'
-   +((canLater||q.hard)?'<div class="qfoot" id="qfoot">'+(q.hard?'<button class="btn sm" id="bbSkip" type="button">Skip this one ▸</button>':'')+(canLater?'<button class="btn sm later" id="later" type="button">🙋 Save it for later: ask '+esc(askWho())+'</button>':'')+'</div>':'')+'</div>';
+   +((canLater||(q.hard&&!cx.free))?'<div class="qfoot" id="qfoot">'+(q.hard&&!cx.free?'<button class="btn sm" id="bbSkip" type="button">Skip this one ▸</button>':'')+(canLater?'<button class="btn sm later" id="later" type="button">🙋 Save it for later: ask '+esc(askWho())+'</button>':'')+'</div>':'')+'</div>';
   host.innerHTML=h;
   var body=$('qbody'),cf=$('cf'),fb=$('fb');
   function leave(how){
     if(S.done)return;S.done=true;var f=$('qfoot');if(f)f.hidden=true;
     if(how==='later'){laterAdd(cx.qid,cx.ep);SFX.ok();PL.toast('Saved! It is in “My questions for later”.');}else SFX.swish();
-    if(cx.done)cx.done({ok:false,conf:null,m:null,skipped:true});
+    if(cx.done&&!S.second)cx.done({ok:false,conf:null,m:null,skipped:true});
     cx.next();
   }
   bind('bbSkip',function(){leave('skip');});bind('later',function(){leave('later');});
@@ -413,27 +429,41 @@ function askQ(host,q,cx){
     bind('nxb',function(){cx.next();});
     $('nx').scrollIntoView({behavior:'smooth',block:'nearest'});
   }
+  /* the first answer is the one that counts: record it (unless practice/free) and tell the caller */
+  function logFirst(ok,conf,m){
+    if(!quiet)B.record(q,{ok:ok,conf:conf,m:m||null,kind:cx.kind,ep:cx.ep,qid:cx.qid});
+    if(cx.done)cx.done({ok:ok,conf:conf,m:m||null});
+  }
+  /* a wrong first try: keep the answer hidden, give a hint, allow one more try */
+  function retry(conf,m){
+    S.second=true;S.conf=conf;cf.hidden=true;var qf=$('qfoot');if(qf)qf.hidden=true;
+    logFirst(false,conf,m);
+    SFX.almost();if(cx.react)cx.react(false,null);
+    fb.innerHTML='<div class="fbHead no">'+esc(conf==='s'?'Hmm, a surprise! Not quite.':'Not quite yet.')+'</div><div class="hint">💡 <b>Hint:</b> '+PL.fmt(hintFor(q,t,m,S.v))+'</div><div class="tryAgain">Have one more try!</div>';
+    fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
   /* judge the answer and show what it means */
   function resolve(ok,conf,m,extra){
     if(S.done)return;S.done=true;cf.hidden=true;var qf=$('qfoot');if(qf)qf.hidden=true;
-    var fbk=feedback(q,ok,conf,m);
-    fb.innerHTML='<div class="fbHead '+(ok?'ok':(conf==='s'?'wow':'no'))+'">'+esc(fbk)+'</div>'+(extra?'<div class="fbAns">'+extra+'</div>':'')+(q.why?'<div class="why">💡 '+PL.fmt(q.why)+'</div>':'');
+    var fbk=S.second?(ok?'Got it on the second try! 🎉':'Not this time. Here is the answer.'):feedback(q,ok,conf,m);
+    fb.innerHTML='<div class="fbHead '+(ok?'ok':(conf==='s'&&!S.second?'wow':'no'))+'">'+esc(fbk)+'</div>'+(extra?'<div class="fbAns">'+extra+'</div>':'')+(q.why?'<div class="why">💡 '+PL.fmt(q.why)+'</div>':'');
     if(ok){SFX.ok();if(conf==='s')SFX.sparkle();}else{SFX.almost();}
-    if(cx.react)cx.react(ok,conf);
-    if(!cx.practice)B.record(q,{ok:ok,conf:conf,m:m||null,kind:cx.kind,ep:cx.ep,qid:cx.qid});
-    var res={ok:ok,conf:conf,m:m||null};if(cx.done)cx.done(res);
+    if(cx.react)cx.react(ok,S.second?null:conf);
+    if(!S.second)logFirst(ok,conf,m);
+    if(cx.onEnd)cx.onEnd(ok);
     nextBtn();
   }
   function askConf(go){
     if(S.done)return;
+    if(cx.free||S.second){go(S.second?S.conf:null);return;}
     cf.hidden=false;
-    cf.innerHTML='<div class="cfq">How sure are you? <small>Scientists always say.</small></div><div class="cfrow"><button type="button" data-c="g">'+CONF_TXT.g+'</button><button type="button" data-c="t">'+CONF_TXT.t+'</button><button type="button" data-c="s">'+CONF_TXT.s+'</button></div><button type="button" class="cfskip" data-c="">Just check my answer ▸</button>';
+    cf.innerHTML='<div class="cfq">How sure are you? <small>'+'Scientists always say.'+'</small></div><div class="cfrow"><button type="button" data-c="g">'+CONF_TXT.g+'</button><button type="button" data-c="t">'+CONF_TXT.t+'</button><button type="button" data-c="s">'+CONF_TXT.s+'</button></div><button type="button" class="cfskip" data-c="">Just check my answer ▸</button>';
     Array.prototype.forEach.call(cf.querySelectorAll('button'),function(b){b.onclick=function(){SFX.pop();go(b.getAttribute('data-c')||null);};});
     cf.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
   if(t==='think'){
     body.innerHTML='<button class="btn" id="peek" type="button">Peek at the answer 👀</button>';
-    bind('peek',function(){fb.innerHTML='<div class="why">💡 '+PL.fmt(q.peek)+'</div>';SFX.ok();$('peek').disabled=true;nextBtn();});
+    bind('peek',function(){fb.innerHTML='<div class="why">💡 '+PL.fmt(q.peek)+'</div>';SFX.ok();$('peek').disabled=true;if(cx.onEnd)cx.onEnd(true);nextBtn();});
     return;
   }
   if(t==='mc'||t==='teach'){
@@ -441,12 +471,13 @@ function askQ(host,q,cx){
     body.innerHTML=opts.map(function(o,k){return '<button class="opt" type="button" data-k="'+k+'">'+esc(o.t)+'</button>';}).join('');
     var bs=body.querySelectorAll('.opt');
     Array.prototype.forEach.call(bs,function(b){b.onclick=function(){
-      if(S.done)return;S.pick=+b.getAttribute('data-k');SFX.pop();
+      if(S.done||b.disabled)return;S.pick=+b.getAttribute('data-k');SFX.pop();
       Array.prototype.forEach.call(bs,function(x){x.classList.toggle('picked',x===b);});
       askConf(function(conf){
         var o=opts[S.pick];
+        if(!o.ok&&canRetry&&!S.second){b.classList.remove('picked');b.classList.add('almost','tried');b.disabled=true;retry(conf,o.m);return;}
         Array.prototype.forEach.call(bs,function(x){var oo=opts[+x.getAttribute('data-k')];x.disabled=true;x.classList.remove('picked');if(oo.ok)x.classList.add('good');else if(x===b)x.classList.add('almost');});
-        resolve(o.ok,conf,o.m,'');
+        resolve(o.ok,conf,o.m,S.second&&!o.ok?'The right answer is <b>'+esc(answerText(q))+'</b>.':'');
       });
     };});
   }else if(t==='fill'){
@@ -454,11 +485,12 @@ function askQ(host,q,cx){
     body.innerHTML='<div class="bankRow">'+bank.map(function(o,k){return '<button class="chip bk" type="button" data-k="'+k+'">'+esc(o.t)+'</button>';}).join('')+'</div>';
     var cs=body.querySelectorAll('.bk');
     Array.prototype.forEach.call(cs,function(b){b.onclick=function(){
-      if(S.done)return;S.pick=+b.getAttribute('data-k');SFX.pop();$('blank').textContent=bank[S.pick].t;$('blank').classList.add('has');
+      if(S.done||b.disabled)return;S.pick=+b.getAttribute('data-k');SFX.pop();var bl=$('blank');bl.textContent=bank[S.pick].t;bl.className='blank has';
       Array.prototype.forEach.call(cs,function(x){x.classList.toggle('sel',x===b);});
       askConf(function(conf){
         var o=bank[S.pick],ok=o.t===q.a;
-        $('blank').classList.add(ok?'good':'almost');
+        if(!ok&&canRetry&&!S.second){b.classList.remove('sel');b.classList.add('tried');b.disabled=true;bl.className='blank';bl.innerHTML='&nbsp;';retry(conf,o.m);return;}
+        bl.classList.add(ok?'good':'almost');
         Array.prototype.forEach.call(cs,function(x){x.disabled=true;});
         resolve(ok,conf,ok?null:o.m,ok?'':'The missing word is <b>'+esc(q.a)+'</b>.');
       });
@@ -467,13 +499,15 @@ function askQ(host,q,cx){
     var step=q.step||1,big=(q.max-q.min)>40?step*10:step*5;S.v=q.min;
     body.innerHTML='<div class="numpad"><button class="step" type="button" data-d="-'+big+'" aria-label="Minus '+big+'">−'+big+'</button><button class="step" type="button" data-d="-'+step+'" aria-label="Minus '+step+'">−'+step+'</button><div class="numv"><b id="nv">'+S.v+'</b><span>'+esc(q.unit||'')+'</span></div><button class="step" type="button" data-d="'+step+'" aria-label="Plus '+step+'">+'+step+'</button><button class="step" type="button" data-d="'+big+'" aria-label="Plus '+big+'">+'+big+'</button></div><div style="text-align:center;margin-top:10px"><button class="btn go" id="numOk" type="button">That is my answer ✔</button></div>';
     Array.prototype.forEach.call(body.querySelectorAll('.step'),function(b){b.onclick=function(){
-      if(S.done)return;SFX.tap();S.v=Math.round(clamp(S.v+(+b.getAttribute('data-d')),q.min,q.max)*1000)/1000;$('nv').textContent=S.v;cf.hidden=true;};});
+      if(S.done)return;SFX.tap();S.v=Math.round(clamp(S.v+(+b.getAttribute('data-d')),q.min,q.max)*1000)/1000;$('nv').textContent=S.v;$('nv').parentNode.classList.remove('almost');cf.hidden=true;};});
     bind('numOk',function(){
       if(S.done)return;
+      if(S.second&&S.v===S.v1){PL.toast('That was your first answer. Change the number, then try again.');return;}
       askConf(function(conf){
         var ok=S.v===q.a,m=!ok&&q.wrong?q.wrong[String(S.v)]:null;
+        if(!ok&&canRetry&&!S.second){S.v1=S.v;$('nv').parentNode.classList.add('almost');retry(conf,m);return;}
         Array.prototype.forEach.call(body.querySelectorAll('button'),function(x){x.disabled=true;});
-        $('nv').parentNode.classList.add(ok?'good':'almost');
+        $('nv').parentNode.classList.remove('almost');$('nv').parentNode.classList.add(ok?'good':'almost');
         resolve(ok,conf,m,ok?'':'The answer is <b>'+q.a+'</b> '+esc(q.unit||'')+'.');
       });
     });
@@ -569,7 +603,7 @@ function episode(p){
   var w=$('who');w.textContent=NAMES.zara;w.className='who zara';
   typeText($('say'),ag>=12?'This one is a real brain-stretcher. Big scientists learn it at 12 or older!':'This one has some tricky ideas. It is best for explorers aged 10 and up.','zara');
   $('panel').innerHTML='<div class="card ageCard"><div class="ageBig a'+ag+'">'+ag+'+</div><p><b>Best for age '+ag+' and up.</b> You can try it now, or pick another story and come back later. Both are good choices.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go big" id="ageGo" type="button">Let’s go ➤</button><button class="btn big" id="agePick" type="button">Pick another story</button></div></div>';
-  bind('ageGo',function(){stopTyper();$('panel').innerHTML='';start();});
+  bind('ageGo',function(){stopTyper();$('panel').innerHTML='';if(ag>=12)readyCheck(E,start);else start();});
   bind('agePick',function(){go('world',{id:d.world});});
 }
 function hookStart(E){stageOn(E.d);E.phase='hook';E.beats=E.d.hook;E.i=0;stopTyper();var s=$('stg');if(s)s.style.display='';var ep=$('ep');if(ep)ep.classList.remove('asking');atStop(E,'hook');beat(E);}
@@ -704,7 +738,7 @@ function afterReveal(E){
   var h='<h2>'+(E.newWords?'🎉 '+E.newWords+' new word'+(E.newWords>1?'s':'')+' for your Word Book!':'Your words')+'</h2><div class="muted">Tap one to hear it.</div><div class="chips">'+chips+'</div>'
    +'<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'+(d.why&&d.why.length?'<button class="btn" id="why" type="button">🤔 But WHY?</button>':'')+'<button class="btn go" id="turn" type="button">Your turn! ➤</button></div><div class="chat" id="chat"></div>';
   $('panel').innerHTML=h;
-  bind('why',function(){whyNext(E);});bind('turn',function(){yourTurn(E);});
+  bind('why',function(){whyNext(E);});bind('turn',function(){if(d.worked&&!E.wkDone)workedStart(E);else yourTurn(E);});
 }
 function whyNext(E){
   var d=E.d,w=d.why[E.whyI];if(!w)return;E.whyI++;
@@ -713,13 +747,13 @@ function whyNext(E){
   setTimeout(function(){chat.insertAdjacentHTML('beforeend','<div class="msg a"><b>Khala Zara</b>'+PL.fmt(w.a)+'</div>');SFX.ok();chat.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});var b=$('why');if(b){if(E.whyI>=d.why.length){b.disabled=true;b.textContent='That is all the whys!';}else b.textContent='🤔 But WHY again?';}},600);
 }
 function yourTurn(E){
-  E.phase='turn';E.turnI=0;$('ep').classList.add('asking');
+  E.phase='turn';E.turnI=0;E.agDone=false;$('ep').classList.add('asking');
   var w=$('who');w.textContent=NAMES.zara;w.className='who zara';typeText($('say'),'Your Turn to Play! Choose, then tell me how sure you are. Scientists always say.','zara');
   turnCard(E);
 }
 function turnCard(E){
   var d=E.d,q=d.turn[E.turnI];
-  if(!q){endEpisode(E);return;}
+  if(!q){againStart(E);return;}
   react('calm');atStop(E,'turn',E.turnI);
   var ti=E.turnI;E.qa=E.qa||{};
   askQ($('panel'),q,{label:'Your Turn · '+(ti+1)+' of '+d.turn.length,ep:d.id,qid:d.id+':t'+ti,kind:'turn',last:ti+1>=d.turn.length,practice:!!E.qa[ti],
@@ -753,6 +787,96 @@ function tbc(E){
   $('panel').innerHTML='<div class="card final"><h2>To be continued…</h2><p class="muted" style="font-weight:700">'+esc(d.next.teaser)+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">'
    +(nx&&nx.id!==d.id?'<button class="btn go big" id="nxt" type="button">Next chapter ➤</button>':'')+'<button class="btn big" id="wk" type="button">Back to the workshop</button></div></div>';
   bind('nxt',function(){SFX.swish();go('ep',{id:nx.id});});bind('wk',function(){go('home');});
+}
+
+/* ---------- "Let's try that one again": Your Turn questions missed on the first try come back once, at the end of the set ----------
+   Practice only: nothing is recorded (cx.practice), the first answer already counts. Brain-busters and think questions are left out. */
+function againStart(E){
+  var d=E.d,list=[];
+  if(!E.agDone)Object.keys(E.qa||{}).map(Number).sort(function(a,b){return a-b;}).filter(function(i){return E.qa[i]&&!E.qa[i].ok;}).forEach(function(i){var q=d.turn[i];if(q&&!q.hard&&!q.think&&list.indexOf(i)<0)list.push(i);});
+  E.agDone=true;
+  if(!list.length){endEpisode(E);return;}
+  E.phase='again';E.ag={list:list.slice(0,3),i:0};
+  var w=$('who');w.textContent=NAMES.zara;w.className='who '+'zara';$('say').className='say';
+  typeText($('say'),'Let’s try that one again! Just practice: your first answer is already saved.','zara');
+  againCard(E);
+}
+function againCard(E){
+  var A=E.ag,ti=A.list[A.i];
+  if(ti==null){endEpisode(E);return;}
+  react('calm');
+  askQ($('panel'),E.d.turn[ti],{label:'Let’s try that one again · '+(A.i+1)+' of '+A.list.length,ep:E.d.id,kind:'turn',practice:true,again:true,tag:'Practice: your first answer is already saved',last:A.i+1>=A.list.length,
+    react:function(ok){react(ok?'cheer':'think');},next:function(){A.i++;againCard(E);}});
+}
+
+/* ---------- faded worked examples (optional chapter fields `worked` and `fade`), between the words and Your Turn ----------
+   worked:{q, steps:[...], a?}         1. a fully worked example: tap to reveal each step
+   fade:[{q, steps:[...], blank:i, ask}, 2. a near-identical problem with step i blank: the child answers `ask` (num, mc or fill)
+         {q, steps?, ask}]               3. a new problem the child solves alone (steps, if given, are shown afterwards)
+   Nothing here is recorded (cx.free). Chapters without `worked` go straight to Your Turn, as before. */
+function stepsHTML(steps,blank,filled){
+  return '<ol class="wkSteps">'+(steps||[]).map(function(s,i){
+    if(i===blank&&!filled)return '<li class="wkBlank">❓ <b>Your job:</b> work out this step below.</li>';
+    return '<li'+(i===blank?' class="wkFilled"':'')+'>'+PL.fmt(s)+'</li>';}).join('')+'</ol>';
+}
+function workedStart(E){
+  var d=E.d;E.phase='worked';E.wk={shown:0};$('ep').classList.add('asking');
+  var w=$('who');w.textContent=NAMES.zara;w.className='who '+'zara';$('say').className='say';
+  typeText($('say'),PL.fmt(d.worked.intro||'Watch me solve one first. Then you help me, then you do one alone.'),'zara');
+  workedShow(E);
+}
+function wkTotal(E){return 1+(E.d.fade||[]).length;}
+function workedShow(E){
+  var W=E.d.worked,n=E.wk.shown,all=n>=W.steps.length;
+  $('panel').innerHTML='<div class="card wk"><div class="wkTag">👀 Watch me <small>1 of '+wkTotal(E)+'</small></div><p class="qtext">'+PL.fmt(W.q)+'</p>'+stepsHTML(W.steps.slice(0,n))
+   +(all&&W.a?'<div class="why">✅ '+PL.fmt(W.a)+'</div>':'')
+   +'<div style="text-align:center;margin-top:8px"><button class="btn go" id="wkNext" type="button">'+(all?((E.d.fade||[]).length?'Now you help ➤':'Your turn! ➤'):'Show step '+(n+1)+' of '+W.steps.length+' ▸')+'</button></div></div>'
+   +'<button class="btn sm skip" id="wkSkip" type="button">Skip the examples ▸▸</button>';
+  bind('wkNext',function(){if(E.wk.shown<W.steps.length){E.wk.shown++;workedShow(E);}else fadeItem(E,0);});
+  bind('wkSkip',function(){E.wkDone=true;yourTurn(E);});
+}
+function fadeItem(E,k){
+  var F=(E.d.fade||[])[k];
+  if(!F){E.wkDone=true;yourTurn(E);return;}
+  var solo=typeof F.blank!=='number',tag=solo?'🧠 Now you, on your own':'🤝 You help me',tot=wkTotal(E);
+  function card(filled){return '<div class="card wk"><div class="wkTag">'+tag+' <small>'+(k+2)+' of '+tot+'</small></div><p class="qtext">'+PL.fmt(F.q)+'</p>'+(solo?(filled&&F.steps?stepsHTML(F.steps):''):stepsHTML(F.steps,F.blank,filled))+'</div>';}
+  $('panel').innerHTML='<div id="wkCard">'+card(false)+'</div><div id="wkAsk"></div><button class="btn sm skip" id="wkSkip" type="button">Skip the examples ▸▸</button>';
+  bind('wkSkip',function(){E.wkDone=true;yourTurn(E);});
+  askQ($('wkAsk'),F.ask,{label:solo?'Solve it on your own':'Fill in the missing step',kind:'worked',free:true,last:false,
+    onEnd:function(){var c=$('wkCard');if(c)c.innerHTML=card(true);},
+    next:function(){fadeItem(E,k+1);}});
+}
+
+/* ---------- ready check before a 12+ chapter: two warm-up questions on the skill it needs ----------
+   episode.ready = {skill:'...', qs:[two questions]} (or false for none); otherwise READY below is the default for physics.
+   It never locks the chapter and nothing is saved (cx.free). */
+var READY={skill:'multiplying and dividing',qs:[
+  {type:'num',q:'Share 24 sweets equally between 6 friends. How many does each friend get? (That is 24 ÷ 6.)',a:4,unit:'sweets',min:0,max:30,step:1,hint:'How many 6s make 24? Count up: 6, 12, 18, 24.',why:'6 + 6 + 6 + 6 = 24, so each friend gets 4. That is 24 ÷ 6 = 4.'},
+  {q:'What is 0.5 × 8?',opts:['4','16','8.5'],a:0,hint:'0.5 is the same as one half. What is half of 8?',why:'0.5 is one half, so 0.5 × 8 is half of 8, which is 4.'}]};
+function readyOf(d){if(d.ready===false)return null;var R=d.ready||READY;return R&&R.qs&&R.qs.length?R:null;}
+function readyCheck(E,cont){
+  var R=readyOf(E.d);if(!R){cont();return;}
+  E.phase='ready';E.rd={i:0,ok:0,R:R};
+  $('stg').innerHTML=stageSVG('zara',{zara:'think'},{zara:'stopwatch'});
+  var w=$('who');w.textContent=NAMES.zara;w.className='who '+'zara';$('say').className='say';
+  typeText($('say'),'Want a quick warm-up first? Two small questions about '+esc(R.skill||'the skill it uses')+'.','zara');
+  $('panel').innerHTML='<div class="card ageCard"><div class="ageBig a12">12+</div><p><b>Ready check</b>: two quick questions on '+esc(R.skill||'the skill this chapter uses')+'. Nothing is saved, and you can skip it.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go big" id="rdGo" type="button">Warm me up ➤</button><button class="btn big" id="rdSkip" type="button">Skip ▸</button></div></div>';
+  bind('rdGo',function(){stopTyper();readyCard(E,cont);});
+  bind('rdSkip',function(){stopTyper();$('panel').innerHTML='';cont();});
+}
+function readyCard(E,cont){
+  var D=E.rd,qs=D.R.qs,q=qs[D.i];
+  if(!q){
+    var all=D.ok>=qs.length;
+    $('stg').innerHTML=stageSVG('zara',{zara:all?'cheer':'happy'},{zara:'stopwatch'});
+    $('panel').innerHTML='<div class="card ageCard"><h2>'+(all?'You are ready! 🎉':'Good warm-up!')+'</h2><p>'+(all?'Your brain is switched on. Let the story begin.':'If those felt tricky, ask '+esc(askWho())+' to practise '+esc(D.R.skill||'this skill')+' with you some time. You can still go on now!')+'</p><button class="btn go big" id="rdOk" type="button">I’m ready ➤</button></div>';
+    bind('rdOk',function(){$('panel').innerHTML='';cont();});
+    return;
+  }
+  $('panel').innerHTML='<div id="rdq"></div><button class="btn sm skip" id="rdSkip" type="button">Skip ▸▸</button>';
+  bind('rdSkip',function(){$('panel').innerHTML='';cont();});
+  askQ($('rdq'),q,{label:'Ready check · '+(D.i+1)+' of '+qs.length,kind:'ready',free:true,last:D.i+1>=qs.length,
+    done:function(r){if(r.ok)D.ok++;},next:function(){D.i++;readyCard(E,cont);}});
 }
 
 /* ---------- the grown-up report ---------- */

@@ -84,7 +84,9 @@ NEXT.checkEpisode=function(d,PLw){
     if(!pr.c||!NEXT.concepts[pr.c])bad('predict.c must be a registered concept');}
   if(!d.why||d.why.length<2||d.why.length>4)bad('why needs 2 to 4 entries');
   (d.why||[]).forEach(function(w,i){if(!w.q||!w.a)bad('why['+i+'] needs q and a');});
-  if(!d.turn||d.turn.length<4||d.turn.length>6)bad('turn needs 4 to 6 questions');
+  var nT=(d.turn||[]).filter(function(q){return !q.transfer;}).length;
+  if(!d.turn||nT<4||nT>6)bad('turn needs 4 to 6 questions (not counting transfer ones)');
+  if(d.turn&&d.turn.length>7)bad('turn has '+d.turn.length+' questions: at most 7, transfer ones included');
   var types={};(d.turn||[]).forEach(function(q,i){types[q.think?'think':(q.type||'mc')]=1;NEXT.checkQuestion(q,id+' turn['+i+']',PLw).forEach(function(m){p.push(m);});});
   if(!(types.fill||types.num||types.order))bad('turn needs at least one fill, num or order question (recall, not only recognising)');
   if(!types.teach)bad('turn needs at least one teach question (Biscuit)');
@@ -92,6 +94,47 @@ NEXT.checkEpisode=function(d,PLw){
   (d.recall||[]).forEach(function(q,i){if(q.think)bad('recall['+i+'] cannot be a think question');NEXT.checkQuestion(q,id+' recall['+i+']',PLw).forEach(function(m){p.push(m);});});
   if(!d.gadget||!d.gadget.id||!d.gadget.name||!d.gadget.line)bad('gadget needs id, name, line');
   if(!d.next||!d.next.teaser)bad('next.teaser missing');
+  /* optional teaching fields (all additive; chapters without them play exactly as before):
+     q.hint (string), q.transfer (true = "New situation!"), worked {intro?, q, steps, a?}, fade [{q, steps?, blank?, ask}], ready false|{skill, qs} */
+  var nTr=0;(d.turn||[]).concat(d.recall||[]).forEach(function(q,i){
+    if(q.hint!=null&&(typeof q.hint!=='string'||!q.hint.trim()))bad('a question has an empty or non-text hint');
+    if(q.transfer!=null&&q.transfer!==true)bad('transfer must be true (or left out)');
+  });
+  (d.turn||[]).forEach(function(q){if(q.transfer)nTr++;});
+  if(nTr>2)bad('at most 2 transfer ("New situation!") questions per chapter');
+  function askChk(q,where){
+    if(!q||typeof q!=='object'){bad(where+' is missing');return;}
+    var t=q.type||'mc';if(q.think||['mc','num','fill'].indexOf(t)<0)bad(where+' must be an mc, num or fill question');
+    NEXT.checkQuestion(q,id+' '+where,PLw).forEach(function(m){if(!/missing concept c$/.test(m))p.push(m);});
+  }
+  function strs(a,where,lo,hi){if(!Array.isArray(a)||a.length<lo||a.length>hi){bad(where+' needs '+lo+' to '+hi+' steps');return;}a.forEach(function(s,i){if(typeof s!=='string'||!s.trim())bad(where+'['+i+'] must be text');else if(s.length>160)bad(where+'['+i+'] is long ('+s.length+' chars): split it');});}
+  if(d.worked!=null){
+    var W=d.worked;
+    if(typeof W!=='object'||!W.q)bad('worked needs q');
+    else{strs(W.steps,'worked.steps',2,6);Object.keys(W).forEach(function(k){if(['intro','q','steps','a'].indexOf(k)<0)bad('worked has unknown field "'+k+'"');});}
+    if(!Array.isArray(d.fade)||d.fade.length<1||d.fade.length>3)bad('worked needs fade: 1 to 3 items (a step to fill, then one to solve alone)');
+  }
+  if(d.fade!=null){
+    if(d.worked==null)bad('fade needs worked');
+    (Array.isArray(d.fade)?d.fade:[]).forEach(function(F,k){
+      var w='fade['+k+']';
+      if(!F||!F.q){bad(w+' needs q');return;}
+      Object.keys(F).forEach(function(x){if(['q','steps','blank','ask'].indexOf(x)<0)bad(w+' has unknown field "'+x+'"');});
+      if(F.blank!=null){
+        if(typeof F.blank!=='number'||F.blank%1)bad(w+'.blank must be a step index');
+        strs(F.steps,w+'.steps',2,6);
+        if(Array.isArray(F.steps)&&(F.blank<0||F.blank>=F.steps.length))bad(w+'.blank is outside its steps');
+      }else if(F.steps!=null)strs(F.steps,w+'.steps',2,6);
+      askChk(F.ask,w+'.ask');
+    });
+    if(Array.isArray(d.fade)&&d.fade.length&&typeof d.fade[d.fade.length-1].blank==='number')bad('the last fade item should have no blank: the child solves it alone');
+  }
+  if(d.ready!=null&&d.ready!==false){
+    var R=d.ready;
+    if(typeof R!=='object'||!R.skill)bad('ready needs skill (or ready:false)');
+    if(!R||!Array.isArray(R.qs)||R.qs.length<1||R.qs.length>3)bad('ready.qs needs 1 to 3 questions');
+    else R.qs.forEach(function(q,i){askChk(q,'ready.qs['+i+']');});
+  }
   return p;
 };
 

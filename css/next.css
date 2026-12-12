@@ -236,3 +236,17 @@ button{font-family:inherit;color:inherit}
 .dlg .more small{font-weight:500;opacity:.8;margin-left:4px}
 .cfskip{display:block;margin:8px auto 0;background:none;border:none;text-decoration:underline;font-weight:700;color:var(--ink2);min-height:44px;cursor:pointer;font-size:.95rem}
 @media (prefers-reduced-motion:reduce){.dlg .more{animation:none}}
+/* teaching-c: hint and retry, "New situation!", worked examples, ready check */
+.hint{margin:6px 0 4px;font-weight:600;line-height:1.5;padding:8px 12px;background:#eaf4ff;border-radius:12px;border:2px solid #9cc3ea}
+.tryAgain{font-weight:800;margin:6px 0 2px;text-align:center}
+.opt.tried{opacity:.6;text-decoration:line-through}.chip.tried{opacity:.5;text-decoration:line-through}
+.newTag{display:inline-block;background:#e3f6e6;border:2px solid #5fa84f;border-radius:999px;padding:2px 12px;font-weight:700;margin-bottom:6px}
+.newTag small{font-weight:600;margin-left:4px}
+.wkTag{display:inline-block;background:#fff1c9;border:2px solid #e0a82a;border-radius:999px;padding:2px 12px;font-weight:800;margin-bottom:6px}
+.wkTag small{font-weight:600;margin-left:4px}
+.wkSteps{margin:6px 0;padding-left:28px;line-height:1.6;font-weight:700}
+.wkSteps li{margin:4px 0;padding:4px 8px;background:#fff9ec;border-radius:10px;animation:wkIn .3s ease-out}
+.wkSteps li.wkBlank{background:#ffe9c4;border:2px dashed #d99a2a}
+.wkSteps li.wkFilled{background:#dff3d4}
+@keyframes wkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wkSteps li{animation:none}}
