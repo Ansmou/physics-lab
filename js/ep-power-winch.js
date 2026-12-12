@@ -443,6 +443,13 @@ NEXT.episode({
     {q:'Can any machine be 100% efficient?',a:'No. Wherever parts move, they rub, and some energy always spreads out as heat and sound. We can cut the waste with oil and good design, like the oiled winches at 80% and 75%. But some energy always escapes. Even Sami’s muscles get hot when he works hard.'}
   ],
 
+  /* ready check (12+): a warm-up on percentages before the chapter. Optional, never saved */
+  ready:{skill:'percentages',qs:[
+    {type:'num',q:'In a class of 100 children, 60 walk to school. What percent of the class walk? (Per cent means out of 100.)',a:60,unit:'%',min:0,max:100,step:5,
+      hint:'Per cent means out of 100. How many out of the 100 walk?',why:'60 out of 100 is 60%.'},
+    {type:'num',q:'A jar holds 50 sweets. 25 of them are red. What percent of the sweets are red?',a:50,unit:'%',min:0,max:100,step:5,
+      hint:'Make it out of 100: double both numbers. 25 out of 50 is the same as 50 out of 100.',why:'25 out of 50 is one half, and one half is 50%.'}]},
+
   /* 6. Your Turn to Play */
   turn:[
     {type:'fill',c:'pw-power',uses:['power'],q:'A winch that lifts the same load the same height in less time has more ___.',

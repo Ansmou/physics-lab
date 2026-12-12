@@ -361,6 +361,22 @@ NEXT.episode({
     {q:'Does heat, or the lead box, change a half-life?',a:'No. A half-life belongs to the kind of atom. Lead stops rays from getting out, so the counter hears fewer clicks, but the atoms inside still decay at the same rate. Heating, freezing or squashing a lump of it does not change its half-life either.'}
   ],
 
+  /* 5b. faded worked examples (optional): watch one, help with one, then solve one alone. Nothing here is recorded */
+  worked:{intro:'Watch me use a half-life. Then you help me with one. Then you do one on your own!',
+    q:'A sample gives 800 clicks a minute. Its {{half-life}} is 1 day. About how many clicks a minute after 2 days?',
+    steps:['In each half-life, the clicks halve.','2 days is 2 half-lives.','After 1 day: 800 ÷ 2 = 400.','After 2 days: 400 ÷ 2 = 200.','About 200 clicks a minute: a quarter of 800, not zero.'],
+    a:'Two half-lives leave a quarter: 800, then 400, then 200.'},
+  fade:[
+    {q:'A sample gives 600 clicks a minute. Its half-life is 1 hour. About how many clicks a minute after 2 hours?',
+      steps:['In each half-life, the clicks halve.','2 hours is 2 half-lives.','After 1 hour: 600 ÷ 2 = 300.','After 2 hours: 300 ÷ 2 = 150.','About 150 clicks a minute: a quarter of 600.'],blank:3,
+      ask:{type:'num',c:'hl-half',q:'After 1 hour there are about 300 clicks a minute. How many after the second hour?',a:150,unit:'clicks a minute',min:0,max:600,step:50,wrong:{'0':'hl-two-gone','300':'hl-stops-half'},
+        hint:'The second half-life halves what is LEFT. What is half of 300?',why:'Half of 300 is 150. Two half-lives leave a quarter: 600, then 300, then 150.'}},
+    {q:'A sample gives 1600 clicks a minute. Its half-life is 2 days. About how many clicks a minute after 4 days?',
+      steps:['4 days ÷ 2 days = 2 half-lives.','After 2 days: 1600 ÷ 2 = 800.','After 4 days: 800 ÷ 2 = 400.'],
+      ask:{type:'num',c:'hl-half',q:'About how many clicks a minute after 4 days?',a:400,unit:'clicks a minute',min:0,max:1600,step:100,wrong:{'0':'hl-two-gone','800':'hl-stops-half'},
+        hint:'First find how many half-lives fit into 4 days. Then halve once for each one.',why:'4 days is 2 half-lives of 2 days. 1600, then 800, then 400.'}}
+  ],
+
   /* 6. Your Turn to Play */
   turn:[
     {type:'fill',c:'hl-half',uses:['half-life'],q:'Capsule B’s clicks halve every year. The time for half of its unstable atoms to decay is its ___.',
@@ -380,7 +396,12 @@ NEXT.episode({
       why:'Each game is a little different, but the numbers gather around 8. It is not exactly 8 in every game, and it is not “anything goes”. A crowd of atoms follows a pattern, even though each single atom is random.'},
     {c:'hl-half',uses:['half-life'],q:'Zara has a tiny lump and a huge lump of the same kind of atom. How do their half-lives compare?',
       opts:[{t:'The huge lump’s is longer: it has more atoms to get through',m:'hl-bigger-longer'},{t:'The huge lump’s is shorter, because it clicks more often',m:'hl-more-clicks'},'They are the same, because the atoms are the same kind'],a:2,
-      why:'Every atom of one kind has the same chance to decay. A huge lump does click more often, since it has more atoms. But both lumps lose about half in one half-life. The half-life belongs to the kind of atom, not to how much of it there is. In the toy, 4, 16 and 64 atoms all lose about half in one round.'}
+      why:'Every atom of one kind has the same chance to decay. A huge lump does click more often, since it has more atoms. But both lumps lose about half in one half-life. The half-life belongs to the kind of atom, not to how much of it there is. In the toy, 4, 16 and 64 atoms all lose about half in one round.'},
+    /* transfer: the same idea in a new, everyday place ("New situation!") */
+    {type:'num',c:'hl-half',transfer:true,uses:['half-life'],q:'Doctors use a tiny radioactive tracer to see inside a patient. Its half-life is 6 hours. It starts at 1000 clicks a minute. About how many after 12 hours?',
+      a:250,unit:'clicks a minute',min:0,max:1000,step:50,wrong:{'0':'hl-two-gone','500':'hl-stops-half'},
+      hint:'How many half-lives of 6 hours fit into 12 hours? Halve once for each one.',
+      why:'12 hours is 2 half-lives. 1000, then 500, then 250. Doctors pick tracers with short half-lives, so they fade away quickly.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */

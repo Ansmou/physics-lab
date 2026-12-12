@@ -429,6 +429,22 @@ NEXT.episode({
     {q:'Does a bigger block of the same stuff float differently?',a:'No! A block twice as big has twice the mass AND twice the volume, so mass ÷ volume stays the same. A giant log and a tiny splinter of the same wood both float, both 60% under the water. Size changes mass and volume, not density. Try sizes 1, 2 and 3 in the toy!'}
   ],
 
+  /* 5b. faded worked examples (optional): watch one, help with one, then solve one alone. Nothing here is recorded */
+  worked:{intro:'Watch me work out a density. Then you help me with one. Then you do one on your own!',
+    q:'A lump of modelling clay has a mass of 200 g and a volume of 100 cm³. What is its {{density}}?',
+    steps:['Density = mass ÷ volume.','Mass = 200 g. Volume = 100 cm³.','200 ÷ 100 = 2.','The density is 2 g in every cm³. That is more than 1, so the clay sinks.'],
+    a:'Density = mass ÷ volume = 200 ÷ 100 = 2 g per cm³.'},
+  fade:[
+    {q:'A pebble has a mass of 500 g and a volume of 200 cm³. What is its density?',
+      steps:['Density = mass ÷ volume.','Mass = 500 g. Volume = 200 cm³.','500 ÷ 200 = 2.5.','The density is 2.5 g in every cm³. More than 1, so it sinks.'],blank:2,
+      ask:{type:'num',c:'dn-density',q:'Work out the missing step: 500 ÷ 200.',a:2.5,unit:'g per cm³',min:0,max:10,step:.5,
+        hint:'How many 200s fit into 500? Two make 400, and 100 is left over. 100 is half of 200.',why:'Two and a half 200s make 500, so 500 ÷ 200 = 2.5. The pebble packs 2.5 g into every cm³.'}},
+    {q:'A block of pine wood has a mass of 150 g and a volume of 300 cm³. What is its density?',
+      steps:['Density = mass ÷ volume.','150 ÷ 300 = 0.5, because 150 is half of 300.','The density is 0.5 g in every cm³. Less than 1, so it floats.'],
+      ask:{type:'num',c:'dn-density',q:'What is the pine block’s density, in g per cm³?',a:.5,unit:'g per cm³',min:0,max:3,step:.1,wrong:{'2':'dn-flip'},
+        hint:'Density = mass ÷ volume. Is 150 more or less than 300? Then the answer is more or less than 1.',why:'150 ÷ 300 = 0.5 g in every cm³. That is less than 1, so the pine floats, half under the water like the crate.'}}
+  ],
+
   /* 6. Your Turn to Play */
   turn:[
     {type:'fill',c:'dn-density',uses:['density'],q:'How much mass is packed into each cm³ of something is called its ___.',
@@ -448,7 +464,12 @@ NEXT.episode({
       why:'In water, the part under the surface, as a percent, is the density times 100. So 0.7 means 70% under and 30% sticking out. Not every floater sits half in: the crate (0.5) does, but this denser duck sits lower.'},
     {c:'dn-float',q:'A giant steel ship floats, but a steel nail sinks. What is the best reason?',
       opts:[{t:'Ship steel is a lighter kind of steel than the nail’s',m:'dn-ship-lighter'},'Steel plus the air inside is less dense than water',{t:'Anything very big and wide floats, however heavy',m:'dn-size-decides'}],a:1,
-      why:'Density counts the whole shape, air inside included. A ship has a huge volume of air, so its average density is less than 1 and it floats. The steel is the same steel as in the nail, and the ship is very heavy.'}
+      why:'Density counts the whole shape, air inside included. A ship has a huge volume of air, so its average density is less than 1 and it floats. The steel is the same steel as in the nail, and the ship is very heavy.'},
+    /* transfer: the same idea in a new, everyday place ("New situation!") */
+    {c:'dn-float',transfer:true,uses:['density'],q:'At the swimming pool, a lifeguard’s float has a mass of 400 g and a volume of 2000 cm³. Will it float or sink, and why?',
+      opts:['Float: its density is 0.2, less than water',{t:'Sink: 400 g is much too heavy for anything to float',m:'dn-heavy-sinks'},{t:'Sink: its density is 5, more than water',m:'dn-flip'}],a:0,
+      hint:'Work out its density: mass ÷ volume. Then compare it with water, which is 1.',
+      why:'Density = mass ÷ volume = 400 ÷ 2000 = 0.2 g in every cm³. That is much less than water’s 1, so it floats high. Dividing the wrong way round gives 5.'}
   ],
 
   /* extra questions used later as spaced warm-ups. They test only EARLIER chapters of World 1 (mass and weight, forces, acceleration)

@@ -153,13 +153,35 @@ NEXT.episode({
     {q:'Can something be fast and still lose?',a:'Yes! If it starts late, or has further to go. Speed only says how far per second. It does not say who wins.'}
   ],
 
+  /* 5b. faded worked examples (optional): watch one, help with one, then solve one alone. Nothing here is recorded */
+  worked:{intro:'Watch me work out a speed. Then you help me with one. Then you do one on your own!',
+    q:'A clockwork rickshaw goes 10 metres in 5 seconds. What is its {{speed}}?',
+    steps:['Speed tells us how far it goes in EACH second.','So share the 10 metres out over the 5 seconds: 10 ÷ 5.','10 ÷ 5 = 2.','The speed is 2 metres every second.'],
+    a:'Speed = distance ÷ time. 10 ÷ 5 = 2 metres every second.'},
+  fade:[
+    {q:'A toy car goes 12 metres in 4 seconds. What is its speed?',
+      steps:['Speed tells us how far it goes in EACH second.','So share the 12 metres out over the 4 seconds: 12 ÷ 4.','12 ÷ 4 = 3.','The speed is 3 metres every second.'],blank:2,
+      ask:{type:'num',c:'sp-speed',q:'Work out the missing step: 12 ÷ 4.',a:3,min:0,max:12,step:1,
+        hint:'How many 4s make 12? Count up in 4s: 4, 8, 12.',why:'4 + 4 + 4 = 12, so 12 ÷ 4 = 3. The car goes 3 metres every second.'}},
+    {q:'A toy train goes 20 metres in 10 seconds. What is its speed?',
+      steps:['Speed = distance ÷ time.','20 ÷ 10 = 2.','The speed is 2 metres every second.'],
+      ask:{type:'num',c:'sp-speed',q:'What is the toy train’s speed?',a:2,unit:'metres every second',min:0,max:20,step:1,
+        hint:'Share the 20 metres out over the 10 seconds. How many metres for each second?',why:'20 ÷ 10 = 2. The train goes 2 metres every second.'}}
+  ],
+
   /* 6. Your Turn to Play */
   turn:[
     {c:'sp-speed',q:'A beetle crawls 1 metre in 10 seconds. A snail crawls 1 metre in 20 seconds. Who has the greater {{speed}}?',opts:['The beetle',{t:'The snail',m:'sp-more-time-faster'},'Neither, they are the same'],a:0,uses:['speed'],why:'The beetle covers the same distance in less time, so it is faster.'},
     {type:'num',c:'sp-speed',q:'A toy rickshaw goes 3 metres every second. How far does it go in 5 seconds?',a:15,unit:'metres',min:0,max:40,step:1,wrong:{'8':'sp-add-not-multiply'},why:'3 metres, five times: 3 × 5 = 15 metres.'},
     {type:'fill',c:'sp-units',q:'We measure {{distance}} in metres, and we measure {{time}} in ___.',bank:['seconds','speed','kilograms'],a:'seconds',uses:['second'],why:'Time is measured in seconds. The two units together give speed: metres every second.'},
     {type:'teach',c:'sp-speed',q:'Biscuit asks: “Two rickshaws race for the same 5 seconds. How do I know which one is faster?”',opts:['The one that goes further in that time is faster.',{t:'The louder one is faster.',m:'sp-loud-fast'},{t:'The one that went further is always faster, even if it raced for longer.',m:'sp-further-faster'}],a:0,why:'Same time, so the further one covered more distance each second. Fair races use the SAME time.'},
-    {think:'Sami says: “My rickshaw is faster because it is LOUDER.” Is he right? Think about it first.',peek:'No! Speed is about distance and time, not noise. A very loud rickshaw can still be slow.',c:'sp-speed'}
+    {think:'Sami says: “My rickshaw is faster because it is LOUDER.” Is he right? Think about it first.',peek:'No! Speed is about distance and time, not noise. A very loud rickshaw can still be slow.',c:'sp-speed'},
+    /* transfer: the same idea in a new, everyday place ("New situation!") */
+    {type:'num',c:'sp-speed',transfer:true,q:'A bus drives 60 metres along a straight road in 6 seconds. How many metres does it go each second?',a:10,unit:'metres each second',min:0,max:60,step:1,
+      hint:'Share the 60 metres out over the 6 seconds: 60 ÷ 6.',why:'Speed = distance ÷ time. 60 ÷ 6 = 10, so the bus goes 10 metres every second.'},
+    {c:'sp-speed',transfer:true,q:'Ali and Bea live on the same street, so they walk the same distance to school. Ali takes 10 minutes. Bea takes 15 minutes. Who walks faster?',
+      opts:['Ali, who takes less time',{t:'Bea, because 15 is the bigger number',m:'sp-more-time-faster'},'They walk at the same speed'],a:0,
+      why:'Same distance, less time means faster. Ali covers the same distance in 10 minutes, so Ali walks faster.'}
   ],
 
   /* extra questions kept for later warm-ups (different story, same ideas) */
