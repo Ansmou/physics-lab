@@ -165,7 +165,7 @@ function home(){
    +'<div class="stageBox" id="hstage">'+stageSVG('',{zara:'happy'})+'</div><div class="bubble" id="bub" style="position:absolute"></div>'
    +'<div class="shelf" id="shelf"></div><div class="shelfBoard"></div>'
    +'<div class="bench"><div class="crates" id="crates"></div>'
-   +'<div class="foot"><button class="btn sm" id="whoBtn" type="button">👤 '+esc(P.name||'Explorer')+' ▾</button><button class="btn sm" id="guBtn" type="button">📊 For grown-ups</button></div></div>';
+   +'<div class="foot"><button class="btn sm" id="whoBtn" type="button">👤 '+esc(P.name||'Explorer')+' ▾</button><button class="btn sm" id="guBtn" type="button">📊 For grown-ups</button><button class="btn sm" id="lwfBtn" type="button">🦉 Learn with Famza</button></div></div>';
   scr().innerHTML=h;
   var stg=$('hstage'),bub=$('bub');stg.appendChild(bub);bub.style.position='absolute';
   var sh='',ns=Math.max(6,gadgets.length+1);for(var i=0;i<ns;i++)sh+=gadgets[i]?'<div class="slot has" title="'+esc(gadgets[i])+'">'+ART.gadget(gadgets[i])+'</div>':'<div class="slot">?</div>';
@@ -193,6 +193,7 @@ function home(){
     else{SFX.coo();zaraSay(pickOne(SOON));}
   };});
   bind('whoBtn',function(){go('who');});bind('guBtn',function(){go('gu',{});});
+  bind('lwfBtn',function(){SFX.tap();location.href='/learnwithfamza/physics/';});
   bub.onclick=function(){SFX.tap();zaraSay(pickOne(greets()));};
   typeText(bub,pickOne(greets()),'zara');
   clearInterval(homeTimer);homeTimer=setInterval(function(){if($('crates')&&!document.hidden&&Math.random()<.35)SFX.coo();},9000);
@@ -790,7 +791,7 @@ function grownups(p){
   var todo=all.filter(function(c){return c.key==='visit'||c.key==='early'||c.key==='growing';}).sort(function(a,c){return a.p-c.p;}).slice(0,2);
   if(todo.length){h+='<h3 class="gh">Try together this week</h3>';todo.forEach(function(c){h+='<div class="card try"><b>'+esc(c.name)+'</b><p><b>Dinner question:</b> '+esc(c.dinner||'')+'</p><p><b>Five-minute experiment:</b> '+esc(c.home||'')+'</p></div>';});}
   h+='<h3 class="gh">Words</h3><div class="card"><p>'+r.words.collected+' collected. '+r.words.often+' met several times already.'+(r.words.dueN?' <b>Ready to practise:</b> '+esc(r.words.due.join(', '))+'.':'')+(r.words.once.length?' <b>Met only once so far:</b> '+esc(r.words.once.join(', '))+'.':'')+'</p></div>';
-  h+='<div class="card note"><b>How to read this.</b> Each idea is checked with a few different kinds of questions over several days, so the picture gets clearer with time. “Too early to tell” means fewer than three answers. It is a gentle guide, not a test score. Urdu helper words in the Word Book were written by AI and have not been checked by a native speaker.<br><br>The first version of the lab (all 133 experiments and the word games) is still here: <a href="classic/">the classic Physics Lab</a>.</div>';
+  h+='<div class="card note"><b>How to read this.</b> Each idea is checked with a few different kinds of questions over several days, so the picture gets clearer with time. “Too early to tell” means fewer than three answers. It is a gentle guide, not a test score. Urdu helper words in the Word Book were written by AI and have not been checked by a native speaker.<br><br>The first version of the lab (all 133 experiments and the word games) is still here: <a href="classic/">the classic Physics Lab</a>.<br><br>Every chapter also has its own page on <a href="/learnwithfamza/physics/">Learn with Famza</a>, with the key words, common mistakes, a short practice quiz and an exam-ready level (IGCSE definitions, formulas and worked examples).</div>';
   scr().innerHTML=h+'</div>';
   bind('back',function(){go('home');});
   bind('cp',function(){copyText(lines.join('\n'));});
