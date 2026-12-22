@@ -398,6 +398,22 @@ NEXT.episode({
       why:'The beam balance compares masses, and the box’s mass has not changed. The spring balance feels the pull, and Jupiter pulls harder, so its newtons go up. In the toy, 6 kg read 150 N there.'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'mw-mass',uses:['mass'],q:'An astronaut takes a 2 kg bag of dates to the Moon. What is the mass of the bag there?',
+      opts:[{t:'Less than 2 kg, as the Moon pulls less',m:'mw-mass-changes'},'2 kg, exactly the same as on Earth','More than 2 kg, to make up for the pull'],a:1,
+      why:'Mass is how much stuff there is. No dates were added or taken away, so it is still 2 kg.'},
+    {type:'num',c:'mw-mass',uses:['mass'],q:'On Jupiter, 3 bricks of 1 kg each balance a melon on a beam balance. What is the mass of the melon back on Earth?',
+      a:3,unit:'kg',min:0,max:100,step:1,wrong:{'75':'mw-balance-weighs'},
+      why:'A balance compares masses, so it works the same everywhere. The melon has a mass of 3 kg on Jupiter and on Earth.'},
+    {type:'num',c:'mw-weight',uses:['weight','gravity'],q:'A robot has a mass of 10 kg. The Moon pulls about 1.6 N on each kilogram. What is the robot’s weight on the Moon?',
+      a:16,unit:'N',min:0,max:120,step:1,wrong:{'10':'mw-copy-number','100':'mw-weight-same'},
+      why:'Weight = mass × the pull on each kilogram. On the Moon that is 10 × 1.6 = 16 N.'},
+    {c:'mw-weight',uses:['weight','gravity'],q:'A 2 kg tool box goes from Earth to Jupiter. Earth pulls 10 N on each kg and Jupiter pulls 25 N. What happens to its weight?',
+      opts:['It rises from about 20 N to about 50 N',{t:'It stays at about 20 N, just as it was on Earth',m:'mw-weight-same'},{t:'It rises from about 2 N to about 5 N',m:'mw-copy-number'}],a:0,
+      why:'Weight = mass × pull. On Earth 2 × 10 = 20 N. On Jupiter 2 × 25 = 50 N.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {type:'num',c:'sp-speed',uses:['speed','distance'],q:'A scooter rider keeps a steady speed of 5 metres every second. How many metres does she cover in 8 seconds?',

@@ -442,6 +442,22 @@ NEXT.episode({
       why:'No. All three kinds can knock electrons out of atoms, and that can hurt living cells. Paper stopping alpha outside the body does not make it safe. A sealed capsule still sends out rays, which is why the counter clicks. Only trained adults handle sources, with tongs.'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'ry-stop',q:'Zara wants to cut down the rays from a gamma capsule as much as she can. What should go in front of it?',
+      opts:[{t:'A single sheet of paper',m:'ry-paper-all'},'A thick block of lead',{t:'Nothing, as none can help',m:'ry-nothing-stops'}],a:1,
+      why:'Gamma goes through paper. Thick lead cuts it down a lot, though it never stops every last ray.'},
+    {c:'ry-stop',q:'Zara puts one sheet of paper in front of a mystery capsule. The clicks drop to the usual background. Which ray was it sending out?',
+      opts:[{t:'Any of them, as paper stops all three',m:'ry-paper-all'},'Gamma, as it is the easiest one to stop','Alpha, as paper is enough to stop it'],a:2,
+      why:'Paper stops alpha particles. Beta and gamma go through paper, so the clicks would have stayed high.'},
+    {type:'num',c:'ry-what',q:'Count the protons and the neutrons in one alpha particle. How many pieces is that altogether?',
+      a:4,unit:'pieces',min:0,max:12,step:1,
+      why:'An alpha particle is 2 protons and 2 neutrons stuck together. 2 + 2 = 4 pieces.'},
+    {c:'ry-what',q:'Which sentence about beta particles and gamma rays is right?',
+      opts:[{t:'Beta is an outer electron; gamma is a ray like light',m:'ry-beta-shell'},'Beta comes from the nucleus; gamma is a ray like light',{t:'Beta comes from the nucleus; gamma is a tiny lump',m:'ry-gamma-bits'}],a:1,
+      why:'A beta particle is a very fast electron thrown out of the nucleus. A gamma ray is not a lump. It is in the same family as light, but with far more energy.'},
+  ],
+
   /* extra questions used later as spaced warm-ups (they test EARLIER chapters, and must make sense without the toy) */
   recall:[
     {c:'ck-background',uses:['geiger-counter','background-radiation'],q:'Noor carries the Geiger counter into a quiet school hall. Nothing special is near it, but it still clicks about 20 times a minute. Why?',

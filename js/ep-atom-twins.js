@@ -395,6 +395,22 @@ NEXT.episode({
       why:'Carbon-13 still has 6 protons, so it is still carbon. Carbon-12 and carbon-13 are both steady. A heavier twin is not always wobbly: helium-4 is heavier than helium-3 and is steady too. The mix of neutrons and protons matters.'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'tw-twins',q:'Atom P has 8 protons and 8 neutrons. Atom Q has 8 protons and 10 neutrons. Both are neutral. What is true?',
+      opts:[{t:'P and Q are two different elements',m:'tw-new-element'},'P and Q are twins of one element',{t:'Q has more electrons than P has',m:'tw-electrons-differ'}],a:1,
+      why:'Both have 8 protons, so they are the same element. Only the neutrons differ, so they are isotopes.'},
+    {type:'num',c:'tw-twins',q:'A neutral oxygen atom has 8 protons. Its twin has 2 more neutrons. How many electrons does the neutral twin have?',
+      a:8,unit:'electrons',min:0,max:24,step:1,wrong:{'10':'tw-electrons-differ'},
+      why:'A twin has the same number of protons, 8. A neutral atom has as many electrons as protons. Neutrons need no electrons.'},
+    {type:'num',c:'tw-mass',q:'An atom has 8 protons, 10 neutrons and 8 electrons. What is its mass number?',
+      a:18,unit:'',min:0,max:40,step:1,wrong:{'26':'tw-mass-electrons','8':'tw-mass-protons','10':'tw-name-neutrons'},
+      why:'The mass number is protons plus neutrons: 8 + 10 = 18. Electrons are too light to count.'},
+    {c:'tw-mass',q:'In the name nitrogen-15, what does the 15 count?',
+      opts:['Its protons and neutrons together',{t:'Only the neutrons in the nucleus',m:'tw-name-neutrons'},{t:'Only the protons in the nucleus',m:'tw-mass-protons'}],a:0,
+      why:'The number in the name is the mass number. It counts protons and neutrons together.'},
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and make sense without the toy */
   recall:[
     {c:'ni-count',uses:['proton','electron'],q:'Zara’s chart: 2 protons is helium and 3 protons is lithium. A neutral lithium atom loses one electron. What is it now?',

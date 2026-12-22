@@ -80,6 +80,7 @@ PL.load=function(p){
   PL.tooNew=newer(d);
   PL.P=fix(d);
   safe(function(){localStorage.setItem(KEY+'last',p);});
+  PL.famSync(p);
   return PL.P;
 };
 PL.save=function(){
@@ -103,6 +104,53 @@ PL.patch=function(p,fn){ /* change another profile's saved settings (name, lens)
   if(p===PL.pid&&PL.P){fn(PL.P);PL.save();return;}
   if(PL.frozen)return;
   var d=PL.peek(p)||blank();if(newer(d))return;fn(d);safe(function(){localStorage.setItem(KEY+p,JSON.stringify(d));});
+};
+/* ---------- the family list: one name in every app on this site ----------
+   localStorage 'famza_family_v1' (shared by all the labs, so it has no KEY prefix and is never in a backup file):
+   {"v":1,"kids":{"aisha":{"name":"Aisha","labs":{"<a lab's KEY>":"p1"},"seen":<ms>}}}
+   This app writes only labs[KEY]; it never reads another app's save. A value we do not understand is left alone. Nothing here may ever stop the app. */
+var FAM='famza_family_v1';
+function has(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+function famKey(n){return String(n==null?'':n).replace(/\s+/g,' ').trim().toLowerCase();}
+function famRead(){   /* null = leave it alone */
+  var raw=localStorage.getItem(FAM);if(raw===null)return {v:1,kids:{}};
+  var f=safe(function(){return JSON.parse(raw);},null);
+  return isObj(f)&&Number(f.v)===1&&isObj(f.kids)?f:null;
+}
+/* make our entries match our own profiles. here = the profile now open (the child is "seen" now); typed = true when its name was just typed */
+PL.famSync=function(here,typed){
+  safe(function(){
+    if(PL.frozen)return;
+    var f=famRead();if(!f)return;
+    var before=JSON.stringify(f),kids=f.kids,mine={};
+    PL.profiles().forEach(function(id){
+      var d=PL.peek(id),k=famKey(d&&d.name);if(!k||k==='__proto__')return;
+      var log=d.brain&&Array.isArray(d.brain.log)?d.brain.log:[],end=log[log.length-1];
+      var x={id:id,name:String(d.name).replace(/\s+/g,' ').trim(),seen:id===here?Date.now():Math.max(+(end&&end[0])||0,+d.made||0)};
+      if(!has(mine,k)||id===here)mine[k]=x;   /* two profiles with one name: the open one, else the oldest */
+    });
+    Object.keys(kids).forEach(function(k){
+      var e=kids[k];if(has(mine,k)||!isObj(e)||!isObj(e.labs)||!has(e.labs,KEY))return;
+      delete e.labs[KEY];if(!Object.keys(e.labs).length)delete kids[k];
+    });
+    Object.keys(mine).forEach(function(k){
+      var x=mine[k],e=has(kids,k)&&isObj(kids[k])?kids[k]:(kids[k]={});
+      if(!isObj(e.labs))e.labs={};
+      e.labs[KEY]=x.id;
+      if(typeof e.name!=='string'||!e.name||(typed&&x.id===here))e.name=x.name;
+      e.seen=Math.max(+e.seen||0,x.seen);
+    });
+    var now=JSON.stringify(f);if(now!==before)localStorage.setItem(FAM,now);
+  });
+};
+/* names the other apps know and this one does not, latest seen first */
+PL.famNames=function(){
+  return safe(function(){
+    var f=famRead();if(!f)return [];
+    var own={};PL.profiles().forEach(function(id){var d=PL.peek(id);own[famKey(d&&d.name)]=1;});
+    return Object.keys(f.kids).filter(function(k){var e=f.kids[k];return isObj(e)&&typeof e.name==='string'&&e.name.trim()&&!has(own,k)&&!has(own,famKey(e.name));})
+      .sort(function(a,b){return (+f.kids[b].seen||0)-(+f.kids[a].seen||0);}).slice(0,8).map(function(k){return f.kids[k].name;});
+  },[]);
 };
 PL.today=function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);};
 PL.touchStreak=function(){

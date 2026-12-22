@@ -335,6 +335,14 @@ NEXT.episode({
     {think:'Noor says: “If I shake the rope HARDER, my waves will reach the tank sooner.” Is she right?',peek:'No! A harder shake makes taller waves, but they run at the same speed. The rope decides the speed. In our toy, the front of every wave reached the 9 m flag in 1.5 s, whatever the shake size.',c:'wr-measure'}
   ],
 
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'wr-wave',q:'At a match, people stand up and sit down in turn, so a wave goes round the stadium. What travels round?',opts:[{t:'The people, who move along from seat to seat',m:'wr-rope-travels'},'Only the pattern, while each person stays put','The whole crowd, all standing at the same time'],a:1,why:'Each person only goes up and down at their own seat. The pattern is what travels, just like a wave on a rope.'},
+    {c:'wr-wave',q:'A stone drops into a pond. Soon the ripples reach a leaf far away and make it bob. What did the ripples carry to the leaf?',opts:['Energy from the place the stone fell',{t:'Water from the place the stone fell',m:'wr-water-shore'},'Mud stirred up where the stone fell'],a:0,why:'A wave carries energy without carrying the water along. The water by the leaf just bobs on the spot.'},
+    {type:'num',c:'wr-measure',q:'Waves run along a rope at 12 m/s. Bilal’s hand makes 4 waves every second. How long is each wave?',a:3,unit:'metres',min:0,max:20,step:1,why:'In one second the waves cover 12 m, shared between 4 waves. 12 ÷ 4 = 3 m each.'},
+    {c:'wr-measure',q:'Two waves run on the same rope. Their crests are the same distance apart, but wave A rises higher than wave B. What is true?',opts:[{t:'Wave A has the longer wavelength',m:'wr-amp-wavelength'},{t:'Wave A has the higher frequency',m:'wr-freq-height'},'Wave A has the bigger amplitude'],a:2,why:'Amplitude is how far the wave goes from its rest line. The crests are the same distance apart, so the wavelength is the same.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'wr-measure',q:'A girl in the park shakes a long skipping rope with a small swing. Then she shakes it with a much BIGGER swing, with the same number of swings each second. What changes about the waves?',

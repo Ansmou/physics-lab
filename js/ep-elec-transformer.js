@@ -444,6 +444,22 @@ NEXT.episode({
       why:'The two coils are not joined by any wire. The iron ring gathers the changing magnetic field from coil 1 and carries it through coil 2, and the field makes the voltage. The ring does not store electricity, and no charges cross it.'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {type:'num',c:'tr-turns',q:'A perfect transformer has 30 turns on coil 1 and 10 turns on coil 2. Coil 1 has a 12 V a.c. supply. How many volts come out?',
+      a:4,unit:'volts',min:0,max:40,step:1,
+      why:'Volts out = 12 × 10 ÷ 30 = 4 V. Fewer turns on coil 2 steps the voltage down.'},
+    {c:'tr-turns',q:'Zara wants MORE than 12 volts out of her 12 volt a.c. supply. Coil 1 has 20 turns. Which coil 2 should she use?',
+      opts:['A coil with 50 turns on it',{t:'A coil with 10 turns on it',m:'tr-flip'},'A coil with 20 turns on it'],a:0,
+      why:'Coil 2 needs more turns than coil 1 to step the voltage up. 50 is more than 20.'},
+    {c:'tr-ac',q:'Noor puts a 24 volt battery on coil 1 in place of a 12 volt one. She leaves it on. After a moment, what does the lamp on coil 2 do?',
+      opts:[{t:'It glows, as this battery is strong enough',m:'tr-battery-weak'},'It stays dark, as the current is not changing',{t:'It glows, as current runs along the iron ring',m:'tr-coils-joined'}],a:1,
+      why:'A battery gives a steady current, however strong it is. Coil 2 only gets a voltage when the field is changing.'},
+    {c:'tr-ac',q:'A step-up transformer turns 10 volts into 100 volts. How does the current coming out compare with the current going in?',
+      opts:[{t:'It is bigger too: extra energy is made',m:'tr-free-energy'},'It is just the same: only volts change','It is smaller: no energy can be made'],a:2,
+      why:'A transformer cannot make energy. When the volts go up, the current goes down.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'tr-turns',uses:['transformer','step-down'],q:'A model train set has a transformer. Its coil 1 has 400 turns and its coil 2 has 40 turns. What does it do to the voltage?',

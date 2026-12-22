@@ -439,6 +439,14 @@ NEXT.episode({
       why:'Without the split ring the current never flips, so past the upright spot the push pulls the coil back. In the toy, with the ring taken off, the coil swung upright, wobbled and stopped. The ring does not change the size of the push. It changes its direction.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {type:'num',c:'mt-push',q:'In the toy, push = amps × magnet strength × turns. A motor has 3 amps, magnet strength 3 and 2 turns. What is the push on each side?',a:18,unit:'units',min:0,max:60,step:1,why:'Multiply all three: 3 × 3 × 2 = 18 units.'},
+    {c:'mt-push',q:'A wire with a current sits between two magnets. Zara puts in stronger magnets. What happens to the push?',opts:[{t:'The push stays the same size',m:'mt-size-same'},{t:'The push turns towards a pole',m:'mt-pulled-pole'},'The push gets bigger than before'],a:2,why:'A stronger magnet makes a bigger push. The push is still sideways, not towards a pole.'},
+    {c:'mt-turn',q:'A spinning motor’s coil has just made another half turn. What does the commutator do?',opts:['It flips the current, to keep the coil turning',{t:'It makes the push bigger, to speed the coil up',m:'mt-ring-faster'},'It stops the current, to give the coil a rest'],a:0,why:'Without the flip, the push would pull the coil back. The commutator flips the current every half turn, so the coil keeps turning the same way.'},
+    {c:'mt-turn',q:'A small motor runs a toy boat all day, then stops because the battery is flat. What has happened?',opts:[{t:'The motor has used up the energy it made',m:'mt-makes-energy'},'The battery has no more energy to give','The commutator has no more energy to make'],a:1,why:'A motor does not make energy. It only changes the battery’s energy into movement and a little warmth.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'mt-push',q:'A copper rod between two magnets swings to the LEFT when the switch is ON. Noor reverses the battery AND swaps the magnets over. Which way does the rod swing now?',

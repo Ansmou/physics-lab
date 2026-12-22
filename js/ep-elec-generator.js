@@ -505,6 +505,14 @@ NEXT.episode({
       why:'Three times the turns makes three times the voltage: 30 turns gave '+V_T30+' V. Turns, speed and the strength of the magnet all change the size of the voltage. (An answer of 1 says that nothing changes.)'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'gn-induce',q:'Rani has one coil and one magnet. Which of these will give a bigger voltage?',opts:[{t:'Rest the magnet inside for longer',m:'gn-still-works'},{t:'Nothing: it is always the same size',m:'gn-same-size'},'Move the magnet in much faster'],a:2,why:'A faster movement makes a bigger voltage. A magnet that rests makes no voltage at all.'},
+    {c:'gn-induce',q:'This time the magnet is held still, and the coil is moved quickly over it. What happens?',opts:['A voltage is made while the coil moves','No voltage, as the magnet never moves',{t:'A voltage goes on after the coil stops',m:'gn-still-works'}],a:0,why:'What counts is that one moves past the other. When the movement stops, the voltage stops.'},
+    {c:'gn-generator',q:'Sami turns a dynamo by hand and its lamp lights. Where does the energy come from?',opts:[{t:'From the dynamo, which makes new energy',m:'gn-makes-energy'},'From Sami’s arm as it turns the dynamo',{t:'From a tiny battery inside the dynamo',m:'gn-need-battery'}],a:1,why:'A dynamo changes movement energy into electrical energy. Sami’s arm does the moving.'},
+    {c:'gn-generator',q:'A water wheel turns a generator that lights a lamp. Then the water stops flowing. What happens?',opts:['The coil stops turning, so the lamp goes out',{t:'It stays lit: a generator makes new energy',m:'gn-makes-energy'},{t:'A battery takes over and keeps it lit',m:'gn-need-battery'}],a:0,why:'With no falling water, the coil does not spin, so no voltage is made. A generator has no battery.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'gn-induce',uses:['induction'],q:'A simple shake torch has no battery. A magnet slides to and fro inside a coil when you shake it, and the lamp lights. You stop shaking and the lamp goes out. Why?',

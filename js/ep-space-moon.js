@@ -473,6 +473,21 @@ NEXT.episode({
       why:'Only proper eclipse glasses, made for looking at the Sun, are safe, and a grown-up should help. Ordinary sunglasses are not dark enough. Even when the Moon covers most of the Sun, the thin bright edge can hurt your eyes. Never use binoculars, a telescope or a camera on the Sun either.'}
   ],
 
+  more:[
+    {c:'sm-phase',q:'Tonight the Moon looks like a thin crescent. What has happened to the rest of it?',
+      opts:[{t:'It has gone for now: the Moon has shrunk',m:'sm-shrinks'},'It is there: we see little of its lit half',{t:'It is hidden under the shadow of the Earth',m:'sm-earth-shadow'}],a:1,
+      why:'The Moon stays the same size. The Sun lights half of it, and from where we are we can see only a thin slice of that half.'},
+    {c:'sm-phase',q:'At new moon, a spacecraft flies round to the far side of the Moon. What will it find there?',
+      opts:[{t:'Darkness, as the far side never sees the Sun',m:'sm-far-dark'},{t:'A faint glow that the Moon makes by itself',m:'sm-own-light'},'Sunshine, as the far side is lit at new moon'],a:2,
+      why:'At new moon the lit half faces away from us, so the far side is in sunshine. Every part of the Moon has its day and night.'},
+    {c:'sm-eclipse',q:'There is a solar eclipse over Sami’s town. What is happening?',
+      opts:['The Moon’s shadow is falling on the Earth',{t:'The Earth’s shadow is falling on the Moon',m:'sm-eclipse-swap'},'The Sun is turning its light down for a while'],a:0,
+      why:'The Moon passes between the Sun and the Earth, and its small shadow falls on a patch of the Earth.'},
+    {c:'sm-eclipse',q:'Noor says: “Tonight is a full moon, so there must be a lunar eclipse.” Is she right?',
+      opts:[{t:'Yes: every full moon brings a lunar eclipse',m:'sm-every-month'},'No: the tilt means the shadow usually misses','No: a lunar eclipse comes only at new moon'],a:1,
+      why:'The Moon’s path is tilted a little, so at most full moons it passes above or below the Earth’s shadow.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {c:'lm-reflect',uses:['ray','normal'],q:'Noor aims a ray of light at a flat mirror. The ray makes an angle of 30° with the normal, the dashed line at 90° to the mirror. What angle does the bounced ray make with the normal?',

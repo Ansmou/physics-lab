@@ -331,7 +331,7 @@ NEXT.episode({
   reveal:[
     {who:'zara',face:'happy',holds:{zara:'mug'},say:function(E){
       var p=E.pred,L=E.last||{},head,tail='';
-      head=p==='same'?'You guessed <b>a tie</b>. Right!':(p==='red'?'You guessed <b>red flies farther</b>. Not this time!':'You guessed <b>blue flies farther</b>. Not this time!');
+      head=p==='same'?'You guessed <b>a tie</b>. Right!':(p==='red'?'You guessed <b>red</b>. Not this time!':'You guessed <b>blue</b>. Not this time!');
       if(typeof L.dB==='number')tail=L.n===0?' Your last throw had nothing different: both planes flew <b>'+f1(L.dA)+' m</b>.':' Your last throw: A flew <b>'+f1(L.dA)+' m</b> and B flew <b>'+f1(L.dB)+' m</b>, with '+L.n+(L.n===1?' thing':' things')+' different ('+(L.n===1?'a green light':'a red light')+').';
       return head+' With only the colour different, both planes flew <b>4.0 metres</b>. The paint made no difference.'+tail;}},
     {who:'noor',face:'smug',say:'A tie is not boring, Sami. It is the TRUTH. A fair test can give a surprise, and it still counts. On this bench, colour does not change how far the planes fly.'},
@@ -372,6 +372,21 @@ NEXT.episode({
     {type:'fill',c:'ft-roles',uses:['variable'],q:'In a fair test, you change ___ variable on purpose and keep the others the same.',
       bank:[{t:'every',m:'ft-change-lots'},{t:'no',m:'ft-change-nothing'},'one'],a:'one',
       why:'Change exactly ONE variable. If you change no variable, nothing differs and you learn nothing. If you change every variable, you cannot tell which change did it.'}
+  ],
+
+  more:[
+    {c:'ft-fair',q:'Sami wants to know if a bigger sail makes a toy boat faster. The boat with the bigger sail also has a different shape. He says the test is fair because each boat gets three goes. Is he right?',
+      opts:[{t:'Yes: equal turns are what make a test fair',m:'ft-fair-turns'},'No: more than one thing differs between the boats',{t:'Yes, as long as the race ends in a tie',m:'ft-fair-means-tie'}],a:1,
+      why:'A fair test changes only ONE thing. These boats differ in sail AND shape, so we could not tell which one mattered. Equal turns cannot fix that.'},
+    {c:'ft-fair',q:'In a fair test, Noor changes only the shape of a paper boat. She hoped the new shape would cross the pond sooner, but it takes longer. What does this mean?',
+      opts:['The result still counts: the new shape took longer',{t:'The test was spoilt, as she did not get her wish',m:'ft-expected-answer'},{t:'The boat’s colour must have slowed it down',m:'ft-colour-matters'}],a:0,
+      why:'Only the shape was different, so the shape made the difference. A fair test tells the truth, even when it is not what you hoped.'},
+    {c:'ft-roles',q:'Noor tests whether the size of a toy parachute changes how long it takes to fall. What should she MEASURE?',
+      opts:[{t:'The size of each parachute she made',m:'ft-measure-what-changed'},'The height she drops each one from','The time each parachute takes to fall'],a:2,
+      why:'She changes the size on purpose, and she measures the fall time, which depends on it. The drop height is kept the same.'},
+    {c:'ft-roles',q:'Sami tests which of two balls bounces higher. He drops one from a little higher than the other. “It is only a little,” he says. What should he do?',
+      opts:[{t:'Carry on: a small difference cannot matter',m:'ft-small-things'},'Drop both balls from exactly the same height',{t:'Use the very same ball for both of the drops',m:'ft-change-nothing'}],a:1,
+      why:'Even a small difference in height can change the bounce, so keep the height the same. The ball is the one thing he is testing, so that must change.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only (chapters 2 and 3 of this world, and the main chain), and must make sense without the toy */

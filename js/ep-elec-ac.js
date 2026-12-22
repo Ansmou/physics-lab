@@ -438,6 +438,14 @@ NEXT.episode({
       why:'At 5 turns a second the toy bulb flashes 10 times a second, and the toy blurs that into a steady glow. Very fast flashes look steady to real eyes too. In the toy, 1 turn a second blinked clearly, and 5 turns a second looked steady.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'al-flip',q:'Think about one electron in a wire that carries alternating current. How does the push make it move?',opts:['It shuffles a little forward and back',{t:'It goes round and round one way',m:'al-round'},'It stays still the whole time'],a:0,why:'With a.c. the push keeps swapping direction, so each electron is pushed a little way forward, then back.'},
+    {c:'al-flip',q:'A bulb is joined to slow a.c. The trace is at its lowest point, well below the middle line. How is the bulb just then?',opts:[{t:'Dark, as the line is at its lowest',m:'al-below-zero'},{t:'Dim, as the push is smallest there',m:'al-below-zero'},'Bright, as the push is big down there'],a:2,why:'Far below the middle line means a big push the other way round. The bulb lights with the size of the current.'},
+    {type:'num',c:'al-hz',q:'A generator’s trace shows 20 whole waves in 4 seconds. What is the frequency, in hertz?',a:5,unit:'hertz',min:0,max:30,step:1,why:'Frequency is the number of waves every second. 20 ÷ 4 = 5 waves each second, which is 5 hertz.'},
+    {c:'al-hz',q:'Generators P and Q both push with 12 volts. P’s trace shows 2 waves every second. Q’s trace shows 8 waves every second. What is true?',opts:[{t:'Q has a bigger push, as it has more hertz',m:'al-hz-volts'},'Q has more hertz, but the push is the same',{t:'Both have 12 hertz, as both have 12 volts',m:'al-hz-volts'}],a:1,why:'Hertz count the waves every second: P has 2 hertz and Q has 8 hertz. Volts tell the size of the push, and both have 12 volts.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'al-hz',uses:['mains','alternating-current'],q:'A fan in a house plugs into the wall socket. What kind of current does the mains give?',

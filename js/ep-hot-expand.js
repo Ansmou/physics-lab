@@ -369,6 +369,22 @@ NEXT.episode({
       why:'Cold is not something that fills things up. Cooling makes the particles jiggle less and move a little closer, so the ball contracts back to its smaller size.'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {c:'hx-expand',q:'Noor takes a balloon full of air from a warm room into the freezer. What happens to it?',
+      opts:[{t:'It gets bigger, as the cold fills it up',m:'hx-cold-grows'},{t:'It stays exactly the same size as before',m:'hx-same-size'},'It gets smaller, as particles move closer'],a:2,
+      why:'Cooling makes the particles jiggle less and move closer. The air takes up less room.'},
+    {c:'hx-expand',q:'Zara puts a metal ring in ice. What happens to the hole in the middle of the ring?',
+      opts:['It gets a tiny bit smaller, like the ring',{t:'It gets bigger, as the metal shrinks away',m:'hx-hole-shrinks'},{t:'It stays exactly the same size as before',m:'hx-same-size'}],a:0,
+      why:'The whole ring contracts when it cools, hole and all. The change is very small.'},
+    {c:'hx-uses',q:'Sami heats a steel spoon, a pan of water and a bag of air. Which of them can expand?',
+      opts:[{t:'Only the steel spoon can expand',m:'hx-metal-only'},'The spoon, the water and the air','Only the water and the air can'],a:1,
+      why:'Solids, liquids and gases all expand when heated. It is not only metals.'},
+    {c:'hx-uses',q:'A thermometer with red liquid is moved from a warm room into iced water. What does the red line do?',
+      opts:[{t:'It climbs, as the glass shrinks and squeezes',m:'hx-glass-shrinks'},{t:'It stays put, as only metals change size',m:'hx-metal-only'},'It drops, as the liquid takes up less room'],a:2,
+      why:'The liquid contracts as it cools. It needs less room, so it goes back down the tube.'}
+  ],
+
   /* warm-ups used later: different objects, no toy needed */
   recall:[
     {type:'num',c:'hx-expand',q:'A brass key reads 40 g on a kitchen scale when it is cold. Hot water warms it a lot. What does the scale read now, in grams?',

@@ -551,6 +551,22 @@ NEXT.episode({
       why:'An element has only one kind of atom. In a pair of oxygen atoms, both atoms are oxygen, so oxygen is an element. Joined does not mean different. Gases such as oxygen, and black carbon in a pencil, are elements too. Elements are not only metals.'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'sk-tiny',q:'Noor looks at a gold ring with a strong magnifying glass. Will she see its atoms?',
+      opts:[{t:'Yes, as little gold balls in rows',m:'sk-see'},'No, as atoms are far too small for it',{t:'No, as gold is smooth all the way down',m:'sk-smooth'}],a:1,
+      why:'Gold is made of atoms, like everything else. They are far too small to see with a magnifying glass.'},
+    {type:'num',c:'sk-tiny',q:'A row of 4 copper atoms is 1 nm long. How many copper atoms make a row 10 nm long?',
+      a:40,unit:'atoms',min:0,max:100,step:1,
+      why:'Each 1 nm holds 4 atoms. 10 nm is ten lots of that: 4 × 10 = 40 atoms.'},
+    {c:'sk-element',q:'A lump of pure carbon is black and crumbly. It has only carbon atoms. Is carbon an element?',
+      opts:['Yes: it has only one kind of atom',{t:'No: only shiny metals are elements',m:'sk-metals'},{t:'No: an element is just a single atom',m:'sk-one-atom'}],a:0,
+      why:'An element is made of only one kind of atom. It does not need to be shiny, and a lump holds countless atoms.'},
+    {c:'sk-element',q:'A black powder is made of copper atoms and oxygen atoms joined together. Is the powder an element?',
+      opts:[{t:'Yes: it looks like one plain thing',m:'sk-water-element'},'No: it has two kinds of atom in it',{t:'No: joined atoms are never an element',m:'sk-joined-not'}],a:1,
+      why:'An element has only one kind of atom. This powder has two kinds, copper and oxygen, so it is not an element.'},
+  ],
+
   /* extra questions used later as spaced warm-ups (older worlds only; they must make sense without the toy) */
   recall:[
     {c:'hp-model',uses:['liquid'],q:'A bottle of cooking oil stands on the shelf. Oil is a liquid. What do the particles in a liquid do?',

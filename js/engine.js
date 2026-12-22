@@ -56,7 +56,10 @@ function askWho(){var v=null;try{v=localStorage.getItem(ASK_KEY);}catch(e){}retu
 function laters(){var P=PL.P;if(!P)return [];if(!Array.isArray(P.later))P.later=[];return P.later;}
 function laterAdd(qid,ep){if(!qid)return;var l=laters();if(!l.some(function(x){return x.qid===qid;}))l.push({qid:qid,ep:ep||String(qid).split(':')[0],t:Date.now()});PL.save();}
 function laterDrop(qid){var l=laters();for(var i=l.length-1;i>=0;i--)if(l[i].qid===qid)l.splice(i,1);PL.save();}
-function qById(qid){var m=/^(.+):([tr])(\d+)$/.exec(String(qid||''));if(!m)return null;var d=NEXT.byId[m[1]];if(!d)return null;return (m[2]==='t'?d.turn:d.recall)[+m[3]]||null;}
+function qById(qid){
+  var m=/^(.*):([trm])(\d+)$/.exec(String(qid||''));if(!m)return null;var d=NEXT.byId[m[1]];if(!d)return null;
+  return ((m[2]==='t'?d.turn:(m[2]==='m'?d.more:d.recall))||[])[+m[3]]||null;
+}
 function answerText(q){var t=q.type||'mc';if(t==='fill')return q.a;if(t==='num')return q.a+' '+(q.unit||'');if(t==='order')return q.items.join(' → ');var o=q.opts&&q.opts[q.a];return typeof o==='object'?o.t:o;}
 function laterScreen(){
   stopSim();stopTyper();closeSheet();document.onkeydown=null;
@@ -290,15 +293,18 @@ function who(){
   }
   scr().innerHTML='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div><div class="panel" style="text-align:center"><h2 style="font-size:1.4rem;margin:18px 0 10px">'+(ids.length?'Who is exploring today?':'Welcome! Who is exploring?')+'</h2><div class="whoRow">'+cards+'</div><div id="addBox"></div>'+oh+'</div>';
   function showAdd(){
-    var first=!ids.length,av=AVATARS[ids.length%AVATARS.length];
-    $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?'Type a name, and pick a buddy.':'What should Khala Zara call you?')+'</p><input id="nm" class="nmIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+esc(NAMES[a]||a)+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
-    var inp=$('nm');inp.focus();
+    var first=!ids.length,av=AVATARS[ids.length%AVATARS.length],fam=PL.famNames().map(cleanName).filter(Boolean);
+    $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?(fam.length?'Tap your name, or type a new one. Then pick a buddy.':'Type a name, and pick a buddy.'):'What should Khala Zara call you?'+(fam.length?' Tap your name, or type a new one.':''))+'</p>'
+      +(fam.length?'<div class="famRow" id="famRow">'+fam.map(function(n){return '<button type="button" class="btn sm">'+esc(n)+'</button>';}).join('')+'</div>':'')+'<input id="nm" class="nmIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+esc(NAMES[a]||a)+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
+    var inp=$('nm'),fb=$('famRow')?$('famRow').querySelectorAll('button'):[];
+    if(fb.length)fb[0].focus();else inp.focus();   /* names to tap: do not bring up the keyboard over them */
+    Array.prototype.forEach.call(fb,function(b,i){b.onclick=function(){SFX.pop();inp.value=fam[i];};});
     Array.prototype.forEach.call(document.querySelectorAll('#avRow .av'),function(b){b.onclick=function(){SFX.pop();av=b.getAttribute('data-a');Array.prototype.forEach.call(document.querySelectorAll('#avRow .av'),function(x){x.classList.toggle('on',x===b);});};});
     function fin(){
       var v=cleanName(inp.value);
       if(!v){SFX.almost();PL.toast('Type a name first.');inp.focus();return;}
       if(ids.some(function(id){return nameOf(id).toLowerCase()===v.toLowerCase();})){SFX.almost();PL.toast('Someone here is already called '+esc(v)+'. Add a letter or a number.');inp.focus();return;}
-      var id=PL.newProfileId();PL.load(id);PL.P.name=v;PL.P.avatar=av;PL.save();SFX.tada();go('home');
+      var id=PL.newProfileId();PL.load(id);PL.P.name=v;PL.P.avatar=av;PL.save();PL.famSync(id,true);SFX.tada();go('home');
     }
     bind('nmOk',fin);bind('nmNo',function(){$('addBox').innerHTML='';});
     inp.onkeydown=function(e){if(e.key==='Enter')fin();};
@@ -415,6 +421,11 @@ function toyErr(E,e){PL.errs.push('toy '+E.d.id+': '+e.message);PL.logErr('toy: 
 function startSim(E){
   var canvas=$('toyCv'),ctrl=$('ctrl');var dpr=Math.min(2,window.devicePixelRatio||1);
   canvas.setAttribute('role','img');canvas.setAttribute('aria-label',PL.spoken(E.d.toyTip)||(E.d.title+' toy'));
+  /* a drawing cannot be played by keyboard alone: a "skip link", seen only while it has the keyboard focus (css .skipToy) */
+  if(!$('skipToy')){
+    canvas.insertAdjacentHTML('beforebegin','<button type="button" class="btn sm skipToy" id="skipToy">Skip this toy</button>');
+    bind('skipToy',function(){var b=$('doneBtn');if(b){b.disabled=false;b.focus();}});
+  }
   canvas.width=Math.round(PL.W*dpr);canvas.height=Math.round(PL.H*dpr);
   PL.cvEl=canvas;PL.ctx=canvas.getContext('2d');PL.ctx.setTransform(dpr,0,0,dpr,0,0);
   var api=makeApi(canvas,ctrl,E);sim.api=api;
@@ -602,12 +613,12 @@ function qAuto(host){if(autoRead()){var c=host.querySelector('.qc');if(c)PL.read
 
 /* ---------- Mr Gurgle's riddles: older ideas come back, dressed as a different little puzzle ---------- */
 var INTRO=['Mr Gurgle blocks the door with one wing. Riddle first. Story after.','Hroo. (Translation: “Answer my riddles, or no stopwatch.”)','Mr Gurgle has hidden the key under his tail feathers. He will give it back for a correct riddle.','A feather floats down with a note: “RIDDLES. Then you may pass. Signed, Gurgle.”'];
-function warmPhase(E,items){
+function warmPhase(E,items){   /* E.practise = an idea's id: the "Practise" button of the grown-ups page */
   stageOff();
   E.phase='warm';E.warm={items:items,i:0,ok:0};$('ep').classList.add('asking');
   $('stg').style.display='';$('stg').innerHTML=stageSVG('gurgle',{gurgle:'happy'});
   var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';$('say').className='say narr';SFX.coo();
-  typeText($('say'),E.riddleMode?'Mr Gurgle clears his throat and ruffles his feathers. Riddle time!':pickOne(INTRO),'narrator');
+  typeText($('say'),E.practise?'Practice time! A few questions on one idea.':E.riddleMode?'Mr Gurgle clears his throat and ruffles his feathers. Riddle time!':pickOne(INTRO),'narrator');
   $('panel').innerHTML='<div id="qhost"></div>'+(E.riddleMode?'':'<button class="btn sm skip" id="skipW" type="button">Skip the riddles ▸▸</button>');
   if(!E.riddleMode)bind('skipW',function(){stopTyper();hookStart(E);});
   warmCard(E);
@@ -615,7 +626,7 @@ function warmPhase(E,items){
 function warmCard(E){
   var W=E.warm,it=W.items[W.i];
   if(!it){warmEnd(E);return;}
-  askQ($('qhost'),it.q,{label:'Riddle '+(W.i+1)+' of '+W.items.length+(E.riddleMode?'':' · from a chapter you have done'),ep:it.ep,qid:it.qid,kind:E.riddleMode?'riddle':'warm',last:W.i+1>=W.items.length,
+  askQ($('qhost'),it.q,{label:(E.practise?'Question ':'Riddle ')+(W.i+1)+' of '+W.items.length+(E.riddleMode?'':' · from a chapter you have done'),ep:it.ep,qid:it.qid,kind:E.riddleMode?'riddle':'warm',last:W.i+1>=W.items.length,
     react:function(ok){var st=$('stg');if(st){st.innerHTML=stageSVG('gurgle',{gurgle:ok?'cheer':'worry'});if(ok){burst(st);SFX.coo();}else SFX.meow();}},
     done:function(r){if(r.ok)W.ok++;},next:function(){W.i++;warmCard(E);}});
 }
@@ -623,20 +634,21 @@ function warmEnd(E){
   var W=E.warm;
   if(E.riddleMode){
     var st=$('stg');st.innerHTML=stageSVG('gurgle',{gurgle:'cheer'});SFX.tada();
-    var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';typeText($('say'),'Mr Gurgle puffs out his chest. “Hroo!” (He is very pleased with himself.)','narrator');
-    $('panel').innerHTML='<div class="card final"><h2>Riddles done!</h2><p style="font-weight:700;font-size:1.1rem">You got '+W.ok+' of '+W.items.length+' right.</p><p class="muted">Any you missed will come back in a few days, wearing a different costume. That is how brains keep ideas for a long time.</p><button class="btn go big" id="fin" type="button">Back to the workshop</button></div>';
-    bind('fin',function(){go('home');});return;
+    var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';typeText($('say'),E.practise?'Practice done!':'Mr Gurgle puffs out his chest. “Hroo!” (He is very pleased with himself.)','narrator');
+    $('panel').innerHTML='<div class="card final"><h2>'+(E.practise?'Practice done!':'Riddles done!')+'</h2><p style="font-weight:700;font-size:1.1rem">You got '+W.ok+' of '+W.items.length+' right.</p><p class="muted">Any you missed will come back in a few days, wearing a different costume. That is how brains keep ideas for a long time.</p><button class="btn go big" id="fin" type="button">'+(E.practise?'Back to the grown-ups page':'Back to the workshop')+'</button></div>';
+    bind('fin',E.leave);return;
   }
   $('stg').innerHTML=stageSVG('gurgle',{gurgle:'happy'});
   var w2=$('who');w2.textContent=NAMES.narrator;w2.className='who narrator';
   typeText($('say'),'Mr Gurgle steps aside with a grumpy “Hroo.” The story can begin!','narrator',function(){setTimeout(function(){hookStart(E);},900);});
   $('panel').innerHTML='';
 }
-function riddles(){
+function riddles(p){
   stopSim();stopTyper();closeSheet();
-  var E={d:{id:'riddles',title:'Mr Gurgle’s Riddles'},kind:'riddles',riddleMode:true,phase:'warm',ran:0};
-  shell(E.d.title,function(){go('home');},E);
-  var items=B.pick(3,null);
+  var c=p&&p.c&&NEXT.concepts[p.c]?p.c:null;
+  var E={d:{id:'riddles',title:c?'Practise: '+NEXT.concepts[c].name:'Mr Gurgle’s Riddles'},kind:'riddles',riddleMode:true,practise:c,phase:'warm',ran:0,leave:function(){if(c)go('gu',{});else go('home');}};
+  shell(E.d.title,E.leave,E);
+  var items=c?B.pickIdea(c,5):B.pick(3,null);
   if(!items.length){$('stg').innerHTML=stageSVG('gurgle',{gurgle:'happy'});$('panel').innerHTML='<div class="card">No riddles yet. Finish a story first, and Mr Gurgle will have something to ask.</div>';return;}
   warmPhase(E,items);
 }
@@ -648,7 +660,7 @@ function shell(title,back,E){
    +'<div class="dlg" id="dlg"><div class="who" id="who"></div><div class="say" id="say"></div><div class="dlgFoot">'+rdHTML('dlg','Read')+'<div class="more" id="more" hidden>▶</div></div></div><div class="panel" id="panel"></div></div></div>';
   bind('back',back);
   $('dlg').onclick=function(e){if(e.target.closest&&e.target.closest('.wd'))return;advance(E);};   /* a tap on a word opens its card and does not move the story on */
-  document.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&$('dlg')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.closest&&e.target.closest('button'))){e.preventDefault();advance(E);}};
+  document.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&$('dlg')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.closest&&e.target.closest('button,[role=button]'))){e.preventDefault();advance(E);}};
 }
 function episode(p){
   var d=NEXT.byId[p.id];if(!d){go('home');return;}
@@ -1027,12 +1039,15 @@ function grownups(p){
   ll.forEach(function(x){var q=qById(x.qid),d=NEXT.byId[x.ep];h+='<div class="card latg"><small class="muted">'+esc(d?d.title:'')+' · saved '+esc(B.when(x.t))+'</small><p><b>'+esc(PL.plain(q.q||''))+'</b></p><p><b>Answer:</b> '+esc(PL.plain(String(answerText(q))))+'</p>'+(q.why?'<p class="sm2">'+esc(PL.plain(q.why))+'</p>':'')+'<button class="btn sm" type="button" data-q="'+esc(x.qid)+'">✔ We talked about it</button></div>';});
   h+='<div class="card"><b>Who should they ask?</b> The button says “Save it for later: ask <span id="awNow">'+esc(askWho())+'</span>”.<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="awIn" class="nmIn" style="max-width:220px" maxlength="20" autocomplete="off" placeholder="a grown-up" value="'+esc(askWho()==='a grown-up'?'':askWho())+'"><button class="btn sm" id="awOk" type="button">Save</button></div><span class="sm2">For example “Dad”, “Mum” or “my teacher”. Leave it empty for “a grown-up”. It applies to everyone on this device.</span></div>';
   if(!r.worlds.length)h+='<div class="card">Nothing to show yet. After a story and a few questions, each idea will appear here with how it is going.</div>';
+  else h+='<p class="sm2 rule">An idea is called Strong only after right answers on at least two different days. If it is not revisited for a long time, it fades.</p>';
+  var canP={};B.pool().forEach(function(it){canP[it.q.c]=1;});
   r.worlds.forEach(function(w){
     h+='<h3 class="gh">'+esc(w.name)+'</h3>';
     w.list.forEach(function(c){
       h+='<div class="cpt '+c.key+'"><div class="cptTop"><b>'+esc(c.name)+'</b><span class="lbl">'+esc(c.label)+'</span></div><div class="bar2"><i style="width:'+Math.max(4,c.pct)+'%"></i></div>'
        +'<div class="ev">'+(c.n?c.ok+' of '+c.n+' right':'No questions yet')+(c.pre[1]?' · guessed right before playing '+c.pre[0]+' of '+c.pre[1]:'')+(c.sureWrong?' · '+c.sureWrong+' sure but wrong':'')+(c.last?' · last seen '+esc(c.lastText):'')+(c.due&&c.n?' · ready to revisit':'')+'</div>'
-       +'<div class="sm2">'+esc(c.sum)+'</div></div>';
+       +'<div class="sm2">'+esc(c.sum)+'</div>'
+       +(canP[c.id]&&/^(visit|growing|today|faded)$/.test(c.key)?'<button class="btn sm prac" type="button" data-pr="'+esc(c.id)+'" aria-label="Practise: '+esc(c.name)+'">Practise</button>':'')+'</div>';
     });
   });
   if(r.cal.sureTotal+r.cal.guessTotal+r.cal.thinkTotal>=4){
@@ -1044,7 +1059,7 @@ function grownups(p){
     r.miscs.slice(0,6).forEach(function(m){h+='<div class="card mis"><b>'+esc(m.cname)+'</b> <span class="muted">· seen '+m.n+' time'+(m.n>1?'s':'')+', '+esc(m.lastText)+'</span><p>'+esc(m.parent)+'</p><p class="talk">Conversation starter: '+esc(m.talk)+'</p></div>';});
   }
   var all=[];r.worlds.forEach(function(w){w.list.forEach(function(c){all.push(c);});});
-  var todo=all.filter(function(c){return c.key==='visit'||c.key==='early'||c.key==='growing';}).sort(function(a,c){return a.p-c.p;}).slice(0,2);
+  var todo=all.filter(function(c){return c.key==='visit'||c.key==='early'||c.key==='growing'||c.key==='faded';}).sort(function(a,c){return a.p-c.p;}).slice(0,2);
   if(todo.length){h+='<h3 class="gh">Try together this week</h3>';todo.forEach(function(c){h+='<div class="card try"><b>'+esc(c.name)+'</b><p><b>Dinner question:</b> '+esc(c.dinner||'')+'</p><p><b>Five-minute experiment:</b> '+esc(c.home||'')+'</p></div>';});}
   h+='<h3 class="gh">Words</h3><div class="card"><p>'+r.words.collected+' collected. '+r.words.often+' met several times already.'+(r.words.dueN?' <b>Ready to practise:</b> '+esc(r.words.due.join(', '))+'.':'')+(r.words.once.length?' <b>Met only once so far:</b> '+esc(r.words.once.join(', '))+'.':'')+'</p></div>';
   var el=PL.errList();
@@ -1060,14 +1075,16 @@ function grownups(p){
   bind('rn',function(){
     $('rnBox').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="rnIn" class="nmIn" style="max-width:220px" maxlength="14" autocomplete="off" aria-label="Name" value="'+esc(PL.P.name||'')+'"><button class="btn sm" id="rnOk" type="button">Save name</button></div>';
     $('rnIn').focus();
-    function fin(){var v=cleanName($('rnIn').value);if(!v){PL.toast('Type a name first.');return;}if(PL.profiles().some(function(id){return id!==PL.pid&&nameOf(id).toLowerCase()===v.toLowerCase();})){PL.toast('Someone here already has that name.');return;}PL.P.name=v;PL.save();grownups({});}
+    function fin(){var v=cleanName($('rnIn').value);if(!v){PL.toast('Type a name first.');return;}if(PL.profiles().some(function(id){return id!==PL.pid&&nameOf(id).toLowerCase()===v.toLowerCase();})){PL.toast('Someone here already has that name.');return;}PL.P.name=v;PL.save();PL.famSync(PL.pid,true);grownups({});}
     bind('rnOk',fin);$('rnIn').onkeydown=function(e){if(e.key==='Enter')fin();};
   });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pr]'),function(b){b.onclick=function(){SFX.swish();go('riddles',{c:b.getAttribute('data-pr')});};});
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){SFX.tap();var x=b.getAttribute('data-p');if(x!==PL.pid){PL.load(x);}grownups({});scr().scrollTop=0;};});
 }
 
 NEXT.boot=function(){
   var last=PL.lastProfile();
+  PL.famSync();
   if(last){PL.load(last);history.replaceState({s:'home',p:{}},'');cur={s:'home',p:{}};}
   else{history.replaceState({s:'who',p:{}},'');cur={s:'who',p:{}};}
   render();

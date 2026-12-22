@@ -398,6 +398,22 @@ NEXT.episode({
       why:'The whole beam reaches the water at the same moment, so nothing swings round. It slows down but keeps its direction. In the toy, a ray at 0° stayed at 0°.'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'lb-refract',uses:['refraction'],q:'A ray in the air makes 50° with the normal. It goes into water. Which could be its angle with the normal in the water?',
+      opts:[{t:'65 degrees',m:'lb-away-in'},'35 degrees','50 degrees'],a:1,
+      why:'Light slows down in water, so the ray bends towards the normal. That makes the angle with the normal smaller than 50°.'},
+    {c:'lb-refract',uses:['refraction'],q:'A torch under water shines straight up, along the normal, into the air. What happens to the ray at the surface?',
+      opts:[{t:'It speeds up and swings off to one side',m:'lb-bends-normal'},{t:'It bounces straight back down, like a mirror',m:'lb-same-reflect'},'It speeds up and carries on straight'],a:2,
+      why:'Light speeds up as it leaves the water. But a ray along the normal does not bend, so it goes straight on.'},
+    {type:'num',c:'lb-seen',q:'Looking straight down, water looks about three quarters as deep as it is. A diving pool is 8 metres deep. About how deep does it LOOK?',
+      a:6,unit:'metres',min:0,max:16,step:1,
+      why:'A quarter of 8 is 2, so three quarters of 8 is 6 metres. The pool is really deeper than it looks.'},
+    {c:'lb-seen',q:'From a bridge, Noor sees a fish that seems to be just under the surface of a clear pond. Where is the fish really?',
+      opts:['Deeper than it looks',{t:'Higher than it looks',m:'lb-pool-deeper'},'Just where it looks to be'],a:0,
+      why:'Light from the fish bends as it leaves the water. Your brain traces it straight back, to a place higher than the real fish.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'lb-seen',q:'Sami looks into a clear stream from the bank. The stream is really 1 metre deep. How deep does it LOOK?',

@@ -472,6 +472,22 @@ NEXT.episode({
       why:'Oil lets the gears slide more easily, so less energy is wasted as heat and sound. In the toy, the small winch needed 150 J instead of 200 J, so its efficiency rose from 60% to 80%. The time stayed 4 s. Oil is not fuel: it cannot add energy.'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {type:'num',c:'pw-power',uses:['power','watt'],q:'A motor does 200 joules of work in 4 seconds. What is its power?',
+      a:50,unit:'watts',min:0,max:250,step:5,wrong:{'200':'pw-power-energy'},
+      why:'Power = work ÷ time, so 200 J ÷ 4 s = 50 W.'},
+    {c:'pw-power',uses:['power'],q:'Two winches lift equal crates to the same height. Winch A takes 10 seconds and winch B takes 20 seconds. What is true?',
+      opts:[{t:'A does more work, because it is quicker',m:'pw-more-work'},'Both do the same work, but A has more power',{t:'Both have the same power for the same job',m:'pw-same-time'}],a:1,
+      why:'The crates and heights match, so the work is the same. A does it in less time, so A has more power.'},
+    {type:'num',c:'pw-efficiency',uses:['efficiency'],q:'A machine takes in 200 J of energy. 140 J of it does the useful job. What is its efficiency?',
+      a:70,unit:'%',min:0,max:100,step:5,
+      why:'Efficiency = useful energy out ÷ energy in × 100%. 140 ÷ 200 = 0.7, which is 70%.'},
+    {c:'pw-efficiency',uses:['efficiency'],q:'A motor takes in 90 J of energy. It uses 60 J to lift a load. What happens to the other 30 J?',
+      opts:[{t:'It is destroyed inside the motor for ever',m:'pw-lost'},'It stays in the motor, ready to lift again','It spreads into the air as heat and sound'],a:2,
+      why:'Energy is never destroyed. The wasted part spreads out as heat and sound, where we cannot easily use it.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {type:'num',c:'mw-weight',uses:['weight','newton'],q:'A sack of lentils has a mass of 5 kg. About how many newtons does it weigh on Earth? Dial the newtons.',

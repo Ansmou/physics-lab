@@ -541,6 +541,14 @@ NEXT.episode({
       why:'Only iron and steel are magnetic here: the nail, the paperclip and the spanner make 3. Copper and aluminium are metals, but they are not magnetic, and plastic is not either. (An answer of 5 counts every metal.)'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'mg-poles',q:'Which of these pairs of magnet poles will push each other apart?',opts:['Two south poles','One north, one south',{t:'None: all pairs pull',m:'mg-all-attract'}],a:0,why:'Like poles repel, so two south poles push apart. A north and a south pull together.'},
+    {c:'mg-poles',q:'A magnet does not pull a shiny rod at all. What could the rod be made of?',opts:[{t:'It cannot be any metal at all',m:'mg-all-metals'},'It could be made of iron','It could be made of copper'],a:2,why:'Copper is a metal but it is not magnetic. Iron is magnetic, so a magnet would pull an iron rod.'},
+    {c:'mg-field',q:'Aisha slides a steel pin further and further away from a magnet. What happens to the magnet’s pull on it?',opts:['It stays just as strong','It gets weaker and weaker',{t:'It is nothing unless they touch',m:'mg-touch'}],a:1,why:'The magnetic field reaches through the air, but it gets weaker with distance.'},
+    {c:'mg-field',q:'A compass sits just past the south (blue) end of a strong bar magnet, in line with it. Where does the needle’s red end point?',opts:['Towards the blue end of the magnet','Away from the blue end of the magnet',{t:'Still north, as a compass always does',m:'mg-ignores'}],a:0,why:'The needle’s red end is a north pole. Unlike poles attract, so it is pulled towards the blue south end.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'mg-poles',uses:['magnetic'],q:'Noor sweeps the workshop floor. Which of these can she pick up with a magnet?',

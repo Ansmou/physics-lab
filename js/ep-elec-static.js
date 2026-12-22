@@ -405,6 +405,22 @@ NEXT.episode({
       why:'A static spark is not a fire. When a lot of charge has piled up, electrons jump across a tiny gap, back to where they came from. The jump makes light and a crackle. Nothing is burning, and no charge is destroyed: it is only moved back.'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {c:'es-charge',q:'Noor rubs a glass rod with a silk cloth. The rod ends up positive. What happened during the rubbing?',
+      opts:['Electrons moved from the rod onto the cloth',{t:'Positive charges hopped from cloth to rod',m:'es-plus-moves'},{t:'The rubbing made new charge on the glass rod',m:'es-made'}],a:0,
+      why:'The rod lost electrons, so it has more plus than minus. The positive charges stay put, and no new charge is made.'},
+    {type:'num',c:'es-charge',q:'Pretend each rub moves 3 electrons from a cloth onto a rod. Sami rubs 4 times. How many electrons has the cloth lost?',
+      a:12,unit:'electrons',min:0,max:40,step:1,
+      why:'4 rubs of 3 electrons each is 12. They are not used up or made new. They have all moved onto the rod.'},
+    {c:'es-force',q:'Zara hangs a positive ball on a thread. She brings another positive ball close to it. What does the hanging ball do?',
+      opts:[{t:'It swings in towards the other ball',m:'es-mixup'},{t:'It stays still, as neither one is a magnet',m:'es-only-magnets'},'It swings away from the other ball'],a:2,
+      why:'Both balls have the same kind of charge. Same kinds repel, so they push each other apart.'},
+    {c:'es-force',q:'Sami holds a charged rod over paper bits. Then he rubs it lots more, so it gains much more charge. What changes?',
+      opts:[{t:'Nothing, because only magnets can pull harder',m:'es-only-magnets'},'The rod pulls the paper bits more strongly','The rod pulls the paper bits more weakly'],a:1,
+      why:'More charge gives a stronger pull or push. The rod now tugs harder on the paper.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'es-force',uses:['attract'],q:'Zara rubs a plastic comb on her woolly shawl. The comb becomes negative. A tiny bit of tissue paper lies on the table. What does the comb do to it?',

@@ -483,6 +483,22 @@ NEXT.episode({
       why:'The image seems as far behind the mirror as Zara is in front of it, so 3 m. (From Zara to her image it is 3 m + 3 m = 6 m.)'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {type:'num',c:'lm-reflect',uses:['ray','normal'],q:'A ray hits a flat mirror at 40° to the normal. What is the angle between the ray coming in and the ray going out?',
+      a:80,unit:'degrees',min:0,max:180,step:5,
+      why:'The ray goes out at 40° on the other side of the normal. So the angle between the two rays is 40° + 40° = 80°.'},
+    {c:'lm-reflect',uses:['ray','normal','reflection'],q:'A ray hits a flat mirror at 70° to the normal. What angle does the reflected ray make with the mirror’s surface?',
+      opts:[{t:'70 degrees',m:'lm-from-surface'},'90 degrees','20 degrees'],a:2,
+      why:'The reflected ray is also at 70° to the normal. The normal is at 90° to the mirror, so 90° − 70° = 20° from the surface.'},
+    {type:'num',c:'lm-image',uses:['image'],q:'Noor stands 4 m in front of a flat mirror. How many metres is it from Noor to her image?',
+      a:8,unit:'metres',min:0,max:20,step:1,wrong:{'4':'lm-image-distance'},
+      why:'The image seems 4 m behind the mirror. Noor is 4 m in front of it. So the distance is 4 + 4 = 8 m.'},
+    {c:'lm-image',uses:['image'],q:'Bilal faces a flat mirror and raises his left hand. What does his image seem to do?',
+      opts:['Raise its right hand',{t:'Raise its left hand',m:'lm-no-swap'},'Raise both of its hands'],a:0,
+      why:'The image in a flat mirror is swapped left to right. So your left hand looks like the image’s right hand.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'lm-reflect',q:'Noor shines her torch at a flat mirror on a wall. Her ray arrives from the left, at a slant. Where does it go?',

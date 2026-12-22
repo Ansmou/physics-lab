@@ -430,12 +430,20 @@ NEXT.episode({
     {c:'pt-solar',q:'Which sentence about the planets is true?',
       opts:[{t:'Every planet takes 365 days to go round the Sun',m:'pt-same-year'},{t:'The planets all go round the Earth, as the Moon does',m:'pt-round-earth'},'A planet farther from the Sun has a longer year',{t:'The farther from the Sun, the faster a planet moves',m:'pt-far-fast'}],a:2,
       why:'The farther out a planet is, the longer its lap and the slower it moves, so its year is longer. Mercury takes 88 days, Earth 365 days and Saturn 29 Earth years. All the planets go round the Sun. Only the Moon goes round the Earth.'},
-    {type:'num',c:'pt-wander',q:'The Sun sits at 0° in the sky. The place exactly opposite the Sun, up at midnight, is 180°. Mars is OUTSIDE Earth’s ring. At most, how many degrees from the Sun can Mars be?',
-      a:180,unit:'degrees',min:0,max:180,step:15,wrong:{'45':'pt-far-near'},
+    {type:'num',c:'pt-wander',q:'The Sun sits at 0° in the sky, and a whole circle round the sky is 360°. Mars is OUTSIDE Earth’s ring. When Mars is as far from the Sun in our sky as it can get, how many degrees apart are they?',
+      a:180,unit:'degrees',min:0,max:360,step:15,wrong:{'45':'pt-far-near'},
       why:'Mars has its ring outside Earth’s, so Earth can pass between Mars and the Sun. Then Mars is on the opposite side of the sky from the Sun, at 180°. It is up at midnight. Venus cannot do that: its ring is inside ours, so it stays within about 46°.'},
     {c:'pt-wander',q:'Through a telescope, Venus can look like a thin crescent, like a baby Moon. What does that tell us?',
       opts:[{t:'Earth’s shadow covers most of Venus',m:'pt-phase-shadow'},'We see only a thin slice of its sunlit half',{t:'Venus makes its own light, but only a thin slice glows',m:'pt-own-light'}],a:1,
       why:'The Sun always lights the half of Venus that faces it. From Earth we sometimes see only a thin slice of that lit half, like a crescent Moon. Earth’s shadow does not reach Venus, and Venus makes no light of its own.'}
+  ],
+
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'pt-solar',q:'Scientists imagine a new planet going round the Sun, farther out than Saturn. What would you expect about its year?',opts:[{t:'It is shorter than Saturn’s year of 29 Earth years',m:'pt-far-fast'},'It is longer than Saturn’s year of 29 Earth years',{t:'It is 365 days long, the same as a year on Earth',m:'pt-same-year'}],a:1,why:'The farther out a planet is, the longer its lap and the slower it moves. So its year is longer than Saturn’s.'},
+    {type:'num',c:'pt-solar',q:'Earth goes once round the Sun in 365 days. Mars is farther out and takes 687 days. How many days longer is a year on Mars?',a:322,unit:'days',min:0,max:800,step:1,why:'687 − 365 = 322. Mars is farther from the Sun, so one lap takes it longer.'},
+    {c:'pt-wander',q:'It is midnight. Aisha sees a bright point high in the sky, on the far side from the Sun. Could it be Venus?',opts:['Yes. Any planet can be on the far side of the sky',{t:'Yes. Venus makes its own light to shine at night',m:'pt-own-light'},'No. Venus never gets far from the Sun in our sky'],a:2,why:'Venus has its ring inside Earth’s ring, so from Earth it always stays fairly near the Sun. A planet on an outside ring could be there.'},
+    {c:'pt-wander',q:'A space probe flies round to the side of Mars that faces away from the Sun. What will that side look like?',opts:['Dark, because no sunlight is falling on it',{t:'Bright, because a planet makes its own light',m:'pt-own-light'},{t:'Bright, because planets are a kind of star',m:'pt-evening-star'}],a:0,why:'A planet makes no light of its own. It shines only where sunlight bounces off it.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */

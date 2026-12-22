@@ -472,6 +472,22 @@ NEXT.episode({
       why:'Density = mass ÷ volume = 400 ÷ 2000 = 0.2 g in every cm³. That is much less than water’s 1, so it floats high. Dividing the wrong way round gives 5.'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {type:'num',c:'dn-density',q:'A painted toy brick has a mass of 450 g and a volume of 150 cm³. What is its density, in g per cm³?',
+      a:3,unit:'g per cm³',min:0,max:10,step:0.5,
+      why:'Density = mass ÷ volume = 450 ÷ 150 = 3 g in every cm³.'},
+    {type:'num',c:'dn-density',q:'A toy frog sinks in a jug. The water level rises from 500 to 650 cm³. What is the volume of the frog?',
+      a:150,unit:'cm³',min:0,max:800,step:10,
+      why:'The water rises by the volume of the frog: 650 − 500 = 150 cm³.'},
+    {c:'dn-float',q:'Two blocks have the same size and shape. Block A has a density of 0.3 g per cm³. Block B has 0.8 g per cm³. Both float. Which one sits lower in the water?',
+      opts:['Block A, as it is the less dense one',{t:'Both the same: half under the water',m:'dn-float-same-height'},'Block B, as it is the denser block'],a:2,
+      why:'The denser a floating thing is, the lower it sits. B is 80% under the water and A only 30%.'},
+    {c:'dn-float',q:'A long wooden plank floats. Zara saws a small piece off it and drops the piece in water. What happens?',
+      opts:[{t:'It sinks, as small things cannot float',m:'dn-size-decides'},'It floats, as its density has not changed',{t:'It floats higher, as it is much lighter',m:'dn-heavy-sinks'}],a:1,
+      why:'The small piece has less mass and less volume, so its density is the same. It floats just as the plank did.'},
+  ],
+
   /* extra questions used later as spaced warm-ups. They test only EARLIER chapters of World 1 (mass and weight, forces, acceleration)
      and use other objects than this chapter, so they make sense without the toy */
   recall:[

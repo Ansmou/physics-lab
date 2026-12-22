@@ -407,6 +407,21 @@ NEXT.episode({
       why:'A quarter of 24 hours is 24 ÷ 4 = 6 hours. That is why the toy’s roof took 6 hours to go from noon, facing the Sun, to sunset at 6 pm.'}
   ],
 
+  more:[
+    {type:'num',c:'sd-spin',q:'The Earth makes one whole rotation every 24 hours. How many hours does it take to make 3 rotations? Dial the hours.',
+      a:72,unit:'hours',min:0,max:200,step:1,
+      why:'Each rotation takes 24 hours, so 3 rotations take 3 × 24 = 72 hours. That is three days and three nights.'},
+    {c:'sd-spin',q:'It is night where Sami lives. Why?',
+      opts:[{t:'The Moon has moved in front of the Sun',m:'sd-moon-covers'},'His side of the Earth is turned away from the Sun',{t:'The Earth has gone round to behind the Sun',m:'sd-orbit-day'}],a:1,
+      why:'The Sun is always shining. Night is the half of the Earth that faces away from it, and the Earth’s turning carries us there.'},
+    {c:'sd-shadow',q:'Noor sees a tree’s shadow getting longer and longer on a sunny day. What time could it be?',
+      opts:[{t:'Noon, because the Sun is at its strongest',m:'sd-noon-long'},'Early morning, with the Sun climbing','Late afternoon, with the Sun sinking'],a:2,
+      why:'As the Sun seems to sink towards the west, shadows grow longer. In the morning they get shorter, and at noon they are shortest.'},
+    {c:'sd-shadow',q:'At night, Sami watches the stars slowly move across the sky. What is the main reason?',
+      opts:['The Earth spins, so they only seem to move',{t:'All the stars travel round us once a day',m:'sd-sun-goes-round'},{t:'The Earth spins east to west, as they go',m:'sd-wrong-way'}],a:0,
+      why:'The Earth spins from west to east and carries us with it. So the stars seem to wheel across the sky, just as the Sun does.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (older chapters only; they must make sense without the toy) */
   recall:[
     {c:'hr-radiation',uses:['radiation','infrared'],q:'The Sun’s warmth crosses about 150 million km of nearly empty space to reach the Earth. What carries it?',

@@ -335,6 +335,22 @@ NEXT.episode({
     {think:'Noor says: “At the very top, the spanner is not moving yet. So its acceleration must be zero.” Is she right?',peek:'No! The spanner is still at the moment it is let go, but its speed starts growing right away. Zero speed does not mean zero acceleration.',c:'ac-accel'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {type:'num',c:'ac-accel',q:'A sledge starts still on a snowy slope and speeds up steadily. After 3 seconds it is going 15 m/s. How much does its speed grow every second?',
+      a:5,unit:'m/s each second',min:0,max:30,step:1,wrong:{'15':'ac-first-sec'},
+      why:'It gained 15 m/s in 3 seconds. 15 ÷ 3 = 5 m/s every second, so the acceleration is 5 m/s².'},
+    {c:'ac-accel',q:'A cart rolls along a flat path. Its speed is 7 m/s after 1 second, after 2 seconds and after 3 seconds. What is its acceleration?',
+      opts:[{t:'7 m/s², because it keeps on moving',m:'ac-const-accel'},'0 m/s², as its speed never changes','21 m/s², as the three speeds add up'],a:1,
+      why:'Acceleration is how much the speed changes each second. This speed stays at 7 m/s, so there is no change and the acceleration is zero.'},
+    {type:'num',c:'ac-decel',q:'A scooter is going 12 m/s. It brakes and loses 3 m/s every second. After how many seconds does it stop?',
+      a:4,unit:'seconds',min:0,max:20,step:1,
+      why:'It loses 3 m/s each second: 12, 9, 6, 3, 0. That takes 4 seconds, because 12 ÷ 3 = 4.'},
+    {c:'ac-decel',q:'Two trolleys are both going 8 m/s. P slows by 2 m/s every second. Q slows by 4 m/s every second. Which is right?',
+      opts:['Q stops first, as it loses speed faster','P stops first, as it loses less each time',{t:'Neither is accelerating, only slowing',m:'ac-speedup-only'}],a:0,
+      why:'Q has the bigger deceleration, so it stops in 2 seconds. P needs 4 seconds. Slowing down is a kind of acceleration too.'},
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {type:'num',c:'ac-accel',q:'A bus starts from rest and speeds up steadily. After 5 seconds it is going 10 m/s. How much does its speed grow every second?',

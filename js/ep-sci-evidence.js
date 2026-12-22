@@ -377,6 +377,21 @@ NEXT.episode({
       why:'A conclusion must match the evidence and no more. We tested beans, in 3 pots each, for 10 days: Gold Seed made no difference there. We cannot say that it never helps any plant anywhere. And the test did not fail: it gave a true answer.'}
   ],
 
+  more:[
+    {c:'ce-evidence',q:'Sami says a new soil makes beans grow taller. He grew one pot in new soil and one in old soil, side by side. What should he do next?',
+      opts:['Grow several pots of each soil and compare the means',{t:'Stop now: the taller pot has proved he is right',m:'ce-one-enough'},{t:'Ask a very sure grown-up to agree that it is true',m:'ce-said-so'}],a:0,
+      why:'One pot each could be a fluke (a lucky accident). Several pots of each soil give much better evidence. Somebody being sure is not evidence.'},
+    {c:'ce-evidence',q:'Noor tests a plant food. Five pots with the food are watered every day. Five pots without it are watered once a week. Is this a fair test?',
+      opts:[{t:'Yes: five pots each is enough to make it fair',m:'ce-more-fixes'},'No: the water differs as well as the food',{t:'Yes: if the food pots grow far taller, it works',m:'ce-looks-good'}],a:1,
+      why:'Two things differ, the food and the water, so we cannot tell which one made the difference. More pots cannot fix an unfair test.'},
+    {c:'ce-conclusion',q:'Sami thinks beans grow taller if he sings to them. In his fair test, the sung-to pots and the quiet pots have the same mean height. What should he do?',
+      opts:[{t:'Keep it secret, because his idea did not work',m:'ce-hide-bad'},{t:'Call it a failed test and write nothing down',m:'ce-fail'},'Report that singing made no difference in this test'],a:2,
+      why:'A result that goes against your idea is still a true result. The test did not fail. Honest scientists show it.'},
+    {c:'ce-conclusion',q:'Before doing any test, Noor says: “Beans grow faster if they get warm water.” What is this sentence?',
+      opts:[{t:'A fact, because she has said it very clearly',m:'ce-hyp-fact'},'A hypothesis: an idea she still has to test','A conclusion: it says what her test showed'],a:1,
+      why:'It is an idea that can be tested, so it is a hypothesis. A conclusion can only be written after the test.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {type:'num',c:'rp-repeat',uses:['mean'],q:'Sami throws 10 beanbags at a bucket in each of three rounds. He gets 6, 8 and 10 in the bucket. What is his mean score? Dial the number.',

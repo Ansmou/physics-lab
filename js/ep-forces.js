@@ -305,6 +305,22 @@ NEXT.episode({
       why:'The flag speeds up more when the left-over pull is bigger. The left-over pulls are 0 N, 2 N, 6 N and 11 N.'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {type:'num',c:'fo-balanced',q:'Two teams pull a rope in opposite directions and it does not move. Team A pulls with 15 N. How hard does Team B pull?',
+      a:15,unit:'N',min:0,max:40,step:1,
+      why:'The rope stays still, so the pulls are balanced. Team B must pull with 15 N too.'},
+    {c:'fo-balanced',q:'A boat moves at a steady speed. Its engine pushes it forward with 300 N. How big is the drag pulling it back?',
+      opts:[{t:'Less than 300 N, or it could not keep moving',m:'fo-steady-needs-more'},'Exactly 300 N, so the forces are balanced',{t:'0 N, as a steady boat has no forces on it',m:'fo-no-forces'}],a:1,
+      why:'A steady speed means balanced forces. The drag is as big as the push.'},
+    {type:'num',c:'fo-resultant',q:'Sami and Noor both pull a sledge to the right, with 6 N each. Mr Gurgle pulls it left with 5 N. What is the resultant force?',
+      a:7,unit:'N',min:0,max:25,step:1,
+      why:'Pulls the same way add up: 6 + 6 = 12 N. Then take away the opposite pull: 12 − 5 = 7 N.'},
+    {c:'fo-resultant',q:'A box on smooth ice is pulled left with 3 N and right with 10 N. What happens to it?',
+      opts:[{t:'It speeds up to the right, with 13 N left over',m:'fo-add-opposite'},'It speeds up to the left, with 7 N left over','It speeds up to the right, with 7 N left over'],a:2,
+      why:'The pulls are opposite, so take away: 10 − 3 = 7 N. It points the way of the bigger pull.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'fo-balanced',q:'A book lies still on a table. The Earth pulls it down. What does the table do?',

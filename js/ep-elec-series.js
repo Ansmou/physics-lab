@@ -454,6 +454,14 @@ NEXT.episode({
       why:'The loop is one circle full of charges. A gap anywhere stops all of them together, so every bulb is dark, even those near the battery. Taking a bulb out does not make the others brighter. In the toy, unscrewing any one bulb put all the others out.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {type:'num',c:'sr-series',q:'A 12 volt battery is joined to 3 matching bulbs in one single loop. How many volts does each bulb get?',a:4,unit:'volts',min:0,max:24,step:1,wrong:{'12':'sr-more-same'},why:'In series the battery’s push is shared between the bulbs: 12 ÷ 3 = 4 volts each.'},
+    {c:'sr-series',q:'Two bulbs are in one loop. The wire between them comes loose. Which bulbs light now?',opts:[{t:'Only the bulb before the gap',m:'sr-before-gap'},'Neither: the loop is broken','Both, but more dimly than before'],a:1,why:'A series circuit is one loop. A gap anywhere stops the current in every bulb.'},
+    {type:'num',c:'sr-parallel',q:'A battery gives 6 amps altogether to three matching bulbs, each on its own branch. How many amps go through each branch?',a:2,unit:'amps',min:0,max:12,step:1,why:'The branches add up to the total. Three matching branches share it: 2 + 2 + 2 = 6 amps.'},
+    {c:'sr-parallel',q:'A 9 volt battery has two bulbs, each on its own branch. How big is the push on each bulb?',opts:['The full 9 volts',{t:'Half each: 4.5 volts',m:'sr-parallel-dim'},'Twice as much: 18 volts'],a:0,why:'Each branch is joined straight to the battery, so each bulb gets the full 9 volts.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'sr-parallel',uses:['parallel'],q:'A school hall has six lamps, all wired in parallel. One bulb burns out. What happens to the other five lamps?',

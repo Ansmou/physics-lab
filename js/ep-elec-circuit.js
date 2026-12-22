@@ -397,6 +397,14 @@ NEXT.episode({
       why:'An open switch makes a gap in the circuit, like a bridge that has been lifted up: nothing can cross. The current stops at once and the lamp goes out. In the toy, switching OFF lifted the lever and the lamp went dark.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'ec-loop',q:'A bell is in one loop with a battery and two switches, one after the other. One switch is closed and one is open. Does the bell ring?',opts:['No: the open switch leaves a gap',{t:'Yes: an open switch lets current in',m:'ec-open-door'},'Yes: one closed switch is enough'],a:0,why:'An open switch is a gap. One gap anywhere breaks the loop, so no current goes round.'},
+    {c:'ec-loop',q:'Aisha builds three things with a battery and a bulb. Which one will light the bulb?',opts:[{t:'One metal wire from the battery to the bulb',m:'ec-one-wire'},{t:'A loop with a plastic ruler as one part',m:'ec-any-bridge'},'A full loop of metal wire through both'],a:2,why:'Current needs a complete loop of conductors. One wire is only half a loop, and plastic is an insulator.'},
+    {type:'num',c:'ec-current',q:'A simple loop has a battery, a buzzer and a lamp. A meter next to the battery reads 4 A. What does a meter between the buzzer and the lamp read?',a:4,unit:'A',min:0,max:12,step:1,why:'In a simple loop the current is the same everywhere. The buzzer does not use any of it up.'},
+    {c:'ec-current',q:'The switch of a torch is still open. Where are the electrons that will move round when it closes?',opts:[{t:'Stored in the battery, ready to pour out',m:'ec-pour'},'Already in the wire, all round the loop','Stored in the bulb, ready to be let out'],a:1,why:'The electrons are in the wire all the time. The battery pushes them round and gives them energy.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'ec-loop',q:'Noor joins ONE wire from the top of a battery to a bulb. The bulb’s other side is not joined to anything. Does the bulb glow?',

@@ -409,6 +409,14 @@ NEXT.episode({
       why:'The water in the roti absorbs the microwaves, so the roti warms up. When the oven stops, the waves stop. Nothing is left behind, so the roti is safe to eat (once it has cooled a little!).'}
   ],
 
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'ws-spectrum',q:'Two astronauts float in space with no air between them. Can a radio message get from one to the other?',opts:[{t:'No. Radio is sound, so it needs air',m:'ws-radio-sound'},'Yes. Radio waves can cross empty space','No. Only light we can see can cross it'],a:1,why:'Radio waves are electromagnetic waves, not sound. They cross empty space, and the radio set turns them into sound.'},
+    {c:'ws-spectrum',q:'Noor says: “Gamma rays are very powerful, so they must have the longest waves of all.” What is true?',opts:[{t:'Yes, the strongest waves are always longest',m:'ws-gamma-longest'},'No, every wave in the family is the same length','No, gamma rays have the shortest waves of all'],a:2,why:'Gamma rays are at the short end of the family. Radio waves are the longest.'},
+    {c:'ws-uses',q:'A hospital uses gamma rays to kill germs on tools. Why must people stay out of the way while it happens?',opts:[{t:'They need not: unseen rays cannot hurt them',m:'ws-xuv-harmless'},'Too much of these rays harms living cells','The rays are very loud and can hurt ears'],a:1,why:'We cannot see or feel gamma rays, but too much of them harms living cells. So people keep away.'},
+    {type:'fill',c:'ws-uses',q:'Aisha has hurt an arm. The doctor wants a picture of the bones inside it, so the doctor uses ___.',bank:['X-rays','microwaves','radio waves'],a:'X-rays',why:'X-rays can show the bones inside the body. Only a small amount is used.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'ws-spectrum',q:'Zara lists three waves: a radio signal, a hospital X-ray and the ultraviolet in sunshine. Which one has the LONGEST wavelength?',

@@ -472,6 +472,22 @@ NEXT.episode({
       why:'The LDR and the coil are in series, so the ohms add up: 4 + 2 = 6 Ω. Current = 6 V ÷ 6 Ω = 1 amp. That is above '+PULL+' A, so the lever is pulled down and the lamp is OFF. In the toy, Cloudy gave '+I_CLOUD+' A.'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {c:'sw-sensor',q:'A loop has a battery and an LDR. Sami covers the LDR with his hand. What happens to the current?',
+      opts:[{t:'It gets bigger, as the resistance goes down',m:'sw-ldr-reverse'},'It gets smaller, because the resistance goes up',{t:'It stays the same, as it is a plain resistor',m:'sw-fixed'}],a:1,
+      why:'Covering the LDR makes it dark. In the dark its resistance is high, so less current gets through.'},
+    {type:'num',c:'sw-sensor',q:'A loop has a 12 V battery, a thermistor and a 2 ohm coil in a row. On a hot day the thermistor is 1 ohm. How many amps flow?',
+      a:4,unit:'amps',min:0,max:15,step:1,
+      why:'Add the ohms: 1 + 2 = 3. Then 12 V divided by 3 ohms gives 4 amps.'},
+    {c:'sw-relay',q:'A small switch loop uses a relay to turn on a big water pump. Where does the pump’s big current come from?',
+      opts:['From a separate battery in the pump’s own circuit',{t:'From the coil, which makes a small current big',m:'sw-amplify'},{t:'From the coil loop, which runs through the pump',m:'sw-same-loop'}],a:0,
+      why:'The pump has its own circuit and battery. The relay only moves a lever to close it.'},
+    {c:'sw-relay',q:'In a relay, a spring holds the lever on the TOP contact until the coil pulls it down. A lamp and battery are joined to that contact. At noon the coil’s wire falls off. What does the lamp do?',
+      opts:[{t:'It stays off: the relay can see that it is day',m:'sw-relay-senses'},{t:'It stays off: its current comes from the coil',m:'sw-same-loop'},'It lights up: the spring keeps its loop closed'],a:2,
+      why:'With no current, the coil cannot pull, even in daylight. The spring holds the lever on the top contact, so the lamp loop is complete.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'sw-sensor',uses:['ldr'],q:'A garden light has an LDR. Morning comes and the light on the LDR gets brighter. What happens to the LDR’s resistance?',

@@ -341,6 +341,22 @@ NEXT.episode({
     {think:'Why do you think a fridge has its freezer box at the TOP? Think about where the cold air goes.',peek:'The air next to the freezer box gets cold. Cold air is heavier for its size, so it sinks and flows down over the food. Warmer air rises up to the freezer box to be cooled. That loop keeps the whole fridge cold.',c:'hv-where'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {c:'hv-convection',q:'A pan of water is heated from below. Why does the water at the bottom move up?',
+      opts:[{t:'Each of its particles weighs less when warm',m:'hv-lighter-particles'},'It expands, so it is lighter for its size',{t:'Heat floats up by itself and drags it along',m:'hv-heat-rises'}],a:1,
+      why:'Warm water expands and gets lighter for its size. The particles weigh the same as before.'},
+    {c:'hv-convection',q:'Warm air from a heater has just reached the ceiling. What happens to it next?',
+      opts:[{t:'It stays up there, as warm air only goes up',m:'hv-one-way'},{t:'It drops because it fills up with heavy cold',m:'hv-cold-heavy'},'It cools, sinks and comes back round again'],a:2,
+      why:'Up high the air cools. Its particles move closer, so it sinks. This makes a loop.'},
+    {c:'hv-where',q:'In which of these can warmth be carried round by a convection current?',
+      opts:['The water in a big bath',{t:'The iron in a long bar',m:'hv-solid-conv'},{t:'The brick in a thick wall',m:'hv-solid-conv'}],a:0,
+      why:'Water can flow, so it can have a convection current. Iron and brick are solids and cannot flow.'},
+    {c:'hv-where',q:'A machine blows out cool air. Where should it go to cool a whole hot room?',
+      opts:[{t:'Down low, so that its cool air floats up',m:'hv-heater-top'},'High up, so that its cool air sinks down',{t:'Anywhere, as the spot makes no difference',m:'hv-heater-top'}],a:1,
+      why:'Cool air is heavier for its size, so it sinks. From high up it moves down through the room.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'hv-convection',q:'A hot-air balloon has a burner that heats the air inside it. Why does the balloon float up?',

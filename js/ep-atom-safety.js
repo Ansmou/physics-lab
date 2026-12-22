@@ -384,6 +384,22 @@ NEXT.episode({
       why:'The radioactive part is tiny and sealed, and it is safe while the alarm stays closed. Opening it is never safe, and nobody keeps or collects radioactive things. Leave it shut and give it to a grown-up, who can pass it on to the right people.'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'sy-ionising',q:'A hospital worker stands near a sealed radioactive source for a short time, then goes home. What did the source do?',
+      opts:[{t:'It made them send out rays of their own',m:'sy-catch'},'It gave them a dose while they were near',{t:'It made them glow softly in the dark',m:'sy-glow'}],a:1,
+      why:'Rays from the source can reach a person, and that is a dose. The atoms stay sealed inside, so the person does not become a source.'},
+    {c:'sy-ionising',q:'Noor says: “Rays can harm cells, so a hospital should never use them.” What is true?',
+      opts:['Small, careful doses can do useful jobs',{t:'Any dose at all does serious harm to us',m:'sy-any-bad'},{t:'Only rays that glow can ever do harm',m:'sy-glow'}],a:0,
+      why:'The danger depends on the dose. Trained people use careful doses for tracers, for treating cancer and for killing germs on instruments.'},
+    {type:'num',c:'sy-rules',q:'In a pretend game, a visit of 3 minutes at one spot gives 12 units. What dose would a 9 minute visit at the same spot give?',
+      a:36,unit:'units',min:0,max:80,step:2,wrong:{'12':'sy-time-ignore'},
+      why:'9 minutes is three times as long, so the dose is three times as big: 12 × 3 = 36 units.'},
+    {c:'sy-rules',q:'A trained worker must do a job near a source. Which plan helps to keep the dose small?',
+      opts:[{t:'Go up close, as lead will stop every ray',m:'sy-lead-all'},{t:'Keep far off, and stay as long as you like',m:'sy-time-ignore'},'Keep far off, be quick and use a shield'],a:2,
+      why:'Less time, more distance and shielding all make the dose smaller. A shield does not stop every ray, and time still counts.'},
+  ],
+
   /* extra questions used later as spaced warm-ups (older chapters only; they must make sense without the toy) */
   recall:[
     {c:'ry-stop',uses:['alpha-particle','beta-particle','gamma-ray'],q:'Sami says: “One sheet of paper stops all three kinds of radioactive rays.” What is true?',

@@ -393,6 +393,21 @@ NEXT.episode({
       why:'A millimetre is a thousandth of a metre, and a centimetre is a hundredth of a metre. A kilometre is 1000 metres. Smaller units need bigger numbers to make the same length.'}
   ],
 
+  more:[
+    {type:'num',c:'mz-unit',q:'Noor’s skipping rope is 3 metres long. How many centimetres is that? Dial the number.',
+      a:300,unit:'centimetres',min:0,max:1000,step:10,
+      why:'1 metre is 100 centimetres, so 3 metres is 3 × 100 = 300 centimetres. A smaller unit needs a bigger number.'},
+    {c:'mz-unit',q:'Sami measures his table in small paper clips, and then in long pencils. Which count is the bigger number?',
+      opts:[{t:'The pencils, as a bigger unit gives more',m:'mz-bigger-more'},'The paper clips, as each one covers less',{t:'Neither: one table always gives one number',m:'mz-same-count'}],a:1,
+      why:'A paper clip is shorter than a pencil, so more of them are needed to cover the same table. The table has not changed.'},
+    {type:'num',c:'mz-reading',q:'A jug has marks at 100 ml and 200 ml. The little lines are 10 ml apart. The water is at the third little line above 100 ml. How much water is there?',
+      a:130,unit:'ml',min:0,max:400,step:5,
+      why:'Three little lines of 10 ml make 30 ml. Add that to the 100 ml mark: 130 ml.'},
+    {c:'mz-reading',q:'Sami lies on the floor and looks UP at the water in a measuring cylinder on the table. What happens to his reading?',
+      opts:['It comes out less than the true amount',{t:'It is right, as the water does not move',m:'mz-any-angle'},'It comes out more than the true amount'],a:0,
+      why:'From too low, your line of sight crosses the scale at a lower mark. That is parallax. Put your eye level with the water.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (older chapters only; they must make sense without the toy) */
   recall:[
     {c:'sp-speed',uses:['speed','metre','second'],q:'Hamza runs 40 metres in 10 seconds. Ayesha runs 30 metres in 5 seconds. Who has the greater speed?',

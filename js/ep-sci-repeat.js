@@ -383,6 +383,21 @@ NEXT.episode({
       why:'Two different results cannot tell us which one is wrong, or whether either is. A few more timings show where the results agree, and then we can work out the mean. Leaving out the slower one just because we do not like it would be cheating.'}
   ],
 
+  more:[
+    {type:'num',c:'rp-repeat',q:'Noor rolls a toy car four times. It goes 21 cm, 23 cm, 22 cm and 22 cm. What is the mean distance? Dial the number.',
+      a:22,unit:'cm',min:0,max:100,step:1,wrong:{'88':'rp-no-divide','23':'rp-pick-best'},
+      why:'Add them: 21 + 23 + 22 + 22 = 88. Share 88 between 4 rolls: 88 ÷ 4 = 22 cm.'},
+    {c:'rp-repeat',q:'Team A times a marble and gets 5.0 s, 5.1 s and 5.0 s. Team B gets 3 s, 7 s and 5 s. Whose results can we trust more?',
+      opts:[{t:'Team B, because it has the biggest result',m:'rp-pick-best'},{t:'Neither: different numbers mean a broken watch',m:'rp-broken-tape'},'Team A, because its results agree closely'],a:2,
+      why:'Small wobbles are normal. Results that agree closely can be trusted more than results that are spread far apart.'},
+    {type:'num',c:'rp-anomaly',q:'Noor times Sami’s run four times: 12 s, 14 s, 13 s and 3 s. She started the watch very late for the 3 s one. Leave it out. What is the mean?',
+      a:13,unit:'seconds',min:0,max:40,step:1,
+      why:'Leave out the anomaly and say why. Then 12 + 14 + 13 = 39, and 39 ÷ 3 = 13 seconds.'},
+    {c:'rp-anomaly',q:'Sami times a toy boat: 20 s, 21 s, 35 s and 19 s. Which result should he check as an anomaly?',
+      opts:['35 s, as it is far from all the others',{t:'19 s, as it is the smallest of them all',m:'rp-extreme-odd'},{t:'None: every result must go in the mean',m:'rp-keep-all'}],a:0,
+      why:'The other three are close together, but 35 s is far from them all. Check it for a reason before you decide what to do.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {c:'mz-reading',uses:['parallax'],q:'Sami reads a jug that holds exactly 100 ml of water. He looks DOWN at the water from above. What does his reading come out as?',

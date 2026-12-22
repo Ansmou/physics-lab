@@ -444,6 +444,22 @@ NEXT.episode({
       why:'Seven: red, orange, yellow, green, blue, indigo and violet. Real light blends smoothly from one colour to the next, but we count seven names.'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'lr-disperse',uses:['prism','dispersion'],q:'White light goes into a prism and comes out as a band of colours. Why do the colours spread out?',
+      opts:[{t:'Light gets its colours when it hits glass',m:'lr-colour-on-hit'},'Each colour bends by a different amount','Some colours go in and others bounce off'],a:1,
+      why:'The colours are all in white light. Each one bends by a different amount, so they come apart.'},
+    {c:'lr-disperse',uses:['prism','spectrum'],q:'In a spectrum the order is red, orange, yellow, green, blue, indigo, violet. Which bends more in a prism, orange or green?',
+      opts:[{t:'Orange, because it is nearer the red end',m:'lr-red-most'},'Both of them bend by the very same amount','Green, as it is nearer the violet end'],a:2,
+      why:'Red bends the least and violet the most. Green is nearer the violet end than orange, so it bends more.'},
+    {c:'lr-mystery',uses:['prism'],q:'A special lamp gives a mix of only red light and violet light. It shines into a prism. What lands on the screen?',
+      opts:['A red patch and a violet patch, apart',{t:'All seven colours, from red to violet',m:'lr-prism-makes'},'One patch, with the two still mixed'],a:0,
+      why:'The prism bends violet more than red, so the two come apart. It cannot add colours that were not in the light.'},
+    {c:'lr-mystery',q:'A prism splits white light into a spectrum. Zara lets only the green light go on into a second prism. What comes out?',
+      opts:[{t:'A new rainbow, with all the colours',m:'lr-single-splits'},'Only green light, bent but not split','White light, as the green is undone'],a:1,
+      why:'A prism can only spread out colours that are already in the light. Here only green goes in, so only green comes out.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'lr-disperse',q:'On a sunny day, a garden hose sprays a fine mist, and a small rainbow appears in it. Why?',

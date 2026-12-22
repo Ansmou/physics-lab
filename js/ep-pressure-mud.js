@@ -421,6 +421,22 @@ NEXT.episode({
       why:'The weight stays the same, so the area decides. The biggest face down has the biggest area, so the smallest pressure. Standing on the smallest end has the smallest area, so the biggest pressure and the deepest dent.'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {type:'num',c:'pr-force-area',uses:['pressure'],q:'A box pushes down with 120 N. Its base covers 40 cm². What is the pressure under it?',
+      a:3,unit:'N per cm²',min:0,max:20,step:1,
+      why:'Pressure = force ÷ area, so 120 ÷ 40 = 3 N on every cm².'},
+    {c:'pr-force-area',uses:['pressure'],q:'You push on a nail with the same push two ways: point down, then flat head down. Which way makes the bigger pressure on the wood?',
+      opts:[{t:'The flat head, as more of it touches',m:'pr-bigger-area'},'The point, as its area is very tiny',{t:'Both the same, as the push is the same',m:'pr-same-thing'}],a:1,
+      why:'The same push on a tiny area gives a big pressure. On the wider head it is shared out, so the pressure is small.'},
+    {type:'num',c:'pr-liquid',uses:['pressure'],q:'Water pressure grows by about 1 N per cm² for each metre. How much bigger is it 9 m down than 4 m down?',
+      a:5,unit:'N per cm²',min:0,max:30,step:1,wrong:{'0':'pr-same-depth'},
+      why:'At 9 m it is about 9 N per cm², and at 4 m about 4. The difference is 9 − 4 = 5.'},
+    {c:'pr-liquid',uses:['pressure'],q:'Think of one spot 3 m down in a swimming pool. Which way does the water push there?',
+      opts:['In every direction, with the same pressure',{t:'Only downwards, from the water above it',m:'pr-down-only'},'Only sideways, towards the walls of the pool'],a:0,
+      why:'At any one depth, water pushes the same up, down and sideways.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they look back at EARLIER World 1 chapters (weight, forces, density, distance-time graphs) and need no toy */
   recall:[
     {type:'num',c:'mw-weight',uses:['weight','mass'],q:'A sack of rice has a mass of 5 kg. About how many newtons does it weigh on Earth?',

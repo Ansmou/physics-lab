@@ -411,6 +411,21 @@ NEXT.episode({
       why:'Proportional means that doubling one doubles the other. That needs a straight line that starts at the corner, where both are zero. A line that starts higher up is straight but not proportional, and a curve is not proportional either.'}
   ],
 
+  more:[
+    {c:'gr-plot',q:'Noor measures how far a toy car has rolled after 1, 2, 3 and 4 seconds. On her graph, what goes up the side?',
+      opts:[{t:'The time in seconds',m:'gr-swap'},'The distance it has rolled','The colour of the car'],a:1,
+      why:'The thing you measure goes up the side, so that is the distance. Time goes along the line at the bottom.'},
+    {type:'num',c:'gr-plot',q:'Noor’s plant is 6 cm tall on day 2 and 10 cm tall on day 4. Her straight line of best fit goes through both dots. What height does it show for day 3?',
+      a:8,unit:'cm',min:0,max:30,step:1,
+      why:'Day 3 is halfway between day 2 and day 4, so read halfway between 6 cm and 10 cm: 8 cm. It is a good guess between two dots.'},
+    {c:'gr-fit',q:'Sami’s dots climb in a straight row, with small wobbles. He draws a line. Four dots are above it, two are on it and none are below. What should he do?',
+      opts:[{t:'Keep it, as it runs from the first dot to the last',m:'gr-ends'},{t:'Join all six dots with short zigzag pieces',m:'gr-join'},'Move the line up, so dots lie above and below'],a:2,
+      why:'A line of best fit goes through the middle of the dots, with about as many above it as below. It does not have to join any of them.'},
+    {type:'num',c:'gr-fit',q:'On a graph, a straight line from the corner shows 5 litres after 2 minutes. How many litres does the same line show after 6 minutes?',
+      a:15,unit:'litres',min:0,max:50,step:1,
+      why:'A straight line from the corner means proportional. 6 minutes is 3 times 2 minutes, so there are 3 times 5 = 15 litres.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (earlier chapters only; they must make sense without the toy) */
   recall:[
     {c:'dt-gradient',q:'Mr Gurgle flies at a steady speed for 10 seconds. Then he lands on a branch and sits still for 10 seconds. What does his distance-time graph look like?',

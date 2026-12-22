@@ -203,38 +203,55 @@ B.record=function(q,res){
   PL.save();
 };
 
-/* how a concept is going */
+/* how a concept is going. The label is worked out here each time and never saved. "Strong" needs right answers on at least two different
+   days (box 2 or more: the box only goes up again after 12 hours), and it fades when the review is more than 14 days overdue. */
+var LABELS={early:'Too early to tell',visit:'Needs a visit',growing:'Getting there',today:'Right so far: check again another day',faded:'Was strong: time for a revisit',strong:'Strong'};
 B.state=function(id){
   var b=B.store(),cc=b.c[id];
   if(!cc||!cc.n)return {id:id,n:0,p:.2,key:'new',label:'Not started'};
-  var key=cc.n<3?'early':(cc.p>=.8&&cc.n>=4?'strong':(cc.p>=.55?'growing':'visit'));
-  return {id:id,n:cc.n,ok:cc.ok,p:cc.p,key:key,label:{early:'Too early to tell',strong:'Strong',growing:'Getting there',visit:'Needs a visit'}[key],last:cc.last};
+  var key=cc.n<3?'early':(cc.p<.55?'visit':(cc.p<.8||cc.n<4?'growing':((+cc.box||0)<2?'today':(Date.now()-(+cc.due||0)>14*DAY?'faded':'strong'))));
+  return {id:id,n:cc.n,ok:cc.ok,p:cc.p,key:key,label:LABELS[key],last:cc.last};
 };
 B.dueCount=function(){var b=B.store(),now=Date.now(),n=0;for(var k in b.c)if(b.c[k].n&&b.c[k].due<=now)n++;return n;};
 
-/* questions we may ask again: the "recall" items (and, as a back-up, the Your Turn items) of finished episodes */
+/* questions we may ask again: the "recall" and "more" (practice) items, and, as a back-up, the Your Turn items, of finished episodes */
 B.pool=function(){
   var out=[];
   Object.keys(PL.P.done||{}).forEach(function(eid){
     var d=NEXT.byId[eid];if(!d)return;
     (d.recall||[]).forEach(function(q,i){out.push({q:q,ep:eid,qid:eid+':r'+i,pri:0});});
+    (Array.isArray(d.more)?d.more:[]).forEach(function(q,i){if(q&&!q.think)out.push({q:q,ep:eid,qid:eid+':m'+i,pri:0});});
     (d.turn||[]).forEach(function(q,i){if(!q.think)out.push({q:q,ep:eid,qid:eid+':t'+i,pri:1});});
   });
   return out;
 };
-/* choose k questions to revisit: weakest and most overdue first, different concepts, nothing asked in the last day */
-B.pick=function(k,exceptEp){
-  var b=B.store(),now=Date.now(),pool=B.pool().filter(function(it){return it.ep!==exceptEp;});
+/* the pool grouped by idea, best question of each idea first:
+   tier 0 = not asked yet; tier 1 = asked 3 days ago or more (and Brain-busters: one the child keeps skipping is never "asked", so it must not
+   stand at the front for ever); tier 2 = asked in the last 3 days, longest ago first. "Save it for later" counts as asked. */
+function byIdea(pool){
+  var b=B.store(),now=Date.now(),later={},g={};
+  (Array.isArray(PL.P.later)?PL.P.later:[]).forEach(function(x){if(x&&x.qid)later[x.qid]=Math.max(later[x.qid]||0,+x.t||0);});
   pool.forEach(function(it){
-    var cc=b.c[it.q.c],p=cc&&cc.n?cc.p:.2,over=cc&&cc.n?clamp((now-cc.due)/DAY,0,3):0,qq=b.q[it.qid],sinceQ=qq?(now-qq.last)/DAY:99;
-    it.s=(1-p)*2+over*.4+(qq?0:.8)-it.pri*.7-(sinceQ<1?9:(sinceQ<4?1.2:0))+Math.random()*.4;
+    var cc=b.c[it.q.c],p=cc&&cc.n?cc.p:.2,over=cc&&cc.n?clamp((now-cc.due)/DAY,0,3):0,qq=b.q[it.qid];
+    var at=Math.max(qq?+qq.last||0:0,later[it.qid]||0);
+    it.days=at?(now-at)/DAY:99;
+    it.tier=it.days<3?2:(at||it.q.hard?1:0);
+    it.s=(1-p)*2+over*.4+(it.tier===0?.4:0)-it.pri*.7-(it.tier===2?1.2:0)+Math.random()*.4;
+    (g[it.q.c]||(g[it.q.c]=[])).push(it);
   });
-  pool.sort(function(a,c){return c.s-a.s;});
-  var out=[],seen={};
-  pool.forEach(function(it){if(out.length<k&&it.s>-5&&!seen[it.q.c]){out.push(it);seen[it.q.c]=1;}});
-  pool.forEach(function(it){if(out.length<k&&it.s>-5&&out.indexOf(it)<0){out.push(it);}});
-  return out;
+  Object.keys(g).forEach(function(c){g[c].sort(function(a,d){return a.tier-d.tier||(a.tier===2?d.days-a.days:d.s-a.s);});});
+  return g;
+}
+/* choose k questions to revisit: weakest and most overdue ideas first, different ideas first, nothing asked in the last day,
+   and nothing asked in the last 3 days while its idea has another question to offer */
+B.pick=function(k,exceptEp){
+  var g=byIdea(B.pool().filter(function(it){return it.ep!==exceptEp;})),top=[],rest=[];
+  Object.keys(g).forEach(function(c){g[c].forEach(function(it,i){if(it.days<1)return;if(!i)top.push(it);else if(it.tier<2)rest.push(it);});});
+  function best(a,d){return d.s-a.s;}
+  return top.sort(best).concat(rest.sort(best)).slice(0,k);
 };
+/* "Practise" on the grown-ups page: up to k questions on one idea; ones asked lately only fill the places that are left */
+B.pickIdea=function(c,k){return (byIdea(B.pool().filter(function(it){return it.q.c===c;}))[c]||[]).slice(0,k);};
 
 /* ---------- the grown-up report ---------- */
 function daysAgo(t){return t?Math.max(0,Math.floor((Date.now()-t)/DAY)):null;}
@@ -275,8 +292,10 @@ B.summaryLines=function(r){
   r=r||B.report();var L=[],nm=r.name||'Your explorer';
   var all=[];r.worlds.forEach(function(w){w.list.forEach(function(c){all.push(c);});});
   L.push(nm+' this week: '+r.week.eps+' '+(r.week.eps===1?'story':'stories')+' finished'+(r.week.q?', '+r.week.right+' of '+r.week.q+' questions right':'')+'. '+r.words.collected+' science words collected.');
-  var strong=all.filter(function(c){return c.key==='strong';}),growing=all.filter(function(c){return c.key==='growing';}),visit=all.filter(function(c){return c.key==='visit';}).sort(function(a,c){return a.p-c.p;}),early=all.filter(function(c){return c.key==='early'||c.key==='new';});
+  var strong=all.filter(function(c){return c.key==='strong';}),today=all.filter(function(c){return c.key==='today';}),faded=all.filter(function(c){return c.key==='faded';}),growing=all.filter(function(c){return c.key==='growing';}),visit=all.filter(function(c){return c.key==='visit';}).sort(function(a,c){return a.p-c.p;}),early=all.filter(function(c){return c.key==='early'||c.key==='new';});
   if(strong.length)L.push('Going well: '+strong.map(function(c){return c.name;}).join('; ')+'.');
+  if(today.length)L.push('Right so far, check again another day: '+today.map(function(c){return c.name;}).join('; ')+'.');
+  if(faded.length)L.push('Was strong, time for a revisit: '+faded.map(function(c){return c.name;}).join('; ')+'.');
   if(growing.length)L.push('Getting there: '+growing.map(function(c){return c.name;}).join('; ')+'.');
   if(visit.length)L.push('Worth another look: '+visit.slice(0,3).map(function(c){return c.name+' ('+c.ok+' of '+c.n+' right)';}).join('; ')+'.');
   if(early.length)L.push('Too early to judge ('+early.length+' topic'+(early.length>1?'s':'')+'): only a few questions answered so far.');

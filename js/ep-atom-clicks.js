@@ -503,6 +503,22 @@ NEXT.episode({
       why:'A source close to the counter makes the count FAR higher than background, not just a little higher. One minute of 31 is normal, because roof counts jump from about 15 to 35. And a few clicks a minute are always there.'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'ck-background',q:'Zara takes her Geiger counter into a dark cupboard at midnight. Nothing special is in there. What will she hear?',
+      opts:[{t:'No clicks, as there is no sunshine',m:'ck-sun'},'Some clicks, from natural rays around us',{t:'No clicks, as nothing special is near',m:'ck-needs-source'}],a:1,
+      why:'Background radiation comes from rocks, soil, air, food and space. It is there day and night, so the counter still clicks.'},
+    {c:'ck-background',q:'A girl says: “My own body cannot have any radioactive atoms in it.” What is true?',
+      opts:[{t:'She is right: living things have none',m:'ck-food-none'},{t:'Her body has so many that she will glow',m:'ck-glow'},'Her body has a very small amount of them'],a:2,
+      why:'Our bodies have a very small amount of radioactive atoms, and so does some food. It is far too little to matter, and nobody glows.'},
+    {type:'num',c:'ck-random',q:'Noor counts clicks in one place for four minutes: 14, then 19, then 13, then 18. What is the average number of clicks a minute?',
+      a:16,unit:'clicks a minute',min:0,max:80,step:1,
+      why:'Add the counts: 14 + 19 + 13 + 18 = 64. Then divide by the 4 minutes: 64 ÷ 4 = 16 clicks a minute.'},
+    {c:'ck-random',q:'Bilal counts for one minute in the garden and gets 22. Sami counts for one minute in the shed and gets 27. What can they say?',
+      opts:[{t:'The shed must have more, as 27 beats 22',m:'ck-one-count'},'Not sure yet: count more minutes in each','One counter is broken, as they differ'],a:1,
+      why:'Clicks come at random, so one count jumps about. They need the average of several minutes in each place before they compare.'},
+  ],
+
   /* extra questions used later as spaced warm-ups (earlier chapters only, and they must make sense without the toy) */
   recall:[
     {c:'ni-count',uses:['proton','electron'],q:'A helium atom has 2 protons and 2 electrons. Then it loses one electron. What is true now?',

@@ -457,6 +457,14 @@ NEXT.episode({
       why:'Three batteries in a row push 3 times as hard, so 3 amperes flow: 1 ampere for each battery. More current makes a stronger magnetic field. In the toy, 10 turns with 3 batteries lifted '+N_B3+' clips.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'em-field',q:'Which of these wires has a magnetic field around it because of electricity?',opts:[{t:'A copper wire with no current in it',m:'em-wire-magnet'},'A copper wire with a current in it',{t:'A copper wire beside a warm cup',m:'em-heat-light'}],a:1,why:'It is the current that makes the field. Copper is not a magnet, and warmth does not make a field.'},
+    {c:'em-field',q:'Noor winds a wire with a current into many turns. Why is its magnetic field now stronger?',opts:[{t:'Each turn changes the copper into a magnet',m:'em-wire-magnet'},{t:'The turns trap heat, which pushes harder',m:'em-heat-light'},'The fields of all the turns add together'],a:2,why:'Every turn has a small field from the current. Wound together in a coil, the small fields add up.'},
+    {c:'em-electromagnet',q:'Bilal wants his electromagnet to lift more nails. Which change will help?',opts:['Use more current in the coil',{t:'Swap the iron core for a copper one',m:'em-any-core'},{t:'None: it only has one strength',m:'em-same-strength'}],a:0,why:'More current makes a stronger electromagnet. Copper is not magnetic, so a copper core does not help.'},
+    {c:'em-electromagnet',q:'A big electromagnet has held up a heavy steel pipe for a whole hour. Now its switch is opened. What happens?',opts:[{t:'It holds on, after being ON so long',m:'em-always-on'},'It lets go, as no current flows now','It holds on, but with half its pull'],a:1,why:'The strong pull is there only while a current flows. An open switch stops the current, however long it was ON, so the pipe drops.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'em-field',uses:['current'],q:'Sami says: “A copper wire cannot move a compass, because copper is not magnetic.” Is he right?',

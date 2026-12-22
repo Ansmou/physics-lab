@@ -278,6 +278,14 @@ NEXT.episode({
     {q:'Cat A’s line is steeper than Cat B’s line, but Cat B walked for much longer. What does the steeper line tell us?',c:'dt-gradient',opts:[{t:'Cat A is on higher ground',m:'dt-picture'},'Cat A is moving faster',{t:'Cat A has gone further in total',m:'dt-steep-far'}],a:1,why:'A steeper line means more distance in each second. That is a faster speed.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'dt-graph',q:'Noor makes a distance-time graph for a snail. Its line goes up. What does going UP show?',opts:[{t:'It was climbing up a steep hill',m:'dt-picture'},'It has gone further as time passed',{t:'It shows that more time has passed',m:'dt-axes'}],a:1,why:'Distance goes up the side, so going up means the snail has gone further. Time is read along the bottom.'},
+    {type:'num',c:'dt-graph',q:'On the graph of Sami’s walk, one dot is above 5 seconds along the bottom and level with 20 metres up the side. How far had he gone after 5 seconds?',a:20,unit:'metres',min:0,max:60,step:1,wrong:{'5':'dt-axes'},why:'Read distance up the side: 20 metres. The 5 along the bottom is the time.'},
+    {c:'dt-gradient',q:'A tortoise walks all afternoon and gets very far. A hare makes one short, fast dash. While they move, whose line is steeper?',opts:[{t:'The tortoise’s, because it goes further',m:'dt-steep-far'},{t:'Both the same, as both are on flat ground',m:'dt-picture'},'The hare’s, because it is going faster'],a:2,why:'Steepness shows speed, not how far. The hare is faster, so its line is steeper.'},
+    {type:'num',c:'dt-gradient',q:'A toy car’s line is straight. It has gone 10 metres after 2 seconds. It keeps the same speed. How far has it gone after 6 seconds?',a:30,unit:'metres',min:0,max:80,step:1,why:'10 metres in 2 seconds is 5 metres every second. In 6 seconds that is 6 × 5 = 30 metres.'}
+  ],
+
   /* 7. recall: spaced warm-ups, different story, no toy needed */
   recall:[
     {c:'dt-graph',q:'Zayd draws a distance-time graph of his walk to the shop. Where does he write the time?',opts:[{t:'Up the side of the graph',m:'dt-axes'},'Along the bottom of the graph','On the line itself'],a:1,why:'Time goes along the bottom. Distance goes up the side.'},

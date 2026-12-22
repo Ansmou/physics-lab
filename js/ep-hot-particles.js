@@ -421,6 +421,22 @@ NEXT.episode({
       peek:'No! The particles are the same size in ice, water and steam. In steam they are just far apart and zooming about, so they spread out.',c:'hp-model'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'hp-model',uses:['particle','liquid'],q:'A candle gets hot and some of its wax melts into a runny puddle. What has happened to the particles of that wax?',
+      opts:['They left their pattern and now slide past',{t:'They changed into new, runnier particles',m:'hp-state-changes-particles'},{t:'They moved far apart and now fly around',m:'hp-liquid-far'}],a:0,
+      why:'Melting wax is a solid turning into a liquid. The particles are the same ones, still close together, but now they can slide past each other.'},
+    {c:'hp-model',uses:['particle','gas'],q:'A jar looks empty, but it is full of air. Air is a gas. How are its particles arranged?',
+      opts:[{t:'Close together, just lighter than in water',m:'hp-gas-close'},'Far apart, zooming about in every direction',{t:'Sitting still until a breeze moves them',m:'hp-gas-carried'}],a:1,
+      why:'In a gas the particles are very far apart. They zoom about by themselves, so no breeze is needed.'},
+    {c:'hp-temp',uses:['particle','temperature'],q:'A glass of water goes into the fridge and gets colder. What happens to the particles in the water?',
+      opts:[{t:'Each particle shrinks to a smaller size',m:'hp-particles-grow'},{t:'Some particles vanish, leaving fewer',m:'hp-more-particles'},'They move more slowly, on average'],a:2,
+      why:'Cooling takes energy away, so the particles slow down. They stay the same size and there are just as many.'},
+    {c:'hp-temp',uses:['temperature'],q:'A pan of water is boiling at 100 °C and the flame is still on. What is the energy from the flame doing?',
+      opts:['Pushing the temperature higher and higher','Freeing particles, so water becomes steam',{t:'Making each water particle swell into steam',m:'hp-particles-grow'}],a:1,
+      why:'While water boils, the thermometer waits at 100 °C. The energy is busy pulling particles free, so the water becomes a gas.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'hp-model',q:'You spray perfume in one corner of a room with every window shut. Soon the whole room smells nice. What do the perfume particles do?',

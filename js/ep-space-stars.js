@@ -428,6 +428,14 @@ NEXT.episode({
       why:'The Sun is too small to explode. In about 5 billion years it will swell into a red giant, then shrink to a small white dwarf. Only much bigger stars end in a supernova. And no star shines for ever: the fuel runs out.'}
   ],
 
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {type:'num',c:'st-lightyear',q:'One star is 15 light-years away. Another is 60 light-years away. Tonight you see both. How many years older is the far star’s light?',a:45,unit:'years',min:0,max:120,step:5,why:'The near star’s light is 15 years old and the far star’s light is 60 years old. 60 − 15 = 45 years.'},
+    {c:'st-lightyear',q:'In a space story, a captain says: “That planet is 5 light-years from our ship.” What has the captain told you?',opts:[{t:'How long any ship would take to get there',m:'st-time-unit'},'How far away the planet is from the ship',{t:'How fast light goes on its way to the planet',m:'st-speed-unit'}],a:1,why:'A light-year is a distance: how far light travels in one year. It does not say how long a ship would take.'},
+    {c:'st-life',q:'A star has 10 times the mass of the Sun. What happens to it at the end of its life?',opts:['It explodes in a huge supernova','It shrinks gently to a white dwarf',{t:'It shines the same way for ever',m:'st-forever'}],a:0,why:'A star much bigger than the Sun ends in a supernova. It leaves a tiny heavy core behind.'},
+    {c:'st-life',q:'A telescope shows a cloud of gas and dust. Gravity is slowly pulling it together. What may happen there?',opts:[{t:'Nothing, as the sky never changes',m:'st-forever'},'The cloud will blow up as a supernova','New stars may be born in the cloud'],a:2,why:'A cloud like this is a nebula. Gravity pulls it together until fusion starts and a star begins to shine.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {c:'ss-tilt',q:'It is December. Why is it winter where Sami lives?',

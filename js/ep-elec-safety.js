@@ -470,6 +470,14 @@ NEXT.episode({
       why:'A damaged cable can show bare copper that touches other wires, or a person. Tape can slip or hide the damage. You also cannot always tell if the other end is plugged in. So do not touch it, and tell a grown-up, who can take it to an electrician or throw it away safely.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'sf-fuse',q:'A model heater normally takes 8 amps. Which of these fuses is the best one for it?',opts:[{t:'A 3 A fuse',m:'sf-small-safe'},'A 10 A fuse',{t:'A 30 A fuse',m:'sf-bigger-safer'}],a:1,why:'Choose a fuse just above the normal current. 3 A would melt at once, and 30 A lets far too much through.'},
+    {c:'sf-fuse',q:'Two bare wires inside a model radio’s lead touch each other. What happens to the current from the supply?',opts:['It becomes huge, using the shortcut',{t:'It gets smaller, as the path is short',m:'sf-short-less'},{t:'It stays just the same as before',m:'sf-no-harm'}],a:0,why:'The shortcut has almost no resistance, so a huge current flows. “Short” means a shortcut, not small.'},
+    {c:'sf-earth',q:'A model kettle with a metal case is working well, with no fault. What current is in its earth wire?',opts:[{t:'All of its current',m:'sf-earth-normal'},{t:'Half of its current',m:'sf-earth-normal'},'No current at all'],a:2,why:'The earth wire only carries current when there is a fault. In normal use it carries none.'},
+    {c:'sf-earth',q:'Aisha’s hands are still wet from washing. She wants to switch on a lamp. What should she do?',opts:[{t:'Go ahead: water blocks the current',m:'sf-water-safe'},'Dry her hands very well first','Use just one wet finger on it'],a:1,why:'Wet skin and tap water let current through easily. Keep wet hands away from switches, plugs and sockets.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'sf-earth',uses:['earth-wire'],q:'A hairdryer has a plastic case and no earth wire. A kettle has a metal case and an earth wire. Why does the hairdryer not need one?',

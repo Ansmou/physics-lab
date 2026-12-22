@@ -404,6 +404,22 @@ NEXT.episode({
       why:'12 hours is 2 half-lives. 1000, then 500, then 250. Doctors pick tracers with short half-lives, so they fade away quickly.'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'hl-random',q:'Atoms decay at random. What can Noor say about a tray of 600 unstable atoms after one half-life?',
+      opts:['Close to 300 will still be unstable',{t:'Nothing: any number at all is likely',m:'hl-nopattern'},{t:'Exactly 300 will be left, every time',m:'hl-exact'}],a:0,
+      why:'Nobody can say which atom will decay, but a big crowd follows a pattern. About half decay, so close to 300 are left.'},
+    {c:'hl-random',q:'Zara starts with just 4 unstable atoms. Each has a 50:50 chance of decaying in one round. What might she see after one round?',
+      opts:[{t:'Exactly 2 left, in every single game',m:'hl-exact'},'Often 2, but 0, 1, 3 or 4 can happen',{t:'2 left, as the atoms decay in turns',m:'hl-due'}],a:1,
+      why:'Each atom takes its own chance. With only 4 atoms the numbers jump about, so the pattern is hard to see.'},
+    {type:'num',c:'hl-half',q:'A sample has 240 unstable atoms. Its half-life is 3 days. About how many are still unstable after 9 days?',
+      a:30,unit:'atoms',min:0,max:240,step:10,
+      why:'9 days is three half-lives. The number halves each time: 240, then 120, then 60, then 30.'},
+    {type:'num',c:'hl-half',q:'A source gives 640 clicks a minute above background. 10 hours later it gives 160. What is its half-life, in hours?',
+      a:5,unit:'hours',min:0,max:30,step:1,
+      why:'640 halves to 320, then to 160. That is two half-lives in 10 hours, so one half-life is 5 hours.'},
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {c:'dt-gradient',q:'Noor draws a distance-time graph for her paper boat crossing the pond. The line is a straight, steep slope. What does that tell us?',

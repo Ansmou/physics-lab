@@ -453,6 +453,22 @@ NEXT.episode({
       why:'The total was 0 before the push, so it must be 0 after. The 3 kg trolley needs the same momentum as the 1 kg one: 1 × 6 = 6. 3 kg × speed = 6, so the speed is 2 m/s. The heavier trolley goes slower.'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {type:'num',c:'mo-momentum',uses:['momentum'],q:'A 5 kg dog runs at 4 m/s. What is the dog’s momentum?',
+      a:20,unit:'kg m/s',min:0,max:60,step:1,
+      why:'Momentum = mass × velocity, so 5 × 4 = 20 kg m/s.'},
+    {c:'mo-momentum',uses:['momentum'],q:'Which of these has the MOST momentum?',
+      opts:[{t:'A 1 kg ball rolling at 9 m/s',m:'mo-speed-only'},'A 4 kg cart rolling at 3 m/s',{t:'A 50 kg crate resting on the floor',m:'mo-still-has'}],a:1,
+      why:'The cart has 4 × 3 = 12 kg m/s. The ball has 1 × 9 = 9. The crate is not moving, so it has 0.'},
+    {type:'num',c:'mo-conserve',uses:['momentum','collision'],q:'On a smooth track, a 4 kg trolley at 3 m/s hits a parked 2 kg trolley. They hook together. How fast does the pair roll?',
+      a:2,unit:'m/s',min:0,max:14,step:0.5,wrong:{'3':'mo-speed-kept','12':'mo-forget-divide','1.5':'mo-split-speed'},
+      why:'The total momentum is 4 × 3 = 12. The total mass is 4 + 2 = 6 kg. The speed is 12 ÷ 6 = 2 m/s.'},
+    {c:'mo-conserve',uses:['momentum','collision'],q:'On a smooth track, two trolleys crash and hook together. The total momentum before was 10 kg m/s. What is the total after?',
+      opts:[{t:'Less than that, as the crash uses some',m:'mo-used-up'},'More than that, as both trolleys now move','Still 10 kg m/s, as none of it is lost'],a:2,
+      why:'With no outside push, the total momentum after a collision is the same as before. It is shared out, not used up.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER World 1 chapters and must make sense without the toy */
   recall:[
     {type:'num',c:'ac-accel',uses:['acceleration'],q:'Sami’s bicycle rolls at 4 m/s. Then it goes 7, 10 and 13 m/s after 1, 2 and 3 seconds. How much does its speed grow every second? Dial it.',

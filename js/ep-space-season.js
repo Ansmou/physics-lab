@@ -354,6 +354,14 @@ NEXT.episode({
       why:'Distance = speed × time. 30 km every second for 10 seconds is 30 × 10 = 300 km. Adding the numbers (30 + 10 = 40) would not count how many 30-km steps Earth took.'}
   ],
 
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'ss-orbit',q:'Bilal says: “Earth goes once round the Sun every day. That is why we get night.” What is true?',opts:[{t:'He is right: each trip round the Sun takes one day',m:'ss-spin-orbit'},'Night comes from Earth’s spin. One trip takes a year','Night comes because the Sun circles Earth every day'],a:1,why:'Earth spins once a day, which gives day and night. One trip round the Sun takes about 365 days.'},
+    {type:'num',c:'ss-orbit',q:'One trip of Earth round the Sun takes about 365 days. About how many days do two full trips take?',a:730,unit:'days',min:0,max:1500,step:5,why:'One trip is one year, about 365 days. Two trips take 365 + 365 = 730 days.'},
+    {c:'ss-tilt',q:'Noor’s roof is in the northern half of the Earth. In which month would a roof in the southern half have long days and a high noon Sun?',opts:[{t:'In June, the same month as on Noor’s roof',m:'ss-same-season'},'In December, when it is winter for Noor',{t:'In any month when the Sun burns hotter',m:'ss-hotter-sun'}],a:1,why:'In December the southern half leans towards the Sun while our half leans away. So their seasons are the opposite of ours.'},
+    {c:'ss-tilt',q:'A made-up planet goes round its sun in a perfect circle. Its axis stands straight up, with no tilt. What would you expect?',opts:[{t:'It would still have seasons, as it goes round',m:'ss-tilt-unneeded'},{t:'It would have summer when it got nearer its sun',m:'ss-closer'},'Its day length would stay the same all year'],a:2,why:'In a perfect circle, it never gets nearer its sun. With no tilt, neither half ever leans towards the sun. So the noon sun and the length of the day do not change.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (older chapters only; they must make sense without the toy) */
   recall:[
     {c:'hr-surfaces',uses:['absorb','infrared'],q:'Sami wraps one mug of water in shiny silver foil and another in black cloth. Both stand in the same hot sunshine. Which one warms up faster?',

@@ -407,6 +407,22 @@ NEXT.episode({
       why:'The current is the same everywhere in a simple loop. In the toy, the dots moved at the same speed all the way round the loop. The bulb does not use up current. It uses energy from the charges and turns it into light and heat.'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {type:'num',c:'ev-voltage',q:'A toy robot needs a push of 7.5 volts. How many 1.5 volt cells must be joined in a row?',
+      a:5,unit:'cells',min:0,max:15,step:1,
+      why:'Cells in a row add their pushes. Five lots of 1.5 V make 7.5 V.'},
+    {c:'ev-voltage',q:'The same bulb goes in two loops. Loop A has a 3 volt battery and Loop B has a 6 volt battery. What is true about Loop B?',
+      opts:[{t:'It has the same current but lasts longer',m:'ev-cells-longer'},{t:'It has more voltage flowing round the loop',m:'ev-v-flows'},'It has more push, so more current flows'],a:2,
+      why:'Voltage is the push. A bigger push makes a bigger current in the same loop.'},
+    {type:'num',c:'ev-resistance',q:'A loop has a 12 volt battery. First its resistance is 2 ohms, then 4 ohms. By how many amps does the current fall?',
+      a:3,unit:'amps',min:0,max:15,step:1,
+      why:'First 12 ÷ 2 = 6 amps. Then 12 ÷ 4 = 3 amps. The current falls by 6 − 3 = 3 amps.'},
+    {c:'ev-resistance',q:'Sami swaps the wire in a loop for one twice as long. The battery stays the same. What happens?',
+      opts:['Resistance goes up, so the current falls',{t:'Resistance goes up, so the current rises',m:'ev-r-more'},{t:'The battery sets the current, so no change',m:'ev-same-i'}],a:0,
+      why:'A longer wire has more resistance. With the same battery, less current gets through.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {type:'num',c:'ev-voltage',uses:['voltage','volt'],q:'A toy car runs on 3 cells of 1.5 volts each, joined in a row. What is the total voltage, in volts?',

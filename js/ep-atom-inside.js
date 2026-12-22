@@ -466,6 +466,22 @@ NEXT.episode({
       why:'A model is a simple picture that helps us think. It is not a photo. The real nucleus is about 100 000 times smaller than the atom. Any picture must draw it far too big, or you could not see it.'}
   ],
 
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'ni-parts',q:'Where is nearly all of the heavy stuff in an atom?',
+      opts:['In the tiny nucleus in the middle','In the electrons that whizz around',{t:'Spread evenly all through a solid ball',m:'ni-solid-ball'}],a:0,
+      why:'Protons and neutrons are packed in the nucleus. Electrons are about 2000 times lighter, so the nucleus holds nearly all the mass.'},
+    {c:'ni-parts',q:'A scientist fires many tiny, fast pieces at a very, very thin sheet of metal. What do most of them do?',
+      opts:[{t:'They bounce off, as atoms are solid all through',m:'ni-solid-ball'},'They fly through, as atoms are mostly empty',{t:'They hit a nucleus, as it fills each atom',m:'ni-big-middle'}],a:1,
+      why:'An atom is mostly empty space, with a very tiny nucleus. Most of the fast pieces miss every nucleus and fly through.'},
+    {type:'num',c:'ni-count',q:'A neutral atom has 8 electrons and 9 neutrons. How many protons does it have? Dial the number.',
+      a:8,unit:'protons',min:0,max:30,step:1,wrong:{'17':'ni-count-all'},
+      why:'A neutral atom has as many protons as electrons, so there are 8. The neutrons have no charge and need no partner.'},
+    {c:'ni-count',q:'A carbon atom has 6 protons, 6 neutrons and 6 electrons. It gains one extra neutron. What is it now?',
+      opts:['Still carbon, with no overall charge',{t:'A new element, as it gained a piece',m:'ni-neutrons-decide'},'Still carbon, but now it is negative'],a:0,
+      why:'It still has 6 protons, so it is still carbon. A neutron has no charge, so 6 plus and 6 minus still cancel.'},
+  ],
+
   /* extra questions used later as spaced warm-ups (earlier chapters only; must make sense without the toy) */
   recall:[
     {c:'es-charge',uses:['electron','charge'],q:'Zara rubs a glass rod with a silk cloth. The rod ends up positive. What moved?',

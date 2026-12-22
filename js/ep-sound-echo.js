@@ -406,6 +406,21 @@ NEXT.episode({
       why:'Sound is passed on by particles. With the air pumped out, almost nothing is left to carry the bell’s shaking to our ears. So we hear less and less. In a vacuum, sound cannot travel.'}
   ],
 
+  more:[
+    {type:'num',c:'se-sound',q:'Sound goes about 330 metres every second in air. A whistle blows 990 metres away. After how many seconds do you hear it?',
+      a:3,unit:'seconds',min:0,max:20,step:1,
+      why:'Sound takes time to travel. 990 ÷ 330 = 3 seconds. It only goes one way here, so there is no halving.'},
+    {c:'se-sound',q:'A tiny bell makes a very quiet, very high “ting”. What are its vibrations like?',
+      opts:[{t:'Fast shakes that must also be big ones',m:'se-high-loud'},'Fast shakes, but only small ones',{t:'Slow shakes, as quiet always means low',m:'se-loud-high'}],a:1,
+      why:'High pitch means fast shakes. Quiet means small shakes. Pitch and loudness are two different things.'},
+    {type:'num',c:'se-echo',q:'Sami shouts at a cliff and hears the echo 4 seconds later. Sound goes 330 metres every second. How far away is the cliff?',
+      a:660,unit:'metres',min:0,max:2640,step:33,wrong:{'1320':'se-one-trip'},
+      why:'The sound goes 330 × 4 = 1320 metres, there AND back. The cliff is half of that: 660 metres.'},
+    {c:'se-echo',q:'Noor stands 165 metres from a big wall and claps. Sound goes 330 metres every second. When does the echo reach her?',
+      opts:[{t:'After half a second',m:'se-one-trip'},'After 2 whole seconds','After 1 second'],a:2,
+      why:'The sound goes there AND back: 165 + 165 = 330 metres. At 330 metres each second, that takes 1 second.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'se-sound',q:'Sami taps one end of a long metal pipe. Noor presses her ear to the other end. The tap reaches her through the metal and through the air. Which arrives first?',

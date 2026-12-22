@@ -174,7 +174,7 @@ NEXT.episode({
     {c:'sp-speed',q:'A beetle crawls 1 metre in 10 seconds. A snail crawls 1 metre in 20 seconds. Who has the greater {{speed}}?',opts:['The beetle',{t:'The snail',m:'sp-more-time-faster'},'Neither, they are the same'],a:0,uses:['speed'],why:'The beetle covers the same distance in less time, so it is faster.'},
     {type:'num',c:'sp-speed',q:'A toy rickshaw goes 3 metres every second. How far does it go in 5 seconds?',a:15,unit:'metres',min:0,max:40,step:1,wrong:{'8':'sp-add-not-multiply'},why:'3 metres, five times: 3 × 5 = 15 metres.'},
     {type:'fill',c:'sp-units',q:'We measure {{distance}} in metres, and we measure {{time}} in ___.',bank:['seconds','speed','kilograms'],a:'seconds',uses:['second'],why:'Time is measured in seconds. The two units together give speed: metres every second.'},
-    {type:'teach',c:'sp-speed',q:'Biscuit asks: “Two rickshaws race for the same 5 seconds. How do I know which one is faster?”',opts:['The one that goes further in that time is faster.',{t:'The louder one is faster.',m:'sp-loud-fast'},{t:'The one that went further is always faster, even if it raced for longer.',m:'sp-further-faster'}],a:0,why:'Same time, so the further one covered more distance each second. Fair races use the SAME time.'},
+    {type:'teach',c:'sp-speed',q:'Biscuit asks: “Two rickshaws race for the same 5 seconds. How do I know which one is faster?”',opts:['The one that goes further in that time is faster.',{t:'The louder one is faster.',m:'sp-loud-fast'},{t:'The one that went further is always faster, even if it raced longer.',m:'sp-further-faster'}],a:0,why:'Same time, so the further one covered more distance each second. Fair races use the SAME time.'},
     {think:'Sami says: “My rickshaw is faster because it is LOUDER.” Is he right? Think about it first.',peek:'No! Speed is about distance and time, not noise. A very loud rickshaw can still be slow.',c:'sp-speed'},
     /* transfer: the same idea in a new, everyday place ("New situation!") */
     {type:'num',c:'sp-speed',transfer:true,q:'A bus drives 60 metres along a straight road in 6 seconds. How many metres does it go each second?',a:10,unit:'metres each second',min:0,max:60,step:1,
@@ -182,6 +182,14 @@ NEXT.episode({
     {c:'sp-speed',transfer:true,q:'Ali and Bea live on the same street, so they walk the same distance to school. Ali takes 10 minutes. Bea takes 15 minutes. Who walks faster?',
       opts:['Ali, who takes less time',{t:'Bea, because 15 is the bigger number',m:'sp-more-time-faster'},'They walk at the same speed'],a:0,
       why:'Same distance, less time means faster. Ali covers the same distance in 10 minutes, so Ali walks faster.'}
+  ],
+
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'sp-speed',q:'Aisha runs 28 metres in 4 seconds. Bilal runs 50 metres in 10 seconds. Who has the greater speed?',opts:[{t:'Bilal, because 50 metres is much further',m:'sp-further-faster'},{t:'Bilal, as 10 seconds is the longer time',m:'sp-more-time-faster'},'Aisha, who goes more metres each second'],a:2,why:'Aisha goes 28 ÷ 4 = 7 metres each second. Bilal goes 50 ÷ 10 = 5 metres each second.'},
+    {type:'num',c:'sp-speed',q:'A red cart goes 5 metres every second. A blue cart goes 3 metres every second. They start together. After 6 seconds, how far ahead is the red cart?',a:12,unit:'metres',min:0,max:60,step:1,why:'Red goes 5 × 6 = 30 metres. Blue goes 3 × 6 = 18 metres. 30 − 18 = 12 metres.'},
+    {type:'fill',c:'sp-units',q:'Sami measures how long his rickshaw track is, from one end to the other. He writes the answer in ___.',bank:['metres','seconds','metres each second'],a:'metres',why:'The length of the track is a distance, and we measure distance in metres.'},
+    {type:'fill',c:'sp-units',q:'Noor works out how fast a toy boat goes across the tank. Her answer is a speed, so she writes it in ___.',bank:['metres','seconds','metres each second'],a:'metres each second',why:'Speed says how far something goes in each second, so its unit is metres each second.'}
   ],
 
   /* extra questions kept for later warm-ups (different story, same ideas) */

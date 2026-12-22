@@ -410,6 +410,22 @@ NEXT.episode({
       why:'Winding is work done on the spring, so the spring stores that energy. It lets the energy out slowly as movement, a little heat and sound. Nothing runs for free: the mouse stops when the stored energy has all been let out.'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {c:'en-store',q:'A rock sits perfectly still at the top of a cliff. Does it have any stored energy?',
+      opts:[{t:'No: only things that are moving have energy',m:'en-still-none'},'Yes: it has height energy, ready to be let out','Only while somebody is still pushing on it'],a:1,
+      why:'The high rock stores height energy. If it falls, that turns into movement energy.'},
+    {c:'en-store',q:'A bouncy ball bounces lower and lower, then stops on the floor. What happened to its energy?',
+      opts:[{t:'It was used up and does not exist now',m:'en-used-up'},{t:'It turned into a force inside the ball',m:'en-energy-force'},'It spread out as heat and a little sound'],a:2,
+      why:'Energy is never destroyed. Each bounce turned some of it into heat and sound, which spread out.'},
+    {type:'num',c:'en-work',q:'Sami uses a rope to lift a 40 N box straight up 5 m. How many joules of work does he do?',
+      a:200,unit:'joules',min:0,max:400,step:10,
+      why:'Work = force × distance = 40 N × 5 m = 200 J.'},
+    {c:'en-work',q:'Noor lifts a 10 N bag up 6 m. Sami lifts a 50 N bag up 2 m. Who does more work?',
+      opts:['Sami, because 100 J is more than 60 J',{t:'Noor, because she lifted her bag further up',m:'en-distance-only'},'Both the same, as each one lifted a bag'],a:0,
+      why:'Work needs force and distance. Noor does 10 × 6 = 60 J. Sami does 50 × 2 = 100 J.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (older World 1 ideas, with new objects; they must make sense without the toy) */
   recall:[
     {c:'fo-balanced',uses:['force','newton','balanced'],q:'A lamp hangs perfectly still from a string. Gravity pulls it down with 15 newtons. How hard does the string pull up?',

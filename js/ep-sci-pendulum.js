@@ -384,6 +384,21 @@ NEXT.episode({
       why:'A longer string takes longer, but not in step. 4 times the string gives only 2 times the period, so 3 s becomes 6 s. A period of 12 s would need a string 16 times as long. And 3 s again would mean the length did not matter, but it does.'}
   ],
 
+  more:[
+    {type:'num',c:'pd-period',q:'A long pendulum makes 10 full swings in 30 seconds. What is its period? Dial the seconds.',
+      a:3,unit:'seconds',min:0,max:40,step:1,wrong:{'30':'pd-no-divide'},
+      why:'The period is the time for ONE swing: 30 ÷ 10 = 3 seconds. The 30 seconds is the time for all ten.'},
+    {c:'pd-period',q:'Noor lets the pigeon go from the left side. When has it made ONE full swing?',
+      opts:[{t:'When it first reaches the right side',m:'pd-half-swing'},'When it gets back to the left side again','When it passes the middle the first time'],a:1,
+      why:'One full swing is out AND back, to where it started. Reaching the other side is only half a swing.'},
+    {c:'pd-length',q:'Sami wants a pendulum to tick more slowly, with a longer period. What should he change?',
+      opts:[{t:'Hang a heavier weight on it',m:'pd-heavy-slower'},{t:'Let it swing a tiny bit wider',m:'pd-wide-longer'},'Hang it from a longer string'],a:2,
+      why:'Only the string length changes the period here: a longer string gives a longer period. The mass and a slightly wider swing do not.'},
+    {type:'num',c:'pd-length',q:'A pendulum with a 100 g weight has a period of 2 seconds. Noor swaps it for a 200 g weight on the same length of string. What is the period now?',
+      a:2,unit:'seconds',min:0,max:10,step:1,wrong:{'4':'pd-heavy-slower','1':'pd-heavy-faster'},
+      why:'The period stays 2 seconds. It depends on the length of the string, not on the mass.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {c:'mz-reading',uses:['parallax'],q:'Sami reads the water in a measuring jug while he stands up and looks down at it from above. What happens to his reading?',

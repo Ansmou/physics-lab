@@ -361,6 +361,22 @@ NEXT.episode({
     {think:'Noor says: “The metal spoon is colder than the wooden spoon, because metal is a cold material.” Both spoons sat in the same room all day. Is she right?',peek:'No! Both spoons are at the same temperature as the room. The metal FEELS colder because it takes thermal energy out of your hand faster.',c:'hc-materials'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {c:'hc-conduction',q:'Noor leaves a metal ladle standing in hot soup. The handle gets warm. What have the particles in the handle done?',
+      opts:['Jiggled more, while staying in their places',{t:'Travelled up to the handle from the soup',m:'hc-particles-travel'},'Stopped jiggling, so that they can warm up'],a:0,
+      why:'The particles do not travel. Their neighbours bump them, so they jiggle more.'},
+    {c:'hc-conduction',q:'Sami holds a glass of ice-cold juice. Which way does thermal energy move?',
+      opts:[{t:'Cold moves out of the glass into his hand',m:'hc-cold-flows'},'Out of his warm hand, into the cold glass','It does not move, as glass lets none through'],a:1,
+      why:'Thermal energy always goes from hot to cold. His hand is warmer, so energy leaves his hand.'},
+    {c:'hc-materials',q:'Zara wants to stop a block of ice melting so fast on a hot day. What is the best thing to wrap round it?',
+      opts:[{t:'A copper sheet, because metal is cold stuff',m:'hc-metal-colder'},{t:'Nothing, as a cloth makes heat and melts it',m:'hc-insulator-makes-heat'},'A thick cloth, to slow the heat getting in'],a:2,
+      why:'Cloth is an insulator. It makes no heat. It slows the thermal energy getting into the ice.'},
+    {c:'hc-materials',q:'Zara is making a pan. The bottom must heat food fast and the lid knob must stay cool. Which should she pick?',
+      opts:['A wooden knob and a copper bottom','A copper knob and a wooden bottom',{t:'Any two, as all solids pass heat alike',m:'hc-all-same'}],a:0,
+      why:'Copper is a conductor, so heat gets to the food fast. Wood is an insulator, so the knob heats slowly.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {type:'fill',c:'hc-materials',uses:['insulator'],q:'Wool, wood, plastic and trapped air pass thermal energy slowly. We call them ___.',

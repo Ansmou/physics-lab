@@ -349,6 +349,22 @@ NEXT.episode({
     {think:'Noor says: “Space is empty and cold, so the Sun’s warmth cannot cross it.” Is she right?',peek:'No! Infrared needs nothing to travel through. It crosses the empty space easily and warms whatever absorbs it. That is how the Sun warms the Earth.',c:'hr-radiation'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'hr-radiation',uses:['radiation','infrared'],q:'You sit beside a bonfire, not above it, and your face feels warm. How does most of that warmth reach you?',
+      opts:['As infrared waves, straight from the fire',{t:'On hot air that blows from the fire to you',m:'hr-air-carries'},{t:'By particles bumping along from the fire',m:'hr-needs-air'}],a:0,
+      why:'Hot air from a fire mostly rises. The warmth you feel at the side comes as infrared waves, which travel in straight lines.'},
+    {c:'hr-radiation',uses:['infrared'],q:'Two bricks are the same size and colour. One is warm and one is very hot. What is true about the infrared they send out?',
+      opts:[{t:'Only the very hot brick sends out any',m:'hr-only-hot'},'The very hot brick sends out more',"Both send out the same amount of it"],a:1,
+      why:'Every warm thing sends out infrared, and hotter things send out more.'},
+    {c:'hr-surfaces',uses:['absorb','infrared'],q:'Two huts in hot sunshine are the same, but one has a white roof and one has a black roof. Which hut stays cooler?',
+      opts:[{t:'The black one: its roof holds heat on top',m:'hr-black-keeps'},{t:'Neither: the same Sun warms both the same',m:'hr-same-sun'},'The white one: its roof reflects more'],a:2,
+      why:'A white roof bounces more of the Sun’s energy away, so less gets in. A black roof absorbs more of it.'},
+    {c:'hr-surfaces',uses:['infrared'],q:'You want soup to stay hot for longer in a cool room. Two metal bowls are the same, but one is shiny silver outside and one is matt black. Which is better?',
+      opts:['The shiny one, as it sends out less',{t:'The black one, as it holds heat in',m:'hr-black-keeps'},'Either, as colour only matters in sun'],a:0,
+      why:'A shiny surface is poor at sending out infrared, so the soup loses energy more slowly.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'hr-radiation',q:'A space probe is far from Earth, with no air around it. Its sunny side gets warm. How does the Sun’s energy reach it?',

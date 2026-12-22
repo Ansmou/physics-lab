@@ -180,9 +180,10 @@ button{font-family:inherit;color:inherit}
 .gu .tabs{display:flex;gap:8px;margin-bottom:10px}.tab{flex:1;min-height:46px;border:3px solid var(--wood2);border-radius:999px;background:var(--paper);font-weight:700;font-size:1rem;cursor:pointer}.tab.on{background:linear-gradient(180deg,#ffd27a,#ffb64d);border-color:#c98a22}
 .gu h3.gh{margin:18px 0 6px;font-size:1.05rem}.sumc h3{margin:0 0 6px}.sumc p{margin:6px 0}
 .cpt{background:#fff;border:3px solid var(--wood2);border-radius:16px;padding:10px 12px;margin:8px 0}.cptTop{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cptTop b{line-height:1.25}.lbl{flex:none;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:999px;background:#eee}
-.cpt.strong .lbl{background:#cdeebd}.cpt.growing .lbl{background:#cfe5f7}.cpt.visit .lbl{background:#ffe0a8}.cpt.early .lbl,.cpt.new .lbl{background:#e8e2d6}
+.cpt.strong .lbl{background:#cdeebd}.cpt.growing .lbl{background:#cfe5f7}.cpt.visit .lbl{background:#ffe0a8}.cpt.early .lbl,.cpt.new .lbl{background:#e8e2d6}.cpt.today .lbl{background:#c9efe9;color:#0f4a44}.cpt.faded .lbl{background:#e9dcf6;color:#4a2470}
 .bar2{height:12px;border-radius:999px;background:#eadfca;overflow:hidden;margin:8px 0 6px}.bar2 i{display:block;height:100%;border-radius:999px;background:#9aa6b1}
-.cpt.strong .bar2 i{background:#5fa84f}.cpt.growing .bar2 i{background:#3f87c9}.cpt.visit .bar2 i{background:#e5a02f}
+.cpt.strong .bar2 i{background:#5fa84f}.cpt.growing .bar2 i{background:#3f87c9}.cpt.visit .bar2 i{background:#e5a02f}.cpt.today .bar2 i{background:#2a9184}.cpt.faded .bar2 i{background:#8a63b8}
+.cptTop b{min-width:0}.cpt.today .lbl,.cpt.faded .lbl{flex:0 1 auto;border-radius:14px}.cpt .prac{margin-top:8px}.gu .rule{margin:14px 2px 0}
 .ev{font-size:.9rem;font-weight:600;color:var(--ink2);line-height:1.4}.sm2{font-size:.9rem;font-weight:500;color:var(--ink2);line-height:1.4;margin-top:4px}
 .card.mis p,.card.try p{margin:6px 0}.talk{font-style:italic}.card.note{font-size:.9rem;font-weight:500;color:var(--ink2)}
 
@@ -275,6 +276,11 @@ button{font-family:inherit;color:inherit}
 .bkuAsk{margin-top:10px;padding:10px 12px;border:3px dashed var(--wood);border-radius:14px;background:#fff9ec}
 .bkuMsg{padding:8px 12px;border-radius:12px;background:#eaf4ff;overflow-wrap:anywhere}
 .errs{margin:8px 0;padding:8px 10px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.4;background:#f6f1e8;border-radius:10px;-webkit-user-select:text;user-select:text}
+/* names from the other apps on the welcome screen */
+.famRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
+/* "Skip this toy": only there for someone using a keyboard, and only while it has the focus */
+.skipToy{position:absolute;left:14px;top:10px;z-index:5}
+.skipToy:not(:focus-visible){width:1px;height:1px;min-width:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;box-shadow:none;pointer-events:none}
 /* easier to see and to tap */
 :focus-visible{outline:4px solid #17395c;outline-offset:2px}
 .wd{position:relative}.wd::after{content:'';position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}

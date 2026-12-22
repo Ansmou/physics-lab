@@ -469,6 +469,14 @@ NEXT.episode({
       why:'Fusion turns a little mass into a huge amount of energy, so the Sun’s store is gigantic. It is not endless: it has about 5 billion years left. And it is not burning, so it is not just a slow bonfire.'}
   ],
 
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'su-star',q:'Sami draws a spaceship parked on the Sun. Noor says there is nowhere to park. Why is Noor right?',opts:['The Sun is hot gas, with no solid ground',{t:'The Sun’s ground is soft, melted rock',m:'su-solid'},{t:'The Sun’s ground is solid rock, but too hot',m:'su-solid'}],a:0,why:'The Sun is a huge ball of very hot gas. The gas just gets thicker and hotter towards the middle.'},
+    {c:'su-star',q:'Aisha looks at a tiny star in the night sky. How is that star like our Sun?',opts:[{t:'Both are balls of melted rock that glow',m:'su-solid'},{t:'They are not alike: the Sun is not a star',m:'su-not-star'},'Both are balls of hot gas that make light'],a:2,why:'The Sun is a star. It looks much bigger and brighter only because it is so much nearer.'},
+    {c:'su-fusion',q:'In the Sun’s core, hydrogen nuclei crash together hard enough for fusion. What happens?',opts:[{t:'Each nucleus splits into smaller pieces',m:'su-split'},'They join into helium and let out energy',{t:'They burn and leave ash and smoke behind',m:'su-fire'}],a:1,why:'Fusion means joining. Hydrogen nuclei join to make helium, and a little mass becomes energy.'},
+    {type:'num',c:'su-fusion',q:'Four hydrogen nuclei are needed to make one helium nucleus. How many helium nuclei can be made from 20 hydrogen nuclei?',a:5,unit:'helium nuclei',min:0,max:30,step:1,why:'Each helium nucleus uses 4 hydrogen nuclei, and 20 ÷ 4 = 5.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {c:'ss-tilt',q:'Why is it warmer in summer than in winter where Sami lives?',

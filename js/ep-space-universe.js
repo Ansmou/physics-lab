@@ -376,6 +376,14 @@ NEXT.episode({
       why:'The light crosses stretching space for a very long time, so its waves are stretched and the wavelength gets longer. That slides the colours towards red. The galaxy has not changed. The farther the galaxy, the longer the trip, so the bigger the red-shift. A nearer galaxy has a smaller one.'}
   ],
 
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'un-galaxy',q:'A telescope picture shows a huge family of billions of stars, far outside the Milky Way. What is it?',opts:[{t:'A nebula, which is a cloud of gas and dust',m:'un-nebula-galaxy'},'Another galaxy, like our own Milky Way','Another Solar System, with a single Sun'],a:1,why:'A huge family of stars held together by gravity is a galaxy. There are billions of them besides ours.'},
+    {c:'un-galaxy',q:'Sami says: “The Milky Way has so many stars that there can be nothing outside it.” What is true?',opts:[{t:'He is right: it is the whole Universe',m:'un-galaxy-one'},'Outside it there is only the Solar System','There are billions of other galaxies'],a:2,why:'The Milky Way is just one galaxy. The Universe holds billions of them, and our Solar System is inside the Milky Way.'},
+    {type:'num',c:'un-expand',q:'The toy cloth doubles in size. One galaxy was 6 steps from Home and another was 2 steps. How many more steps is the far one carried than the near one?',a:4,unit:'steps',min:0,max:20,step:1,why:'The far galaxy is carried 6 steps and the near one 2 steps. 6 − 2 = 4 more steps.'},
+    {c:'un-expand',q:'Light from galaxy A has a much bigger red-shift than light from galaxy B. What does this tell us?',opts:['Galaxy A is farther away than galaxy B',{t:'Galaxy A is nearer to us than galaxy B',m:'un-redshift-near'},{t:'Galaxy A is hotter and redder than B',m:'un-redshift-paint'}],a:0,why:'Light from a farther galaxy travels longer through stretching space. Its waves are stretched more, so its red-shift is bigger.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {c:'wr-measure',uses:['wavelength'],q:'On a long rope, Sami measures the distance from the top of one wave to the top of the next. What is he measuring?',
