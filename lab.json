@@ -1,0 +1,13 @@
+{
+  "id": "physics-lab",
+  "repo": "physics-lab",
+  "name": "Physics Lab",
+  "shortName": "Physics",
+  "title": "Physics: story lessons for ages 8 to 12 | Learn with Famza",
+  "description": "Physics told as a story for ages 8 to 12: forces, heat, light, electricity and space. Builds ideas children meet later at IGCSE and O Level; not exam prep.",
+  "about": "Physics Lab is a set of story lessons for children aged 8 to 12. In a rooftop workshop, children solve cases about forces, heat, light, sound, electricity, atoms and space. They guess, try it with a small experiment on the screen, and then answer a few questions. It builds the ideas children meet later at IGCSE and O Level. It is not exam preparation.",
+  "icon": "🪁",
+  "themeColour": "#ffd9a0",
+  "offline": false,
+  "notes": []
+}

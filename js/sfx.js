@@ -1,4 +1,4 @@
-/* Physics Lab next: sound, version 2.
+/* Story Lab engine: sound (all synthesised, no audio files, no music). Character voices come from PACK.cast[who].voice.
    Everything is synthesised with Web Audio (no audio files), but built like a modern kids' app:
    - soft instrument tones (marimba, kalimba, bell) made of several harmonics, not bare beeps
    - one musical scale (C major pentatonic) so every sound agrees with every other
@@ -117,7 +117,7 @@ SFX.tada=function(){
   [0,2,4,5,7,9].forEach(function(s,i){voice(mtof(penta(s)),t+i*.085,.34,.6,MARIMBA,.33,(i-2.5)*.12);});
   voice(mtof(96),t+.55,.16,1.3,BELL,.5);SFX._glint(t+.55,5);
 };
-/* ---------- physics sounds ---------- */
+/* ---------- toy sounds ---------- */
 SFX.boing=function(){
   if(!ac())return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
   o.type='sine';o.frequency.setValueAtTime(200,t);o.frequency.exponentialRampToValueAtTime(760,t+.11);o.frequency.exponentialRampToValueAtTime(300,t+.42);
@@ -168,7 +168,7 @@ var VOWELS=[[800,1200],[550,1900],[450,900],[350,800],[300,2300]];
 var VOICE={zara:[185,.3],sami:[400,.45],noor:[300,.35],gurgle:[140,.24],biscuit:[520,.3],narrator:[230,.2]};
 SFX.blip=function(who){
   var now=performance.now();if(now-lastBlip<42)return;lastBlip=now;
-  if(!ac())return;var v=VOICE[who]||VOICE.narrator,t=AC.currentTime,f0=v[0]*rnd(.9,1.16),vw=pick(VOWELS);
+  if(!ac())return;var pc=(window.PACK&&window.PACK.cast||{})[who],v=(pc&&pc.voice)||VOICE[who]||VOICE.narrator,t=AC.currentTime,f0=v[0]*rnd(.9,1.16),vw=pick(VOWELS);
   vowel(f0,t,rnd(.05,.075),v[1]*rnd(.8,1.1),vw[0],vw[1],.04,f0*rnd(.97,1.08));
 };
 })();
