@@ -20,39 +20,39 @@ NEXT.concept({id:'hp-temp',name:'Temperature and energy',world:'heat',room:'2.1'
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hp-solid-still',c:'hp-model',
-  kid:'Lots of people think the particles in a hard, cold thing do not move at all. But they never stop! In a solid they jiggle on the spot. They just cannot go anywhere.',
+  kid:'It is easy to think the particles in a hard, cold thing do not move at all. But they never stop! In a solid they jiggle on the spot. They just cannot go anywhere.',
   parent:'Your child thinks the particles in a solid, or in something very cold, are completely still. In the particle model they always jiggle.',
   talk:'Ask: “An ice cube feels still. Are its particles still too?” Then think of a crowded lift: nobody can walk away, but everybody wobbles.'});
 NEXT.misc({id:'hp-liquid-far',c:'hp-model',
-  kid:'Lots of people think the particles in a liquid are far apart. But in a liquid they are nearly touching, almost as close as in a solid. They are just free to slide past each other.',
+  kid:'In a liquid the particles are nearly touching, almost as close as in a solid. They are not far apart. They are just free to slide past each other.',
   parent:'Your child thinks liquid particles are spread out like a gas. They are packed almost as closely as in a solid, but can slide past each other.',
   talk:'Ask: “Is it easy to squash a bottle of water into a smaller space? Why not?” (The particles are already touching.)'});
 NEXT.misc({id:'hp-gas-close',c:'hp-model',
-  kid:'Lots of people think steam particles are still packed close together, just lighter. But in a gas they are VERY far apart. Most of a gas is empty space.',
+  kid:'Picture steam: particles with big gaps all round them. They are not lighter ones still packed close. They are VERY far apart. Most of a gas is empty space.',
   parent:'Your child picture gas particles as crowded together. In a gas the particles are very far apart, with empty space between them.',
   talk:'Ask: “Why can you squash a balloon full of air a little, but not a bottle full of water?” (Air particles have lots of space to move closer.)'});
 NEXT.misc({id:'hp-gas-carried',c:'hp-model',
-  kid:'Lots of people think a smell spreads only because a breeze carries it. But gas particles zoom about all by themselves, in every direction, even in a closed room with no wind at all.',
+  kid:'Think of a closed room with no wind at all. A smell still spreads, with no breeze to carry it. Gas particles zoom about all by themselves, in every direction.',
   parent:'Your child thinks gas particles only move if the air or wind pushes them. They move by themselves all the time.',
   talk:'Ask: “If I cut a mango in a room with every window shut, can you still smell it from the other side? How?”'});
 NEXT.misc({id:'hp-state-changes-particles',c:'hp-model',
-  kid:'Lots of people think the particles turn into different, lighter particles when ice melts or steam forms. But they are the same particles all the time. Only how they sit and move changes.',
+  kid:'Many people first think the particles turn into different, lighter ones when ice melts or steam forms. But they are the same particles all the time. Only how they sit and move changes.',
   parent:'Your child thinks the particles themselves change (bigger, lighter or different) when a solid melts or a liquid boils. They stay exactly the same.',
   talk:'Ask: “When ice melts, is the water a different stuff, or the same stuff in a different state?” Refreeze it to prove it.'});
 NEXT.misc({id:'hp-particles-grow',c:'hp-temp',
-  kid:'Lots of people think heating makes each particle bigger. But the particles stay exactly the same size. Heating only makes them move faster.',
+  kid:'The particles stay exactly the same size when you heat them. Heating only makes them move faster.',
   parent:'Your child thinks the particles themselves swell up when heated. They keep the same size; they just move faster.',
   talk:'Ask: “When a crowd of people starts to run, does each person get bigger?” The particles are like the people.'});
 NEXT.misc({id:'hp-particles-hot',c:'hp-temp',
-  kid:'Lots of people think each particle itself gets hot, like a tiny glowing coal. But a single particle is not hot or cold. Temperature is about how fast the particles move, on average.',
+  kid:'A common idea is that each particle itself gets hot, like a tiny glowing coal. But a single particle is not hot or cold. Temperature is about how fast the particles move, on average.',
   parent:'Your child thinks the particles themselves become hot or glow. A single particle has no temperature; temperature describes the average motion of many.',
   talk:'Ask: “Can one person be a crowd?” In the same way, one particle cannot be hot. Hot is how fast the whole crowd is moving.'});
 NEXT.misc({id:'hp-more-particles',c:'hp-temp',
-  kid:'Lots of people think a hot thing has more particles in it. But a hot cup of milk and a cold cup of milk have the same number of particles. The hot ones just move faster.',
+  kid:'Picture a hot cup of milk next to a cold one. Both have the same number of particles. The hot ones just move faster. Heat does not add particles.',
   parent:'Your child thinks heating adds particles. The number stays the same; only their average speed changes.',
   talk:'Ask: “If I warm up a cup of milk, does the cup get heavier because it has more particles?” (No. It has the same number, moving faster.)'});
 NEXT.misc({id:'hp-melt-hotter',c:'hp-temp',
-  kid:'Lots of people think the temperature must keep going up while something melts. But the thermometer waits at 0 °C. The energy is busy freeing particles from their places, not speeding them up.',
+  kid:'The thermometer waits at 0 °C while ice melts. It does not keep going up. The energy is busy freeing particles from their places, not speeding them up.',
   parent:'Your child thinks any energy that goes in must raise the temperature. While a solid melts or a liquid boils, the energy frees the particles instead and the temperature holds steady.',
   talk:'Ask: “A pot of water is boiling hard. Is the water getting hotter and hotter?” (No. It stays at 100 °C while it boils.)'});
 

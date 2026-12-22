@@ -19,27 +19,27 @@ NEXT.concept({id:'em-electromagnet',name:'Electromagnets: coil, iron core and a 
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'em-copper-nothing',c:'em-field',
-  kid:'Lots of people think a copper wire cannot affect a compass, because copper is not a magnetic material. But a current makes a magnetic field around ANY wire. The field comes from the moving charges, not from the copper being a magnet.',
+  kid:'A current makes a magnetic field around ANY wire, even a copper one. The field comes from the moving charges, not from the copper being a magnet. So a copper wire with a current can move a compass.',
   parent:'Your child may think a copper wire (not a magnetic metal) cannot have any magnetic effect, mixing up "being pulled by a magnet" with "making a magnetic field".',
   talk:'Ask: “A magnet does not stick to copper. So why did the needle move when the current flowed?” Then agree: the current makes the field, not the copper.'});
 NEXT.misc({id:'em-wire-magnet',c:'em-field',
-  kid:'Lots of people think the wire is a magnet, like a bar magnet. But the wire is only copper. It makes a magnetic field only while a current flows. When the lamp goes OFF, the needle swings back to north.',
+  kid:'Watch the needle when the lamp goes OFF: it swings back to north. So the wire is not a magnet like a bar magnet. It is only copper, and makes a magnetic field only while a current flows.',
   parent:'Your child may think the copper wire is a permanent magnet, instead of seeing that it makes a field only while a current flows.',
   talk:'Ask: “If the wire were a magnet, what would the needle do when the lamp is OFF?” The needle goes back to north, so the wire is not a magnet. Only the current makes the field.'});
 NEXT.misc({id:'em-heat-light',c:'em-field',
-  kid:'Lots of people think the heat or the light of the lamp pushed the needle. But a hot or glowing thing cannot push a compass needle. It is the current in the wire that makes the magnetic field. A coil with no lamp at all would do the same.',
+  kid:'It is easy to think the heat or light of the lamp pushed the needle. But a hot or glowing thing cannot push a compass needle. It is the current in the wire that makes the magnetic field. A coil with no lamp at all would do the same.',
   parent:'Your child may think the glow or heat of a lamp moved the compass needle, rather than the current in the wire.',
   talk:'Ask: “Does a hot cup of chai move a compass needle? What is different about a wire with a current in it?”'});
 NEXT.misc({id:'em-always-on',c:'em-electromagnet',
-  kid:'Lots of people think an electromagnet stays magnetic with the current OFF, like a fridge magnet. But take away the current and its magnetic field goes too. That is why a crane can let go of a car.',
+  kid:'Picture a crane letting go of a car. It can, because when the current goes OFF, the magnetic field goes too. An electromagnet does not stay magnetic like a fridge magnet.',
   parent:'Your child may think an electromagnet is a magnet all the time, like a permanent magnet, instead of only while a current flows.',
   talk:'Ask: “A fridge magnet always sticks. What is special about a magnet that you can switch OFF? Why would a crane need one?”'});
 NEXT.misc({id:'em-any-core',c:'em-electromagnet',
-  kid:'Lots of people think any rod inside the coil will do, like wood or plastic. But the core must be a magnetic material like iron. Wood and copper are not magnetic, so they do not make the magnet stronger.',
+  kid:'The core must be a magnetic material like iron. Wood and copper are not magnetic, so a rod of them inside the coil does not make the magnet stronger.',
   parent:'Your child may think any rod works as the core of an electromagnet, instead of needing a magnetic material such as iron.',
   talk:'Ask: “Why do we use an iron nail and not a wooden stick?” Then check at home: a magnet sticks to the nail but not to the stick.'});
 NEXT.misc({id:'em-same-strength',c:'em-electromagnet',
-  kid:'Lots of people think an electromagnet has just one strength. But more turns of wire and more current make it stronger, and an iron core makes it much stronger still. You can change it, which an ordinary magnet cannot do.',
+  kid:'Many people first think an electromagnet has just one strength. But more turns of wire and more current make it stronger, and an iron core makes it much stronger still. You can change it, which an ordinary magnet cannot do.',
   parent:'Your child may think the strength of an electromagnet cannot be changed, or that turns and batteries make no difference.',
   talk:'Ask: “How could we make Zara’s nail pick up more paperclips? Which things could we change?”'});
 

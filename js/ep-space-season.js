@@ -18,31 +18,31 @@ NEXT.concept({id:'ss-tilt',name:'Seasons: the tilted axis, not the distance',wor
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ss-closer',c:'ss-tilt',
-  kid:'Lots of people think summer comes when Earth is closest to the Sun. But in the toy, Earth was 152 million km away in June and only 147 million km away in December. Earth is closest in early January, in our winter! The distance changes very little.',
+  kid:'Look at the toy: Earth was 152 million km away in June and only 147 million km away in December. Earth is closest in early January, in our winter! The distance changes very little, so it does not make summer.',
   parent:'Your child may think that the Earth is closer to the Sun in summer and farther away in winter.',
   talk:'Ask: “When it is summer here, it is winter in Australia. Is Australia farther from the Sun than we are? What could be the real reason?”'});
 NEXT.misc({id:'ss-hotter-sun',c:'ss-tilt',
-  kid:'Lots of people think the Sun itself burns hotter in summer and cooler in winter. But the Sun shines about the same all year. What changes is how HIGH it is in our sky and how long the day lasts.',
+  kid:'It is easy to think the Sun itself burns hotter in summer and cooler in winter. But the Sun shines about the same all year. What changes is how HIGH it is in our sky and how long the day lasts.',
   parent:'Your child may think the Sun gets hotter or brighter in summer and weaker in winter.',
   talk:'Ask: “If the Sun burned hotter in summer, why would Australia have winter at the same time?” (The Sun does not change. Which half of the Earth leans towards it does.)'});
 NEXT.misc({id:'ss-tilt-swings',c:'ss-orbit',
-  kid:'Lots of people think Earth swings its axis round to lean towards the Sun in summer and away in winter. But the axis always points the same way in space. In the toy’s “Show the idea” picture, every little axis pointed the same way. It is the Earth that moves to the other side of the Sun, so the lean changes.',
+  kid:'Earth’s axis always points the same way in space. It does not swing round. In the toy’s “Show the idea” picture, every little axis pointed the same way. It is the Earth that moves to the other side of the Sun, so the lean changes.',
   parent:'Your child may think the Earth turns or wobbles its tilt to follow the Sun, instead of keeping the same direction while it moves round the orbit.',
   talk:'Lean a pencil to the right and walk round a lamp, keeping the pencil leaning right. Ask: “When does the top of the pencil lean towards the lamp? When does it lean away? Did the pencil move?”'});
 NEXT.misc({id:'ss-same-season',c:'ss-tilt',
-  kid:'Lots of people think the whole Earth has the same season at the same time. But when our half leans towards the Sun, the southern half leans away. In the toy, the blue marks for a roof in the south showed 37° and 10 hours in June, while our roof showed 84° and 14 hours.',
+  kid:'When our half leans towards the Sun, the southern half leans away. So the seasons are not the same everywhere. In the toy, the blue marks for a roof in the south showed 37° and 10 hours in June, while our roof showed 84° and 14 hours.',
   parent:'Your child may think the whole Earth has summer at once and winter at once, instead of the two halves having opposite seasons.',
   talk:'Ask: “Cricket in Australia is played in their summer, which is our winter. How can it be hot there while we wear shawls?”'});
 NEXT.misc({id:'ss-spin-orbit',c:'ss-orbit',
-  kid:'Lots of people think one trip round the Sun takes a day, because they mix up spinning with going round. Earth SPINS once a day (that gives a day and a night), but it takes a whole year, 365 days, to go once round the Sun.',
+  kid:'Spinning and going round are easy to mix up. Earth SPINS once a day (that gives a day and a night), but it takes a whole year, 365 days, to go once round the Sun.',
   parent:'Your child may mix up the Earth’s rotation (once a day) with its orbit round the Sun (once a year).',
   talk:'Ask: “Which takes longer: one spin of the Earth or one trip round the Sun? How many spins fit into one trip?” (About 365.)'});
 NEXT.misc({id:'ss-oval',c:'ss-tilt',
-  kid:'Lots of people think Earth’s orbit is a long, squashed oval, so the distance to the Sun changes a lot. But the orbit is almost a perfect circle. The toy draws an oval only because we look at it from the side. The distance changes by only about 5 million km out of about 150 million.',
+  kid:'Many people first picture Earth’s orbit as a long, squashed oval. But it is almost a perfect circle. The toy draws an oval only because we look at it from the side. The distance changes by only about 5 million km out of about 150 million.',
   parent:'Your child may think Earth’s orbit is very oval, so the distance from the Sun changes a great deal during the year.',
   talk:'Ask: “If you look at a round plate from the side, what shape does it seem to be? Is the plate really oval?”'});
 NEXT.misc({id:'ss-tilt-unneeded',c:'ss-tilt',
-  kid:'Lots of people think we would still have seasons if the Earth stood upright, just because it goes round the Sun. But in the toy, with the tilt taken away, the noon Sun stayed at 60° and the day stayed 12 hours all year. No tilt, no seasons.',
+  kid:'Lots of people think going round the Sun would still give seasons if the Earth stood upright. But in the toy, with the tilt taken away, the noon Sun stayed at 60° and the day stayed 12 hours all year. No tilt, no seasons.',
   parent:'Your child may think the orbit alone makes the seasons, without any tilt.',
   talk:'Ask: “If no half of the Earth ever leaned towards the Sun, would summer and winter happen? What would the weather be like all year?”'});
 

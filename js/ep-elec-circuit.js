@@ -20,31 +20,31 @@ NEXT.concept({id:'ec-current',name:'Current: charge flowing, in amperes',world:'
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ec-any-bridge',c:'ec-loop',
-  kid:'Lots of people think anything that touches both ends of a gap will light the lamp. But only a conductor, like metal, lets current through. A rubber band, a plastic spoon or a dry wooden stick is an insulator, so the loop is still broken.',
+  kid:'Only a conductor, like metal, can carry current across a gap. A rubber band, a plastic spoon or a dry wooden stick is an insulator, so the loop is still broken, even when it touches both ends.',
   parent:'Your child may think any object can complete a circuit, as long as it touches both ends of the gap.',
   talk:'Ask: “Could I fill the gap with a rubber band, a coin or a pencil eraser? Which of them are metal?” Then test it with a grown-up and a small torch.'});
 NEXT.misc({id:'ec-one-wire',c:'ec-loop',
-  kid:'Lots of people think one wire from the battery to the bulb is enough, because the battery sends electricity down it. But the electrons need a way all the way ROUND and back to the battery. One wire is only half a loop.',
+  kid:'Trace the path with your finger: out of the battery, through the bulb, and all the way ROUND back to the battery. The electrons need that whole trip. One wire is only half a loop.',
   parent:'Your child may think a single wire from a battery to a bulb is enough to light the bulb.',
   talk:'Ask: “Why does a torch bulb touch the battery circuit in two places? Could a bicycle chain turn a wheel if it was a straight piece, not a loop?”'});
 NEXT.misc({id:'ec-tiny-gap',c:'ec-loop',
-  kid:'Lots of people think a tiny gap does not matter, because the current can hop across. But even a gap as thin as a hair is air, and air stops the current from a small battery. The loop has to be joined all the way round.',
+  kid:'It is easy to think a tiny gap does not matter, because the current can hop across. But even a gap as thin as a hair is air, and air stops the current from a small battery. The loop has to be joined all the way round.',
   parent:'Your child may think a very small gap in a circuit still lets some current across.',
   talk:'Ask: “If a bridge has a tiny gap, can a car cross?” Then ask why a crackling spark can jump through air but a little battery cannot. (A spark needs a much bigger push.)'});
 NEXT.misc({id:'ec-open-door',c:'ec-loop',
-  kid:'Lots of people think an OPEN switch lets current through, like an open door. But in a circuit it is the other way round! An open switch is a gap, so the current stops. A CLOSED switch joins the loop, so the current flows.',
+  kid:'An OPEN switch is a gap, so the current stops. A CLOSED switch joins the loop, so the current flows. That is the other way round from an open door!',
   parent:'Your child may think an open switch lets the current through, and a closed switch stops it.',
   talk:'Ask: “When a drawbridge is open, can a car cross the river?” An open switch works the same way: it makes a gap that nothing can cross.'});
 NEXT.misc({id:'ec-leak',c:'ec-loop',
-  kid:'Lots of people think the electrons leak out of the wire at a gap, like water from a broken pipe. But the electrons stay in the wire. They just cannot get across the gap, so they stop moving and the lamp goes dark.',
+  kid:'At first it can seem that electrons leak out at a gap, like water from a broken pipe. But the electrons stay in the wire. They just cannot get across the gap, so they stop moving and the lamp goes dark.',
   parent:'Your child may think the electrons spill out of a broken wire, like water from a cracked pipe.',
   talk:'Ask: “When a bicycle chain breaks, do the links vanish, or does the chain just stop turning the wheel?” A cut wire is the same: the electrons stay put and stop moving.'});
 NEXT.misc({id:'ec-used-up',c:'ec-current',
-  kid:'Lots of people think the lamp uses up the current, so less comes back to the battery than went out. But the current is the same all the way round. The electrons keep going. It is the energy they carry that the lamp changes into light and heat.',
+  kid:'Measure the current going out to the lamp and coming back: it is the same all the way round. The electrons keep going. It is the energy they carry that the lamp changes into light and heat.',
   parent:'Your child may think the current is used up by the bulb, so the current is smaller after the bulb than before it.',
   talk:'Use a bicycle chain or a loop of rope: “Is any of the chain used up on its way round? What is the chain carrying from the pedals to the wheel?” (Energy.)'});
 NEXT.misc({id:'ec-pour',c:'ec-current',
-  kid:'Lots of people think a battery is a tank of electricity that pours out into the wire. But the electrons are already in the wire. The battery pushes them round and gives them energy. A flat battery has run out of energy, not out of electrons.',
+  kid:'Many people first think a battery is a tank of electricity that pours into the wire. But the electrons are already in the wire. The battery pushes them round and gives them energy. A flat battery has run out of energy, not out of electrons.',
   parent:'Your child may think a battery stores electricity (or electrons) and pours it out, so a flat battery is “empty”.',
   talk:'Ask: “If the wire is already full of electrons, what does the battery do? What has run out when it goes flat?” (The energy to push them.)'});
 

@@ -17,39 +17,39 @@ NEXT.concept({id:'hl-half',name:'Half-life: half of the unstable atoms decay in 
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hl-battery',c:'hl-half',
-  kid:'Lots of people think a radioactive source works like a battery: it clicks at the same rate and then suddenly stops. But it fades away step by step, with about half as many clicks every half-life. Capsule B gave about 800 clicks a minute a year ago and about 400 now.',
+  kid:'Look at capsule B: about 800 clicks a minute a year ago, and about 400 now. A source does not click steadily and then suddenly stop, like a battery. It fades step by step, with about half as many clicks every half-life.',
   parent:'Your child may think a radioactive source clicks steadily until it runs flat and stops, like a battery, or that its atoms get tired. In fact the number of unstable atoms halves again and again, so the clicks fade away gradually.',
   talk:'Ask: “A battery is steady, then suddenly flat. Does a radioactive capsule behave like that? What would a graph of its clicks look like?” (It falls quickly at first and then more and more slowly.)'});
 NEXT.misc({id:'hl-nopattern',c:'hl-random',
-  kid:'Lots of people think that if something is random, then anything can happen and nobody can predict anything. But a big crowd follows a pattern. In the toy, 64 atoms lose about half in every round, even though no one can predict a single atom.',
+  kid:'It is easy to think that if something is random, nobody can predict anything at all. But a big crowd follows a pattern. In the toy, 64 atoms lose about half in every round, even though no one can predict a single atom.',
   parent:'Your child may think random means no prediction at all is possible. Decay is unpredictable for one atom, but very predictable for a large crowd.',
   talk:'Ask: “Nobody can say which popcorn kernel pops next. But can you say the pan will pop fast at first and slowly at the end?” (Yes. A crowd has a pattern.)'});
 NEXT.misc({id:'hl-exact',c:'hl-random',
-  kid:'Lots of people think exactly half decay every time. But the game is a game of chance, so each game is a little different. After round 1 with 64 atoms you get close to 32, but not the same number every game. Only the average of many games stays close to 32.',
+  kid:'The decay game is a game of chance, so each game is a little different. After round 1 with 64 atoms you get close to 32, but not the same number every game. Only the average of many games stays close to 32.',
   parent:'Your child may think a half-life means exactly half decay each time, even in a small sample, instead of about half on average.',
   talk:'Ask: “If you flip 10 coins, do you always get exactly 5 heads? What about about 1000 coins?” (Close to half, but not always exactly half.)'});
 NEXT.misc({id:'hl-due',c:'hl-random',
-  kid:'Lots of people think an atom that has waited a long time is “due” to decay, or that atoms decay in turns. But an unstable atom has no clock inside. In the game, every unstable atom rolls a fresh dice each round, so a long-waiting atom has the same 50:50 chance as any other.',
+  kid:'Many people first think an atom that has waited a long time is “due” to decay, or that atoms take turns. But an unstable atom has no clock inside. In the game, every unstable atom rolls a fresh dice each round, so a long-waiting atom still has a 50:50 chance.',
   parent:'Your child may think an unstable atom becomes more likely to decay the longer it has waited, or that atoms take turns. Decay has no memory.',
   talk:'Ask: “You roll a dice five times and never get a six. Is a six more likely on the sixth roll?” (No. The dice has no memory, and neither has the atom.)'});
 NEXT.misc({id:'hl-two-gone',c:'hl-half',
-  kid:'Lots of people think two half-lives make a whole one, so everything is gone. But the second half-life only takes half of what was LEFT. In the toy, 64 atoms went to about 32 and then about 16, not to zero.',
+  kid:'In the toy, 64 atoms went to about 32 and then about 16, not to zero. The second half-life only takes half of what was LEFT.',
   parent:'Your child may think that after two half-lives all of the atoms have decayed, or that the same number go every time, so the count drops in a straight line to zero.',
   talk:'Ask: “You eat half a chocolate bar. Then you eat half of what is left. Then half of that. Is it all gone yet?”'});
 NEXT.misc({id:'hl-stops-half',c:'hl-half',
-  kid:'Lots of people think only the first half decays and the other half stays for ever. But the atoms that are left are still unstable, and each rolls the dice again every round. After two rounds, half of that half has gone too.',
+  kid:'A common idea is that only the first half decays and the other half stays for ever. But the atoms that are left are still unstable, and each rolls the dice again every round. After two rounds, half of that half has gone too.',
   parent:'Your child may think that after one half-life the atoms that remain are now safe or steady, instead of being just as unstable as before.',
   talk:'Ask: “After one half-life, are the atoms that have not decayed yet any different from the ones that did? Can they decay later?” (They are the same kind of atom, still unstable. Yes.)'});
 NEXT.misc({id:'hl-half-time',c:'hl-half',
-  kid:'Lots of people think half-life means how long a lump of it lasts, or half of the time until it is all gone. But it is the time for HALF of the atoms to decay. Then another half-life takes half of the rest, and so on.',
+  kid:'Half-life is the time for HALF of the atoms to decay, not how long the lump lasts, or half the time until it is all gone. Then another half-life takes half of the rest, and so on.',
   parent:'Your child may think a half-life is how long a radioactive sample lasts, instead of the time for half of the unstable atoms to decay.',
   talk:'Ask: “If a sample has a half-life of 10 days, how much is left after 10 days? And after 20 days?” (Half. And a quarter.)'});
 NEXT.misc({id:'hl-bigger-longer',c:'hl-half',
-  kid:'Lots of people think a bigger lump has a longer half-life, because there are more atoms to get through. But every atom has the same chance, so any tray loses about half in one round, big or small. In the toy, 4, 16 and 64 atoms all take one round.',
+  kid:'Picture trays of 4, 16 and 64 atoms in the toy: each takes one round to lose about half. Every atom has the same chance, so a bigger lump does not have a longer half-life.',
   parent:'Your child may think the half-life depends on how much material there is, rather than on the kind of atom.',
   talk:'Ask: “Each sweet in a bag has a 50:50 chance of being eaten in one minute. Does a bigger bag need more minutes to lose half of its sweets?” (No. Still one minute.)'});
 NEXT.misc({id:'hl-more-clicks',c:'hl-half',
-  kid:'Lots of people think a bigger lump has a shorter half-life, because it clicks more often. It does click more, since more atoms means more decays every second. But the half-life is the time for HALF of them to go, and that is the same for a big lump and a small one.',
+  kid:'You are not alone if you think a bigger lump has a shorter half-life, as it clicks more often. More atoms do mean more decays every second. But the half-life is the time for HALF of them to go, and that is the same for big and small lumps.',
   parent:'Your child may mix up how busy a sample is (how many clicks a minute) with its half-life. A bigger lump clicks more, but its half-life is the same, because it depends only on the kind of atom.',
   talk:'Ask: “A big bag and a small bag of sweets each lose half of their sweets in one minute. Which bag loses MORE sweets? Which bag takes longer to lose half?” (The big bag loses more, but both take one minute.)'});
 

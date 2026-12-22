@@ -19,27 +19,27 @@ NEXT.concept({id:'se-echo',name:'Echo: sound bouncing back',world:'wave',room:'3
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'se-instant',c:'se-sound',
-  kid:'Lots of people think sound arrives at the very moment it is made. But sound takes time to travel. It goes about 330 metres every second in air. That is quick, but not instant. A far firework flashes first, and its bang comes later.',
+  kid:'Think of a far firework: it flashes first, and its bang comes later. Sound takes time to travel. It goes about 330 metres every second in air. That is quick, but not instant.',
   parent:'Your child may think sound arrives instantly, so that a far-away sound is heard the very moment it is made.',
   talk:'Ask: “When we see a far-away firework, do we hear the bang at the same moment as the flash? Why not?” Sound is much slower than light.'});
 NEXT.misc({id:'se-loud-high',c:'se-sound',
-  kid:'Lots of people think a louder sound has a higher pitch. But pitch and loudness are different things. Pitch is how FAST the vibration is. Loudness is how BIG the vibration is. A big drum can be loud and low.',
+  kid:'Pitch and loudness are different things, so a louder sound need not be higher. Pitch is how FAST the vibration is. Loudness is how BIG the vibration is. A big drum can be loud and low.',
   parent:'Your child may think that turning a sound up makes its pitch higher, mixing up loudness and pitch.',
   talk:'Ask: “Is a big drum high or low? Is it loud or quiet? Is a tiny whistle high or low?” Then try a loud low hum and a quiet high squeak.'});
 NEXT.misc({id:'se-vacuum',c:'se-sound',
-  kid:'Lots of people think sound can cross empty space, like sunlight does. But sound is a vibration that has to be passed on by particles of air, water or something solid. In a vacuum there is nothing to pass it on, so there is no sound.',
+  kid:'It is easy to think sound can cross empty space, like sunlight does. But sound is a vibration that has to be passed on by particles of air, water or something solid. In a vacuum there is nothing to pass it on, so there is no sound.',
   parent:'Your child may think sound can travel through empty space, like light can.',
   talk:'Ask: “We can see the Sun, but can we hear it? Why not?” Talk about why astronauts need radios to speak to each other in space.'});
 NEXT.misc({id:'se-one-trip',c:'se-echo',
-  kid:'Lots of people forget that the echo has to go there AND come back. The echo clock times the whole trip, so the sound travelled TWICE as far as the wall. The wall is only half of that distance.',
+  kid:'The echo has to go there AND come back. The echo clock times the whole trip, so the sound travelled TWICE as far as the wall. The wall is only half of that distance.',
   parent:'Your child may use the whole echo time to find the distance to the wall, forgetting to halve it because the sound goes there and back.',
   talk:'Ask: “If I walk to the shop and back in 10 minutes, how long did the walk TO the shop take?” The echo works the same way.'});
 NEXT.misc({id:'se-high-loud',c:'se-sound',
-  kid:'Lots of people think a high sound must be a loud sound. But a high note can be very quiet, like a tiny squeak, and a low note can be very loud, like a big drum. Pitch is how fast the vibration is. Loudness is how big it is.',
+  kid:'Picture a tiny squeak: high, but very quiet. A big drum is low, but can be very loud. So a high sound need not be a loud one. Pitch is how fast the vibration is. Loudness is how big it is.',
   parent:'Your child may think a high-pitched sound is the same as a loud sound.',
   talk:'Ask: “Can you whisper a high note? Can you shout a low note?” Try both at home and notice that pitch and loudness change separately.'});
 NEXT.misc({id:'se-solid-slow',c:'se-sound',
-  kid:'Lots of people think sound is slower in hard, heavy things like metal. It is the other way round! The particles in a solid are packed close together, so the push passes along quickly. Sound goes about 330 m/s in air, about 1500 in water and about 5000 in steel.',
+  kid:'Many people first think sound is slower in hard, heavy things like metal. It is the other way round! The particles in a solid are close together and hold each other tightly, so the push passes along quickly. Sound goes about 330 m/s in air, about 1500 in water and about 5000 in steel.',
   parent:'Your child may think sound travels slower in solids than in air, because solids feel heavy and hard.',
   talk:'Ask: “If I tap one end of a long metal fence and you listen at the other end, will you hear it through the fence or through the air first?”'});
 
@@ -379,7 +379,7 @@ NEXT.episode({
   /* 5. "But WHY?" (Sami, endlessly curious) */
   why:[
     {q:'But why can sound not travel through empty space? Light can!',a:'Sound is a vibration that must be passed on by particles. Each particle of air pushes the next one, a bit like friends passing a bucket along a line. The particles shake forwards and backwards along the way the sound goes. Scientists call this a longitudinal wave. In a vacuum, an empty space with no air, there are no particles, so the push has nothing to pass on. Light does not need particles, so we can see the Sun but never hear it.'},
-    {q:'Why is sound faster in water and in metal than in air?',a:'The particles in a liquid or a solid are packed much closer together than in air. So each one passes the push to its neighbour sooner. Sound goes about 330 metres each second in air, about 1500 in water and about 5000 in steel. If a friend taps a long metal pipe, you hear it through the metal first, and through the air a moment later.'},
+    {q:'Why is sound faster in water and in metal than in air?',a:'The particles in a liquid or a solid are much closer together than in air, and they push back harder when squeezed. So each one passes the push to its neighbour sooner. Sound goes about 330 metres each second in air, about 1500 in water and about 5000 in steel. If a friend taps a long metal pipe, you hear it through the metal first, and through the air a moment later.'},
     {q:'Why does my voice echo in an empty hall, but not in a room with sofas and curtains?',a:'Hard, smooth things like walls and tiles bounce sound back, which is {{reflection}}. Soft, bumpy things like curtains, sofas and clothes {{absorb}} (soak up) most of the sound, so very little comes back. An empty hall is full of echoes. A cosy bedroom is not.'},
     {q:'The loud clap and the quiet clap came back at the same time. Why does LOUD not mean FAST?',a:'Loudness is how big the vibration is, which tells how much energy the sound carries. It does not tell how fast the sound travels. In air, sound moves at the same speed whether it is loud or quiet, high or low. A shout and a whisper reach the wall together.'}
   ],
@@ -425,7 +425,7 @@ NEXT.episode({
   recall:[
     {c:'se-sound',q:'Sami taps one end of a long metal pipe. Noor presses her ear to the other end. The tap reaches her through the metal and through the air. Which arrives first?',
       opts:[{t:'The sound that goes through the air',m:'se-solid-slow'},{t:'Both arrive at exactly the same moment'},'The sound that goes through the metal'],a:2,
-      why:'Sound travels faster in solids than in air, because the particles are packed closer and pass the push on sooner. It is about 5000 m/s in steel, but only 330 m/s in air.'},
+      why:'Sound travels faster in solids than in air, because the particles are closer and hold each other tightly. They pass the push on sooner. It is about 5000 m/s in steel, but only 330 m/s in air.'},
     {c:'se-sound',q:'A firework bursts far away. You see the flash first, then hear the bang a few seconds later. Why?',
       opts:['Sound takes time to travel, and light is much faster',{t:'Sound is instant, so the bang is made after the flash',m:'se-instant'},{t:'Your eyes work faster than your ears, that is all'}],a:0,
       why:'The flash and the bang happen together. Light is extremely fast, so it reaches us almost at once. Sound takes time to travel: about 330 metres every second.'},

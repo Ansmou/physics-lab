@@ -19,39 +19,39 @@ NEXT.concept({id:'en-work',name:'Work: a force moving something (force × distan
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'en-used-up',c:'en-store',
-  kid:'Lots of people think energy gets used up and is gone for good. But energy is never destroyed. When the crate hit the floor, its movement energy turned into heat and a little sound, which spread out. In the toy the total stayed the same from the lift to the THUD.',
+  kid:'It is easy to think energy gets used up and is gone for good. But energy is never destroyed. When the crate hit the floor, its movement energy turned into heat and a little sound, which spread out. In the toy the total stayed the same from the lift to the THUD.',
   parent:'Your child may think energy is used up, or fades away, when something stops or waits, instead of being stored or changed into another kind (often thermal energy, which spreads out).',
   talk:'Ask: “A ball bounces lower each time and finally stops. Where did its energy go?” (Into heat and sound, in the floor and the air. It spread out. It was not destroyed.)'});
 NEXT.misc({id:'en-still-none',c:'en-store',
-  kid:'Lots of people think only moving things have energy. But a crate sitting perfectly still on a high shelf has energy stored in it: height energy. It waits, like a stretched rubber band, and turns into movement the moment the crate falls.',
+  kid:'Picture a crate sitting perfectly still on a high shelf. It has energy stored in it: height energy. It waits, like a stretched rubber band, and turns into movement the moment the crate falls.',
   parent:'Your child may think an object that is not moving has no energy, so they miss stored energy such as height or spring energy.',
   talk:'Ask: “A rubber band is stretched and held still. Is there energy in it? What happens when you let go?”'});
 NEXT.misc({id:'en-free-run',c:'en-store',
-  kid:'Lots of people think something that keeps going by itself must make its own energy, or needs none. But nothing runs without energy. A thing that runs on its own lets out energy that was stored earlier. A wound spring and a lifted weight are stores.',
+  kid:'Nothing runs without energy, and nothing makes its own. A thing that runs on its own lets out energy that was stored earlier. A wound spring and a lifted weight are stores.',
   parent:'Your child may think a toy or machine that runs without being pushed makes its own energy or needs no energy at all.',
   talk:'Ask: “Sami’s wind-up rickshaw runs by itself for a minute. Where did its energy come from, and who put it there?” (From the spring. Sami put it there when he wound the key.)'});
 NEXT.misc({id:'en-energy-force',c:'en-store',
-  kid:'Lots of people think energy is a kind of force or push. But a force is a push or a pull, measured in newtons. Energy is what makes things happen, and it is measured in joules. They are different things.',
+  kid:'Many people first think energy is a kind of force or push. But a force is a push or a pull, measured in newtons. Energy is what makes things happen, and it is measured in joules. They are different things.',
   parent:'Your child may mix up energy and force, or think energy turns into a force.',
   talk:'Ask: “What unit do we use for a force? And for energy?” (Newtons for a force, joules for energy.) A force can do work, and work moves energy around.'});
 NEXT.misc({id:'en-force-only',c:'en-work',
-  kid:'Lots of people think the work done depends only on how big the force is. But work needs the force AND the distance it moves something. In the toy, the crate (60 N) lifted 2 m took 120 J. Lifted 4 m, it took 240 J.',
+  kid:'Work needs the force AND the distance it moves something. In the toy, the crate (60 N) lifted 2 m took 120 J. Lifted 4 m, it took 240 J.',
   parent:'Your child may think work depends only on the size of the force (or the weight), and forget the distance moved.',
   talk:'Ask: “You lift the same box 1 metre, and then 3 metres. Which is more work? Why?” (3 metres: the same force moves through a longer distance.)'});
 NEXT.misc({id:'en-distance-only',c:'en-work',
-  kid:'Lots of people think the work depends only on how far something moves. But the force matters too. In the toy, the big sack (80 N) lifted 2 m took 160 J. The bag of rice (20 N) lifted 2 m took only 40 J.',
+  kid:'A common idea is that only the distance moved sets the work. But the force matters too. In the toy, the big sack (80 N) lifted 2 m took 160 J. The bag of rice (20 N) lifted 2 m took only 40 J.',
   parent:'Your child may think the work depends only on the distance moved, and forget the size of the force.',
   talk:'Ask: “You lift a feather and a brick, each up 1 metre. Is it the same work? Why not?” (The brick needs a much bigger force for the same distance.)'});
 NEXT.misc({id:'en-hold-works',c:'en-work',
-  kid:'Lots of people think holding something heavy still is hard work in physics, because it makes you tired. But work needs movement. If the crate moves 0 m, the work done on it is 0 J. Your muscles still use energy and get tired, but the crate gains nothing.',
+  kid:'Holding something heavy still makes you tired, so it feels like work. But in physics, work needs movement. If the crate moves 0 m, the work done on it is 0 J. Your muscles still use energy and get tired, but the crate gains nothing.',
   parent:'Your child may think that effort or tiredness is the same as work in physics, so holding a heavy thing still counts as work.',
   talk:'Ask: “You hold a heavy bag still for a minute and your arms ache. Did the bag gain any height energy?” (No. It did not move, so no work was done on it.)'});
 NEXT.misc({id:'en-unit-mix',c:'en-work',
-  kid:'Lots of people measure work or energy in newtons. But the newton is the unit of FORCE. Work and energy are measured in joules (J). A pull of 60 N through 2 m does 120 J of work.',
+  kid:'The newton is the unit of FORCE, not of work or energy. Work and energy are measured in joules (J). A pull of 60 N through 2 m does 120 J of work.',
   parent:'Your child may use the newton (force) as the unit of work or energy, instead of the joule.',
   talk:'Ask: “Newtons measure how hard you pull. What do joules measure?” (How much work was done, or how much energy there is.)'});
 NEXT.misc({id:'en-pulley-magic',c:'en-work',
-  kid:'Lots of people think a pulley does some of the work, so the work is smaller. But the single pulley in the toy only turned the pull around, so you can pull down instead of up. The pull was still 60 N and the rope still moved 2 m. The work was still 120 J. (Pulleys with more ropes make the pull smaller, but then you pull more rope.)',
+  kid:'You are not alone if you think a pulley does some of the work for you. But the single pulley in the toy only turned the pull around, so you can pull down instead of up. The pull was still 60 N and the rope still moved 2 m. The work was still 120 J. (Pulleys with more ropes make the pull smaller, but then you pull more rope.)',
   parent:'Your child may think a pulley (or any simple machine) reduces the work needed. A pulley changes the direction of the pull, and several ropes can make the pull smaller, but then the rope moves further, so the work stays the same.',
   talk:'Ask: “Does a pulley make the crate lighter? Does the crate end up with less height energy?” (No. It ends up with the same energy.)'});
 

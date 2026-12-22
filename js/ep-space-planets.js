@@ -29,35 +29,35 @@ NEXT.concept({id:'pt-wander',name:'Planets wander and shine by sunlight, and Ven
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'pt-evening-star',c:'pt-wander',
-  kid:'Lots of people think the “evening star” is a star. But it is a planet, Venus. Stars make their own light and keep their pattern. Venus only shines because sunlight bounces off it, and it wanders across the stars from night to night.',
+  kid:'It is easy to think the “evening star” is a star. But it is a planet, Venus. Stars make their own light and keep their pattern. Venus only shines because sunlight bounces off it, and it wanders across the stars from night to night.',
   parent:'Your child may think the evening star or morning star is a real star, because of its name.',
   talk:'Ask: “Why do we call Venus the evening star if it is a planet?” (It is bright and shows up in the evening sky, so people long ago took it for a star.)'});
 NEXT.misc({id:'pt-own-light',c:'pt-wander',
-  kid:'Lots of people think planets make their own light, like stars. But a planet only shines because sunlight bounces off it, the way the Moon does. That is why Venus has a lit half and a dark half, and looks like a crescent through a telescope.',
+  kid:'A planet only shines because sunlight bounces off it, the way the Moon does. It makes no light of its own. That is why Venus has a lit half and a dark half, and looks like a crescent through a telescope.',
   parent:'Your child may think planets glow by themselves, like stars.',
   talk:'Ask: “In a dark room, does a ball shine by itself? What happens when a torch lights it?” (It only shines while the torch lights it. Planets are like the ball.)'});
 NEXT.misc({id:'pt-far-near',c:'pt-wander',
-  kid:'Lots of people think a planet on an outside ring could stay close to the Sun in our sky too, like Venus. But only planets with rings INSIDE Earth’s ring do that. Mars, Jupiter and Saturn can swing right across to the far side of the sky, up at midnight. In the toy, Mars can reach 180° from the Sun.',
+  kid:'Only planets with rings INSIDE Earth’s ring stay close to the Sun in our sky, like Venus. Mars, Jupiter and Saturn are outside it. They can swing right across to the far side of the sky, up at midnight. In the toy, Mars can reach 180° from the Sun.',
   parent:'Your child may think a planet that orbits outside Earth’s orbit can also stay close to the Sun in our sky. Only the planets that orbit inside Earth’s orbit do that.',
   talk:'Ask: “Which planets can we see at midnight, and which only near sunset or sunrise? Why can Venus never be up at midnight?” (Its orbit is inside ours.)'});
 NEXT.misc({id:'pt-round-earth',c:'pt-solar',
-  kid:'Lots of people think the planets go round the Earth, like the Moon does. But Earth is a planet too. All the planets, Earth included, go round the SUN. Only the Moon goes round the Earth.',
+  kid:'Many people first think the planets go round the Earth, like the Moon does. But Earth is a planet too. All the planets, Earth included, go round the SUN. Only the Moon goes round the Earth.',
   parent:'Your child may think the planets orbit the Earth.',
   talk:'Ask: “What does the Moon go round? What does the Earth go round? So what is in the middle of the Solar System?” Hold a lamp (the Sun) and walk round it with a ball (the Earth).'});
 NEXT.misc({id:'pt-far-fast',c:'pt-solar',
-  kid:'Lots of people think the farther a planet is from the Sun, the faster it moves. It is the other way round. The Sun’s pull is weaker far away, so the planets move more slowly: about 48 km every second for Mercury, but only about 10 for Saturn.',
+  kid:'Far from the Sun, the Sun’s pull is weaker, so the planets move more slowly. Compare them: about 48 km every second for Mercury, but only about 10 for Saturn.',
   parent:'Your child may think planets far from the Sun move faster, or take less time to go round, than planets close to it.',
   talk:'Ask: “Two runners go round a track, one on the inside lane and one on the outside lane, at the same speed. Who finishes the lap first? What if the outside one also runs slower?”'});
 NEXT.misc({id:'pt-same-year',c:'pt-solar',
-  kid:'Lots of people think every planet takes about a year to go round the Sun, like Earth. But a “year” just means one lap, and the laps are very different: 88 days for Mercury, 365 for Earth and 29 Earth years for Saturn.',
+  kid:'A common idea is that every planet takes about a year to go round the Sun, like Earth. But a “year” just means one lap, and the laps are very different: 88 days for Mercury, 365 for Earth and 29 Earth years for Saturn.',
   parent:'Your child may think a planet’s year is always about 365 days.',
   talk:'Ask: “If a year on Mercury is 88 days, how many Mercury years go by in one Earth year?” (A bit more than four.)'});
 NEXT.misc({id:'pt-moon-planet',c:'pt-solar',
-  kid:'Lots of people mix up planets and moons. A planet goes round the Sun. A moon goes round a planet: our Moon goes round the Earth. Earth is a planet, but the Moon is not.',
+  kid:'Ask what it goes round. A planet goes round the Sun. A moon goes round a planet: our Moon goes round the Earth. Earth is a planet, but the Moon is not.',
   parent:'Your child may think the Moon is a planet, or that a planet is a kind of moon.',
   talk:'Ask: “What does the Moon go round? What does the Earth go round? So which one is a planet, and which one is a moon?”'});
 NEXT.misc({id:'pt-phase-shadow',c:'pt-wander',
-  kid:'Lots of people think the dark part of a crescent is Earth’s shadow. But Earth’s shadow does not reach Venus. The Sun always lights the half of Venus that faces it. From Earth we sometimes see only a thin slice of that lit half, like the phases of the Moon.',
+  kid:'At first it can seem that the dark part of a crescent is Earth’s shadow. But Earth’s shadow does not reach Venus. The Sun always lights the half of Venus that faces it. From Earth we sometimes see only a thin slice of that lit half, like the phases of the Moon.',
   parent:'Your child may think the crescent shape of Venus (or of the Moon) is made by Earth’s shadow.',
   talk:'Ask: “Hold a ball in front of a lamp. Which half is lit? Can you see all of the lit half from the side?”'});
 

@@ -17,35 +17,35 @@ NEXT.concept({id:'sy-rules',name:'Dose, time, distance and shielding',world:'ato
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sy-glow',c:'sy-ionising',
-  kid:'Lots of people think radioactive things glow in the dark. But most radioactive things look completely ordinary, like capsule C, a plain little silver capsule. We cannot see, hear or smell the rays. Only a Geiger counter can tell us that they are there.',
+  kid:'Think of capsule C, a plain little silver capsule. Most radioactive things look completely ordinary, not glowing. We cannot see, hear or smell the rays. Only a Geiger counter can tell us that they are there.',
   parent:'Your child may think radioactive means glowing, because of films and cartoons.',
   talk:'Ask: “If a rock looked perfectly ordinary, how could we find out whether it was radioactive?” (We would need a Geiger counter and a grown-up expert.)'});
 NEXT.misc({id:'sy-catch',c:'sy-ionising',
-  kid:'Lots of people think standing near a sealed radioactive source makes you radioactive too. But the capsule keeps its radioactive atoms sealed inside. Its rays can reach you, and that counts as a dose, but they do not turn you into a source. You do not become a torch by standing in torchlight.',
+  kid:'It is easy to think standing near a sealed radioactive source makes you radioactive too. But the capsule keeps its radioactive atoms sealed inside. Its rays can reach you, and that counts as a dose, but they do not turn you into a source. You do not become a torch by standing in torchlight.',
   parent:'Your child may think that being near a sealed radioactive source makes a person radioactive.',
   talk:'Ask: “If you stand in the light of a torch, do you start giving out light? What is different about a sealed capsule?”'});
 NEXT.misc({id:'sy-keep',c:'sy-ionising',
-  kid:'Lots of people think it is fine to pick up, keep or collect radioactive things if they look small or old. But only trained grown-ups handle them, with tongs, boxes and rules. If you ever see a radiation warning sign, stay away and tell a grown-up.',
+  kid:'Only trained grown-ups handle radioactive things, with tongs, boxes and rules, even small or old ones. So never pick up, keep or collect them. If you ever see a radiation warning sign, stay away and tell a grown-up.',
   parent:'Your child may think a small or old radioactive object is safe to pick up, keep or collect.',
   talk:'Ask: “If you find something with a yellow warning sign, who should you tell? Why do we not even touch it to check?”'});
 NEXT.misc({id:'sy-open-alarm',c:'sy-ionising',
-  kid:'Lots of people think it is safe to open a smoke alarm and look at the tiny radioactive part. But that part is only safe because it is sealed inside. Nobody should open a smoke alarm. If one is old or broken, give it to a grown-up.',
+  kid:'Many people first think it is fine to open a smoke alarm and look at the tiny radioactive part. But that part is only safe because it is sealed inside. Nobody should open a smoke alarm. If one is old or broken, give it to a grown-up.',
   parent:'Your child may think taking a smoke alarm apart is harmless because the radioactive part is tiny.',
   talk:'Ask: “Why is a sealed case important? Who should change an old smoke alarm?”'});
 NEXT.misc({id:'sy-any-bad',c:'sy-ionising',
-  kid:'Lots of people think any ray at all, even the tiniest, is dangerous. But the danger depends on the DOSE. The tiny natural background dose on the roof is normal everywhere, and the risk from it is very low. A big dose is the problem, like too much sunshine.',
+  kid:'A common idea is that any ray at all, even the tiniest, is dangerous. But the danger depends on the DOSE. The tiny natural background dose on the roof is normal everywhere, and the risk from it is very low. A big dose is the problem, like too much sunshine.',
   parent:'Your child may think every bit of radioactive radiation is dangerous, even the tiny natural background.',
   talk:'Ask: “A little sunshine is fine, but a whole day in the hot sun can burn. How is that like the dose of rays?”'});
 NEXT.misc({id:'sy-lead-all',c:'sy-rules',
-  kid:'Lots of people think lead stops ALL the rays. But in the toy each lead sheet only HALVES the rate: 16, 8, 4, 2 units a minute at 1 m. Lead cuts gamma rays a lot, but some always get through, so the dose is never exactly zero.',
+  kid:'In the toy each lead sheet only HALVES the rate: 16, 8, 4, 2 units a minute at 1 m. Lead cuts gamma rays a lot, but some always get through, so the dose is never exactly zero.',
   parent:'Your child may think a lead shield stops every ray, so any lead at all means no dose.',
   talk:'Ask: “If every sheet halves the rays, how many sheets would it take to reach exactly zero? What does that tell us?” (It never quite gets there.)'});
 NEXT.misc({id:'sy-dist-half',c:'sy-rules',
-  kid:'Lots of people think twice as far gives half as much. But the rays spread out into a bigger and bigger space, so twice as far gives a QUARTER. In the toy, the rate went 16, 4, 1 units a minute at 1 m, 2 m and 4 m.',
+  kid:'You are not alone if you think twice as far gives half as much. But the rays spread out into a bigger and bigger space, so twice as far gives a QUARTER. In the toy, the rate went 16, 4, 1 units a minute at 1 m, 2 m and 4 m.',
   parent:'Your child may think doubling the distance halves the dose rate, instead of cutting it to a quarter.',
   talk:'Ask: “Hold a torch 1 metre from a wall, then 2 metres. The circle of light gets bigger. Why is each part of it fainter?”'});
 NEXT.misc({id:'sy-time-ignore',c:'sy-rules',
-  kid:'Lots of people think only the distance and the shield matter, and that the time makes no difference. But dose = rate × time. Twice as long means twice the dose. In the toy, 4 minutes at 1 m gave 64 units, and 2 minutes gave 32.',
+  kid:'Dose = rate × time, so time matters as well as distance and shield. Twice as long means twice the dose. In the toy, 4 minutes at 1 m gave 64 units, and 2 minutes gave 32.',
   parent:'Your child may think how long you stay does not change your dose, only where you stand.',
   talk:'Ask: “You stand in the sun for 5 minutes, or for 5 hours. Which gives the bigger dose? Why do we stay in the shade at midday?”'});
 

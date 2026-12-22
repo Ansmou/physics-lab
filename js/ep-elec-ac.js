@@ -19,35 +19,35 @@ NEXT.concept({id:'al-hz',name:'Faster spin, higher frequency, and the mains',wor
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'al-battery-like',c:'al-flip',
-  kid:'Lots of people think a generator pushes steadily one way, like a battery. But a spinning coil swaps its push every half turn, so its trace is a wave. Only a battery draws a flat line.',
+  kid:'A spinning coil swaps its push every half turn, so its trace is a wave. It does not push steadily one way like a battery. Only a battery draws a flat line.',
   parent:'Your child may think every source of electricity gives a steady one-way current, like a battery.',
   talk:'Ask: “A swing goes forward, then back. A rickshaw on a straight road goes only forward. Which one is like a battery, and which one is like our pinwheel?”'});
 NEXT.misc({id:'al-blink-broken',c:'al-flip',
-  kid:'Lots of people think a blinking bulb means a loose wire. A loose wire flickers at random. Our pinwheel bulb blinked in time with the wheel. The current really does swap direction, and it is zero for a moment each time.',
+  kid:'It is easy to think a blinking bulb means a loose wire. A loose wire flickers at random. Our pinwheel bulb blinked in time with the wheel. The current really does swap direction, and it is zero for a moment each time.',
   parent:'Your child may think a blinking bulb always means a loose or broken connection.',
   talk:'Ask: “If a wire were loose, would the blinks follow the speed of the wheel, or would they be random?”'});
 NEXT.misc({id:'al-round',c:'al-flip',
-  kid:'Lots of people think the current goes round and round the loop one way, even with a.c. But with a.c. the tiny charges only shuffle a little way forward and back, again and again. With a battery, they do go round.',
+  kid:'Picture the tiny charges with a.c.: they shuffle a little way forward and back, again and again. They do not go round and round the loop one way. With a battery, they do go round.',
   parent:'Your child may think that alternating current still circulates round the circuit in one direction.',
   talk:'Ask: “Push a rickshaw forward and back, forward and back, along one short bit of road. Does it ever go all the way round the bazaar?”'});
 NEXT.misc({id:'al-below-zero',c:'al-flip',
-  kid:'Lots of people think the line below the middle means a smaller push, no push, or a switched-off bulb. But below the middle line the push is simply the other way round. The bulb still lights there, and is dark only where the line crosses the middle.',
+  kid:'Below the middle line, the push is simply the other way round. It is not smaller or gone. The bulb still lights there, and is dark only where the line crosses the middle.',
   parent:'Your child may think that a negative part of a voltage graph means there is no voltage, instead of a push in the opposite direction.',
   talk:'Ask: “If going up the stairs is plus, is going down the stairs zero? Or is it the other way round?”'});
 NEXT.misc({id:'al-fast-blinks',c:'al-hz',
-  kid:'Lots of people think a faster wheel makes the bulb blink more and more. But when flashes come very fast, your eyes cannot follow them. A fast a.c. bulb looks steady, even though it is still flashing.',
+  kid:'Many people first think a faster wheel makes the bulb blink more and more. But when flashes come very fast, your eyes cannot follow them. A fast a.c. bulb looks steady, even though it is still flashing.',
   parent:'Your child may think that a higher frequency makes flicker easier to see, when very fast flashes blur into a steady light (in the toy from 10 flashes a second; real eyes need about 50).',
   talk:'Spin a pencil very fast, or flick a fan on high. Ask: “Can you see each blade? Why does the fast fan look like a blur?”'});
 NEXT.misc({id:'al-hz-volts',c:'al-hz',
-  kid:'Lots of people think hertz tell how strong the push is. But hertz count how many waves happen every second. Volts tell the size of the push. The mains is 230 volts AND 50 hertz, two different numbers.',
+  kid:'Take the mains: it is 230 volts AND 50 hertz, two different numbers. Volts tell the size of the push. Hertz count how many waves happen every second, not how strong the push is.',
   parent:'Your child may mix up frequency (hertz) with voltage (volts), thinking a bigger number of hertz means a stronger push.',
   talk:'Ask: “A bell rings 50 times a second. Does that tell you how loud it is, or how often it rings?”'});
 NEXT.misc({id:'al-mains-battery',c:'al-hz',
-  kid:'Lots of people think the wall socket works like a big battery, with a steady one-way push. But the mains is alternating current. It makes 50 full back-and-forth swings every second (50 hertz), so its trace is a wave.',
+  kid:'A common idea is that the wall socket works like a big battery, with a steady one-way push. But the mains is alternating current. It makes 50 full back-and-forth swings every second (50 hertz), so its trace is a wave.',
   parent:'Your child may think the mains gives direct current, like a battery.',
   talk:'Ask a grown-up to show you the “50 Hz” on a label. Ask: “Why would a steady battery not need a number in hertz?”'});
 NEXT.misc({id:'al-mains-safe',c:'al-hz',
-  kid:'Lots of people think the mains is just like a battery and a quick touch is fine. But it pushes with about 230 volts, about 150 times more than one cell, and that can hurt or even kill. Never touch sockets or bare wires.',
+  kid:'Never touch sockets or bare wires. The mains is not like a battery: it pushes with about 230 volts, about 150 times more than one cell. A quick touch can hurt or even kill.',
   parent:'Your child may think mains electricity is no more dangerous than a small battery.',
   talk:'Say: “A little cell is gentle. The wall socket pushes 150 times harder. That is why only an electrician touches the wires.”'});
 

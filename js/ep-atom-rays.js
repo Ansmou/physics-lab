@@ -5,7 +5,7 @@
 /* ---------- the words this episode introduces ---------- */
 PL.word({id:'alpha-particle',w:'alpha particle',say:'AL-fuh PAR-tih-kul',room:'5.2',mean:'A heavy lump thrown out of some unstable nuclei: 2 protons and 2 neutrons stuck together. It does not go far. A sheet of paper, or a few centimetres of air, stops it.',ex:'One sheet of paper stopped the alpha particles, so the clicks fell back to the usual background.',root:'Alpha is the first letter of the Greek alphabet, like our A. These rays got the first letter because they are stopped soonest: they get the least far.',ur:'الفا ذرہ',formal:'An alpha particle is two protons and two neutrons bound together. It is the same as a helium nucleus. It is emitted by some unstable nuclei. It carries a positive charge and is strongly ionising, but it has the least penetrating power of the three kinds of nuclear radiation. It is stopped by a sheet of paper or by a few centimetres of air.'});
 PL.word({id:'beta-particle',w:'beta particle',say:'BAY-tuh PAR-tih-kul',room:'5.2',mean:'A tiny, very fast electron thrown out of the nucleus of some unstable atoms. It goes through paper, but a few millimetres of aluminium stop it.',ex:'The beta particles went through the paper, but the aluminium sheet stopped them.',root:'Beta is the second letter of the Greek alphabet, like our B. These rays got the second letter because they get further than alpha rays do.',ur:'بیٹا ذرہ',formal:'A beta particle (beta-minus) is a high-speed electron emitted from the nucleus of some unstable atoms. Inside the nucleus a neutron changes into a proton, and the new electron is thrown out. It carries a negative charge. It is more penetrating than an alpha particle and less ionising. It passes through paper but is stopped by a few millimetres of aluminium.'});
-PL.word({id:'gamma-ray',w:'gamma ray',say:'GAM-uh ray',room:'5.2',mean:'A ray of pure energy sent out by some unstable nuclei. It is in the same family as light and X-rays, but with even more energy. It goes through paper and thin metal. Thick lead cuts it down a lot, but never stops all of it.',ex:'Even behind the thick lead the counter clicked more than usual, because some gamma rays got through.',root:'Gamma is the third letter of the Greek alphabet, just as C is the third letter of ours. These rays got the third letter because they get the furthest of the three.',ur:'گاما شعاع',formal:'A gamma ray is a very short-wavelength electromagnetic wave emitted by an unstable nucleus when it settles to a lower energy. It has no mass and no charge. It is the most penetrating of the three kinds of nuclear radiation and the least ionising. Thick lead or concrete reduces its intensity a great deal, but never absorbs all of it. Alpha, beta and gamma were named in the order of how far they penetrate.'});
+PL.word({id:'gamma-ray',w:'gamma ray',say:'GAM-uh ray',room:'5.2',mean:'A wave that carries energy, sent out by some unstable nuclei. It is in the same family as light and X-rays, but with even more energy. It goes through paper and thin metal. Thick lead cuts it down a lot, but never stops all of it.',ex:'Even behind the thick lead the counter clicked more than usual, because some gamma rays got through.',root:'Gamma is the third letter of the Greek alphabet, just as C is the third letter of ours. These rays got the third letter because they get the furthest of the three.',ur:'گاما شعاع',formal:'A gamma ray is a very short-wavelength electromagnetic wave emitted by an unstable nucleus when it settles to a lower energy. It has no mass and no charge. It is the most penetrating of the three kinds of nuclear radiation and the least ionising. Thick lead or concrete reduces its intensity a great deal, but never absorbs all of it. Alpha, beta and gamma were named in the order of how far they penetrate.'});
 
 /* ---------- the ideas ---------- */
 NEXT.concept({id:'ry-stop',name:'Three kinds of rays, three different shields',world:'atom',room:'5.2',
@@ -13,37 +13,37 @@ NEXT.concept({id:'ry-stop',name:'Three kinds of rays, three different shields',w
   dinner:'A sealed capsule makes a Geiger counter click a lot, and a sheet of paper makes the clicks fall back to normal. Which kind of ray is it, and which kind would need a thick block of lead to cut it down? (Paper stops alpha. Gamma needs thick lead, and even that only cuts it down.)',
   home:'Do not look for anything radioactive: only trained grown-ups ever handle that. Make a safe model with a torch instead (a torch is NOT radioactive). Shine it at a wall through one sheet of paper, then through a sheet of kitchen foil, then through a thick book. Write down how much light gets through each time. Different shields let through different amounts, and that is the idea.'});
 NEXT.concept({id:'ry-what',name:'What alpha, beta and gamma are made of',world:'atom',room:'5.2',
-  sum:'An alpha particle is a heavy lump of 2 protons and 2 neutrons stuck together (a helium nucleus). A beta particle is a tiny, very fast electron thrown out of the nucleus. A gamma ray is not a lump at all: it is a ray of pure energy, in the same family as light and X-rays but with even more energy. The names go in the order of how far the rays get: alpha the least, gamma the most. All three come from the nucleus of an unstable atom, and all three can knock electrons out of atoms. Being stopped by paper does not make a ray harmless, so children never touch a source.',
-  dinner:'Which of alpha, beta and gamma is a ray of energy, like light and X-rays, and which one is a lump of 2 protons and 2 neutrons? (Gamma is the ray of energy. Alpha is the lump.) Why is it a good rule that only trained adults handle radioactive sources?',
+  sum:'An alpha particle is a heavy lump of 2 protons and 2 neutrons stuck together (a helium nucleus). A beta particle is a tiny, very fast electron thrown out of the nucleus. A gamma ray is not a lump at all: it is a wave that carries energy, in the same family as light and X-rays but with even more energy. The names go in the order of how far the rays get: alpha the least, gamma the most. All three come from the nucleus of an unstable atom, and all three can knock electrons out of atoms. Being stopped by paper does not make a ray harmless, so children never touch a source.',
+  dinner:'Which of alpha, beta and gamma is a wave that carries energy, like light and X-rays, and which one is a lump of 2 protons and 2 neutrons? (Gamma is the wave. Alpha is the lump.) Why is it a good rule that only trained adults handle radioactive sources?',
   home:'Draw the three rays as three pictures. For alpha, draw a lump made of four balls: 2 red ones for protons and 2 grey ones for neutrons. For beta, draw one tiny dot with a speed trail. For gamma, draw a wavy line. Then colour in which shield stops each: paper, aluminium or lead. Never look for real radioactive things.'});
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ry-paper-all',c:'ry-stop',
-  kid:'Lots of people think one sheet of paper stops every kind of radioactive ray. But in the toy paper stopped only capsule A. The rays from B and C went straight through it, and the clicks hardly changed.',
+  kid:'Look back at the toy: paper stopped only capsule A. The rays from B and C went straight through it, and the clicks hardly changed. So one sheet of paper does not stop every kind of ray.',
   parent:'Your child may think a thin shield, such as a sheet of paper, stops all radioactive rays.',
   talk:'Ask: “Paper stopped capsule A. Did it stop B and C? What did they need instead?”'});
 NEXT.misc({id:'ry-nothing-stops',c:'ry-stop',
-  kid:'Lots of people think radioactive rays go through everything and nothing can stop them. But every kind can be stopped, or cut down, by something. Paper stops alpha, a thin sheet of aluminium stops beta, and thick lead cuts gamma down a lot.',
+  kid:'Every kind of radioactive ray can be stopped, or cut down, by something. Paper stops alpha, a thin sheet of aluminium stops beta, and thick lead cuts gamma down a lot.',
   parent:'Your child may think nothing can stop radioactive rays, so shielding is pointless.',
   talk:'Ask: “Each capsule needed a different shield. What stopped capsule A? What stopped B? What helped with C?”'});
 NEXT.misc({id:'ry-lead-zero',c:'ry-stop',
-  kid:'Lots of people think a thick block of lead stops gamma rays completely. But gamma rays are stopped by chance, bit by bit. In the toy, 2 cm of lead still left about 60 clicks a minute, which is more than the usual background of about 24. Thick lead cuts gamma down a lot, but never to nothing.',
+  kid:'It is easy to think a thick block of lead stops gamma rays completely. But gamma rays are stopped by chance, bit by bit. In the toy, 2 cm of lead still left about 60 clicks a minute, more than the usual background of about 24. Thick lead cuts gamma down a lot, but never to nothing.',
   parent:'Your child may think a thick enough shield stops every single gamma ray, instead of reducing them a lot.',
   talk:'Ask: “The lead took C from about 420 clicks down to about 60. Was that zero? What would you do to get even fewer?” (A thicker block, or more distance.)'});
 NEXT.misc({id:'ry-big-through',c:'ry-what',
-  kid:'Lots of people think the biggest, heaviest ray must go through the most. It is the other way round! The big alpha lump keeps bumping into atoms and is stopped soonest. Gamma is a ray of energy, not a lump, and it goes the furthest.',
+  kid:'Many people first think the biggest, heaviest ray must go through the most. It is the other way round! The big alpha lump keeps bumping into atoms and is stopped soonest. Gamma is a wave, not a lump, and it goes the furthest.',
   parent:'Your child may think the biggest or heaviest ray is the most penetrating, when alpha (the biggest) is the least penetrating.',
   talk:'Ask: “Who gets through a crowded market faster, a very wide person or a slim one? What does that tell you about alpha and gamma?”'});
 NEXT.misc({id:'ry-gamma-bits',c:'ry-what',
-  kid:'Lots of people think a gamma ray is a tiny lump of stuff, like alpha and beta. But a gamma ray is not made of anything you could hold. It is a ray of pure energy, in the same family as light and X-rays, with even more energy.',
+  kid:'A gamma ray is not a tiny lump of stuff, as alpha and beta are. It is a wave that carries energy, in the same family as light and X-rays, with even more energy.',
   parent:'Your child may think gamma rays are tiny particles of matter, like alpha and beta particles, instead of electromagnetic waves.',
-  talk:'Ask: “Light and X-rays are rays of energy. Which of the three radioactive rays belongs with them?” (Gamma.)'});
+  talk:'Ask: “Light and X-rays are waves that carry energy. Which of the three radioactive rays belongs with them?” (Gamma.)'});
 NEXT.misc({id:'ry-beta-shell',c:'ry-what',
-  kid:'Lots of people think a beta particle is one of the electrons that whirl round the outside of an atom. But it comes from inside the nucleus. The nucleus makes a very fast electron and throws it out.',
+  kid:'A common idea is that a beta particle is one of the electrons that whirl round the outside of an atom. But it comes from inside the nucleus. The nucleus makes a very fast electron and throws it out.',
   parent:'Your child may think a beta particle is one of the atom’s outer electrons, instead of an electron emitted from the nucleus.',
   talk:'Ask: “The nucleus is in the middle of the atom. Where did the beta particle start its journey?”'});
 NEXT.misc({id:'ry-alpha-safe',c:'ry-what',
-  kid:'Lots of people think a ray that paper can stop must be harmless. But all three kinds can knock electrons out of atoms, which can hurt living cells. If a source got inside a body, there would be no paper in the way. That is why only trained adults handle sources, and children never touch them.',
+  kid:'All three kinds can knock electrons out of atoms, which can hurt living cells. So a ray that paper stops is not harmless. If a source got inside a body, there would be no paper in the way. That is why only trained adults handle sources, and children never touch them.',
   parent:'Your child may think alpha rays are harmless because a sheet of paper stops them.',
   talk:'Ask: “Paper stops alpha outside the body. What would happen if a source got inside? Why do we keep sources sealed and use tongs?”'});
 
@@ -107,13 +107,13 @@ NEXT.episode({
   /* 3. the toy: a test bench. A capsule (held in tongs by Zara, children behind the red line), a shield and a Geiger counter.
      GO counts clicks for one minute, sped up to 4.2 seconds. The counts are random, so the notebook keeps the average of every run.
      The practice capsule ? is secretly a copy of A, B or C. Test it with shields, press My guess to choose A, B or C, then Check.
-     Show the rays draws the invisible rays: A sends heavy lumps (2 protons, 2 neutrons), B tiny fast dots, C rays of energy. */
+     Show the rays draws the invisible rays: A sends heavy lumps (2 protons, 2 neutrons), B tiny fast dots, C waves that carry energy. */
   toy:function(api){
     var st=api.state,PI=Math.PI,i,j;
     var INK='#17395c',CW='rgba(255,253,246,.95)';
     var CAPN=['A','B','C','?'],CAPC=['#e2574c','#3f87c9','#d99a14','#8e9aa6'];
     var SHN=['none','paper','alum.','lead'],SHL=['no shield','paper','aluminium 3 mm','lead 2 cm'],SHS=['nothing','the paper','the aluminium','the lead'];
-    var KCAP=['Rays: a heavy lump','Rays: a tiny fast dot','Rays: a ray of energy','Rays: ?'];
+    var KCAP=['Rays: a heavy lump','Rays: a tiny fast dot','Rays: a wave of energy','Rays: ?'];
     var HALF=[0,2,4,12],RH=[10,6,11,6];
     var BG=24,T=4.2;
     var MEAN=[[424,24,24,24],[424,424,24,24],[424,424,400,60]];
@@ -265,7 +265,7 @@ NEXT.episode({
     function spriteAt(who,f,x,y,w,h){var s=spr(who,f);if(s)ctx.drawImage(s,x,y,w,h);}
     function colX(c){return NBX+LW+CWD*(c+.5);}
     function rowY(s){return RY0+s*RDY;}
-    /* one ray: A a heavy lump (2 protons, red, and 2 neutrons, grey), B a tiny fast dot, C a ray of energy, ? an unknown dot */
+    /* one ray: A a heavy lump (2 protons, red, and 2 neutrons, grey), B a tiny fast dot, C a wave that carries energy, ? an unknown dot */
     function drawRay(k,x,y){
       var n,xx,yy;
       if(k===0){
@@ -407,17 +407,17 @@ NEXT.episode({
     {who:'noor',face:'think',say:'So A, B and C really ARE three different kinds. Each one needs a different shield. Do they have names?'},
     {who:'zara',face:'smug',say:'They do! Scientists use Greek letters, in the order of how far the rays get. A is the {{alpha-particle|alpha particle}}. B is the {{beta-particle|beta particle}}. C is the {{gamma-ray|gamma ray}}. Alpha, beta, gamma: A, B, C!'},
     {who:'zara',face:'think',say:'An alpha particle is a heavy lump: 2 {{proton|protons}} and 2 {{neutron|neutrons}} stuck together. A beta particle is a tiny, very fast {{electron}}, thrown out of the {{nucleus}} of an unstable atom.'},
-    {who:'zara',face:'cheer',say:'A gamma ray is not a lump at all. It is a ray of pure energy, in the {{electromagnetic}} family with light and {{x-ray|X-rays}}, but with even more energy than X-rays.'},
+    {who:'zara',face:'cheer',say:'A gamma ray is not a lump at all. It is a wave that carries energy, in the {{electromagnetic}} family with light and {{x-ray|X-rays}}, but with even more energy than X-rays.'},
     {who:'sami',face:'wow',say:'Why is the BIG lump stopped first? I thought big things push through everything!'},
-    {who:'zara',face:'smug',say:'A big lump keeps bumping into atoms, so it soon runs out of energy. A ray of energy slips past them more easily. Careful: all three can knock electrons out of atoms, so none is safe to touch.'}
+    {who:'zara',face:'smug',say:'A big lump keeps bumping into atoms, so it soon runs out of energy. A gamma ray is a wave, so it slips past them more easily. Careful: all three can knock electrons out of atoms, so none is safe to touch.'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */
   why:[
-    {q:'But why does paper stop the big lump, and not the ray of energy?',a:'Think of walking through a crowded market. A big, wide person bumps into people all the time and soon has to stop. A slim, quick person slips through. An alpha particle is a big, heavy lump. It keeps bumping into the atoms in the paper, and soon runs out of energy. A gamma ray is not a lump, so it slips past most atoms, and an atom is mostly empty space. It is only a picture, but it is a good one.'},
+    {q:'But why does paper stop the big lump, and not the gamma ray?',a:'Think of walking through a crowded market. A big, wide person bumps into people all the time and soon has to stop. A slim, quick person slips through. An alpha particle is a big, heavy lump. It keeps bumping into the atoms in the paper, and soon runs out of energy. A gamma ray is not a lump, so it slips past most atoms, and an atom is mostly empty space. It is only a picture, but it is a good one.'},
     {q:'If lead cannot stop gamma rays completely, why do people use it?',a:'Each bit of lead stops some of the gamma rays and lets the rest go on to the next bit. More lead means fewer rays left. But a few always get through. In the toy, 2 cm of lead took capsule C from about 420 clicks a minute down to about 60. Of those 60, about 24 are just the usual background. Lead is a very good shield, but never a perfect one.'},
     {q:'But why does Zara hold each capsule so close to the counter?',a:'Alpha particles are stopped by just a few centimetres of air. So the capsule must be very close, or the counter would hear nothing. Beta particles can travel about a metre through air. Gamma rays go further still, but they get weaker with distance. At 2 cm, all three reach the counter.'},
-    {q:'Where do the rays come from?',a:'From the nucleus of an unstable atom. Some nuclei are a bit wobbly, and one day they change. They throw out a heavy lump, a fast electron or a ray of energy. An atom that throws out an alpha or a beta particle turns into a different kind of atom. Its number of protons changes. A gamma ray just carries away some extra energy.'}
+    {q:'Where do the rays come from?',a:'From the nucleus of an unstable atom. Some nuclei are a bit wobbly, and one day they change. They throw out a heavy lump, a fast electron or a wave that carries energy. An atom that throws out an alpha or a beta particle turns into a different kind of atom. Its number of protons changes. A gamma ray just carries away some extra energy.'}
   ],
 
   /* 6. Your Turn to Play */
@@ -426,8 +426,8 @@ NEXT.episode({
       opts:[{t:'Only the usual background clicks',m:'ry-lead-zero'},'Far fewer, but more than background',{t:'About the same as before: lead is no use',m:'ry-nothing-stops'}],a:1,
       why:'Thick lead cuts gamma rays down a lot, but it never stops every one. In the toy, 2 cm of lead left about 60 clicks a minute. That is more than the usual background of about 24.'},
     {type:'teach',c:'ry-what',uses:['gamma-ray','alpha-particle'],q:'(Biscuit studies the notebook. “Mrrow? Why can gamma go through paper when alpha cannot?”) What do you teach her?',
-      opts:['It is a ray of pure energy, not a lump at all',{t:'It is a bigger, heavier lump than alpha',m:'ry-big-through'},{t:'It is a smaller lump of the same stuff',m:'ry-gamma-bits'}],a:0,
-      why:'A gamma ray is not a lump of matter at all. It is a ray of pure energy, so it slips past atoms much more easily than a heavy lump can. The big alpha lump is stopped soonest, not last.'},
+      opts:['It is a wave that carries energy, not a lump',{t:'It is a bigger, heavier lump than alpha',m:'ry-big-through'},{t:'It is a smaller lump of the same stuff',m:'ry-gamma-bits'}],a:0,
+      why:'A gamma ray is not a lump of matter at all. It is a wave that carries energy, so it slips past atoms much more easily than a heavy lump can. The big alpha lump is stopped soonest, not last.'},
     {c:'ry-stop',uses:['alpha-particle','beta-particle','gamma-ray'],q:'A mystery capsule gives about 420 clicks with nothing in the way, and about 420 with paper. With 3 mm of aluminium it gives about 24. What is it?',
       opts:[{t:'Alpha: the biggest lump goes through the most',m:'ry-big-through'},{t:'Gamma: nothing can stop gamma rays at all',m:'ry-nothing-stops'},'Beta: it passes paper, aluminium stops it'],a:2,
       why:'Paper let the rays through, so it is not alpha. Aluminium stopped them, so it is not gamma, which goes through thin aluminium. That leaves beta. The three capsules in the toy show exactly this pattern.'},
@@ -468,7 +468,7 @@ NEXT.episode({
       why:'Only the number of protons decides the element: 6 protons is carbon, and 8 protons is oxygen. Electrons change the charge, and neutrons change the mass, but neither changes the name.'},
     {c:'hr-radiation',uses:['infrared'],q:'Sami feels the Sun’s warmth on his face. Between him and the Sun there is a very long stretch of empty space. What carries the warmth?',
       opts:[{t:'Hot air that blows down from the Sun',m:'hr-air-carries'},'Infrared waves, which need no air',{t:'Nothing: empty space blocks all warmth',m:'hr-space-blocks'}],a:1,
-      why:'The Sun’s warmth crosses empty space as infrared waves. They need no air or other material to carry them. Hot air only rises, and there is almost no air between us and the Sun.'},
+      why:'The Sun’s warmth crosses empty space as infrared waves. They need no air or other material to carry them. Hot air mostly rises, and there is almost no air between us and the Sun.'},
     {c:'ws-uses',uses:['ultraviolet','x-ray'],q:'Sami says: “Ultraviolet and X-rays are invisible, so they cannot hurt me.” What is true?',
       opts:[{t:'He is right: waves we cannot see cannot hurt',m:'ws-xuv-harmless'},{t:'Only waves we feel as heat can hurt us'},'Too much can still harm skin and cells'],a:2,
       why:'Invisible waves can still do harm. Too much ultraviolet burns skin, and too much X-ray harms the cells inside us. That is why we use hats, sun cream and careful doctors.'}

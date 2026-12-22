@@ -17,27 +17,27 @@ NEXT.concept({id:'hv-where',name:'Convection happens in fluids, not solids',worl
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hv-heat-rises',c:'hv-convection',
-  kid:'Lots of people say “heat rises”. But heat is not a thing that floats. It is the WARM AIR (or warm water) that rises, because it has expanded and got lighter for its size. The thermal energy just rides along inside it.',
+  kid:'People often say “heat rises”. But heat is not a thing that floats. It is the WARM AIR (or warm water) that rises, because it has expanded and got lighter for its size. The thermal energy just rides along inside it.',
   parent:'Your child may think heat itself floats upwards, instead of warm air or water moving up because it is lighter for its size than the cooler fluid around it.',
   talk:'Ask: “If I warm a metal bar, does the heat float out of the top?” Then look at a candle, where the warm AIR above the flame really does float up.'});
 NEXT.misc({id:'hv-cold-heavy',c:'hv-convection',
-  kid:'Lots of people think cold air sinks because it is “full of cold”. But cold is not a stuff. Cool air is just air whose particles are packed closer together, so a blob of it is heavier for its size than a blob of warm air.',
+  kid:'Cold is not a stuff, so cool air is not “full of cold”. Its particles are just packed closer together, so a blob of it is heavier for its size than a blob of warm air. That is why it sinks.',
   parent:'Your child may think cold is a substance that fills the air and weighs it down, instead of seeing cooler air as more closely packed particles.',
   talk:'Draw the same ten dots squeezed into a small box and spread out in a big box. Ask: “Which box is heavier for its size? Which one is the cool air?”'});
 NEXT.misc({id:'hv-lighter-particles',c:'hv-convection',
-  kid:'Lots of people think warm air rises because its particles get lighter. But every particle weighs exactly the same. Warm air has the same particles, just spread out, so there are fewer of them in each blob of air.',
+  kid:'Picture two blobs of air the same size. Every particle in them weighs exactly the same. But in the warm blob they are spread out, so there are fewer of them. That is why warm air rises.',
   parent:'Your child may think heating makes the particles themselves lighter. The particles stay the same. They spread apart, so the fluid becomes less dense.',
   talk:'Ask: “If the particles are the same, why is a blob of warm air lighter for its size?” (They are spread out, so fewer of them fit in the same space.)'});
 NEXT.misc({id:'hv-solid-conv',c:'hv-where',
-  kid:'Lots of people think convection can happen in anything, even a metal spoon. But convection needs something that can FLOW, like a liquid or a gas. In a solid the particles stay in their places, so warmth creeps along by conduction instead.',
+  kid:'It is easy to think convection can happen in anything, even a metal spoon. But convection needs something that can FLOW, like a liquid or a gas. In a solid the particles stay in their places, so warmth creeps along by conduction instead.',
   parent:'Your child may think convection can happen in a solid. It needs a fluid, because the warm part has to move around and carry its thermal energy with it.',
   talk:'Ask: “Can the hot end of a metal spoon float up to the top, like warm air?” Then ask what a solid cannot do that a liquid or a gas can do.'});
 NEXT.misc({id:'hv-heater-top',c:'hv-where',
-  kid:'Lots of people think a heater should go up high, or that it does not matter where it goes. But warm air rises, so a heater up high only warms the ceiling. Low down, it starts a loop that warms the whole room. Cold things work best up high, because cool air sinks.',
+  kid:'Picture a heater up high: warm air rises, so it only warms the ceiling. Put it low down, and it starts a loop that warms the whole room. Where it goes does matter. Cold things work best up high, because cool air sinks.',
   parent:'Your child may think the height of a heater or a cold box does not matter, or that a heater works best near the ceiling.',
   talk:'Ask: “Where does warm air go? So where should we put a heater to warm the whole room? And where should the ice go in a cool box?”'});
 NEXT.misc({id:'hv-one-way',c:'hv-convection',
-  kid:'Lots of people think the warm air just goes up and up, and that is the end. But the air has to go somewhere! At the top it cools, then it sinks, and it comes back to be warmed again. That loop is a convection current.',
+  kid:'You are not alone if you picture warm air just going up and up. But the air has to go somewhere! At the top it cools, then it sinks, and it comes back to be warmed again. That loop is a convection current.',
   parent:'Your child may see only the rising part, not the whole loop in which cooler fluid sinks and takes the place of the warm fluid.',
   talk:'Ask: “When the warm air leaves the bottom, what takes its place? And what happens to the warm air when it reaches the ceiling?”'});
 

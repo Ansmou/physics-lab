@@ -20,27 +20,27 @@ NEXT.concept({id:'ac-decel',name:'Deceleration: slowing down is acceleration too
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ac-fast-big',c:'ac-accel',
-  kid:'Lots of people think a fast thing must have a big acceleration. But acceleration is about CHANGE. A train at a steady 30 m/s is very fast and has zero acceleration.',
+  kid:'Picture a train at a steady 30 m/s. It is very fast, yet it has zero acceleration. That is because acceleration is about CHANGE, not about being fast.',
   parent:'Your child may be mixing up speed with acceleration, because both feel like "how fast". Acceleration is how quickly the speed changes.',
   talk:'Ask: if a car drives at 100 km/h and the needle never moves, is it accelerating? Nothing is changing, so no. Then ask when the needle DOES move.'});
 NEXT.misc({id:'ac-speedup-only',c:'ac-decel',
-  kid:'Lots of people think acceleration only means speeding up. But braking changes the speed too. Slowing down is acceleration as well. We call it deceleration.',
+  kid:'Slowing down is acceleration as well, because braking changes the speed too. We call it deceleration. So acceleration is not only about speeding up.',
   parent:'Everyday speech uses "accelerate" only for speeding up. In physics any change of speed counts, including slowing down.',
   talk:'Next time you brake in a car or on a bike, say: "Our speed is going down every second, so we have a deceleration."'});
 NEXT.misc({id:'ac-const-accel',c:'ac-accel',
-  kid:'Lots of people think anything that is moving must be accelerating. But if the speed stays the same, the acceleration is zero, even if it is moving very fast.',
+  kid:'Many people first think anything that is moving must be accelerating. But if the speed stays the same, the acceleration is zero, even if it is moving very fast.',
   parent:'Your child may think "moving" and "accelerating" are the same thing. A steady speed means zero acceleration.',
   talk:'Ask: if you walk at a steady pace down the corridor, is your speed changing? So what is your acceleration? Then ask what you must do to accelerate.'});
 NEXT.misc({id:'ac-heavy',c:'ac-accel',
-  kid:'Lots of people think heavy things speed up faster down a slope. But on a smooth slope, a heavy toy car and an empty one of the same kind speed up at about the same rate.',
+  kid:'It is easy to think heavy things speed up faster down a slope. But on a smooth slope, a heavy toy car and an empty one of the same kind speed up at about the same rate.',
   parent:'This is a very old idea, and clever people believed it for centuries. For two things of the same kind on a smooth slope, extra weight does not change the acceleration.',
   talk:'Try it at home: load one toy car with coins and leave another empty, then roll both down a book ramp together. Which one wins? Talk about why you were surprised.'});
 NEXT.misc({id:'ac-first-sec',c:'ac-accel',
-  kid:'Lots of people think acceleration is just a speed. But it is the CHANGE in speed each second. With 2 m/s², the speed is 2 after one second, 4 after two, 6 after three, and it keeps growing.',
+  kid:'With 2 m/s², the speed is 2 after one second, 4 after two, 6 after three, and it keeps growing. So acceleration is not just a speed. It is the CHANGE in speed each second.',
   parent:'Your child may treat the acceleration number as the speed itself, or think the speed stops growing after the first second.',
   talk:'Ask them to count it out loud like the flags: "After 1 second, 2. After 2 seconds, 4. After 3 seconds...?" Let them say the pattern in their own words.'});
 NEXT.misc({id:'ac-zero-zero',c:'ac-accel',
-  kid:'Lots of people think zero speed means zero acceleration. But something can be still for one tiny moment while its speed is already changing. A spanner let go at the top of a ramp is a good example.',
+  kid:'You are not alone if you think zero speed means zero acceleration. But something can be still for one tiny moment while its speed is already changing, like a spanner let go at the top of a ramp.',
   parent:'A famous trap: a ball at the top of a throw has zero speed for a moment but is still changing its speed. Speed and acceleration are separate things.',
   talk:'Ask: when you start to run from standing still, is your speed zero for a moment? Is your speed already changing? So is the acceleration zero?'});
 

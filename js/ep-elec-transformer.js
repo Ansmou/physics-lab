@@ -19,31 +19,31 @@ NEXT.concept({id:'tr-ac',name:'A transformer needs a changing current, and canno
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'tr-flip',c:'tr-turns',
-  kid:'Lots of people turn the rule upside down. MORE turns on the OUTPUT coil gives MORE volts out. In the toy, 20 turns in and 40 turns out gave 24 V. And more turns on the INPUT coil, with the same output coil, gives FEWER volts out.',
+  kid:'In the toy, 20 turns in and 40 turns out gave 24 V. MORE turns on the OUTPUT coil gives MORE volts out. More turns on the INPUT coil, with the same output coil, gives FEWER volts out.',
   parent:'Your child may turn the turns ratio upside down, thinking that more turns on the output coil makes a smaller voltage, or more turns on the input coil makes a bigger one.',
   talk:'Ask: “Coil 1 has 20 turns and coil 2 has 10. Is the voltage out bigger or smaller than the voltage in? Which coil do we count first, the one going out or the one coming in?”'});
 NEXT.misc({id:'tr-same-volts',c:'tr-turns',
-  kid:'Lots of people think a transformer just passes the same volts along, like a long wire. But the two coils have different numbers of turns, and that changes the voltage. In the toy, 12 V went in and only 6 V came out.',
+  kid:'It is easy to think a transformer just passes the same volts along, like a long wire. But the two coils have different numbers of turns, and that changes the voltage. In the toy, 12 V went in and only 6 V came out.',
   parent:'Your child may think a transformer carries the same voltage from the input to the output, instead of changing it by the ratio of the turns.',
   talk:'Ask: “Why does a phone charger say 230 V in and 5 V out? If the box only passed the volts along, what would happen to the tablet?”'});
 NEXT.misc({id:'tr-dc-works',c:'tr-ac',
-  kid:'Lots of people think a transformer works with a battery too. But a battery gives a steady current, and a steady current makes a steady magnetic field. Coil 2 needs a CHANGING field. In the toy, the battery gave only a flicker when switched ON and OFF.',
+  kid:'Coil 2 needs a CHANGING magnetic field. A battery gives a steady current, which makes a steady field, so a transformer does not work with it. In the toy, the battery gave only a flicker when switched ON and OFF.',
   parent:'Your child may think a transformer works on a battery (steady d.c.) just as well as on the wavy a.c. from the wall.',
   talk:'Ask: “Why do chargers plug into the wall, and not into a battery? What is special about wall power?” (It keeps changing direction.)'});
 NEXT.misc({id:'tr-battery-weak',c:'tr-ac',
-  kid:'Lots of people think the battery is just too weak for a transformer. But the toy battery pushes with 12 V, the same as the wavy supply. What matters is not the size of the push. It is that the current is steady and not changing.',
+  kid:'At first it can seem that the battery is just too weak. But the toy battery pushes with 12 V, the same as the wavy supply. What matters is not the size of the push. It is that the current is steady and not changing.',
   parent:'Your child may think a transformer fails on a battery because the battery is too weak, rather than because its current is steady and not changing.',
   talk:'Ask: “The battery and the wavy supply both gave 12 V. So why did only one of them work? What is different about how they push?”'});
 NEXT.misc({id:'tr-coils-joined',c:'tr-ac',
-  kid:'Lots of people think the electricity runs from coil 1 along the iron ring into coil 2. But the two coils are not joined by any wire, and no charges cross the ring. The changing magnetic field carries the energy across.',
+  kid:'Look closely: no wire joins the two coils, and no charges cross the iron ring. The electricity does not run across. The changing magnetic field carries the energy from coil 1 to coil 2.',
   parent:'Your child may think the current flows from the first coil through the iron into the second coil, instead of a changing magnetic field linking them.',
   talk:'Ask: “The two coils never touch. So how can energy get from one to the other?” (Through the changing magnetic field in the iron ring.)'});
 NEXT.misc({id:'tr-free-energy',c:'tr-ac',
-  kid:'Lots of people think a step-up transformer makes extra energy, because the volts go up. But a transformer only moves energy from one coil to the other, and a little turns into heat. It cannot make any. When the volts go UP, the current goes DOWN.',
+  kid:'Many people first think a step-up transformer makes extra energy, because the volts go up. But it only moves energy from one coil to the other, and a little turns into heat. It cannot make any. When the volts go UP, the current goes DOWN.',
   parent:'Your child may think a step-up transformer creates extra energy because the voltage increases, instead of just moving energy across.',
   talk:'Ask: “If a step-up transformer made free energy, we would never need power stations. Why can that not be true?” (Energy cannot be made.)'});
 NEXT.misc({id:'tr-lines-fast',c:'tr-ac',
-  kid:'Lots of people think high voltage makes the electricity travel faster. But the high voltage is used so the CURRENT is small. A small current heats the long cables less, so less energy is wasted on the way to our homes.',
+  kid:'High voltage is used so the CURRENT is small, not to make electricity travel faster. A small current heats the long cables less, so less energy is wasted on the way to our homes.',
   parent:'Your child may think power lines use high voltage to make electricity travel faster, instead of to make the current smaller and waste less energy as heat.',
   talk:'Ask: “A thin cable carrying a big current gets hot. How could we send the same energy with a smaller current?” (A bigger voltage.)'});
 

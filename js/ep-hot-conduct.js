@@ -19,27 +19,27 @@ NEXT.concept({id:'hc-materials',name:'Conductors and insulators',world:'heat',ro
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hc-metal-colder',c:'hc-materials',
-  kid:'Lots of people think metal is colder than wood. But in the same room they are the SAME temperature! Metal only feels colder because it carries thermal energy away from your hand faster.',
+  kid:'In the same room, metal and wood are the SAME temperature! Metal only feels colder because it carries thermal energy away from your hand faster.',
   parent:'Your child thinks a metal object is colder than a wooden one that has been sitting in the same room.',
   talk:'Touch a metal spoon and a wooden spoon from the same drawer. Ask: “Which is colder?” Then check both with a thermometer and talk about why the metal FEELS colder.'});
 NEXT.misc({id:'hc-cold-flows',c:'hc-conduction',
-  kid:'Lots of people think cold flows into your hand. But cold is not a thing! Thermal energy always flows from hot to cold, so it is your hand’s energy that flows OUT, into the cold thing.',
+  kid:'It is easy to think cold flows into your hand. But cold is not a thing! Thermal energy always flows from hot to cold, so it is your hand’s energy that flows OUT, into the cold thing.',
   parent:'Your child talks about “cold” moving from an object into their hand, instead of thermal energy moving out of the hand.',
   talk:'Hold an ice cube and ask: “Is cold going into your hand, or is something leaving your hand?” Say it together: the energy leaves your warm hand and goes into the ice.'});
 NEXT.misc({id:'hc-particles-travel',c:'hc-conduction',
-  kid:'Lots of people think the hot particles run all the way along the rod. But the particles stay in their places and only jiggle. They bump their neighbours, and the energy is passed along.',
+  kid:'Picture a line of particles, each bumping its neighbour. That is a heated rod. No hot particle runs along it. They stay in their places and only jiggle, and the energy is passed along.',
   parent:'Your child thinks the heat travels along a solid as a stream of moving hot particles.',
   talk:'Line up some people and pass a tap on the shoulder down the line. Ask: “Did the people run, or did the tap travel?” That is how thermal energy passes along a solid.'});
 NEXT.misc({id:'hc-wood-no-heat',c:'hc-materials',
-  kid:'Lots of people think wood cannot get hot. It can! The end of a wooden spoon in hot chai gets hot too. Wood just passes the energy along very slowly, so the far end stays cool for a long time.',
+  kid:'Think of a wooden spoon in hot chai. Its end gets hot, so wood can get hot! Wood just passes the energy along very slowly, so the far end stays cool for a long time.',
   parent:'Your child thinks wood (or plastic) cannot get hot, rather than seeing that it passes thermal energy along slowly.',
   talk:'Ask: “If you hold a wooden spoon in a fire, does the end in the fire get hot?” Yes! It is the other end that stays cool for a while. Slow is not the same as never.'});
 NEXT.misc({id:'hc-all-same',c:'hc-materials',
-  kid:'Lots of people think every solid passes heat along equally well. But they do not! Metals are quick. Glass and wood are slow. That is why we choose each material with care.',
+  kid:'Solids do not all pass heat along equally well. Metals are quick. Glass and wood are slow. That is why we choose each material with care.',
   parent:'Your child thinks all solid materials conduct thermal energy equally well.',
   talk:'Look at a pan: ask why the pan is metal but the handle is wood or plastic. If all materials were the same, we would not bother to use two.'});
 NEXT.misc({id:'hc-insulator-makes-heat',c:'hc-materials',
-  kid:'Lots of people think a jumper or a blanket makes its own heat. It does not! It is an insulator. It slows down the thermal energy leaving YOUR body, so you stay warm.',
+  kid:'Many people first think a jumper or a blanket makes its own heat. It does not! It is an insulator. It slows down the thermal energy leaving YOUR body, so you stay warm.',
   parent:'Your child thinks wool, blankets or coats produce warmth rather than slowing the loss of the body’s own thermal energy.',
   talk:'Wrap a blanket round a cold water bottle and ask: “Will the blanket warm it?” Check later. The blanket cannot make heat, but it can slow heat leaving a hot bottle.'});
 

@@ -20,27 +20,27 @@ NEXT.concept({id:'wr-measure',name:'Amplitude, wavelength and frequency',world:'
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'wr-rope-travels',c:'wr-wave',
-  kid:'Lots of people think the rope runs along with the wave. But every bit of rope only moves up and down, and stays where it is. The wave is the pattern that travels, and the energy goes with it.',
+  kid:'It is easy to think the rope runs along with the wave. But every bit of rope only moves up and down, and stays where it is. The wave is the pattern that travels, and the energy goes with it.',
   parent:'Your child thinks the material (the rope, or the water) travels along with the wave, instead of only wobbling on the spot while the energy moves on.',
   talk:'Tie a sock to the middle of a long skipping rope on the floor and shake one end. Ask: “Did the sock travel to the far end, or did it only bob up and down?”'});
 NEXT.misc({id:'wr-water-shore',c:'wr-wave',
-  kid:'Lots of people think a sea wave carries the water to the beach. But far out at sea, the water just bobs up and down as the wave goes by. The wave carries energy to the shore, not the sea itself.',
+  kid:'Lots of people think a sea wave carries the water to the beach. But far out at sea, the water bobs as the wave goes by and ends up about where it began. The wave carries energy to the shore, not the sea itself.',
   parent:'Your child thinks the water in a wave travels along with it, so that waves carry water to the shore.',
   talk:'Watch a toy duck in the bath, or a leaf on a pond, when a ripple passes. Ask: “Does it travel with the ripple, or does it only bob?”'});
 NEXT.misc({id:'wr-bigger-faster',c:'wr-measure',
-  kid:'Lots of people think a bigger or harder shake sends the wave along faster. But a bigger shake only makes a TALLER wave. How fast the wave runs depends on the rope, not on how you shake it.',
+  kid:'A bigger shake only makes a TALLER wave. It does not send the wave along any faster. How fast the wave runs depends on the rope, not on how you shake it.',
   parent:'Your child thinks shaking harder (or quicker) makes the wave travel faster. The speed is set by the material the wave travels along.',
   talk:'Ask a friend to hold the far end of a long rope. Shake gently, then hard, and count “one, two, three” until the wave arrives. Ask: “Did the harder shake arrive sooner?”'});
 NEXT.misc({id:'wr-faster-longer',c:'wr-measure',
-  kid:'Lots of people think shaking faster makes longer waves. It is the other way round! The waves run at the same speed, so a faster shake squeezes more waves into the same rope, and each one is shorter.',
+  kid:'Picture a faster shake: more waves get squeezed into the same rope, so each one is shorter. The waves run at the same speed, so faster shaking does not make longer waves.',
   parent:'Your child thinks a higher frequency gives a longer wavelength. When the wave speed is fixed, a higher frequency gives a shorter wavelength.',
   talk:'Shake a rope slowly, then quickly. Ask: “When are the waves closer together? Which shake makes more waves every second?”'});
 NEXT.misc({id:'wr-amp-wavelength',c:'wr-measure',
-  kid:'Lots of people mix up amplitude and wavelength. Amplitude is how far UP the wave goes from the rest line. Wavelength is how far apart the crests are, ALONG the rope. One is up and down. The other is along.',
+  kid:'Many people first mix up amplitude and wavelength. Amplitude is how far UP the wave goes from the rest line. Wavelength is how far apart the crests are, ALONG the rope. One is up and down. The other is along.',
   parent:'Your child mixes up amplitude (the height from the rest line) with wavelength (the distance along the wave, from one crest to the next).',
   talk:'Draw a wave on paper. Ask your child to point UP AND DOWN for the amplitude and SIDEWAYS for the wavelength.'});
 NEXT.misc({id:'wr-freq-height',c:'wr-measure',
-  kid:'Lots of people think frequency is how tall the wave is. But frequency counts how many waves pass every second. The height is the amplitude. You can shake very fast with tiny waves, or slowly with huge ones.',
+  kid:'Frequency counts how many waves pass every second. It is not how tall the wave is: that is the amplitude. You can shake very fast with tiny waves, or slowly with huge ones.',
   parent:'Your child links frequency with how tall the wave is. Frequency counts waves per second. The height is the amplitude.',
   talk:'Clap fast but softly, then slowly but loudly. Ask: “Which clapping has the higher frequency? Which has the bigger shake?”'});
 
@@ -290,7 +290,7 @@ NEXT.episode({
       var head=p==='bob'?'You guessed the ribbon would go <b>up and down</b>. Right!':(p==='ride'?'You guessed the ribbon would <b>ride along</b> to the tank. Not this time!':'You guessed it would go <b>up, down and along</b>. Not quite!');
       return head+' On your last shake it bobbed <b>'+times(n.hz)+' every second</b>. Waves ran past it again and again, but it stayed exactly where Noor tied it.';}},
     {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Each bit of rope only goes up and down, and the next bit copies it a moment later. The <b>pattern</b> runs along the rope. It carries energy (it bounced Mr Gurgle!) but not the rope. A pattern like that is a {{wave}}.'},
-    {who:'noor',face:'think',say:'So my book was wrong! A bottle floating far out at sea only bobs up and down as a wave goes by. The wave brings energy to the beach, but the sea does not run there. I am cross with that book AGAIN.'},
+    {who:'noor',face:'think',say:'So my book was wrong! A bottle floating far out at sea bobs as a wave goes by, and ends up about where it began. The wave brings energy to the beach, but the sea does not run there. I am cross with that book AGAIN.'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'Right, Noor. Our rope wobbles up and down, at right angles to the way the wave runs. That is a <b>transverse</b> wave, like ripples and light. A pushed slinky wobbles along the wave’s way: <b>longitudinal</b>, like sound.'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:function(E){
       var n=nums(E.last);
@@ -322,7 +322,7 @@ NEXT.episode({
       why:'The rope only wobbles up and down. What runs along it is the wave pattern, and the energy goes with it. No bit of rope moves along to the tank.'},
     {type:'teach',c:'wr-wave',q:'(Biscuit asks: “Mrrow? A bottle floats far out at sea. Big waves roll past it, but it is not carried to the beach. Why not?”) What do you teach her?',
       opts:[{t:'Waves carry water to the beach, but bottles are too heavy',m:'wr-water-shore'},{t:'The bottle is too small for a wave to move it'},'A wave carries energy, not water, so it just bobs'],a:2,
-      why:'A wave carries energy, not water. Far out at sea the water, and a bottle floating on it, just bobs up and down as each wave goes by. The energy reaches the beach, but the sea does not run there.'},
+      why:'A wave carries energy, not water. Far out at sea, the water and the bottle bob as each wave goes by, and end up about where they began. The energy reaches the beach, but the sea does not run there.'},
     {type:'fill',c:'wr-measure',uses:['wavelength'],q:'The distance from one crest (the top of a wave) to the next crest is called the ___.',
       bank:['frequency',{t:'amplitude',m:'wr-amp-wavelength'},'wavelength'],a:'wavelength',
       why:'The wavelength is the distance from crest to crest, along the rope. The amplitude is different: it is how far UP the wave goes from the resting line.'},

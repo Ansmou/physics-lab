@@ -28,31 +28,31 @@ NEXT.concept({id:'su-fusion',name:'Fusion: hydrogen joins to make helium and let
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'su-fire',c:'su-fusion',
-  kid:'Lots of people think the Sun is a giant bonfire. But a fire needs fuel and air, and space has hardly any air. A fire as big as the Sun would be used up in a few thousand years. The Sun has shone for 4.6 billion years, because it runs on fusion, not on burning.',
+  kid:'It is easy to think the Sun is a giant bonfire. But a fire needs fuel and air, and space has hardly any air. A fire as big as the Sun would be used up in a few thousand years. The Sun has shone for 4.6 billion years, because it runs on fusion, not on burning.',
   parent:'Your child may think the Sun burns like a very big fire.',
   talk:'Ask: “What does a campfire need to keep burning? Is there air in space? So can the Sun be burning?”'});
 NEXT.misc({id:'su-solid',c:'su-star',
-  kid:'Lots of people think the Sun is a ball of melted rock, like lava. But it is a ball of hot gas, mostly hydrogen with some helium. It has no solid ground at all: the gas just gets thicker and hotter towards the middle.',
+  kid:'The Sun is a ball of hot gas, mostly hydrogen with some helium, not melted rock like lava. It has no solid ground at all: the gas just gets thicker and hotter towards the middle.',
   parent:'Your child may think the Sun is solid or liquid, like a giant ball of lava.',
   talk:'Ask: “If the Sun is a ball of hot gas, could a spaceship land on it? What would be underneath?”'});
 NEXT.misc({id:'su-not-star',c:'su-star',
-  kid:'Lots of people think the Sun is a different kind of thing from the stars, because it looks so big and bright. But a star is a ball of hot gas that makes its own light, and the Sun is one. It looks big only because it is the star NEXT DOOR. The other stars are far, far away.',
+  kid:'You are not alone if you think the big, bright Sun is a different kind of thing from the stars. But a star is a ball of hot gas that makes its own light, and the Sun is one. It looks big only because it is the star NEXT DOOR. The other stars are far, far away.',
   parent:'Your child may think the Sun and the stars of the night sky are two different kinds of things.',
   talk:'Ask: “Which looks bigger: a street lamp right next to you, or one far down the road? How could that explain the Sun and the night stars?”'});
 NEXT.misc({id:'su-instant',c:'su-star',
-  kid:'Lots of people think sunlight reaches us at once. But light needs time to travel, and the Sun is very far away. In the toy, light took 8 min 20 s to cross 150 million km. So sunlight is about 8 minutes old when it arrives.',
+  kid:'Light needs time to travel, and the Sun is very far away. In the toy, light took 8 min 20 s to cross 150 million km. So sunlight does not reach us at once: it is about 8 minutes old when it arrives.',
   parent:'Your child may think light arrives instantly, however far away it starts.',
   talk:'Ask: “If the Sun switched off right now, would we find out at once? How long would it take, and why?”'});
 NEXT.misc({id:'su-cool-fuse',c:'su-fusion',
-  kid:'Lots of people think hydrogen nuclei join whenever they are squeezed together, even when it is cool. But nuclei are plus and plus, so they push each other away. In the toy they only joined at 15 million °C. At 1 million °C they got close, then bounced back.',
+  kid:'Hydrogen nuclei are plus and plus, so they push each other away. Squeezing them while it is cool is not enough. In the toy they only joined at 15 million °C. At 1 million °C they got close, then bounced back.',
   parent:'Your child may think fusion needs no special temperature, only a push together.',
   talk:'Ask: “Two balloons rubbed on hair swing apart. Why is it hard to push two hydrogen nuclei together? What would they need, to get close enough?” (Speed, from a very high temperature.)'});
 NEXT.misc({id:'su-split',c:'su-fusion',
-  kid:'Lots of people think fusion means splitting a nucleus apart. But fusion means JOINING: small nuclei fuse into a bigger one. (Splitting a very big nucleus is a different job.)',
+  kid:'Fusion means JOINING: small nuclei fuse into a bigger one. It is not splitting a nucleus apart. (Splitting a very big nucleus is a different job.)',
   parent:'Your child may mix up joining (fusion) with splitting.',
   talk:'Ask: “If two lumps of wax are fused together, are they joined or split? So what does fusion do to small nuclei?”'});
 NEXT.misc({id:'su-forever',c:'su-fusion',
-  kid:'Lots of people think the Sun will shine for ever. But it is a huge store, not an endless one. The Sun is about 4.6 billion years old and has enough hydrogen for about 5 billion more years. That is so long that nobody on Earth needs to worry.',
+  kid:'Many people first think the Sun will shine for ever. But it is a huge store, not an endless one. The Sun is about 4.6 billion years old and has enough hydrogen for about 5 billion more years. That is so long that nobody on Earth needs to worry.',
   parent:'Your child may think the Sun will never run out.',
   talk:'Ask: “The Sun turns 4 million tonnes of itself into energy every second. Can that go on for ever? Why does it still last billions of years?” (Its store is gigantic.)'});
 
@@ -487,7 +487,7 @@ NEXT.episode({
       why:'The mass number is protons plus neutrons, so the neutrons are 7 − 3 = 4. The 7 in the name counts the protons AND the neutrons together, not just the neutrons.'},
     {c:'hr-radiation',uses:['infrared'],q:'An astronaut outside a space station feels warmth where the Sun shines on her glove. There is almost no air there. How does the warmth reach her?',
       opts:['As waves, like infrared, that need no air',{t:'Hot air carries it across the gap from the Sun',m:'hr-air-carries'},{t:'It cannot: empty space blocks energy',m:'hr-space-blocks'}],a:0,
-      why:'Waves such as infrared carry the Sun’s energy through empty space and need nothing to travel through. Hot air only rises, and there is almost no air between the Sun and us.'},
+      why:'Waves such as infrared carry the Sun’s energy through empty space and need nothing to travel through. Hot air mostly rises, and there is almost no air between the Sun and us.'},
     {c:'ws-uses',uses:['ultraviolet'],q:'Sami says: “I cannot see or feel ultraviolet from the Sun, so it cannot hurt me.” What is true?',
       opts:[{t:'He is right: waves we cannot see cannot hurt us',m:'ws-xuv-harmless'},'Too much can burn skin, so shade and cream help',{t:'Sunburn comes from heat, so only a hot day can burn you'}],a:1,
       why:'Ultraviolet is invisible, but too much of it burns skin and harms eyes. You cannot feel a sunburn starting. It comes from ultraviolet, not from heat, so it can happen on cool days too. Shade and sun cream protect us.'}

@@ -18,19 +18,19 @@ NEXT.concept({id:'dt-gradient',name:'Steepness shows speed',world:'mfe',room:'1.
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'dt-picture',c:'dt-graph',
-  kid:'Lots of people think the line is a picture of the path, so a line going up means a hill. But a graph is not a picture! Up just means more distance as the seconds tick by.',
+  kid:'It is easy to think the line is a picture of the path, so a line going up means a hill. But a graph is not a picture! Up just means more distance as the seconds tick by.',
   parent:'Your child may read a distance-time graph as a drawing of the route, for example a rising line as a hill.',
   talk:'Ask: if I walk very fast on completely flat ground, what would the line do? Point out that the graph says how far and when, not what the ground looks like.'});
 NEXT.misc({id:'dt-axes',c:'dt-graph',
-  kid:'Lots of people mix up the two sides of a graph. Time goes ALONG the bottom. Distance goes UP the side. Check which one you are reading!',
+  kid:'Time goes ALONG the bottom of this graph. Distance goes UP the side. The two are easy to mix up, so check which one you are reading!',
   parent:'Your child may read the time value when asked for the distance, or swap the two axes.',
   talk:'Before reading any graph, ask: what does the bottom say? What does the side say? Let them point at each one with a finger.'});
 NEXT.misc({id:'dt-flat-slow',c:'dt-gradient',
-  kid:'Lots of people think a flat line means going slowly. But slow still creeps upwards. A flat line means not moving at all: stationary!',
+  kid:'Picture someone going slowly: their line still creeps upwards. A flat line never rises, so it means not moving at all: stationary!',
   parent:'Your child may confuse a flat line (stopped) with a gentle slope (slow).',
   talk:'Ask: if the line is flat for ten seconds, how far did she move in those ten seconds? Then compare with a gentle slope, where the distance still grows.'});
 NEXT.misc({id:'dt-steep-far',c:'dt-gradient',
-  kid:'Lots of people think a steeper line means “went further”. But steep means faster. A slow walker can go further than a sprinter if they keep walking for much longer!',
+  kid:'A common idea is that a steeper line means “went further”. But steep means faster. A slow walker can go further than a sprinter if they keep walking for much longer!',
   parent:'Your child may mix up the rate (how steep) with the total (where the line ends up).',
   talk:'Ask: a tortoise walks for an hour and a hare sprints for a minute. Who goes further? Who is faster? Are those the same question?'});
 

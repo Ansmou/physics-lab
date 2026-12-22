@@ -19,31 +19,31 @@ NEXT.concept({id:'gn-generator',name:'Generators: movement turned into electrici
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'gn-still-works',c:'gn-induce',
-  kid:'Lots of people think a magnet inside a coil makes a current just by being there. But a still magnet makes nothing. The voltage appears only while the magnet (or the coil) is MOVING. When the movement stops, the needle goes back to zero.',
+  kid:'Hold a magnet still in a coil and nothing happens. The voltage appears only while the magnet (or the coil) is MOVING. When the movement stops, the needle goes back to zero.',
   parent:'Your child may think a magnet near or inside a coil makes a steady current, instead of needing movement (a changing magnetic field).',
   talk:'Ask: “A magnet is sitting inside the coil, not moving. Is anything pushing the charges? What must happen to make the needle jump?”'});
 NEXT.misc({id:'gn-magnet-battery',c:'gn-induce',
-  kid:'Lots of people think the magnet is full of electricity, like a battery, and pours it into the wire. But a magnet holds no electricity. The moving magnet only PUSHES the charges that are already in the wire. The magnet is just as strong afterwards. The energy comes from whoever moves it.',
+  kid:'It is easy to think the magnet is full of electricity, like a battery. But a magnet holds none. Moving it only PUSHES the charges already in the wire. The magnet is just as strong afterwards. The energy comes from whoever moves it.',
   parent:'Your child may think the magnet stores electricity and gives it to the coil, like a battery.',
   talk:'Ask: “If the magnet were a battery, would it be flat after the experiment? Is it still as strong?” It is, because the movement did the pushing.'});
 NEXT.misc({id:'gn-one-way',c:'gn-induce',
-  kid:'Lots of people think pulling the magnet out gives the same current as pushing it in, or no current at all. But pulling it out makes a current the OTHER way. The needle swings the opposite way.',
+  kid:'Pulling the magnet out makes a current the OTHER way from pushing it in. The needle swings the opposite way.',
   parent:'Your child may think the direction of the induced current does not depend on the direction of movement.',
   talk:'Ask: “The needle swung right when the magnet went in. Which way will it swing when the magnet comes out?” Try it with the toy.'});
 NEXT.misc({id:'gn-same-size',c:'gn-induce',
-  kid:'Lots of people think the voltage is always the same size, whatever you change. But a faster push, a stronger magnet and more turns of wire each make a BIGGER voltage.',
+  kid:'At first it can seem that the voltage is always the same size, whatever you change. But a faster push, a stronger magnet and more turns of wire each make a BIGGER voltage.',
   parent:'Your child may think the size of the induced voltage does not depend on speed, magnet strength or the number of turns.',
   talk:'Ask: “How could we make the needle swing further without a battery?” (Move faster, use a stronger magnet, or use more turns of wire.)'});
 NEXT.misc({id:'gn-need-battery',c:'gn-generator',
-  kid:'Lots of people think a current always needs a battery, or that a hidden battery must be inside. But a battery is only ONE way to push the charges round a loop. A moving magnet near a coil is another way. The roof bulb had no battery at all.',
+  kid:'Think of the roof bulb: it had no battery at all. A battery is only ONE way to push the charges round a loop. A moving magnet near a coil is another way, with no hidden battery needed.',
   parent:'Your child may think every current must come from a battery, or that something with no battery must be hiding one.',
   talk:'Ask: “A bicycle lamp has no battery, but it lights when you pedal. What is pushing the charges instead?”'});
 NEXT.misc({id:'gn-wind-travels',c:'gn-generator',
-  kid:'Lots of people think the wind blows along the wire into the bulb. But the wind only turns the pinwheel. The spinning coil in the magnetic field then pushes the charges round the wire. No wind goes into the wire.',
+  kid:'The wind only turns the pinwheel. The spinning coil in the magnetic field then pushes the charges round the wire. No wind goes into the wire.',
   parent:'Your child may think the wind (or the water) itself travels along the wires, instead of turning a generator.',
   talk:'Ask: “Does the water from a dam run along the cables to our house? What does the water actually do?” (It turns the generator.)'});
 NEXT.misc({id:'gn-makes-energy',c:'gn-generator',
-  kid:'Lots of people think a generator makes brand new energy. But energy is never made from nothing. A generator CHANGES movement energy into electrical energy. The wind has to do the pushing, and the pinwheel gets harder to turn when the bulb is lit.',
+  kid:'Many people first think a generator makes brand new energy. But energy is never made from nothing. A generator CHANGES movement energy into electrical energy. The wind has to do the pushing, and the pinwheel gets harder to turn when the bulb is lit.',
   parent:'Your child may think a generator creates energy, instead of converting it from movement.',
   talk:'Ask: “When you pedal a bike with a dynamo lamp, is it harder or easier with the lamp on? Where does the lamp’s energy come from?”'});
 

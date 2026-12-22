@@ -19,31 +19,31 @@ NEXT.concept({id:'mw-weight',name:'Weight: the pull of gravity, in newtons',worl
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'mw-same-thing',c:'mw-weight',
-  kid:'Lots of people use “mass” and “weight” as if they mean the same. Shops do it too. But scientists keep them apart: mass is how much stuff (kg), weight is the pull of gravity on it (N). In the toy the same box gave two different numbers.',
+  kid:'It is easy to use “mass” and “weight” as if they mean the same. Shops do it too. But scientists keep them apart: mass is how much stuff (kg), weight is the pull of gravity on it (N). In the toy the same box gave two different numbers.',
   parent:'Your child may treat mass and weight as one thing, as most adults do in daily life.',
   talk:'Ask: “If we took a bag of rice to the Moon, which would change: the kilograms printed on the bag, or how hard the bag pulls down on your hand?”'});
 NEXT.misc({id:'mw-mass-changes',c:'mw-mass',
-  kid:'Lots of people think things have less mass on the Moon, because they feel lighter. But nothing was taken out of the box! Mass is how much stuff there is, and the stuff stays the same. In the toy the balance said 6 kg on Earth, on the Moon and on Jupiter.',
+  kid:'Nothing was taken out of the box on the Moon, even though it felt lighter! Mass is how much stuff there is, and the stuff stays the same. In the toy the balance said 6 kg on Earth, on the Moon and on Jupiter.',
   parent:'Your child may think an object has less mass on the Moon, mixing up mass (how much stuff) with weight (the pull of gravity).',
   talk:'Ask: “Did the box lose any sand on the way to the Moon? So did it get less stuff? What did get smaller?” (The pull on it, its weight.)'});
 NEXT.misc({id:'mw-weight-same',c:'mw-weight',
-  kid:'Lots of people think a thing weighs the same wherever it goes. But weight is the pull of gravity, and gravity is different on different planets. In the toy the same 6 kg box gave 60 N on Earth, 9.6 N on the Moon and 150 N on Jupiter.',
+  kid:'In the toy the same 6 kg box gave 60 N on Earth, 9.6 N on the Moon and 150 N on Jupiter. Weight is the pull of gravity. Gravity is different on different planets, so weight is too.',
   parent:'Your child may think weight is a fixed property of an object, the same in every place, instead of a pull that depends on the planet.',
   talk:'Ask: “Why can astronauts jump so high on the Moon? Did they get smaller muscles, or did the Moon pull them less?”'});
 NEXT.misc({id:'mw-weight-kg',c:'mw-weight',
-  kid:'Lots of people say weight in kilograms, because that is what shops do. But weight is a pull, a force, so scientists measure it in newtons. Kilograms measure mass. In the toy, the spring balance showed newtons.',
+  kid:'A common idea is that weight is in kilograms, because shops say it that way. But weight is a pull, a force, so scientists measure it in newtons. Kilograms measure mass. In the toy, the spring balance showed newtons.',
   parent:'Your child may give weight in kilograms, as everyday language does, instead of newtons.',
   talk:'Ask: “The bag of rice says 2 kg. Is that how much stuff is in it, or how hard it pulls down? Which unit would a scientist use for the pull?” (Newtons.)'});
 NEXT.misc({id:'mw-no-moon-gravity',c:'mw-weight',
-  kid:'Lots of people think there is no gravity on the Moon. There is! It is just weaker: about 1.6 N on every kilogram, compared with 10 N on Earth. If there were none, the spring balance would read 0, but in the toy it read 9.6 N for the 6 kg box.',
+  kid:'The Moon does have gravity! It is just weaker: about 1.6 N on every kilogram, compared with 10 N on Earth. If there were none, the spring balance would read 0, but in the toy it read 9.6 N for the 6 kg box.',
   parent:'Your child may think the Moon has no gravity, so astronauts float there. In fact the Moon has gravity, about one sixth of Earth’s.',
   talk:'Ask: “Do astronauts float away from the Moon, or do they walk and bounce on it? What is holding them down?”'});
 NEXT.misc({id:'mw-balance-weighs',c:'mw-mass',
-  kid:'Lots of people think a balance gives a different answer on other planets, as if it measured the pull. But it compares your box with bricks, and the planet pulls the bricks by exactly the same amount. In the toy, the same number of bricks balanced the box everywhere.',
+  kid:'Many people first think a balance changes its answer on other planets. But it compares your box with bricks, and the planet pulls the bricks by exactly the same amount. In the toy, the same number of bricks balanced the box everywhere.',
   parent:'Your child may think a beam balance, like a spring balance, reads differently on the Moon, instead of comparing masses.',
   talk:'Ask: “On a see-saw, if both kids are pulled less by gravity, does the see-saw tip? So does a balance care where it is?”'});
 NEXT.misc({id:'mw-copy-number',c:'mw-weight',
-  kid:'Lots of people think the newtons are the same number as the kilograms. But on Earth each kilogram is pulled with about 10 newtons. So 3 kg weighs about 30 N, not 3 N. In the toy, 6 kg gave 60 N.',
+  kid:'Picture 3 kg on Earth. Each kilogram is pulled with about 10 newtons, so it weighs about 30 N, not 3 N. The two numbers are not the same. In the toy, 6 kg gave 60 N.',
   parent:'Your child may copy the number of kilograms as the number of newtons, instead of multiplying by about 10.',
   talk:'Ask: “Each kilogram is pulled down with about 10 newtons. So how many newtons for a 2 kg bag of rice?” (About 20.)'});
 

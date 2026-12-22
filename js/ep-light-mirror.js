@@ -14,33 +14,33 @@ NEXT.concept({id:'lm-reflect',name:'Reflection: the angle in equals the angle ou
   dinner:'Sami shines a torch at a mirror from the left, at a slant. Does the light come straight back to him? Where does it go? (It bounces off to the right, at the same angle from the normal as it came in.)',
   home:'In a dim room, ask a grown-up to stand a small mirror upright against a book. Shine a torch at it from a slant, never at anyone’s eyes, and watch the light spot on the wall. Tilt the mirror a little and see how far the spot jumps.'});
 NEXT.concept({id:'lm-image',name:'Images in a flat mirror',world:'wave',room:'3.2',
-  sum:'In a flat (plane) mirror the image is the same size as you and seems as far behind the mirror as you stand in front of it. It is the right way up but swapped left to right. It is not really behind the mirror, so no light is there. A rough surface scatters light in all directions, so it shows no image.',
+  sum:'In a flat (plane) mirror the image is the same size as you and seems as far behind the mirror as you stand in front of it. It is the right way up but looks swapped left to right. It is not really behind the mirror, so no light is there. A rough surface scatters light in all directions, so it shows no image.',
   dinner:'You stand 2 m in front of a big mirror. How far behind the mirror does your image seem to be? And what happens to a word on a card that you hold up to the mirror? (2 m, and the word looks backwards.)',
   home:'Write your first name in big capital letters on paper and hold it up to a mirror. Which letters look the same and which look backwards? Letters like A, H, M, O and T look the same, because they are the same on both sides.'});
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'lm-from-surface',c:'lm-reflect',
-  kid:'Lots of people measure the angle from the mirror’s surface. But scientists always measure from the normal, the dashed line at 90° to the mirror. Measured from the normal, the angle in and the angle out are equal.',
+  kid:'It is easy to measure the angle from the mirror’s surface. But scientists always measure from the normal, the dashed line at 90° to the mirror. Measured from the normal, the angle in and the angle out are equal.',
   parent:'Your child measures the angle of a bounced ray from the mirror’s surface instead of from the normal, so the numbers do not match the law of reflection.',
   talk:'Ask: “If a ray makes 25° with the mirror, how big is the angle with the dashed line that stands up at 90°?” (65°.) Then draw it together on paper.'});
 NEXT.misc({id:'lm-straight-back',c:'lm-reflect',
-  kid:'Lots of people think light always bounces straight back, like a ball thrown at a wall. But a ray that comes in at a slant bounces off at a slant, to the other side of the normal. It only comes straight back if it hits the mirror head-on.',
+  kid:'Picture a ray hitting a mirror at a slant. It bounces off at a slant, to the other side of the normal. Light only comes straight back if it hits the mirror head-on.',
   parent:'Your child thinks a reflected ray always returns along the path it came from, instead of leaving at the same angle on the other side of the normal.',
   talk:'Roll a ball at a wall head-on, then at a slant. Ask: “Where does it go each time?” Light bounces in a very similar way.'});
 NEXT.misc({id:'lm-image-behind-real',c:'lm-image',
-  kid:'Lots of people think the cat in the mirror is really behind the glass. But there is no room back there. The mirror sends light to your eyes, and your brain traces it straight back. So the image only SEEMS to be behind the mirror.',
+  kid:'There is no room for a real cat back behind the glass. The mirror sends light to your eyes, and your brain traces it straight back. So the image only SEEMS to be behind the mirror.',
   parent:'Your child thinks the image is really behind the mirror, instead of only seeming to be there because of where the reflected rays seem to come from.',
   talk:'Ask: “Could we put a hand behind the mirror and touch the image?” Then look behind the mirror together. There is only the wall!'});
 NEXT.misc({id:'lm-image-distance',c:'lm-image',
-  kid:'Lots of people think the image is nearer or farther than it really is. But it seems exactly as far BEHIND the mirror as you are in FRONT of it. Stand 3 m away and the image seems 3 m behind the mirror. That is 6 m from you.',
+  kid:'Stand 3 m from a mirror and the image seems 3 m behind it, which is 6 m from you. It seems exactly as far BEHIND the mirror as you are in FRONT of it, no nearer and no farther.',
   parent:'Your child thinks the image is closer to the mirror, or farther from it, than the object really is, or mixes up the two distances.',
   talk:'Stand one step from a big mirror and ask where the image seems to be. Step back two more. Ask: “How far behind the mirror is it now?”'});
 NEXT.misc({id:'lm-no-swap',c:'lm-image',
-  kid:'Lots of people think the image is just a copy, turned the same way as you. But it is swapped left to right. Raise your right hand and the image seems to raise its left. Words look backwards in a mirror, too.',
+  kid:'Lots of people think the image is just a copy, turned the same way as you. But it looks swapped left to right. Raise your right hand and the image seems to raise its left. Words look backwards in a mirror, too.',
   parent:'Your child thinks the image is not swapped, so hands and words would look just like the real thing.',
   talk:'Ask your child to touch their left ear and watch the image. Which ear does the image seem to touch? Then read a word in the mirror.'});
 NEXT.misc({id:'lm-rough-none',c:'lm-image',
-  kid:'Lots of people think a rough surface does not reflect any light. But it reflects lots! That is how you see it at all. The bumps just send the light off in all directions, so no clear image forms.',
+  kid:'A rough surface reflects lots of light! That is how you see it at all. The bumps just send the light off in all directions, so no clear image forms.',
   parent:'Your child thinks only shiny things reflect light, instead of seeing that rough things scatter it in all directions.',
   talk:'Ask: “If a white wall reflected no light, could you see it?” Then shine a torch at foil and at paper, and talk about the difference.'});
 
@@ -449,7 +449,7 @@ NEXT.episode({
     {who:'zara',face:'smug',say:'Not quite! Draw a dashed line standing up at 90° (a square corner) from the mirror. That line is the {{normal}}. We always measure angles from the normal, never from the mirror.'},
     {who:'zara',face:'cheer',say:'Switch on “Show the normal and angles”. The angle IN (the angle of incidence) always equals the angle OUT (the angle of reflection). Look: 20° and 20°, 30° and 30°, up to 60° and 60°. Setting 4 lights the nest: 50° in, 50° out.'},
     {who:'narrator',say:'Just then Mr Gurgle waddled up to Zara’s mirror and met another pigeon. Both puffed up. “Hroo!” “Hroo!” Neither would move. The “other pigeon” was only Mr Gurgle’s own picture in the mirror, called an {{image}}.'},
-    {who:'zara',face:'cheer',holds:{zara:'mug'},say:'An image in a flat mirror is the same size as you. It seems as far BEHIND the mirror as you are in FRONT: at 3 m, it seems 3 m behind. It is the right way up, but left and right are swapped. Watch my mug jump hands!'},
+    {who:'zara',face:'cheer',holds:{zara:'mug'},say:'An image in a flat mirror is the same size as you. It seems as far BEHIND the mirror as you are in FRONT: at 3 m, it seems 3 m behind. It is the right way up, but left and right look swapped. Watch my mug jump hands!'},
     {who:'zara',face:'smug',holds:{zara:'mug'},say:'But the image is not really behind the mirror. No light goes there, so a paper screen there stays blank. And a rough rock? It scatters the light in all directions, so it makes no image at all.'}
   ],
 
@@ -458,7 +458,7 @@ NEXT.episode({
     {q:'When I only tilt the spanner a little, why does the spot jump so far?',a:'Turn a mirror by 10° and the normal turns 10° too. The angle in grows by 10°, and the angle out grows by 10° too, on the other side of the normal. The two changes add up, so the reflected {{ray}} swings 20°. In Zara’s toy, one click turns the mirror 10° and the light 20°.'},
     {q:'A white wall does not show my face. Does the wall not reflect any light?',a:'It does! That is how you see the wall at all. But the wall is rough, with tiny bumps. Each bump is tilted a different way. So each {{ray}} bounces off in its own direction, by the same rule, measured from its own {{normal}}. The light scatters everywhere, so no {{image}} forms. A smooth mirror keeps the rays tidy.'},
     {q:'Is there a secret room behind the mirror, with another Zara in it?',a:'No! No light goes behind the mirror. Your eye gets the reflected rays and your brain traces them straight back. They seem to come from a spot behind the mirror, as far back as you are in front. That spot is the {{image}}, and nothing is really there.'},
-    {q:'Why do words look backwards in a mirror?',a:'The {{image}} is swapped left to right. Hold a card that says ZARA to a mirror. The Z is on the left of the card, but it seems to be on the right in the image. So the whole word looks backwards. Letters like A, H, M, O and T look the same, because they are the same on both sides.'}
+    {q:'Why do words look backwards in a mirror?',a:'The {{image}} looks swapped left to right. Hold a card that says ZARA to a mirror. The Z is on the left of the card, but it seems to be on the right in the image. So the whole word looks backwards. Letters like A, H, M, O and T look the same, because they are the same on both sides.'}
   ],
 
   /* 6. Your Turn to Play */
@@ -477,7 +477,7 @@ NEXT.episode({
       why:'The torch sends a ray. It hits the mirror and is reflected, and the angle out equals the angle in. Then the reflected ray travels on in a straight line until it lands on the nest.'},
     {c:'lm-image',uses:['image'],q:'Sami holds up a card with a big letter R and looks at its image in the flat mirror. What does the image of the R look like?',
       opts:[{t:'Just the same as the real R, the right way round',m:'lm-no-swap'},{t:'Upside down, with the top at the bottom'},'Flipped left to right, like a backwards R'],a:2,
-      why:'The image is the right way up, but swapped left to right. So the R looks backwards, just like words in a mirror.'},
+      why:'The image is the right way up, but looks swapped left to right. So the R looks backwards, just like words in a mirror.'},
     {type:'num',c:'lm-image',uses:['image'],q:'Zara stands 3 m in front of a flat mirror. How many metres BEHIND the mirror does her image seem to be?',
       a:3,unit:'metres',min:0,max:8,step:1,wrong:{'6':'lm-image-distance'},
       why:'The image seems as far behind the mirror as Zara is in front of it, so 3 m. (From Zara to her image it is 3 m + 3 m = 6 m.)'}
@@ -496,7 +496,7 @@ NEXT.episode({
       why:'The image seems 4 m behind the mirror. Noor is 4 m in front of it. So the distance is 4 + 4 = 8 m.'},
     {c:'lm-image',uses:['image'],q:'Bilal faces a flat mirror and raises his left hand. What does his image seem to do?',
       opts:['Raise its right hand',{t:'Raise its left hand',m:'lm-no-swap'},'Raise both of its hands'],a:0,
-      why:'The image in a flat mirror is swapped left to right. So your left hand looks like the image’s right hand.'}
+      why:'The image in a flat mirror looks swapped left to right. So your left hand looks like the image’s right hand.'}
   ],
 
   /* warm-ups used later: a different story, no toy needed */
@@ -512,7 +512,7 @@ NEXT.episode({
       why:'A rough wall does reflect light, which is how you see it. But each bump is tilted a different way, so the light scatters in all directions and no image forms.'},
     {c:'lm-image',uses:['image'],q:'The word AMBULANCE is painted backwards on the front of an ambulance. Why?',
       opts:['The driver ahead reads it correctly in a mirror',{t:'A mirror shows words just as they are, so it is for style',m:'lm-no-swap'},{t:'Backwards letters are easier to see from far away'}],a:0,
-      why:'An image in a mirror is swapped left to right. A word painted backwards looks the right way round in a mirror, so the driver ahead can read it.'}
+      why:'An image in a mirror looks swapped left to right. A word painted backwards looks the right way round in a mirror, so the driver ahead can read it.'}
   ],
 
   gadget:{id:'mirror',name:'Flat Mirror',line:'Back home, Khala Zara hangs a small flat mirror on the wall. “Not another spanner, Sami,” she says. “It shows me when my hair looks like a nest. Today it does.”'},

@@ -19,39 +19,39 @@ NEXT.concept({id:'gr-fit',name:'The line of best fit, proportional, and curves',
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'gr-swap',c:'gr-plot',
-  kid:'Lots of people put the measurements along the bottom of the graph. But the thing you CHANGE (and time) goes along the line at the bottom. The thing you MEASURE goes up the side. Read the label on each line before you read the dots.',
+  kid:'The thing you CHANGE (and time) goes along the line at the bottom of the graph. The thing you MEASURE goes up the side. Read the label on each line before you read the dots.',
   parent:'Your child may swap the two lines of a graph. The thing that was changed (or time) belongs along the bottom, and the thing that was measured goes up the side.',
   talk:'Ask: “If we measure how tall a bean is on each day, what goes along the bottom, the days or the heights? Which one did we choose, and which one did we find out?”'});
 NEXT.misc({id:'gr-join',c:'gr-fit',
-  kid:'Lots of people think the line must touch every dot, joined one to the next. But every measurement wobbles a little, and a zigzag copies every wobble. A line of best fit runs through the middle of the dots and shows the pattern behind the wobbles.',
+  kid:'It is easy to think the line must touch every dot, joined one to the next. But every measurement wobbles a little, and a zigzag copies every wobble. A line of best fit runs through the middle of the dots and shows the pattern behind the wobbles.',
   parent:'Your child may join the dots with a zigzag instead of drawing a smooth line of best fit.',
   talk:'Ask: “A friend draws a zigzag through ten wobbly dots. Does the zigzag tell us the pattern, or only where every wobble happened?”'});
 NEXT.misc({id:'gr-ends',c:'gr-fit',
-  kid:'Lots of people draw one quick line from the first dot to the last dot. But then the dots in between can all end up on one side. A line of best fit uses ALL the dots, with about as many above it as below it.',
+  kid:'Join just the first dot to the last, and the dots in between can all end up on one side. A line of best fit uses ALL the dots, with about as many above it as below it.',
   parent:'Your child may draw the line from the first dot to the last dot and ignore the dots in between.',
   talk:'Ask: “If the first and last dots are a little low and the middle dots are higher, will a line from the first dot to the last go through the middle ones?”'});
 NEXT.misc({id:'gr-odd-pull',c:'gr-fit',
-  kid:'Lots of people tilt the line to catch an odd dot. But one far-off dot drags the line away from all the others. Leave the odd dot off the line, circle it, and find out what went wrong. Then say that you left it out.',
+  kid:'You are not alone if you want to tilt the line to catch an odd dot. But one far-off dot drags the line away from all the others. Leave the odd dot off the line, circle it, and find out what went wrong. Then say that you left it out.',
   parent:'Your child may bend or tilt the line to reach an anomaly (an odd result), which pulls the line away from the pattern in all the other dots.',
   talk:'Ask: “One dot is far from the rest. If you tilt the line to reach it, what happens to the other five dots?”'});
 NEXT.misc({id:'gr-hide-odd',c:'gr-fit',
-  kid:'Lots of people think it is neat to rub out the odd dot and say nothing. But good scientists never hide a result. They circle the odd dot, try to find out why it happened, leave it out of the line, and say so out loud.',
+  kid:'Good scientists never hide a result, even to look neat. They circle the odd dot, try to find out why it happened, leave it out of the line, and say so out loud.',
   parent:'Your child may think an odd result should simply be erased. Honest practice is to show it, check it, and say why it was left out of the line.',
   talk:'Ask: “If a friend hid one of their results, could you trust the rest? Why does saying ‘I left this one out, and here is why’ make people trust you more?”'});
 NEXT.misc({id:'gr-far-sure',c:'gr-plot',
-  kid:'Lots of people think a line can be trusted as far as it goes. But a line is only checked where there are dots. Between two dots it is a good guess. Far past the last dot it is only a guess, because nobody measured there. In the toy, that part of the line is dotted.',
+  kid:'A line is only checked where there are dots. Between two dots it is a good guess. Far past the last dot it is only a guess, because nobody measured there. In the toy, that part of the line is dotted.',
   parent:'Your child may treat a line that is extended far beyond the data as if it had been measured.',
   talk:'Ask: “A bean plant grew 1 cm a day for 10 days. Will it be 365 cm tall after a year? What might stop it?”'});
 NEXT.misc({id:'gr-all-straight',c:'gr-fit',
-  kid:'Lots of people think every graph line must be drawn with a ruler. But some dots really do bend, like the pendulum dots. A ruler line then misses the middle dots. Draw a smooth curve through the middle instead.',
+  kid:'Many people first think every graph line must be drawn with a ruler. But some dots really do bend, like the pendulum dots. A ruler line then misses the middle dots. Draw a smooth curve through the middle instead.',
   parent:'Your child may force a straight line through dots that clearly curve.',
   talk:'Ask: “If the dots bend like a banana, will a straight ruler line go near most of them?”'});
 NEXT.misc({id:'gr-prop-up',c:'gr-fit',
-  kid:'Lots of people think any straight line that climbs is proportional. But a proportional line must start at the corner, where both numbers are zero. A plant is 4 cm tall on day 0 and grows 1 cm a day. Its line is straight, but day 1 is 5 cm and day 2 is 6 cm. Twice the days did not give twice the height (10 cm).',
+  kid:'A plant is 4 cm tall on day 0 and grows 1 cm a day. Its line is straight, but day 1 is 5 cm and day 2 is 6 cm. Twice the days did not give twice the height (10 cm). So a straight line that climbs is not always proportional. It must also start at the corner, where both numbers are zero.',
   parent:'Your child may call every rising straight line proportional. A proportional line must also pass through the corner (0, 0).',
   talk:'Ask: “A rickshaw costs 20 rupees to sit down, plus 10 rupees for each km. Does 2 km cost double the price of 1 km?” (It costs 30 for 1 km and 40 for 2 km, so no.)'});
 NEXT.misc({id:'gr-prop-curve',c:'gr-fit',
-  kid:'Lots of people think any line that starts at the corner is proportional. But a proportional line must be STRAIGHT too. The pendulum curve starts at the corner as well, but 4 times the string gave only 2 times the swing time.',
+  kid:'The pendulum curve starts at the corner, but 4 times the string gave only 2 times the swing time. So starting at the corner is not enough. A proportional line must be STRAIGHT too.',
   parent:'Your child may think that starting at (0, 0) is enough to make something proportional, even if the line is a curve.',
   talk:'Ask: “If you make a pendulum string twice as long, does one swing take twice as long? What does the bend in the graph tell us?”'});
 

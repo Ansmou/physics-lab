@@ -18,35 +18,35 @@ NEXT.concept({id:'sr-parallel',name:'Parallel circuit: a branch for each bulb',w
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sr-one-breaks',c:'sr-parallel',
-  kid:'Lots of people think that if one bulb goes out, ALL the bulbs go out, whatever the wiring. That is only true when the bulbs are in one loop (series). In a parallel circuit every bulb has its own branch, so the others keep glowing.',
+  kid:'It is easy to think that if one bulb goes out, ALL the bulbs go out, whatever the wiring. That is only true in one loop (series). In a parallel circuit every bulb has its own branch, so the others keep glowing.',
   parent:'Your child may think that when one bulb is removed or breaks, every bulb in any circuit must go out.',
   talk:'Ask: “In our house, if the hall bulb burns out, does the kitchen light go out too? So how must the wires be joined?”'});
 NEXT.misc({id:'sr-used-up',c:'sr-series',
-  kid:'Lots of people think the first bulb uses up the current, so the bulbs after it get less. But the same current goes through every part of a single loop. The bulbs do not use up the current. They change some of the battery’s energy into light and heat.',
+  kid:'The same current goes through every part of a single loop, so later bulbs do not get less. The bulbs do not use up the current. They change some of the battery’s energy into light and heat.',
   parent:'Your child may think the current gets used up as it goes round a circuit, so later bulbs get less than earlier ones.',
   talk:'Ask: “Water goes round a loop of pipe and turns two water wheels. Does the first wheel use up the water? What does it take from the water?” (Energy, not water.)'});
 NEXT.misc({id:'sr-more-same',c:'sr-series',
-  kid:'Lots of people think adding more bulbs to one loop leaves every bulb just as bright. But the battery’s push is shared between the bulbs, so each bulb gets a smaller share and glows dimmer.',
+  kid:'Picture one push shared out: with more bulbs in one loop, each bulb gets a smaller share of the battery’s push. So each one glows dimmer.',
   parent:'Your child may think adding bulbs to a single series loop does not change how bright each bulb is.',
   talk:'Ask: “Three friends share one plate of samosas. Then two more friends join in. Is each friend’s share bigger or smaller? How is that like bulbs sharing one battery?”'});
 NEXT.misc({id:'sr-parallel-dim',c:'sr-parallel',
-  kid:'Lots of people think that adding more bulbs in parallel makes ALL the bulbs dimmer, because the battery has to share itself. But each branch is joined straight to the battery, so each bulb still gets the full push and stays just as bright. The battery gives more current in total.',
+  kid:'Each parallel branch is joined straight to the battery, so each bulb still gets the full push. Adding bulbs does not dim the others. The battery just gives more current in total.',
   parent:'Your child may think that more bulbs on separate branches must make every bulb dimmer.',
   talk:'Ask: “A big water tank has two taps open. Does each tap run weaker than with one tap open? What runs out sooner?” (The tank. The battery goes flat sooner too.)'});
 NEXT.misc({id:'sr-split-same',c:'sr-parallel',
-  kid:'Lots of people think the battery gives the same current whatever is joined to it, and the branches just divide it up. But each branch takes its own current, and the battery has to give the TOTAL. Three branches that take 2 amperes each need 6 amperes from the battery.',
+  kid:'A common idea is that the battery gives the same current whatever is joined to it, and the branches divide it up. But each branch takes its own current, and the battery has to give the TOTAL. Three branches that take 2 amperes each need 6 amperes.',
   parent:'Your child may think the battery gives a fixed amount of current that is divided between the branches, instead of the branches adding up.',
   talk:'Ask: “Three taps each pour one bucket a minute. How many buckets a minute must the big pipe bring in?” (Three.)'});
 NEXT.misc({id:'sr-house-series',c:'sr-parallel',
-  kid:'Lots of people think the lights in a house are joined one after another in a series loop. If they were, switching off one lamp, or one bulb breaking, would put all the lights out. Houses use parallel wiring: every lamp has its own branch.',
+  kid:'Imagine a house wired as one series loop: switching off one lamp, or one bulb breaking, would put all the lights out. That is why houses use parallel wiring, where every lamp has its own branch.',
   parent:'Your child may think the lights in a house are wired in series.',
   talk:'Ask a grown-up to switch one light off while you watch the others. Ask: “What does that tell us about how the wires go?” Remember: never touch sockets or bare wires.'});
 NEXT.misc({id:'sr-others-brighter',c:'sr-parallel',
-  kid:'Lots of people think that when one bulb is taken out, the others take its share and glow brighter. But in a parallel circuit every bulb already had its own full push from the battery, so the others stay exactly the same. (In one loop, taking a bulb out puts them all out.)',
+  kid:'Many people first think the others take the missing bulb’s share and glow brighter. But in a parallel circuit every bulb already had its own full push from the battery, so they stay exactly the same. (In one loop, taking a bulb out puts them all out.)',
   parent:'Your child may think that removing one bulb makes the remaining bulbs brighter, because they “get more”.',
   talk:'Ask: “If we switch off one lamp in the living room, do the other lamps get brighter? Let us look.”'});
 NEXT.misc({id:'sr-before-gap',c:'sr-series',
-  kid:'Lots of people think the bulbs before the gap keep glowing, because the current reaches them first. But a loop is full of charges all the way round, so they all start and stop together. A gap anywhere stops every bulb in the loop.',
+  kid:'A loop is full of charges all the way round, so they all start and stop together. A gap anywhere stops every bulb in the loop, even the bulbs before the gap.',
   parent:'Your child may think that in a broken series loop the bulbs between the battery and the gap would still light up.',
   talk:'Ask: “Children stand in a ring, passing a bucket hand to hand. One child steps out. Can the bucket still go round the whole ring?”'});
 

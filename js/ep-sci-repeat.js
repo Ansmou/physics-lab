@@ -19,35 +19,35 @@ NEXT.concept({id:'rp-anomaly',name:'Anomalies: check the odd one, leave it out a
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'rp-one-enough',c:'rp-repeat',
-  kid:'Lots of people think one careful measurement is enough. But Sami threw the same plane twice and got 4.2 m, then 3.9 m. Every measurement wobbles a little, so we repeat it and compare the results.',
+  kid:'Sami threw the same plane twice and got 4.2 m, then 3.9 m. Every measurement wobbles a little, so one careful measurement is not enough. We repeat it and compare the results.',
   parent:'Your child may think one careful measurement is exactly right, so repeating it is a waste of time. In fact measurements wobble a little, so scientists repeat them and compare.',
   talk:'Ask: “If you measure your height twice and get two slightly different numbers, which one is the real one? How could you find out?” (Measure again and use the mean.)'});
 NEXT.misc({id:'rp-pick-best',c:'rp-repeat',
-  kid:'Lots of people think the best result is the biggest one, or the one you like. But a scientist does not pick a favourite. Sami’s biggest throw was 6.5 m, and that was a gust of wind. The mean of the ordinary flights, 4.05 m, is the number to trust.',
+  kid:'It is easy to think the best result is the biggest one, or the one you like. But a scientist does not pick a favourite. Sami’s biggest throw was 6.5 m, and that was a gust of wind. The mean of the ordinary flights, 4.05 m, is the number to trust.',
   parent:'Your child may pick the biggest or most impressive result instead of working out the mean. Choosing the result you like is wishing, not measuring.',
   talk:'Ask: “If you ran a race five times and wrote down only your fastest time, would that tell the truth about how fast you usually run?”'});
 NEXT.misc({id:'rp-no-divide',c:'rp-repeat',
-  kid:'Lots of people add the results up and then stop. But the total is not the mean. Sami’s four flights add up to 16.2 m, and no plane flew that far! The mean shares the total between the throws: 16.2 ÷ 4 = 4.05 m.',
+  kid:'Sami’s four flights add up to 16.2 m, and no plane flew that far! So the total is not the mean. The mean shares the total between the throws: 16.2 ÷ 4 = 4.05 m.',
   parent:'Your child may add up the results and forget to divide by how many there are. The total is not a typical result.',
   talk:'Ask: “If four friends share 16 sweets equally, how many does each one get? How is that like working out a mean?”'});
 NEXT.misc({id:'rp-broken-tape',c:'rp-repeat',
-  kid:'Lots of people think that different numbers mean something is broken, or that someone did it wrong. But small wobbles are normal in measurements. Sami’s tape was fine. The plane just landed in a slightly different place each time.',
+  kid:'At first it can seem that different numbers mean something is broken, or that someone did it wrong. But small wobbles are normal in measurements. Sami’s tape was fine. The plane just landed in a slightly different place each time.',
   parent:'Your child may think that when repeated measurements differ, the instrument is faulty or a mistake was made. Small differences are normal. Only a result far from the rest needs checking.',
   talk:'Ask: “Do you take exactly the same number of seconds to walk to the shop every day? Is your watch broken when the times are different?”'});
 NEXT.misc({id:'rp-two-enough',c:'rp-repeat',
-  kid:'Lots of people think two results are enough. But with two different numbers you cannot tell which one is odd, or whether either is. Three or more show which results agree. Sami’s first two throws, 4.2 m and 3.9 m, did not settle it.',
+  kid:'With two different numbers you cannot tell which one is odd, or whether either is. Three or more show which results agree. Sami’s first two throws, 4.2 m and 3.9 m, did not settle it.',
   parent:'Your child may think two measurements are enough to be sure. With only two different results nobody can tell which one is odd, so scientists repeat at least three times.',
   talk:'Ask: “Two clocks in the house show different times. Which one is right? What if you ask a third clock?”'});
 NEXT.misc({id:'rp-keep-all',c:'rp-anomaly',
-  kid:'Lots of people think every result must go into the mean, even one that we KNOW went wrong. But with the gust-of-wind flight the mean was 4.54 m, higher than all four ordinary flights. Left out, it was 4.05 m. We leave an anomaly out when there is a reason, and we say so.',
+  kid:'Many people first think every result must go into the mean, even one we KNOW went wrong. But with the gust-of-wind flight the mean was 4.54 m, higher than all four ordinary flights. Left out, it was 4.05 m. We leave an anomaly out when there is a reason, and we say so.',
   parent:'Your child may think every single result must always be used in the mean, even one with a known cause for being wrong. A checked anomaly may be left out, if the report says so openly.',
   talk:'Ask: “You time a runner five times, but on one try your finger slipped on the stopwatch. Should that slip count? What should you tell people?”'});
 NEXT.misc({id:'rp-drop-quiet',c:'rp-anomaly',
-  kid:'Lots of people think you can quietly leave out a result you do not like, and nobody needs to know. That is cheating, not measuring! A result may be left out only for a real reason, such as a gust of wind, and you must say so out loud.',
+  kid:'A result may be left out only for a real reason, such as a gust of wind, and you must say so out loud. Quietly dropping a result you do not like is cheating, not measuring!',
   parent:'Your child may think a result can be dropped quietly because it does not fit what they hoped. Honest science keeps every result in the notes and explains any that are left out.',
   talk:'Ask: “If someone shows you only the results they like, can you trust their report? What would you ask them?”'});
 NEXT.misc({id:'rp-extreme-odd',c:'rp-anomaly',
-  kid:'Lots of people think the biggest or the smallest result is always the anomaly. But some number always has to be the biggest! An anomaly is far away from ALL the others. Noor’s jumps of 31 to 33 cm differ by only 2 cm, so none of them is odd.',
+  kid:'Noor’s jumps of 31 to 33 cm differ by only 2 cm, so none of them is odd. Some number always has to be the biggest or the smallest! An anomaly is far away from ALL the others.',
   parent:'Your child may think the highest or the lowest result is automatically an anomaly. An anomaly must be far from the others, not just the biggest or smallest.',
   talk:'Ask: “In a class, someone is always the tallest. Is that child an anomaly? When would they be?” (Only if they were MUCH taller than everyone else.)'});
 

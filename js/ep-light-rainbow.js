@@ -18,27 +18,27 @@ NEXT.concept({id:'lr-mystery',name:'The colours were already in the light',world
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'lr-prism-makes',c:'lr-mystery',
-  kid:'Lots of people think the glass makes the colours, like paint. But the colours were already hiding inside white light. The glass only bends each colour by a different amount, so they spread out where we can see them.',
+  kid:'It is easy to think the glass makes the colours, like paint. But the colours were already hiding inside white light. The glass only bends each colour by a different amount, so they spread out where we can see them.',
   parent:'Your child thinks a prism, a glass of water or a shiny spanner creates the colours. In fact it splits colours that were already in white light.',
   talk:'Ask: “If the glass made the colours, what would red light alone do in it?” Make a guess. Then try a torch with red cellophane and see.'});
 NEXT.misc({id:'lr-red-most',c:'lr-disperse',
-  kid:'Lots of people think red bends the most, because it comes first in the rainbow. But violet bends the MOST and red bends the LEAST. That is why red sits at one end of the spectrum and violet at the other.',
+  kid:'Violet bends the MOST and red bends the LEAST, even though red comes first in the rainbow. That is why red sits at one end of the spectrum and violet at the other.',
   parent:'Your child thinks red light bends the most in a prism. In fact violet bends the most and red the least.',
   talk:'Look at a picture of a prism and ask: “Which colour is bent furthest from the straight path? Which is closest to it?”'});
 NEXT.misc({id:'lr-colour-on-hit',c:'lr-disperse',
-  kid:'Lots of people think light has no colour until it hits something. But white sunlight already has every colour mixed inside it. A prism does not add them. It only pulls them apart so we can see them.',
+  kid:'White sunlight already has every colour mixed inside it, before it hits anything. A prism does not add them. It only pulls them apart so we can see them.',
   parent:'Your child thinks light is colourless until it lands on an object, instead of seeing white light as a mixture of colours.',
   talk:'Ask: “Is sunlight really just plain white? What do we see when it goes through a glass of water onto a wall?”'});
 NEXT.misc({id:'lr-single-splits',c:'lr-mystery',
-  kid:'Lots of people think red light would split into a rainbow too. But a prism can only spread out colours that are in the light. Red light has just one colour, so the prism only bends it. It stays red.',
+  kid:'Picture red light going into a prism: it bends, but it stays red. A prism can only spread out colours that are in the light. Red light has just one colour, so no rainbow comes out.',
   parent:'Your child thinks any light, even a single colour, splits into a rainbow in a prism.',
   talk:'Ask: “White light has seven colours hiding in it. How many colours does red light have? So how many spots can the prism make?”'});
 NEXT.misc({id:'lr-rain-only',c:'lr-disperse',
-  kid:'Lots of people think rainbows need rain. But drops of water, a glass of water or a prism can all make one when the Sun shines through them. A garden hose spray or a waterfall mist works too. Rain is only one way.',
+  kid:'Many people first think rainbows need rain. But drops of water, a glass of water or a prism can all make one when the Sun shines through them. A garden hose spray or a waterfall mist works too. Rain is only one way.',
   parent:'Your child thinks rainbows can only come from rain, rather than from sunlight passing through any water drops or glass.',
   talk:'On a sunny day, spray a fine mist from a hose with your back to the Sun. Ask: “Where did the rainbow come from? Was there any rain?”'});
 NEXT.misc({id:'lr-shiny-splits',c:'lr-mystery',
-  kid:'Lots of people think a shiny thing splits light because it sparkles. But a shiny surface only bounces light, and white light stays white. The splitting happens inside glass or water, where the light bends.',
+  kid:'Picture white light bouncing off something shiny: it stays white. A shiny surface only bounces light, even if it sparkles. The splitting happens inside glass or water, where the light bends.',
   parent:'Your child thinks a shiny object, like a mirror or a polished spanner, splits light into colours. A flat shiny surface only reflects it.',
   talk:'Flash a small mirror onto a wall (never at anyone’s eyes). Ask: “What colour is the spot? Did the mirror add any colours?”'});
 

@@ -19,35 +19,35 @@ NEXT.concept({id:'mz-reading',name:'Reading a scale carefully',world:'sci',room:
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'mz-same-count',c:'mz-unit',
-  kid:'Lots of people think one flight must always give one number. But the number you COUNT depends on the size of what you count with. A bigger shoe fits fewer times along the same flight. The flight did not change. Only the shoe did.',
+  kid:'It is easy to think one flight must always give one number. But the number you COUNT depends on the size of what you count with. A bigger shoe fits fewer times along the same flight. The flight did not change. Only the shoe did.',
   parent:'Your child may expect the same count whatever is used to measure, and forget that the size of the unit changes the number.',
   talk:'Ask: “If you fill a bath with a spoon or with a bucket, which one do you need more of? Why? What does that tell us about counting shoes?”'});
 NEXT.misc({id:'mz-bigger-more',c:'mz-unit',
-  kid:'Lots of people think a bigger shoe or a bigger unit gives a bigger number. It is the other way round! A bigger unit covers more each time, so you need FEWER of them. 15 big shoes can cover the same flight as 20 small ones.',
+  kid:'15 big shoes can cover the same flight as 20 small ones. A bigger shoe or a bigger unit covers more each time, so you need FEWER of them.',
   parent:'Your child may think a bigger measuring unit gives a bigger number. For the same length, a bigger unit gives a smaller number.',
   talk:'Ask: “To cross the room, do you need more small steps or more giant steps? Which one gives the bigger count?”'});
 NEXT.misc({id:'mz-my-way',c:'mz-unit',
-  kid:'Lots of people think any unit is fine if you count carefully. Careful counting is good, but then nobody else can compare your number with theirs unless they use the same size of unit. That is why scientists agree on units.',
+  kid:'Careful counting is good. But nobody else can compare your number with theirs unless they use the same size of unit. That is why scientists agree on units.',
   parent:'Your child may think it does not matter which unit people use, as long as each person counts carefully.',
   talk:'Ask: “If I say the shop is 20 of my shoes away, could you walk there? What would you need to know first?”'});
 NEXT.misc({id:'mz-big-number',c:'mz-unit',
-  kid:'Lots of people think a bigger number always means a longer length. But 24 cm and 240 mm are exactly the same length! A smaller unit just needs a bigger number. Always check the unit before you compare.',
+  kid:'24 cm and 240 mm are exactly the same length! A smaller unit just needs a bigger number, so a bigger number does not always mean a longer length. Always check the unit before you compare.',
   parent:'Your child may compare numbers without comparing their units, so 240 mm seems longer than 24 cm.',
   talk:'Ask: “Which is longer: 100 centimetres or 1 metre? Why does 100 look bigger than 1?”'});
 NEXT.misc({id:'mz-skip-lines',c:'mz-reading',
-  kid:'Lots of people read only the numbered marks and skip the little lines. But the little lines are the smallest division, and they matter! On a ruler they are 1 millimetre apart. Count them, and your answer gets much closer to the truth.',
+  kid:'Many people first read only the numbered marks and skip the little lines. But the little lines are the smallest division, and they matter! On a ruler they are 1 millimetre apart. Count them, and your answer gets much closer to the truth.',
   parent:'Your child may read only the numbered marks of a scale and ignore the small divisions in between.',
   talk:'Hold a ruler and ask: “What is the smallest step on this ruler? How many little lines are between the 3 and the 4?”'});
 NEXT.misc({id:'mz-lines-cm',c:'mz-reading',
-  kid:'Lots of people count each little line as a whole centimetre. But on a ruler there are 10 little lines in every centimetre, so each little line is just 1 millimetre. Read what the little lines stand for, then add them to the last number.',
+  kid:'On a ruler there are 10 little lines in every centimetre. So each little line is just 1 millimetre, not a whole centimetre. Read what the little lines stand for, then add them to the last number.',
   parent:'Your child may treat the small divisions of a ruler as the same size as the big ones, mixing up centimetres and millimetres.',
   talk:'Ask: “How many little lines fit between 0 and 1 on a ruler? So how big is one little line?”'});
 NEXT.misc({id:'mz-any-angle',c:'mz-reading',
-  kid:'Lots of people think it does not matter where your eye is, because the water stays where it is. True, the water does not move! But your line of sight crosses the scale at a different mark when your eye is higher or lower. That is parallax. Get your eye level.',
+  kid:'You are not alone if you think eye position does not matter, as the water stays put. True, the water does not move! But your line of sight crosses the scale at a different mark when your eye is higher or lower. That is parallax. Get your eye level.',
   parent:'Your child may think the reading is the same from any viewing angle, and not know about parallax.',
   talk:'Hold a pencil at arm’s length in front of a wall mark. Close one eye, then the other. Ask: “Did the pencil seem to jump against the wall? What does that say about where we should put our eye?”'});
 NEXT.misc({id:'mz-look-down',c:'mz-reading',
-  kid:'Lots of people think looking down from above is the most careful way, because you can see the water better. But from above, the water lines up with the wrong mark (in the toy, a mark that is too high). The best view is level with the water, looking straight at the mark.',
+  kid:'A common idea is that looking down from above is most careful, as you see the water better. But from above, the water lines up with the wrong mark (in the toy, a mark that is too high). The best view is level with the water, looking straight at the mark.',
   parent:'Your child may believe that looking down on a scale from above is the most accurate way to read it.',
   talk:'Ask: “When you read the water in a measuring jug, where should your eye be: above, level or below the water? Try all three and see.”'});
 

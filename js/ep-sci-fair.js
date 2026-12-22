@@ -29,35 +29,35 @@ NEXT.concept({id:'ft-roles',name:'Change one thing, measure one thing, keep the 
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ft-colour-matters',c:'ft-fair',
-  kid:'Lots of people think the colour of a thing decides how far or how fast it goes, because red feels like the colour of fast things. But on Zara’s bench, with only the colour different, red and blue planes both flew 4.0 m. Paint is not a speed button.',
+  kid:'It is easy to think colour decides how far or fast a thing goes, as red feels like a fast colour. But on Zara’s bench, with only the colour different, red and blue planes both flew 4.0 m. Paint is not a speed button.',
   parent:'Your child may think the colour of a toy changes how far or how fast it goes, often because of one unfair comparison.',
   talk:'Ask: “If we painted a toy car red, would it roll down a ramp faster? What else could make one car roll farther than another?” (The wheels, the weight, the shape, the ramp.)'});
 NEXT.misc({id:'ft-change-lots',c:'ft-roles',
-  kid:'Lots of people think that changing many things at once is quicker and teaches more. It is quicker, but then you cannot tell which change did it. A red plane on a big sheet flew 6.0 m, and that could be the colour OR the paper. One change at a time gives a clear answer.',
+  kid:'A red plane on a big sheet flew 6.0 m, and that could be the colour OR the paper. Change many things at once and it is quicker, but you cannot tell which change did it. One change at a time gives a clear answer.',
   parent:'Your child may think a test that changes several things at once teaches more, when it actually makes the cause impossible to find.',
   talk:'Ask: “If you add sugar, milk and cardamom to your chai all at once and it tastes better, which one made it better? How could you find out?”'});
 NEXT.misc({id:'ft-fair-means-tie',c:'ft-fair',
-  kid:'Lots of people think a test is fair only when both sides finish equal. But fair is about the SET-UP, not the result. On Zara’s bench a fair test with only the paper changed gave 4.0 m and 6.0 m, and it was still a fair test. A fair test can end in a tie or in a clear winner.',
+  kid:'Fair is about the SET-UP, not the result. On Zara’s bench a fair test with only the paper changed gave 4.0 m and 6.0 m, and it was still a fair test. A fair test can end in a tie or in a clear winner.',
   parent:'Your child may think “fair” means both sides get the same result, instead of meaning that only one thing was changed.',
   talk:'Ask: “In a fair race, does everybody finish at the same time? So what makes a race fair?” (The same start line, the same track, the same rules.)'});
 NEXT.misc({id:'ft-fair-turns',c:'ft-fair',
-  kid:'Lots of people think a fair test means everyone gets a turn, or an equal chance to win. That is the playground meaning of “fair”. In science a fair test means every variable is kept the same except ONE. It is not about turns, and it is not about who wins.',
+  kid:'Many people first think a fair test means everyone gets a turn, or an equal chance to win. That is the playground meaning of “fair”. In science a fair test means every variable is kept the same except ONE. It is not about turns, and it is not about who wins.',
   parent:'Your child may use “fair” in the playground sense (taking turns, equal chances) instead of the science sense (only one thing changed).',
   talk:'Ask: “In the playground, fair means taking turns. In a science test, what must we keep the same so that no plane gets a head start?”'});
 NEXT.misc({id:'ft-expected-answer',c:'ft-fair',
-  kid:'Lots of people think a test went wrong if it does not give the answer they hoped for, or that it was a good test because it did. But a fair test tells the truth, even when the truth is a surprise or a tie. Red and blue tied, and that was a true and useful answer.',
+  kid:'A fair test tells the truth, even when the truth is a surprise or a tie. Red and blue tied, and that was a true and useful answer. Getting the answer you hoped for does not show if a test was good.',
   parent:'Your child may judge a test by whether the result matches what they hoped for, instead of by how the test was set up.',
   talk:'Ask: “Sami hoped red would win. When the fair test gave a tie, was the test broken, or was it telling the truth? Which is more useful to know?”'});
 NEXT.misc({id:'ft-small-things',c:'ft-roles',
-  kid:'Lots of people think small-looking differences do not matter, so they only keep the big things the same. But on Zara’s bench a hard spring gave 3.0 m more, even more than the big sheet (2.0 m). You cannot guess which variable matters, so keep every other variable the same.',
+  kid:'On Zara’s bench a hard spring gave 3.0 m more, even more than the big sheet (2.0 m). You cannot guess which variable matters, even if a difference looks small. So keep every other variable the same.',
   parent:'Your child may think only the obvious variables need to be controlled, and that little differences (like how hard something is pushed) can be ignored.',
   talk:'Ask: “Two kids race, but one starts a little way ahead. Does a small head start matter? How would you make the race fair?”'});
 NEXT.misc({id:'ft-measure-what-changed',c:'ft-roles',
-  kid:'Lots of people mix up what you change and what you measure. You CHANGE the independent variable on purpose (for example, the paper size). You MEASURE the dependent variable (how far the plane flies), because it depends on the change.',
+  kid:'You are not alone if you mix up what you change and what you measure. You CHANGE the independent variable on purpose (for example, the paper size). You MEASURE the dependent variable (how far the plane flies), because it depends on the change.',
   parent:'Your child may swap the variable that is changed with the variable that is measured.',
   talk:'Ask: “In our plane test, what did we change on purpose? What did we measure to see what happened?” (Change: the paper size. Measure: the distance in metres.)'});
 NEXT.misc({id:'ft-change-nothing',c:'ft-roles',
-  kid:'Lots of people think a fair test keeps EVERYTHING the same, even the thing you want to test. But then nothing could ever show a difference! You must change that one variable on purpose, and keep every other variable the same.',
+  kid:'A common idea is that a fair test keeps EVERYTHING the same, even the thing you want to test. But then nothing could ever show a difference! You must change that one variable on purpose, and keep every other variable the same.',
   parent:'Your child may think a fair test means changing nothing at all, instead of changing exactly one variable.',
   talk:'Ask: “To find out whether a bigger sheet makes a plane fly farther, could we use the same sheet for both planes? What must be different?”'});
 

@@ -21,31 +21,31 @@ NEXT.concept({id:'ev-resistance',name:'Resistance: holding the current back',wor
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ev-r-more',c:'ev-resistance',
-  kid:'Lots of people think more resistance means more current, as if the pencil lead pushes the charges along. But resistance HOLDS BACK the current. With the same battery, a bigger resistance gives a smaller current, so the lamp goes dim.',
+  kid:'Resistance HOLDS BACK the current. It does not push the charges along. With the same battery, a bigger resistance gives a smaller current, so the lamp goes dim.',
   parent:'Your child may think a part with more resistance lets more current through, mixing up resistance with a push.',
   talk:'Ask: “If a road gets narrower and bumpier, do more rickshaws get through each minute, or fewer?” Then link it to the pencil lead in the lamp loop.'});
 NEXT.misc({id:'ev-same-i',c:'ev-resistance',
-  kid:'Lots of people think the battery decides the current all by itself, so it is always the same. But the current depends on the battery’s push AND on how hard the whole loop is to get through (its resistance).',
+  kid:'It is easy to think the battery decides the current all by itself. But the current depends on the battery’s push AND on how hard the whole loop is to get through (its resistance).',
   parent:'Your child may think the battery gives the same current whatever is in the loop, forgetting that resistance matters too.',
   talk:'Ask: “You push a toy rickshaw just as hard on a smooth road and on a road full of goats. Does it go equally fast?” The battery’s push is the same, but the loop is different.'});
 NEXT.misc({id:'ev-v-flows',c:'ev-voltage',
-  kid:'Lots of people think voltage is the electricity that flows round the loop. But voltage is the PUSH. What flows is the current: tiny charges moving. A bigger push (more voltage) makes more current flow.',
+  kid:'Picture a push and the thing being pushed. Voltage is the PUSH. What flows is the current: tiny charges moving. A bigger push (more voltage) makes more current flow.',
   parent:'Your child may say that voltage “flows” through wires or fills up a battery like water, mixing it up with current.',
   talk:'Ask: “In a water pump, what is the push, and what is the water that moves?” The pump is like the battery (the voltage). The moving water is like the current.'});
 NEXT.misc({id:'ev-cells-longer',c:'ev-voltage',
-  kid:'Lots of people think extra cells only make a battery last longer. But cells joined in a row ADD their pushes: two 1.5 V cells make 3 V. A bigger push makes a bigger current, and a brighter bulb.',
+  kid:'Put two 1.5 V cells in a row and you get 3 V, because cells joined like this ADD their pushes. A bigger push makes a bigger current, and a brighter bulb.',
   parent:'Your child may think more cells just means a longer life, not a bigger voltage and a brighter bulb.',
   talk:'Ask: “Why do some torches need two or three batteries, not one?” Look at the numbers printed on the batteries and add them up.'});
 NEXT.misc({id:'ev-thick-more',c:'ev-resistance',
-  kid:'Lots of people think a thick wire holds back more current because there is more wire in the way. It is the other way round! A thick wire is like a wide road, with more room for the charges, so its resistance is smaller.',
+  kid:'A thick wire is like a wide road, with more room for the charges, so its resistance is smaller. It holds the current back less than a thin wire does, not more.',
   parent:'Your child may think a thicker wire has more resistance. A thinner or longer wire has more resistance.',
   talk:'Ask: “Is it easier to push a crowd through a wide gate or a narrow gate? Which one is like a thick wire?”'});
 NEXT.misc({id:'ev-used-up',c:'ev-resistance',
-  kid:'Lots of people think a bulb or a resistor uses up some of the current, so less comes out than goes in. But the current is the same all the way round a simple loop. What gets used is the ENERGY that the charges carry, which turns into light and heat.',
+  kid:'Many people first think a bulb or a resistor uses up some current, so less comes out than goes in. But the current is the same all the way round a simple loop. What gets used is the ENERGY that the charges carry, which turns into light and heat.',
   parent:'Your child may think current is used up as it goes round a circuit. In a simple loop the current is the same everywhere. It is energy that is transferred.',
   talk:'Ask: “If ten rickshaws go into a bazaar lane, do ten come out again? What did the drivers lose on the way?” (Energy: they got tired, but nobody vanished.)'});
 NEXT.misc({id:'ev-flip',c:'ev-resistance',
-  kid:'Lots of people divide the wrong way round. The rule is current = voltage ÷ resistance. With 6 V and 3 Ω, that is 6 ÷ 3 = 2 A, not 3 ÷ 6. With the same battery, a bigger resistance must give a SMALLER current.',
+  kid:'With 6 V and 3 Ω, the sum is 6 ÷ 3 = 2 A, not 3 ÷ 6. The rule is current = voltage ÷ resistance. With the same battery, a bigger resistance must give a SMALLER current.',
   parent:'Your child may divide resistance by voltage instead of voltage by resistance when finding the current.',
   talk:'Ask: “If the resistance doubles, should the current go up or down?” Use that to check whether the sum was done the right way round.'});
 

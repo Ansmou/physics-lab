@@ -21,31 +21,31 @@ NEXT.concept({id:'mg-field',name:'Magnetic field and the compass',world:'elec',r
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'mg-all-metals',c:'mg-poles',
-  kid:'Lots of people think a magnet picks up every metal. But only a few metals are magnetic: iron and steel, and also nickel and cobalt. Copper and aluminium are metals, but a magnet ignores them. “Metal” does not always mean “magnetic”.',
+  kid:'Try a copper or aluminium thing: it is metal, but a magnet ignores it. Only a few metals are magnetic: iron and steel, and also nickel and cobalt. “Metal” does not always mean “magnetic”.',
   parent:'Your child thinks magnets stick to all metals, instead of only to iron, steel, nickel and cobalt.',
   talk:'Ask: “Does a magnet stick to a paperclip? To aluminium foil? To a copper wire?” Test them with a magnet and sort the things into “sticks” and “does not stick”.'});
 NEXT.misc({id:'mg-all-attract',c:'mg-poles',
-  kid:'Lots of people think two magnets always stick together. But a north pole pushes another north pole away, and a south pole pushes another south pole away. Only a north pole and a south pole pull together. Turn one magnet round and the push becomes a pull.',
+  kid:'It is easy to think two magnets always stick together. But a north pole pushes another north pole away, and a south pole pushes a south pole away. Only a north and a south pull together. Turn one magnet round and the push becomes a pull.',
   parent:'Your child thinks two magnets always attract, forgetting that like poles push each other apart.',
   talk:'Give them two bar magnets. Ask: “Why do they sometimes snap together and sometimes slide away?” Let them turn one round and feel the push and the pull in their hands.'});
 NEXT.misc({id:'mg-points-at',c:'mg-field',
-  kid:'Lots of people think a compass needle points straight AT a magnet. But the needle lines up with the magnet’s field. Beside the middle of a bar magnet, it lies along the magnet. Near an end, it points towards that pole or away from it.',
+  kid:'A compass needle lines up with the magnet’s field, not straight AT the magnet. Beside the middle of a bar magnet, it lies along the magnet. Near an end, it points towards that pole or away from it.',
   parent:'Your child thinks a compass needle points straight at a magnet, instead of lining up with the magnetic field around it.',
   talk:'Ask: “If the compass is beside the middle of the magnet, does the needle point at the magnet or lie along it?” Try it with a small compass and a bar magnet, and look from above.'});
 NEXT.misc({id:'mg-ignores',c:'mg-field',
-  kid:'Lots of people think a compass needle always points north, whatever is near it. But a magnet has a field too, and close up it is much stronger than the Earth’s. The needle follows the stronger field, so it swings away from north.',
+  kid:'Many people first think a compass needle points north whatever is near it. But a magnet has a field too, and close up it is much stronger than the Earth’s. The needle follows the stronger field, so it swings away from north.',
   parent:'Your child thinks a compass always points north, even right next to a magnet.',
   talk:'Ask: “What happens to a compass when you hold a magnet next to it? Where does the needle point when the magnet is far away again?” It goes back to north.'});
 NEXT.misc({id:'mg-middle',c:'mg-field',
-  kid:'Lots of people think a magnet is strongest in the middle. But the pull is strongest near the poles, at the ends. That is where the field lines crowd together, and where most paperclips stick. Only a few stick in the middle.',
+  kid:'Look at where most paperclips stick: at the ends, near the poles. Only a few stick in the middle. The pull is strongest near the poles, where the field lines crowd together.',
   parent:'Your child thinks a bar magnet is strongest in its middle, instead of near its poles.',
   talk:'Dip a magnet into a box of paperclips or pins and lift it out. Ask: “Where did most of them stick? Why do you think the ends are special?”'});
 NEXT.misc({id:'mg-touch',c:'mg-field',
-  kid:'Lots of people think a magnet only works when it touches something. But its magnetic field reaches through the air around it, so it can pull a nail across a gap. The pull just gets weaker as the gap gets bigger.',
+  kid:'A magnet’s field reaches through the air around it, so it can pull a nail across a gap without touching. The pull just gets weaker as the gap gets bigger.',
   parent:'Your child thinks a magnet has to touch things to affect them, instead of acting across a gap through its magnetic field.',
   talk:'Slide a magnet slowly towards a paperclip on a table. Ask: “When does the paperclip start to move? Did the magnet need to touch it?”'});
 NEXT.misc({id:'mg-sun',c:'mg-field',
-  kid:'Lots of people think the Sun or the stars pull a compass needle north. But the Sun has nothing to do with it. The Earth itself acts like a giant magnet, and the needle lines up with the Earth’s magnetic field. A compass works at night and indoors too.',
+  kid:'A common idea is that the Sun or the stars pull a compass needle north. But the Sun has nothing to do with it. The Earth itself acts like a giant magnet, and the needle lines up with its magnetic field. A compass works at night and indoors too.',
   parent:'Your child thinks a compass points north because of the Sun or the stars, instead of the Earth’s own magnetic field.',
   talk:'Ask: “Does a compass still work at night, or inside a cupboard? If it does, what is making the needle turn?”'});
 

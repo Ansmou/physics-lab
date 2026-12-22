@@ -21,27 +21,27 @@ NEXT.concept({id:'es-force',name:'Attract and repel',world:'elec',room:'4.2',
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'es-made',c:'es-charge',
-  kid:'Lots of people think rubbing makes brand-new charge, or that a spark uses charge up. But charge is never made from nothing and never destroyed. Rubbing only moves electrons, and a spark only moves them back.',
+  kid:'It is easy to think that rubbing makes new charge, or that a spark uses charge up. But charge is never made from nothing and never destroyed. Rubbing only moves electrons, and a spark only moves them back.',
   parent:'Your child thinks charge is created by rubbing, or destroyed by a spark, instead of being moved from one place to another.',
   talk:'Ask: “When a balloon gets 6 extra electrons, where did they come from?” (From the thing it was rubbed on, which lost 6.) Then add up the plus and minus charges: the total is still zero.'});
 NEXT.misc({id:'es-plus-moves',c:'es-charge',
-  kid:'Lots of people think positive charges slide from one thing to the other. But positive charges stay put, in the middle of each atom. Only the tiny electrons hop across. The thing that loses electrons is left positive.',
+  kid:'Only the tiny electrons hop across. Positive charges stay put, in the middle of each atom. The thing that loses electrons is left positive.',
   parent:'Your child thinks positive charges travel when things are rubbed, instead of electrons (negative charges) moving.',
   talk:'Ask: “When a balloon turns negative, what moved?” (Electrons.) Then ask: “So why is the fur now positive?” (It lost electrons.)'});
 NEXT.misc({id:'es-only-magnets',c:'es-force',
-  kid:'Lots of people think only magnets can pull things without touching them. But a charged balloon pulls paper too, and a balloon is not a magnet at all. Charges can push and pull all on their own. (Magnets come later in this adventure.)',
+  kid:'Hold a charged balloon near paper and it pulls the paper, yet a balloon is not a magnet at all. Charges can push and pull all on their own. (Magnets come later in this adventure.)',
   parent:'Your child thinks only magnets can push or pull without touching, so charged things would do nothing.',
   talk:'Ask: “Is a balloon a magnet? Then why does it lift paper?” Rub a balloon on hair and try it together over tiny bits of paper.'});
 NEXT.misc({id:'es-mixup',c:'es-force',
-  kid:'Lots of people swap them over, and think the SAME kinds of charge pull together. But the same kinds push each other apart. It is the OPPOSITE kinds, one plus and one minus, that pull together.',
+  kid:'It is the OPPOSITE kinds, one plus and one minus, that pull together. The SAME kinds of charge push each other apart.',
   parent:'Your child mixes up which charges attract and which repel, and thinks like charges attract.',
   talk:'Ask: “Two balloons both rubbed on hair: do they come together or swing apart?” Then try it, and say the rule out loud: same kinds push, different kinds pull.'});
 NEXT.misc({id:'es-spark-fire',c:'es-charge',
-  kid:'Lots of people think a spark is a tiny fire. But a static spark is not burning anything. It is charge jumping across a small gap. It makes a little light, a crackle and a tiny bit of heat.',
+  kid:'A common idea is that a spark is a tiny fire. But a static spark is not burning anything. It is charge jumping across a small gap. It makes a little light, a crackle and a tiny bit of heat.',
   parent:'Your child thinks a static spark is a tiny flame, instead of charge jumping across a gap.',
   talk:'Ask: “Is the crackle in Biscuit’s fur burning her?” (No.) Then ask what is jumping across the gap. (Electrons.)'});
 NEXT.misc({id:'es-metal-best',c:'es-charge',
-  kid:'Lots of people think metal holds on to charge best because it is strong. But metal is a conductor, so charge runs through it easily, and away through your hand. An insulator, like plastic or rubber, is the one that keeps its charge.',
+  kid:'Picture charge on a metal thing: it runs through easily, and away through your hand. Metal is a conductor. An insulator, like plastic or rubber, is the one that keeps its charge.',
   parent:'Your child thinks metals keep static charge best, instead of insulators.',
   talk:'Ask: “Why can a balloon stay stuck on a wall for hours, but a metal spoon never would?” (Rubber keeps its charge. Metal lets charge run away.)'});
 

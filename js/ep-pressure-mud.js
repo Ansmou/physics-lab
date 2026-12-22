@@ -42,35 +42,35 @@ NEXT.concept({id:'pr-liquid',name:'Water pressure grows with depth and pushes ev
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'pr-heavy-deeper',c:'pr-force-area',
-  kid:'Lots of people think the heavier thing always sinks in deeper. But the weight is shared out over the area that touches the ground. In the toy, Sami (250 N) pressed with only '+P_SAMI+' N per cm². The much lighter crate (60 N on small feet) pressed with '+P_CRATE+'.',
+  kid:'It is easy to think the heavier thing always sinks in deeper. But the weight is shared out over the area that touches the ground. In the toy, Sami (250 N) pressed with only '+P_SAMI+' N per cm². The much lighter crate (60 N on small feet) pressed with '+P_CRATE+'.',
   parent:'Your child may think only the weight decides how deep something sinks, and forget the area it stands on.',
   talk:'Ask: “A heavy elephant or a thin high heel: which can sink into soft ground? What matters besides the weight?”'});
 NEXT.misc({id:'pr-area-only',c:'pr-force-area',
-  kid:'Lots of people think only the size of the foot matters. But the weight matters too. In the toy, Biscuit and the crate stand on the same small area. The crate weighs twice as much, so it presses twice as hard: '+P_CRATE+' against '+P_BISC+' N per cm².',
+  kid:'The weight matters too, not only the size of the foot. In the toy, Biscuit and the crate stand on the same small area. The crate weighs twice as much, so it presses twice as hard: '+P_CRATE+' against '+P_BISC+' N per cm².',
   parent:'Your child may think a small area always means a big pressure, forgetting that the size of the force matters as well.',
   talk:'Ask: “Two things stand on the same small area, one light and one heavy. Which presses harder, and how do you know?”'});
 NEXT.misc({id:'pr-bigger-area',c:'pr-force-area',
-  kid:'Lots of people think a bigger base presses harder, because more of it touches the ground. But the same weight spread over a bigger area is shared out, so each square centimetre gets a smaller push. In the toy, the crate on 200 cm² pressed with only '+P_BOARD+' N per cm², and on 20 cm² with '+P_CRATE+'.',
+  kid:'Many people first think a bigger base presses harder, as more of it touches the ground. But the same weight spread over a bigger area is shared out, so each square centimetre gets a smaller push. In the toy, the crate on 200 cm² pressed with only '+P_BOARD+' N per cm², and on 20 cm² with '+P_CRATE+'.',
   parent:'Your child may have the area upside down, thinking that more area gives more pressure.',
   talk:'Ask: “Why do we spread a plank over thin ice or soft mud? Does the plank make the push bigger or smaller on each bit of the ground?”'});
 NEXT.misc({id:'pr-snowshoe-lighter',c:'pr-force-area',
-  kid:'Lots of people think snowshoes make you weigh less. But you weigh exactly the same. A wide shoe only spreads your weight over a bigger area, so each square centimetre of snow gets a smaller push.',
+  kid:'In snowshoes you weigh exactly the same as before. A wide shoe only spreads your weight over a bigger area, so each square centimetre of snow gets a smaller push.',
   parent:'Your child may think wide shoes, skis or tracks reduce the weight, instead of reducing the pressure by spreading it.',
   talk:'Ask: “If you stand on the bathroom scales wearing snowshoes, would the reading change? What changes instead?”'});
 NEXT.misc({id:'pr-same-thing',c:'pr-force-area',
-  kid:'Lots of people think pressure is just another word for weight or force. But pressure is the push on each square centimetre: force ÷ area. The same weight can make a big pressure or a small one, depending on the area.',
+  kid:'A common idea is that pressure is just another word for weight or force. But pressure is the push on each square centimetre: force ÷ area. The same weight can make a big pressure or a small one, depending on the area.',
   parent:'Your child may use pressure, force and weight as if they meant the same thing.',
   talk:'Ask: “The crate weighs 60 newtons on its feet and on the board. Is the pressure the same both times? Why not?”'});
 NEXT.misc({id:'pr-multiply',c:'pr-force-area',
-  kid:'Lots of people multiply the force and the area. But the force is SHARED OUT over the area, so you divide: pressure = force ÷ area. A bigger area must give a smaller pressure, so multiplying cannot be right.',
+  kid:'Picture the force being SHARED OUT over the area. Sharing means you divide: pressure = force ÷ area. A bigger area must give a smaller pressure, so multiplying cannot be right.',
   parent:'Your child may multiply the force by the area instead of dividing.',
   talk:'Ask: “If you spread the same weight over a bigger area, should the answer get bigger or smaller? Which sum does that: times or divide?”'});
 NEXT.misc({id:'pr-down-only',c:'pr-liquid',
-  kid:'Lots of people think water only pushes down, or pushes down hardest. But at any one depth, water pushes the same in every direction: up, down and sideways. In the toy, the gauge read the same facing up, sideways and down.',
+  kid:'Water does not only push down. At any one depth, it pushes the same in every direction: up, down and sideways. In the toy, the gauge read the same facing up, sideways and down.',
   parent:'Your child may think liquid pressure acts only downwards, instead of equally in all directions at one depth.',
   talk:'Ask: “When you dive to the bottom of a pool, where do you feel the water pressing: on your head only, or all round your ears?”'});
 NEXT.misc({id:'pr-same-depth',c:'pr-liquid',
-  kid:'Lots of people think the water pressure is the same at every depth. But the deeper you go, the more water is above you. In the toy, the gauge read 1 N per cm² at 1 m, 3 at 3 m and 5 at 5 m.',
+  kid:'At first it can seem that water pressure is the same at every depth. But the deeper you go, the more water is above you. In the toy, the gauge read 1 N per cm² at 1 m, 3 at 3 m and 5 at 5 m.',
   parent:'Your child may think water pressure does not change with depth.',
   talk:'Ask: “Why do your ears feel more at the bottom of the deep end than the shallow end? What is above you in each place?”'});
 

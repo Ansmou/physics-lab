@@ -19,39 +19,39 @@ NEXT.concept({id:'sf-earth',name:'The earth wire and safe cables',world:'elec',r
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sf-no-harm',c:'sf-fuse',
-  kid:'Lots of people think two bare wires that touch just carry on as normal. But they make a shortcut with almost no resistance, and a huge current rushes through it. The wires heat up very fast, and the fuse melts.',
+  kid:'Two bare wires that touch make a shortcut with almost no resistance. A huge current rushes through it. The wires heat up very fast, and the fuse melts.',
   parent:'Your child may think two bare wires touching is harmless, with nothing special happening.',
   talk:'Ask: “A narrow, bumpy road and a smooth shortcut sit side by side. Which way do more rickshaws go? What happens if a thousand turn up at once?”'});
 NEXT.misc({id:'sf-short-less',c:'sf-fuse',
-  kid:'Lots of people think a short circuit means LESS current, because “short” sounds like “small”. But “short” means a shortcut. The shortcut has almost no resistance, so the current is HUGE, not small.',
+  kid:'It is easy to think a short circuit means LESS current, because “short” sounds like “small”. But “short” means a shortcut. The shortcut has almost no resistance, so the current is HUGE, not small.',
   parent:'Your child may think a short circuit makes a smaller current because of the word “short”.',
   talk:'Ask: “A bigger resistance gives a smaller current. So what must happen to the current when the resistance becomes almost nothing?”'});
 NEXT.misc({id:'sf-bigger-safer',c:'sf-fuse',
-  kid:'Lots of people think a bigger fuse is a safer fuse. But a big fuse only melts when the current is very big, so a smaller fault can overheat the cable and the fuse never melts. The best fuse is just above the normal current.',
+  kid:'Picture a small fault with a big fuse: the cable can overheat, but the fuse never melts, because it only melts at a very big current. So bigger is not safer. The best fuse is just above the normal current.',
   parent:'Your child may think the biggest fuse always gives the best protection.',
   talk:'Ask: “A smoke alarm that only rings when the whole house is burning: is that a good alarm? How is it like a fuse that is too big?”'});
 NEXT.misc({id:'sf-small-safe',c:'sf-fuse',
-  kid:'Lots of people think the smallest fuse is the safest. But a fuse smaller than the normal current melts all the time, even when nothing is wrong, so the appliance never works. The best fuse is just above the normal current.',
+  kid:'A fuse smaller than the normal current melts all the time, even when nothing is wrong, so the appliance never works. Smallest is not best. The best fuse is just above the normal current.',
   parent:'Your child may think a very small fuse is automatically the safest choice.',
   talk:'Ask: “A smoke alarm that rings every time you make toast: would you keep it? What is wrong with a fuse that is too small?”'});
 NEXT.misc({id:'sf-earth-normal',c:'sf-earth',
-  kid:'Lots of people think the earth wire carries the appliance’s normal current back to the supply. But in normal use the earth wire carries no current at all. It only carries current when there is a fault.',
+  kid:'In normal use the earth wire carries no current at all. It does not take the appliance’s normal current back to the supply. It only carries current when there is a fault.',
   parent:'Your child may think the earth wire is part of the normal working loop of an appliance.',
   talk:'Ask: “A fire exit door is never used on a normal day. Why is it still important? How is the earth wire like a fire exit?”'});
 NEXT.misc({id:'sf-earth-stops',c:'sf-earth',
-  kid:'Lots of people think the earth wire stops a loose wire from touching the case. It does not! A loose wire can still touch the case. The earth wire makes that fault safe: a big current rushes down it, the fuse melts, and the power is cut.',
+  kid:'A loose wire can still touch the case, even with an earth wire. What the earth wire does is make that fault safe: a big current rushes down it, the fuse melts, and the power is cut.',
   parent:'Your child may think the earth wire prevents faults, instead of making a fault safe.',
   talk:'Ask: “A seat belt does not stop a crash. What does it do? How is the earth wire like a seat belt?”'});
 NEXT.misc({id:'sf-unplugged-safe',c:'sf-earth',
-  kid:'Lots of people think a cracked cable is fine to handle if it looks switched off. But you cannot always tell if the other end is plugged in, and a damaged cable should never be used again. Do not touch it. Tell a grown-up.',
+  kid:'You may think a cracked cable is fine to handle if it looks switched off. But you cannot always tell if the other end is plugged in, and a damaged cable should never be used again. Do not touch it. Tell a grown-up.',
   parent:'Your child may think a damaged cable is harmless whenever it looks unplugged.',
   talk:'Ask: “If you find a cable with a crack and bare copper showing, who should you tell? Why do we not test it ourselves?”'});
 NEXT.misc({id:'sf-water-safe',c:'sf-earth',
-  kid:'Lots of people think water keeps electricity away, so wet hands are safe. But tap water and wet skin let current through easily, much more easily than dry skin. Keep water and wet hands away from plugs and sockets.',
+  kid:'Many people first think water keeps electricity away, so wet hands are safe. But tap water and wet skin let current through easily, much more easily than dry skin. Keep water and wet hands away from plugs and sockets.',
   parent:'Your child may think water is an insulator, so wet hands near sockets are fine.',
   talk:'Ask: “Why do we dry our hands before we touch a switch or a plug? What does wet skin do to the resistance of our body?”'});
 NEXT.misc({id:'sf-tape-fix',c:'sf-earth',
-  kid:'Lots of people think a bit of sticky tape makes a cracked cable safe again. But tape can slip, hide the damage or melt. A damaged cable should be replaced, and only a grown-up or an electrician should deal with it.',
+  kid:'Picture tape on a cracked cable: it can slip, hide the damage or melt. So tape does not make it safe. A damaged cable should be replaced, and only a grown-up or an electrician should deal with it.',
   parent:'Your child may think wrapping tape round a damaged cable is a proper repair.',
   talk:'Ask: “If a ladder has a cracked step, do we mend it with tape and climb it? Who can fix a cracked cable properly?”'});
 
