@@ -4,15 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- LM-KIT:START -->
-<meta name="description" content="Khala Zara&#x27;s rooftop workshop: story adventures that build a friendly foundation for IGCSE Physics, ages 8-12.">
-<meta name="theme-color" content="#ffd9a0">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Little Machines">
-<meta property="og:title" content="🔬 Physics Lab — Khala Zara&#x27;s Workshop">
-<meta property="og:url" content="https://ansmou.github.io/physics-lab/">
-<meta property="og:description" content="Khala Zara&#x27;s rooftop workshop: story adventures that build a friendly foundation for IGCSE Physics, ages 8-12.">
-<meta property="og:image" content="https://ansmou.github.io/og.png">
-<meta name="twitter:card" content="summary_large_image">
 <script>window.LM_CONFIG={"mute": true, "homeStyle": "top:calc(8px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))", "leaveNote": "Your story is saved. You can come back to it any time.", "savePrefixes": ["plabNext_"]};</script>
 <script>/* LM-KIT v1 - shared kid-friendly basics for the Little Machines games.
    It NEVER renames, rewrites or deletes a game's saved data. */
@@ -136,7 +127,7 @@ function askLeave(){
   if(document.getElementById('lmLeave'))return;
   var o=el('div','lmOv'),card=el('div','lmCard');
   o.id='lmLeave';card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');
-  card.innerHTML='<h2>🏠 Back to Little Machines?</h2><p></p>';
+  card.innerHTML='<h2>🏠 Back to '+(CFG.homeName||'Little Machines')+'?</h2><p></p>';
   card.querySelector('p').textContent=CFG.leaveNote||'Your saved progress is kept.';
   var keep=el('button','lmBtn lmKeep','💚 Keep playing'),go=el('button','lmBtn lmGo','🏠 Yes, go home');
   keep.type='button';go.type='button';
@@ -174,7 +165,7 @@ ready(function(){
   var b=document.body;if(!b)return;
   if(CFG.home!==false){
     var h=el('button','','🏠');h.id='lmHome';h.type='button';
-    h.setAttribute('aria-label','Back to Little Machines');h.title='Back to Little Machines';
+    h.setAttribute('aria-label','Back to '+(CFG.homeName||'Little Machines'));h.title='Back to '+(CFG.homeName||'Little Machines');
     if(CFG.homeStyle)h.style.cssText+=CFG.homeStyle;
     h.addEventListener('click',askLeave);b.appendChild(h);
   }
@@ -223,65 +214,89 @@ button,[role="button"],a{touch-action:manipulation}
 .lmKeep{background:#9fd6a8}
 .lmGo{background:#fff}</style>
 <!-- LM-KIT:END -->
-<title>🔬 Physics Lab — Khala Zara's Workshop</title>
+<script>/* where the home button goes. The only place this address is set: change it here when the site moves. It must stay outside the LM-KIT block. */
+LM_CONFIG.homeUrl='https://ansmou.github.io/learnwithfamza/';LM_CONFIG.homeName='Learn with Famza';</script>
+<title>Physics: story lessons for ages 8 to 12 | Learn with Famza</title>
+<meta name="description" content="Physics told as a story for ages 8 to 12: forces, heat, light, electricity and space. Builds ideas children meet later at IGCSE and O Level; not exam prep.">
+<link rel="canonical" href="https://ansmou.github.io/physics-lab/">
+<meta name="theme-color" content="#ffd9a0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Famza">
+<meta property="og:title" content="Physics: story lessons for ages 8 to 12 | Learn with Famza">
+<meta property="og:description" content="Physics told as a story for ages 8 to 12: forces, heat, light, electricity and space. Builds ideas children meet later at IGCSE and O Level; not exam prep.">
+<meta property="og:url" content="https://ansmou.github.io/physics-lab/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ansmou.github.io/learnwithfamza/assets/og/physics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Physics: story lessons for ages 8 to 12, Learn with Famza">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪁</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/next.css?v=20261213101500">
+<link rel="stylesheet" href="fonts/quicksand.css">
+<link rel="stylesheet" href="css/next.css?v=20261222133906">
 </head>
 <body>
+<noscript>
+<style>html,body{height:auto;overflow:auto}#stage{display:none}.nojs{max-width:640px;margin:0 auto;padding:32px 20px;line-height:1.6}</style>
+<div class="nojs">
+<h1>Physics Lab: story lessons for ages 8 to 12</h1>
+<p>Physics Lab is a set of story lessons for children aged 8 to 12. In a rooftop workshop, children solve cases about forces, heat, light, sound, electricity, atoms and space. They guess, try it with a small experiment on the screen, and then answer a few questions. It builds the ideas children meet later at IGCSE and O Level. It is not exam preparation.</p>
+<p>The lessons need JavaScript. Please turn it on in your browser, then load this page again.</p>
+<p><a href="https://ansmou.github.io/learnwithfamza/">See every subject at Learn with Famza</a></p>
+</div>
+</noscript>
 <div id="stage">
   <div id="screen"></div>
   <div id="sheetOv" class="sheetOv" hidden></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="js/core.js?v=20261212150000"></script>
+<script src="js/core.js?v=20261222133906"></script>
 <script src="js/simlib.js?v=20261212150000"></script>
 <script src="js/art.js?v=20261212150000"></script>
 <script src="js/art-cast.js?v=20261212150000"></script>
-<script src="js/sfx.js?v=20261212150000"></script>
+<script src="js/sfx.js?v=20261222133906"></script>
 <script src="js/brain.js?v=20261213101500"></script>
-<script src="js/engine.js?v=20261213101500"></script>
+<script src="js/engine.js?v=20261222133906"></script>
 <script src="js/ep-speed.js?v=20261213101500"></script>
 <script src="js/ep-dt.js?v=20261212150000"></script>
 <script src="js/ep-accel.js?v=20261212150000"></script>
 <script src="js/ep-forces.js?v=20261212150000"></script>
-<script src="js/ep-mass-weight.js?v=20261212150000"></script>
+<script src="js/ep-mass-weight.js?v=20261222133906"></script>
 <script src="js/ep-density-float.js?v=20261213101500"></script>
-<script src="js/ep-pressure-mud.js?v=20261212150000"></script>
+<script src="js/ep-pressure-mud.js?v=20261222133906"></script>
 <script src="js/ep-momentum-crash.js?v=20261212150000"></script>
 <script src="js/ep-energy-tick.js?v=20261212150000"></script>
 <script src="js/ep-power-winch.js?v=20261213101500"></script>
-<script src="js/ep-hot-particles.js?v=20261212150000"></script>
+<script src="js/ep-hot-particles.js?v=20261222133906"></script>
 <script src="js/ep-hot-expand.js?v=20261212150000"></script>
-<script src="js/ep-hot-conduct.js?v=20261212150000"></script>
-<script src="js/ep-hot-convect.js?v=20261212150000"></script>
-<script src="js/ep-hot-radiate.js?v=20261212150000"></script>
-<script src="js/ep-wave-rope.js?v=20261212150000"></script>
+<script src="js/ep-hot-conduct.js?v=20261222133906"></script>
+<script src="js/ep-hot-convect.js?v=20261222133906"></script>
+<script src="js/ep-hot-radiate.js?v=20261222133906"></script>
+<script src="js/ep-wave-rope.js?v=20261222133906"></script>
 <script src="js/ep-light-mirror.js?v=20261212150000"></script>
 <script src="js/ep-light-bend.js?v=20261212150000"></script>
-<script src="js/ep-light-rainbow.js?v=20261212150000"></script>
+<script src="js/ep-light-rainbow.js?v=20261222133906"></script>
 <script src="js/ep-wave-spectrum.js?v=20261212150000"></script>
 <script src="js/ep-sound-echo.js?v=20261212150000"></script>
-<script src="js/ep-elec-static.js?v=20261212150000"></script>
+<script src="js/ep-elec-static.js?v=20261222133906"></script>
 <script src="js/ep-elec-circuit.js?v=20261212150000"></script>
 <script src="js/ep-elec-magnet.js?v=20261212150000"></script>
-<script src="js/ep-elec-electromagnet.js?v=20261212150000"></script>
-<script src="js/ep-elec-voltage.js?v=20261212150000"></script>
-<script src="js/ep-elec-series.js?v=20261212150000"></script>
-<script src="js/ep-elec-motor.js?v=20261212150000"></script>
+<script src="js/ep-elec-electromagnet.js?v=20261222133906"></script>
+<script src="js/ep-elec-voltage.js?v=20261222133906"></script>
+<script src="js/ep-elec-series.js?v=20261222133906"></script>
+<script src="js/ep-elec-motor.js?v=20261222133906"></script>
 <script src="js/ep-elec-generator.js?v=20261212150000"></script>
 <script src="js/ep-elec-ac.js?v=20261212150000"></script>
-<script src="js/ep-elec-transformer.js?v=20261212150000"></script>
+<script src="js/ep-elec-transformer.js?v=20261222133906"></script>
 <script src="js/ep-elec-switches.js?v=20261212150000"></script>
-<script src="js/ep-elec-safety.js?v=20261212150000"></script>
+<script src="js/ep-elec-safety.js?v=20261222133906"></script>
 <script src="js/ep-atom-speck.js?v=20261212150000"></script>
 <script src="js/ep-atom-inside.js?v=20261212150000"></script>
 <script src="js/ep-atom-twins.js?v=20261212150000"></script>
-<script src="js/ep-atom-clicks.js?v=20261212150000"></script>
-<script src="js/ep-atom-rays.js?v=20261212150000"></script>
-<script src="js/ep-atom-halflife.js?v=20261213101500"></script>
-<script src="js/ep-atom-safety.js?v=20261212150000"></script>
+<script src="js/ep-atom-clicks.js?v=20261222133906"></script>
+<script src="js/ep-atom-rays.js?v=20261222133906"></script>
+<script src="js/ep-atom-halflife.js?v=20261222133906"></script>
+<script src="js/ep-atom-safety.js?v=20261222133906"></script>
 <script src="js/ep-space-day.js?v=20261212150000"></script>
 <script src="js/ep-space-season.js?v=20261212150000"></script>
 <script src="js/ep-space-moon.js?v=20261212150000"></script>
@@ -289,11 +304,11 @@ button,[role="button"],a{touch-action:manipulation}
 <script src="js/ep-space-sun.js?v=20261212150000"></script>
 <script src="js/ep-space-stars.js?v=20261212150000"></script>
 <script src="js/ep-space-universe.js?v=20261212150000"></script>
-<script src="js/ep-sci-measure.js?v=20261212150000"></script>
-<script src="js/ep-sci-repeat.js?v=20261212150000"></script>
+<script src="js/ep-sci-measure.js?v=20261222133906"></script>
+<script src="js/ep-sci-repeat.js?v=20261222133906"></script>
 <script src="js/ep-sci-pendulum.js?v=20261212150000"></script>
 <script src="js/ep-sci-fair.js?v=20261212150000"></script>
-<script src="js/ep-sci-graph.js?v=20261212150000"></script>
+<script src="js/ep-sci-graph.js?v=20261222133906"></script>
 <script src="js/ep-sci-evidence.js?v=20261212150000"></script>
 <script src="js/start.js?v=20261212150000"></script>
 </body>

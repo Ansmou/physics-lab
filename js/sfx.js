@@ -5,7 +5,7 @@
    - a little room reverb on the sparkly sounds, a gentle limiter, and a soft top-end roll-off
    - tiny random pitch and volume changes, so repeated taps never sound robotic
    - character voices made from vowel-like formants, so the typing sounds like friendly mumbling
-   The shared kit wraps AudioContext, so the speaker button at the top mutes all of this. */
+   The speaker button at the top (PL.muted in core.js) mutes all of this. */
 (function(){
 'use strict';
 var SFX=window.SFX={};
@@ -40,6 +40,7 @@ function build(ctx){
   var d=noiseBuf.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
 }
 function ac(){
+  if(window.PL&&PL.muted&&PL.muted())return null;   /* the sound on/off button (core.js) */
   if(!AC){try{build(new (window.AudioContext||window.webkitAudioContext)());}catch(e){return null;}}
   if(!isOffline&&AC.state==='suspended'){try{AC.resume();}catch(e){}}
   return AC;
@@ -142,7 +143,7 @@ SFX.engine=function(){
   if(!ac())return {set:function(){},stop:function(){}};
   var rate=1,stopped=false,timer=null;
   function putt(){
-    if(stopped||!AC)return;var t=AC.currentTime;
+    if(stopped||!AC)return;if(window.PL&&PL.muted&&PL.muted()){timer=setTimeout(putt,400);return;}var t=AC.currentTime;
     burst(t,.05,.2,'lowpass',240+rate*50,0,.7);voice(66+rate*5,t,.3,.07,SOFT,0,0,[1.9,1,.045]);
     timer=setTimeout(putt,Math.max(70,240-rate*30)*rnd(.9,1.1));
   }

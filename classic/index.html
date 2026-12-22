@@ -7,7 +7,7 @@
 <meta name="description" content="Play, discover and collect science words! Short experiments, stories and word games that build a friendly foundation for IGCSE Physics, ages 8-12.">
 <meta name="theme-color" content="#eef4fb">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Little Machines">
+<meta property="og:site_name" content="Learn with Famza">
 <meta property="og:title" content="🔬 Physics Lab — play, discover, collect words!">
 <meta property="og:url" content="https://ansmou.github.io/physics-lab/classic/">
 <meta property="og:description" content="Play, discover and collect science words! Short experiments, stories and word games that build a friendly foundation for IGCSE Physics, ages 8-12.">
@@ -136,7 +136,7 @@ function askLeave(){
   if(document.getElementById('lmLeave'))return;
   var o=el('div','lmOv'),card=el('div','lmCard');
   o.id='lmLeave';card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');
-  card.innerHTML='<h2>🏠 Back to Little Machines?</h2><p></p>';
+  card.innerHTML='<h2>🏠 Back to '+(CFG.homeName||'Little Machines')+'?</h2><p></p>';
   card.querySelector('p').textContent=CFG.leaveNote||'Your saved progress is kept.';
   var keep=el('button','lmBtn lmKeep','💚 Keep playing'),go=el('button','lmBtn lmGo','🏠 Yes, go home');
   keep.type='button';go.type='button';
@@ -174,7 +174,7 @@ ready(function(){
   var b=document.body;if(!b)return;
   if(CFG.home!==false){
     var h=el('button','','🏠');h.id='lmHome';h.type='button';
-    h.setAttribute('aria-label','Back to Little Machines');h.title='Back to Little Machines';
+    h.setAttribute('aria-label','Back to '+(CFG.homeName||'Little Machines'));h.title='Back to '+(CFG.homeName||'Little Machines');
     if(CFG.homeStyle)h.style.cssText+=CFG.homeStyle;
     h.addEventListener('click',askLeave);b.appendChild(h);
   }
@@ -223,10 +223,11 @@ button,[role="button"],a{touch-action:manipulation}
 .lmKeep{background:#9fd6a8}
 .lmGo{background:#fff}</style>
 <!-- LM-KIT:END -->
+<script>/* where the home button goes. The only place this address is set: change it here when the site moves. It must stay outside the LM-KIT block. */
+LM_CONFIG.homeUrl='https://ansmou.github.io/learnwithfamza/';LM_CONFIG.homeName='Learn with Famza';</script>
 <title>🔬 Physics Lab — play, discover, collect words!</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/quicksand.css">
 <link rel="stylesheet" href="css/app.css?v=202611281304">
 <!-- LM-FIXES:START -->
 <style id="lm-fixes">
