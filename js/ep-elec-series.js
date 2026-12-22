@@ -115,16 +115,21 @@ NEXT.episode({
     var INK='#17395c',CREAM='rgba(255,253,246,.95)';
     var STARS=[[30,22],[92,50],[146,18],[214,46],[272,16],[334,52],[394,22],[448,48],[496,20],[64,66]];
     var CONF=['#ff6b6b','#ffd166','#5fd0a0','#6bb6ff','#e08cff'];
-    var goBtn;
+    var goBtn,pkBtn,nCtl;
     ['happy','worry','cheer','think','wow'].forEach(function(f){ART.charSprite('sami',f,'');ART.charSprite('biscuit',f,'');});
     function spr(who,f){var s=ART.charSprite(who,f,'');return s.complete&&s.naturalWidth?s:null;}
-    st.n=3;st.par=false;st.show=false;st.out=[0,0,0,0];st.lift=[0,0,0,0];st.pick=1;st.clock=0;st.pend=0;st.runs=0;
+    st.n=3;st.chose=false;st.par=false;st.show=false;st.out=[0,0,0,0];st.lift=[0,0,0,0];st.pick=1;st.clock=0;st.pend=0;st.runs=0;
     st.sawLoop=false;st.sawPath=false;st.sawDim=false;st.dimT=0;st.seenN={};st.nudged=false;st.ph={};st.cel=0;st.prevLit=-1;st.partyT=0;st.partyDone=false;
 
     function xsOf(n){var a=[],i,w=330/n;for(i=0;i<n;i++)a.push(Math.round(120+(i+.5)*w));return a;}
     function isOut(i){return st.lift[i]>.3;}
     function anyOutT(){var i;for(i=0;i<st.n;i++)if(st.out[i])return true;return false;}
-    function setGo(){if(goBtn)goBtn.innerHTML=anyOutT()?'🔧 Screw it back':'🔧 UNSCREW a bulb';}
+    /* once a bulb is chosen with the button, the big button works on that bulb only, just as a tap on the bulb does */
+    function setGo(){
+      if(goBtn)goBtn.innerHTML=st.chose?(st.out[st.pick]?'🔧 Screw bulb '+(st.pick+1)+' back':'🔧 UNSCREW bulb '+(st.pick+1)):(anyOutT()?'🔧 Screw it back':'🔧 UNSCREW a bulb');
+      if(pkBtn)pkBtn.innerHTML=st.chose?'👉 Bulb '+(st.pick+1)+' of '+st.n:'👉 Pick a bulb';
+    }
+    function choose(){st.pick=st.chose?(st.pick+1)%st.n:0;st.chose=true;SFX.pop();setGo();}
     function resetBulbs(){var i;for(i=0;i<4;i++){st.out[i]=0;st.lift[i]=0;}st.pend=0;st.ph={};st.prevLit=-1;st.partyT=0;st.partyDone=false;st.cel=0;st.dimT=0;setGo();}
     resetBulbs();
     api.cleanup=function(){resetBulbs();};
@@ -175,6 +180,7 @@ NEXT.episode({
     function screwIn(i){st.out[i]=0;st.pend=0;SFX.pop();setGo();}
     function go(){
       var i;
+      if(st.chose){if(st.out[st.pick])screwIn(st.pick);else unscrew(st.pick);return;}
       if(anyOutT()){for(i=0;i<4;i++)st.out[i]=0;st.pend=0;SFX.pop();setGo();return;}
       unscrew(Math.min(st.pick,st.n-1));
     }
@@ -201,7 +207,9 @@ NEXT.episode({
       api.say(msg,'zara');
     }
 
-    api.stepper('Bulbs',1,4,3,function(v){st.n=v;st.pick=v>1?1:0;resetBulbs();SFX.pop();});
+    nCtl=api.stepper('Bulbs',1,4,3,function(v){st.n=v;st.pick=v>1?1:0;st.chose=false;resetBulbs();SFX.pop();});
+    pkBtn=api.button('👉 Pick a bulb',choose,'sm');
+    nCtl.style.gap='4px';nCtl.style.padding='6px 4px';nCtl.querySelector('.lab').style.minWidth='0';   /* so both fit one row on a phone */
     api.toggle('🔀 Give each bulb its own path',function(on){st.par=on;resetBulbs();SFX.pop();});
     goBtn=api.button('🔧 UNSCREW a bulb',go,'go big');
     api.toggle('🔢 Show volts and amps',function(on){st.show=on;SFX.pop();});
@@ -212,7 +220,7 @@ NEXT.episode({
         d=Math.min(Math.hypot(x-p.x,y-p.y),Math.hypot(x-q.x,y-q.y));
         if(d<bd){bd=d;best=i;}
       }
-      if(best>=0){if(st.out[best])screwIn(best);else unscrew(best);}
+      if(best>=0){st.chose=false;if(st.out[best])screwIn(best);else unscrew(best);}
     }});
 
     api.onTick(function(dt){
@@ -370,6 +378,7 @@ NEXT.episode({
       drawBackdrop(c);
       drawWires(xs);
       drawBattery();
+      if(st.chose){i=bpos(st.pick,xs);ctx.globalAlpha=.75;circ(i.x,i.y,BR+9,null,'#ffc83d',4);ctx.globalAlpha=1;}
       drawBulbs(c,xs);
       drawDots(c,xs);
       if(st.show)drawNumbers(c,xs);

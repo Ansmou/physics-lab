@@ -209,8 +209,26 @@ NEXT.episode({
       var d=D(),v=snapV((PY1-y)/(PY1-PY0)*d.ymax),k=st.drag===1?'yL':'yR';
       if(v!==st.L[k]){st.L[k]=v;st.checked=false;st.moved=true;SFX.tap();}
     }
+    /* the same two ends moved by buttons, one grid step a press, for a child who plays with the keyboard */
+    function nudge(k,dir){
+      var v;
+      if(st.ph==='plot')return;
+      if(!st.plotted){api.say('Press <b>PLOT THE DOTS</b> first. Then you can move your line!','zara');SFX.almost();return;}
+      v=snapV(st.L[k]+dir*D().snap);
+      if(v!==st.L[k]){st.L[k]=v;st.checked=false;st.moved=true;SFX.tap();}
+    }
+    /* a stepper with no dots of its own: the line can also be dragged, so each press moves the line from where it is now */
+    function endCtl(name,k){
+      var d=api.stepper(name+' end',0,0,0,function(v,dir){nudge(k,dir);}),lab=d.querySelector('.lab');
+      Array.prototype.forEach.call(d.querySelectorAll('.step'),function(b,i){
+        b.innerHTML=i?'▲':'▼';b.setAttribute('aria-label',name+' end '+(i?'up':'down'));b.onclick=function(){nudge(k,i?1:-1);};
+      });
+      d.style.gap='4px';d.style.padding='6px 4px';lab.style.minWidth='0';lab.style.width='44px';
+    }
     api.stepper('Data set (1 to 4)',1,4,1,function(v){newSet(v-1);SFX.pop();});
     api.button('▶ PLOT THE DOTS',go,'go big');
+    endCtl('Left','yL');
+    endCtl('Right','yR');
     api.button('✔ CHECK MY LINE',check,'');
     api.toggle('💡 Show the idea',function(on){st.idea=on;SFX.pop();});
     api.toggle('🌀 Bendy line',function(on){st.bendy=on;st.checked=false;SFX.pop();});

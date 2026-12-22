@@ -98,7 +98,8 @@ NEXT.episode({
     var ORD=['copper','iron','glass','plastic','wood','wool'];
     var bg=ART.sprite('vista-toy',ART.vistaInner({}),800,340);
     ['happy','wow','cheer','think'].forEach(function(f){ART.charSprite('biscuit',f,'');});
-    var l,i,k;
+    var l,i,k,swBtn,rodCtl;
+    st.sel=0;st.selOn=false;
     st.m=['copper','iron','glass','wood'];
     st.part=false;st.cam=false;st.mode='idle';st.kind='';st.steps=0;st.acc=0;st.clock=0;st.wow=0;st.cel=0;st.nm=0;st.win='';
     st.heatRuns=0;st.touchRuns=0;st.sawP=false;st.sawCam=false;st.swaps=0;st.bumpL=-1;st.bumpT=0;
@@ -131,8 +132,10 @@ NEXT.episode({
       if(kind==='heat')SFX.whoosh();else SFX.swish();
     }
     function swap(a){
-      st.m[a]=ORD[(ORD.indexOf(st.m[a])+1)%ORD.length];reset();st.swaps++;st.bumpL=a;st.bumpT=.3;SFX.pop();
+      st.m[a]=ORD[(ORD.indexOf(st.m[a])+1)%ORD.length];reset();st.swaps++;st.bumpL=a;st.bumpT=.3;SFX.pop();setSwap();
     }
+    /* the same swap by buttons: the stepper chooses the rod (1 is the top one), the button swaps its material */
+    function setSwap(){if(swBtn)swBtn.innerHTML='🔄 Swap '+MATS[st.m[st.sel]].n;}
     api.onPointer({down:function(x,y){
       if(x>80)return;
       for(var a=0;a<4;a++)if(Math.abs(y-LY[a])<=30){swap(a);return;}
@@ -141,6 +144,10 @@ NEXT.episode({
     api.button('✋ TOUCH',function(){start('touch');});
     api.toggle('🔬 Show the particles',function(on){st.part=on;if(on)st.sawP=true;SFX.pop();});
     api.toggle('🌡 Heat camera',function(on){st.cam=on;if(on)st.sawCam=true;SFX.pop();});
+    rodCtl=api.stepper('Rod',1,4,1,function(v){st.sel=v-1;st.selOn=true;SFX.pop();setSwap();});
+    swBtn=api.button('🔄 Swap',function(){st.selOn=true;swap(st.sel);},'sm');
+    rodCtl.style.gap='4px';rodCtl.style.padding='6px 4px';rodCtl.querySelector('.lab').style.minWidth='0';   /* so both fit one row on a phone */
+    setSwap();
 
     function finish(){
       var kind=st.mode,cnt=[],first=[],last=[],far=[],skin=[],a,b,c,f,la,t;
@@ -239,7 +246,8 @@ NEXT.episode({
       var y=LY[a],id=st.m[a],mt=MATS[id],T=st.T[a],tch=isTouch(),hot=st.mode==='heat',b,bump=0,u,px,py,A,th0;
       if(st.bumpL===a&&st.bumpT>0)bump=Math.sin(st.bumpT*40)*2.5;
       if(a<3)line2(12,y+31,508,y+31,'rgba(150,110,60,.2)',2);
-      /* the name chip (tap it to swap the material) */
+      /* the name chip (tap it to swap the material), with a gold ring when the buttons have chosen this rod */
+      if(st.selOn&&st.sel===a){rr2(1+bump,y-22,76,44,14);ctx.fillStyle='#ffc83d';ctx.fill();}
       rr2(4+bump,y-18,70,36,11);ctx.fillStyle='#fff6dc';ctx.fill();
       ctx.strokeStyle=shade2(mt.col,-45);ctx.lineWidth=3;if(st.mode==='idle')ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);
       txt(mt.n,39+bump,y+6,17,'#3a2418','center');
