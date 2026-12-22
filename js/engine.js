@@ -22,6 +22,8 @@ function isGuest(id){return !!(id&&window.ART&&ART.cast&&ART.cast[id]);}
 var SERIES={mfe:'The Case of the Missing Spanner',heat:'The Case of the Hot Spanner',wave:'The Case of the Rainbow Spanner',elec:'The Case of the Dancing Compass',atom:'The Case of the Clicking Counter',space:'The Case of the Wandering Light',sci:'The Case of the Too-Good Results'};
 /* where the owl button and the home button go: one address, set in index.html */
 var HUB=(window.LM_CONFIG&&LM_CONFIG.homeUrl)||'/learnwithfamza/';
+/* the Urdu helper word on word cards: OFF since 22 Dec 2026 (owner's decision). The ur:'...' words stay in the chapter files. true shows them again */
+var SHOW_UR=false;
 function signHTML(){return '<div class="sign"><span>Khala Zara’s</span>Workshop</div>';}
 var sim={on:false,raf:0,api:null,last:0};
 var typer=null,homeTimer=null;
@@ -359,7 +361,7 @@ function openWord(id){
    +(w.say?'<div class="muted" style="font-weight:700;margin:2px 0 6px">Say: '+esc(w.say)+'</div>':'')
    +'<div class="blk"><b class="l">What it means</b>'+PL.fmt(esc(PL.plain(w.mean)))+'</div>'+(ex?'<div class="blk"><b class="l">Example</b>'+ex+'</div>':'')
    +(w.root?'<div class="blk"><b class="l">Where the word comes from</b>'+esc(w.root)+'</div>':'')
-   +(w.ur?'<div class="blk ur">'+esc(w.ur)+'</div>':'')+(w.formal?'<div class="blk"><b class="l">Exam wording</b>'+PL.fmt(w.formal)+'</div>':'')+'</div>';
+   +(SHOW_UR&&w.ur?'<div class="blk ur">'+esc(w.ur)+'</div>':'')+(w.formal?'<div class="blk"><b class="l">Exam wording</b>'+PL.fmt(w.formal)+'</div>':'')+'</div>';
   if(fresh)SFX.ok();$('wx').onclick=function(){SFX.tap();closeSheet();};o.onclick=function(e){if(e.target===o)closeSheet();};
   var s=$('wsay');if(s)s.onclick=function(){PL.speak(w.w);};
   var wc=$('wc');if(wc)wc.textContent='📚 '+PL.collected().length;
@@ -1064,7 +1066,7 @@ function grownups(p){
   h+='<h3 class="gh">Words</h3><div class="card"><p>'+r.words.collected+' collected. '+r.words.often+' met several times already.'+(r.words.dueN?' <b>Ready to practise:</b> '+esc(r.words.due.join(', '))+'.':'')+(r.words.once.length?' <b>Met only once so far:</b> '+esc(r.words.once.join(', '))+'.':'')+'</p></div>';
   var el=PL.errList();
   if(el.length)h+='<h3 class="gh">Something went wrong?</h3><div class="card"><p>The app noted '+(el.length===1?'a problem':'these problems')+' on this device. Nothing was sent to anyone. If a screen looked broken, copy this list so you can pass it on.</p><pre class="errs">'+esc(errText(el))+'</pre><div class="btnRow"><button class="btn sm" id="erCp" type="button">📋 Copy</button><button class="btn sm" id="erCl" type="button">Clear the list</button></div></div>';
-  h+='<div class="card note"><b>How to read this.</b> Each idea is checked with a few different kinds of questions over several days, so the picture gets clearer with time. “Too early to tell” means fewer than three answers. It is a gentle guide, not a test score. Urdu helper words in the Word Book were written by AI and have not been checked by a native speaker.<br><br>The first version of the lab (all 133 experiments and the word games) is still here: <a href="classic/">the classic Physics Lab</a>.<br><br>Every chapter also has its own page on <a href="'+esc(HUB)+'physics/">Learn with Famza</a>, with the key words, common mistakes, a short practice quiz and an exam-ready level (IGCSE definitions, formulas and worked examples).</div>';
+  h+='<div class="card note"><b>How to read this.</b> Each idea is checked with a few different kinds of questions over several days, so the picture gets clearer with time. “Too early to tell” means fewer than three answers. It is a gentle guide, not a test score.<br><br>The first version of the lab (all 133 experiments and the word games) is still here: <a href="classic/">the classic Physics Lab</a>.<br><br>Every chapter also has its own page on <a href="'+esc(HUB)+'physics/">Learn with Famza</a>, with the key words, common mistakes, a short practice quiz and an exam-ready level (IGCSE definitions, formulas and worked examples).</div>';
   scr().innerHTML=h+'</div>';
   bind('back',function(){go('home');});
   bind('cp',function(){copyText(lines.join('\n'));});
