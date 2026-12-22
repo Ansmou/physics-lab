@@ -7,7 +7,7 @@ PL.word({id:'ionising',w:'ionising',say:'EYE-uh-nye-zing',room:'5.2',mean:'Able 
 
 /* ---------- the ideas ---------- */
 NEXT.concept({id:'sy-ionising',name:'Ionising rays: harm, dose and safe use',world:'atom',room:'5.2',
-  sum:'The rays from radioactive things are ionising: they have enough energy to knock electrons out of atoms, and a big dose can damage living cells. The danger depends on the DOSE. The tiny natural background dose is normal and harmless. Radioactive does not mean glowing, and being near a sealed source does not make you radioactive. Children never touch, keep or look for radioactive things, and nobody opens a smoke alarm. Trained adults use small, careful doses to do useful jobs: smoke alarms, hospital tracers and cancer treatment, sterilising instruments, thickness gauges.',
+  sum:'The rays from radioactive things are ionising: they have enough energy to knock electrons out of atoms, and a big dose can damage living cells. The danger depends on the DOSE. The tiny natural background dose is normal and very low risk. Radioactive does not mean glowing, and being near a sealed source does not make you radioactive. Children never touch, keep or look for radioactive things, and nobody opens a smoke alarm. Trained adults use small, careful doses to do useful jobs: smoke alarms, hospital tracers and cancer treatment, sterilising instruments, thickness gauges.',
   dinner:'A smoke alarm has a tiny radioactive part inside. How does it work, and why must nobody ever open it? (The sealed source ionises the air so a small current flows. Smoke gets in the way and the current drops, so the alarm sounds. The source is safe while it stays sealed inside.)',
   home:'With a grown-up, find the smoke alarm in your home and press its test button to hear it beep. Never open it or take it apart. Then talk about sunshine: a little is fine, too much burns, so we use a hat (shielding), shade (distance) and less time outside. A similar set of three ideas keeps people safe from radioactive rays.'});
 NEXT.concept({id:'sy-rules',name:'Dose, time, distance and shielding',world:'atom',room:'5.2',
@@ -33,7 +33,7 @@ NEXT.misc({id:'sy-open-alarm',c:'sy-ionising',
   parent:'Your child may think taking a smoke alarm apart is harmless because the radioactive part is tiny.',
   talk:'Ask: “Why is a sealed case important? Who should change an old smoke alarm?”'});
 NEXT.misc({id:'sy-any-bad',c:'sy-ionising',
-  kid:'Lots of people think any ray at all, even the tiniest, is dangerous. But the danger depends on the DOSE. The tiny natural background dose on the roof is normal everywhere, and it is harmless. A big dose is the problem, like too much sunshine.',
+  kid:'Lots of people think any ray at all, even the tiniest, is dangerous. But the danger depends on the DOSE. The tiny natural background dose on the roof is normal everywhere, and the risk from it is very low. A big dose is the problem, like too much sunshine.',
   parent:'Your child may think every bit of radioactive radiation is dangerous, even the tiny natural background.',
   talk:'Ask: “A little sunshine is fine, but a whole day in the hot sun can burn. How is that like the dose of rays?”'});
 NEXT.misc({id:'sy-lead-all',c:'sy-rules',
@@ -349,7 +349,7 @@ NEXT.episode({
     {who:'meher',face:'smug',say:'At the museum we say it in three words: time, distance, shield. Keep the time short, the distance long, and put something thick in the way.'},
     {who:'sami',face:'wow',say:'But Khala, why do the rays hurt at all? I cannot see them or feel them. And you promised that nobody will glow!'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Nobody glows, and being near a sealed capsule does not make you radioactive. But alpha, beta and gamma rays are {{ionising}}: they knock {{electron|electrons}} out of {{atom|atoms}}. A big dose can harm the tiny living cells in our bodies.'},
-    {who:'noor',face:'smug',say:'So is our home dangerous, with all its clicks? No! Danger depends on the DOSE. The tiny natural {{background-radiation|background}} dose is normal and harmless, like a little sunshine. A big dose is like a sunburn.'},
+    {who:'noor',face:'smug',say:'So is our home dangerous, with all its clicks? No! Danger depends on the DOSE. The tiny natural {{background-radiation|background}} dose is normal and the risk is very low, like a little sunshine. A big dose is like a sunburn.'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'Used with great care, ionising rays are very useful. Smoke alarms, hospitals and paper factories all use them. But NEVER open or take apart a smoke alarm. Give an old one to a grown-up.'},
     {who:'meher',face:'happy',say:'And never go looking for sources, children. If you ever find a strange metal capsule, do not touch it. Tell a grown-up straight away.'}
   ],
@@ -377,8 +377,8 @@ NEXT.episode({
       a:12,unit:'units',min:0,max:48,step:2,wrong:{'24':'sy-dist-half','6':'sy-time-ignore'},
       why:'Twice as far gives a quarter of the rate: 24 ÷ 4 = 6 units a minute. Then dose = rate × time = 6 × 2 = 12 units. (Halving the rate would give 24. And 6 is only the rate, before multiplying by the time.)'},
     {c:'sy-ionising',q:'Noor and Sami argue about rays. Which sentence is true?',
-      opts:[{t:'Radioactive things always glow in the dark',m:'sy-glow'},'The tiny natural background dose is normal and harmless',{t:'Standing near a sealed capsule makes you radioactive too',m:'sy-catch'},{t:'Every ray, even the tiniest, does serious harm to us',m:'sy-any-bad'}],a:1,
-      why:'Background rays come from rocks, air, food and space, and the dose is tiny, so it is normal and harmless. Danger depends on the DOSE. Radioactive things usually look ordinary, so we need a counter. A sealed capsule keeps its radioactive atoms inside. Standing near it does not make you radioactive, but its rays can reach you.'},
+      opts:[{t:'Radioactive things always glow in the dark',m:'sy-glow'},'The tiny natural background dose is normal and very low risk',{t:'Standing near a sealed capsule makes you radioactive too',m:'sy-catch'},{t:'Every ray, even the tiniest, does serious harm to us',m:'sy-any-bad'}],a:1,
+      why:'Background rays come from rocks, air, food and space, and the dose is tiny, so it is normal and very low risk. Danger depends on the DOSE. Radioactive things usually look ordinary, so we need a counter. A sealed capsule keeps its radioactive atoms inside. Standing near it does not make you radioactive, but its rays can reach you.'},
     {c:'sy-ionising',q:'Sami finds an old smoke alarm in the junk box. It has a tiny sealed radioactive part inside. What should he do?',
       opts:['Leave it shut and give it to a grown-up',{t:'Take it apart to look at the tiny part',m:'sy-open-alarm'},{t:'Take the tiny part out to keep for luck',m:'sy-keep'}],a:0,
       why:'The radioactive part is tiny and sealed, and it is safe while the alarm stays closed. Opening it is never safe, and nobody keeps or collects radioactive things. Leave it shut and give it to a grown-up, who can pass it on to the right people.'}
@@ -405,7 +405,7 @@ NEXT.episode({
   /* the end of the whole serial, and a cliffhanger: leads into a future world, Space. No `to` field. */
   next:{
     beats:[
-      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! The clicking counter was never broken. It was listening to atoms in rocks, in air, in bananas, even in us: tiny, harmless {{background-radiation|background radiation}}. Mrs Bhatti collects her capsules tomorrow.'},
+      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! The clicking counter was never broken. It was listening to atoms in rocks, in air, in bananas, even in us: {{background-radiation|background radiation}}, so small that the risk is tiny. Mrs Bhatti collects her capsules tomorrow.'},
       {who:'narrator',say:'Next day Mrs Bhatti came with her dose badge. She carried the lead box away, all three capsules inside. The counter went back on the shelf, still clicking about 24 a minute. “Hello, click,” said Sami. “Hello, click.”'},
       {who:'narrator',scene:'roof',sky:'dusk',say:'At sunset the sky turned orange. Noor climbed up to the roof, sat on the charpai and looked up, never straight at the Sun, because nobody should do that. Then she turned slowly to Zara.'},
       {who:'noor',face:'think',say:'Khala... if one tiny nucleus can hold so much energy, is that how the Sun shines?'}

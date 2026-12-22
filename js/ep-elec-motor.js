@@ -423,10 +423,10 @@ NEXT.episode({
       bank:['battery','motor','commutator'],a:'motor',
       why:'A motor uses electricity to make something spin. The battery gives it the energy, and the commutator is the split ring inside the motor that keeps the coil turning.'},
     {c:'mt-push',uses:['battery'],q:'A wire with a current is pushed UP in a magnet’s field. Sami reverses the battery, so the current goes the other way round. What happens to the push?',
-      opts:[{t:'It stays up, because the magnet has not changed',m:'mt-always-same'},'It flips, and the wire is pushed DOWN',{t:'It stops, because the current is going backwards'}],a:1,
+      opts:[{t:'It stays up, as the magnet has not changed',m:'mt-always-same'},'It flips over, so the wire is now pushed DOWN',{t:'It stops, as the current is going backwards'}],a:1,
       why:'Reversing the current flips the push, so the wire is pushed down. Swapping the magnet’s poles would flip it too. In the toy, pressing Reverse the battery made the coil turn the other way.'},
     {type:'teach',c:'mt-turn',uses:['coil'],q:'(Biscuit asks: “Mrrow? The coil has TWO sides in the magnet. Why does it turn round, and not just lift up?”) What do you teach her?',
-      opts:['One side is pushed up, the other down',{t:'Both sides are pushed up, so it rolls over',m:'mt-both-up'},{t:'The nearest pole keeps pulling it round',m:'mt-pulled-pole'}],a:0,
+      opts:['One side is pushed up and the other down',{t:'Both sides go up, so it rolls over',m:'mt-both-up'},{t:'The nearest pole keeps pulling it round',m:'mt-pulled-pole'}],a:0,
       why:'The current goes round the loop, so it goes opposite ways in the two sides. One side is pushed up and the other is pushed down, and that turns the coil. In the toy, the green arrows on the two sides pointed opposite ways.'},
     {type:'order',c:'mt-turn',uses:['commutator'],q:'Put the steps in order, from switching ON to the coil turning all the time.',
       items:['Switch ON: a current goes round the coil','The two sides are pushed opposite ways','The coil turns until it is upright','The commutator flips the current','The pushes keep turning the coil']
@@ -442,7 +442,7 @@ NEXT.episode({
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'mt-push',q:'A copper rod between two magnets swings to the LEFT when the switch is ON. Noor reverses the battery AND swaps the magnets over. Which way does the rod swing now?',
-      opts:[{t:'To the RIGHT, because both changes flip the push',m:'mt-double-flip'},{t:'It does not swing, because the changes fight'},'To the LEFT again, because the flips cancel'],a:2,
+      opts:[{t:'To the RIGHT, because both changes flip the push',m:'mt-double-flip'},{t:'It does not swing: the changes fight'},'To the LEFT again, because the flips cancel'],a:2,
       why:'Reversing the current flips the push. Swapping the poles flips it too. Two flips swap the direction twice, so the rod swings the way it did at the start.'},
     {type:'fill',c:'mt-turn',uses:['commutator'],q:'In a toy car’s motor, the split ring that flips the current every half turn is called the ___.',
       bank:['resistor','commutator','magnet'],a:'commutator',

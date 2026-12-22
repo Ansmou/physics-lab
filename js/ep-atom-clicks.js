@@ -16,7 +16,7 @@ PL.word({id:'geiger-counter',w:'Geiger counter',say:'GY-ger COUNT-er',room:'5.2'
   ur:'گائیگر کاؤنٹر',
   formal:'A Geiger counter detects ionising radiation. The Geiger-Müller tube holds a gas at low pressure. When radiation enters the tube it ionises the gas and a short pulse of current flows. The pulses are counted, and can be heard as clicks. The result is a count rate, for example in counts per minute. A Geiger counter does not detect every particle or ray that passes, especially gamma rays.'});
 PL.word({id:'background-radiation',w:'background radiation',say:'BAK-ground ray-dee-AY-shun',room:'5.2',
-  mean:'The tiny amount of radioactive radiation that is always around us. It comes from rocks, soil, air, food and space. It is natural, and harmless in these tiny amounts.',
+  mean:'The tiny amount of radioactive radiation that is always around us. It comes from rocks, soil, air, food and space. It is natural, and the risk from these tiny amounts is very low.',
   ex:'Even in the cellar, the counter clicked about 16 times a minute because of background radiation.',
   root:'The background is what is all around the main thing, like a quiet hum behind a conversation. This radiation is always there in the background.',
   ur:'پس منظر کی تابکاری',
@@ -24,7 +24,7 @@ PL.word({id:'background-radiation',w:'background radiation',say:'BAK-ground ray-
 
 /* ---------- the ideas ---------- */
 NEXT.concept({id:'ck-background',name:'Background radiation: unstable atoms are all around us',world:'atom',room:'5.2',
-  sum:'A radioactive atom has an unstable nucleus. One day it changes by itself and throws out a particle or ray, and a Geiger counter clicks when one gets into its tube. Even with nothing special near it, the counter clicks about 24 times a minute on the roof. This is background radiation: it comes from rocks, soil, air, food and space. It is natural, always there, and harmless in these tiny amounts. In Zara’s house the granite doorstep clicks more and the cellar clicks less.',
+  sum:'A radioactive atom has an unstable nucleus. One day it changes by itself and throws out a particle or ray, and a Geiger counter clicks when one gets into its tube. Even with nothing special near it, the counter clicks about 24 times a minute on the roof. This is background radiation: it comes from rocks, soil, air, food and space. It is natural, always there, and very low risk in these tiny amounts. In Zara’s house the granite doorstep clicks more and the cellar clicks less.',
   dinner:'A Geiger counter keeps clicking in an empty cellar with nothing special near it. Is it broken? Where do the clicks come from? (It is not broken. Natural radioactive atoms in the walls, air and food, and rays from space, set it off. This is background radiation.)',
   home:'There is nothing to touch or collect for this one, and never go looking for radioactive things. Instead, with a grown-up, watch a short video of a Geiger counter in a school lab. Notice how it clicks even when nothing special is near it, and ask your science teacher if you can hear a real one.'});
 NEXT.concept({id:'ck-random',name:'The clicks are random: use an average of several minutes',world:'atom',room:'5.2',
@@ -470,14 +470,14 @@ NEXT.episode({
     {who:'zara',face:'cheer',say:'The clicks you hear with nothing special near are {{background-radiation|background radiation}}. It comes from rocks, soil, air, food and even from space. It is natural, and it was here long before us.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'The granite doorstep clicked the most: granite has a few more radioactive atoms than most rocks. Our cellar clicked the least: its thick floor blocks some rays from space. Cellars in other houses can differ.'},
     {who:'noor',face:'smug',say:'And the bananas? They have a tiny bit of radioactive potassium (a metal found in many foods). The toy gave about <b>'+M_BAN+'</b> near them and <b>'+M_ROOF+'</b> on the roof. That is too close to tell apart. Bananas are safe to eat!'},
-    {who:'zara',face:'happy',say:'Background radiation is tiny, and harmless in these small amounts. Radioactive does NOT mean glowing: you cannot see or feel these rays. A count FAR above the usual, like hundreds a minute, would mean a strong source is near.'}
+    {who:'zara',face:'happy',say:'Background radiation is tiny, and the risk from it is very low. Radioactive does NOT mean glowing: you cannot see or feel these rays. A count FAR above the usual, like hundreds a minute, would mean a strong source is near.'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */
   why:[
     {q:'But why are there radioactive atoms in rocks and soil?',a:'The Earth was made with them. Some kinds of atoms are unstable, and they were mixed into the rocks and soil when the Earth formed. Some change so slowly that billions of years later, many are still waiting. Granite has a few more of them than most rocks. We meet these slow ones again very soon.'},
     {q:'Why does the counter click at random moments, like popcorn, and not like a clock?',a:'Each radioactive nucleus changes at its own moment, and nobody can say when, not even me. There is no timetable. There are a huge number of atoms, so the clicks pop at random moments. But the average stays steady: about '+M_ROOF+' a minute on our roof. That is why we average.'},
-    {q:'Is it dangerous to have a Geiger counter near the bananas, the rocks and us?',a:'The counter is only a listener. It cannot hurt anyone. Background radiation is tiny, and living things have always been surrounded by it, so in such small amounts it is harmless. Strong radioactive things are different, and we will learn why. Children never touch or go looking for radioactive things: only trained grown-ups handle them.'},
+    {q:'Is it dangerous to have a Geiger counter near the bananas, the rocks and us?',a:'The counter is only a listener. It cannot hurt anyone. Background radiation is tiny. Living things have always been surrounded by it, and the risk from such small amounts is very low. Strong radioactive things are different, and we will learn why. Children never touch or go looking for radioactive things: only trained grown-ups handle them.'},
     {q:'What are the rays from space?',a:'Very fast particles come to Earth from the Sun and from stars far, far away. They are called cosmic rays. When they hit the air high above us they make showers of smaller particles, and some of those reach the roof. A thick floor can block some of them, and that is one reason our cellar clicked less.'}
   ],
 

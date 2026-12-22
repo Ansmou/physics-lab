@@ -332,13 +332,13 @@ NEXT.episode({
   /* 6. Your Turn to Play */
   turn:[
     {c:'hr-radiation',q:'The Sun is very far away, and almost nothing lies between it and us. How does its thermal energy reach us?',
-      opts:[{t:'Hot air carries it all the way from the Sun',m:'hr-air-carries'},'Infrared waves cross the empty space to us',{t:'Particles pass it along, bump after bump, like in a spoon',m:'hr-needs-air'}],a:1,
+      opts:[{t:'Hot air carries it all the way from the Sun',m:'hr-air-carries'},'Infrared waves bring it across the empty space',{t:'Particles bump it along, like in a metal spoon',m:'hr-needs-air'}],a:1,
       why:'Hot air and bumping particles both need something to carry the energy. Infrared waves need nothing, so they can cross empty space.'},
     {type:'fill',c:'hr-radiation',uses:['radiation'],q:'Thermal energy that travels as infrared waves, with no air or other material needed, is called ___.',
       bank:['conduction','convection','radiation'],a:'radiation',
       why:'Radiation is thermal energy carried by waves such as infrared. Conduction needs touching particles, and convection needs a moving liquid or gas.'},
     {type:'teach',c:'hr-surfaces',uses:['infrared','absorb'],q:'(Biscuit finds a black spoon and a shiny silver spoon in the sun. She asks: “Mrrow? Why does the black one get hotter?”) What do you teach her?',
-      opts:[{t:'Black things pull heat towards them, like a magnet',m:'hr-dark-attracts'},{t:'The Sun sends more of its energy to the black one',m:'hr-dark-attracts'},'The black one absorbs more of the Sun’s infrared'],a:2,
+      opts:[{t:'Black things pull heat towards them, like a magnet',m:'hr-dark-attracts'},{t:'The Sun sends more of its energy to the black one',m:'hr-dark-attracts'},'The black one absorbs more of the infrared from the Sun'],a:2,
       why:'Both spoons get the same infrared from the Sun. The black spoon absorbs (takes in) more of it. The shiny spoon bounces most of it away.'},
     {type:'order',c:'hr-radiation',uses:['radiation','infrared','absorb'],q:'Put the Sun’s journey to the hot spanner in order, from the start to the end.',
       items:['The Sun sends out infrared','Infrared crosses empty space to the tank lid','The dark lid absorbs it and gets hot','Conduction passes energy into the spanner'],

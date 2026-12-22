@@ -370,7 +370,7 @@ NEXT.episode({
       opts:[{t:'Little bits of hot iron run from the fire to the handle',m:'hc-particles-travel'},'Jiggling particles bump neighbours and pass energy on',{t:'Cold drains out of the handle and heat rushes in',m:'hc-cold-flows'}],a:1,
       why:'The particles stay in their places. The ones at the tip jiggle hard and bump their neighbours, and the energy is passed along the poker. That is conduction.'},
     {type:'teach',c:'hc-materials',q:'Biscuit asks: “Mrrow? Why does a woolly jumper keep Sami warm on a cold day?” What do you teach her?',
-      opts:['Wool traps air, which slows the energy leaving him',{t:'The wool makes its own heat, like a tiny heater inside',m:'hc-insulator-makes-heat'},{t:'The wool pushes the cold away so it cannot reach him',m:'hc-cold-flows'}],a:0,
+      opts:['Wool traps air, which slows the energy leaving his body',{t:'The wool makes its own heat, like a tiny heater inside',m:'hc-insulator-makes-heat'},{t:'The wool pushes the cold away so it cannot reach him',m:'hc-cold-flows'}],a:0,
       why:'The jumper has no heat of its own. Trapped air is an insulator, so it slows the thermal energy leaving Sami’s body.'},
     {c:'hc-materials',q:'A metal door handle and the wooden door stay in the same hallway all night. In the morning the handle feels much colder. Why?',
       opts:[{t:'The handle really is colder than the door is',m:'hc-metal-colder'},{t:'The cold in the handle flows into your warm hand',m:'hc-cold-flows'},'Metal takes energy out of your hand faster'],a:2,

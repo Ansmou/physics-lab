@@ -383,7 +383,7 @@ NEXT.episode({
       bank:['half-life',{t:'lifetime',m:'hl-half-time'},'half-time'],a:'half-life',
       why:'The time for half of the unstable atoms to decay is the half-life. It is not how long the capsule lasts: after one half-life, half of the atoms are STILL unstable. Half-time is what footballers get.'},
     {c:'hl-half',q:'Mrs Bhatti graphs the clicks from capsule B over many years. What shape is the graph?',
-      opts:['Falls quickly at first, then more and more slowly',{t:'Falls in a straight line, all the way down to zero',m:'hl-two-gone'},{t:'Stays level for a long time, then drops suddenly to zero',m:'hl-battery'}],a:0,
+      opts:['Falls quickly at first, then more and more slowly',{t:'Falls in a straight line, down to zero',m:'hl-two-gone'},{t:'Stays level for a long time, then drops to zero',m:'hl-battery'}],a:0,
       why:'The count falls fast at first, when many atoms are waiting to decay, and then more and more slowly, because fewer are left. It is not a straight line, and it does not stay level and then suddenly stop, like a battery.'},
     {type:'num',c:'hl-half',uses:['half-life'],q:'Capsule B gives about 400 clicks a minute above background today. Its half-life is about 1 year. About how many clicks a minute above background in 2 years’ time? Dial the number.',
       a:100,unit:'clicks a minute',min:0,max:800,step:50,wrong:{'0':'hl-two-gone','200':'hl-stops-half'},
@@ -395,7 +395,7 @@ NEXT.episode({
       bank:['about 8',{t:'exactly 8',m:'hl-exact'},{t:'any number at all',m:'hl-nopattern'}],a:'about 8',
       why:'Each game is a little different, but the numbers gather around 8. It is not exactly 8 in every game, and it is not “anything goes”. A crowd of atoms follows a pattern, even though each single atom is random.'},
     {c:'hl-half',uses:['half-life'],q:'Zara has a tiny lump and a huge lump of the same kind of atom. How do their half-lives compare?',
-      opts:[{t:'The huge lump’s is longer: it has more atoms to get through',m:'hl-bigger-longer'},{t:'The huge lump’s is shorter, because it clicks more often',m:'hl-more-clicks'},'They are the same, because the atoms are the same kind'],a:2,
+      opts:[{t:'The huge lump’s is longer, as it has more atoms to decay',m:'hl-bigger-longer'},{t:'The huge lump’s is shorter, as it clicks more often',m:'hl-more-clicks'},'They are the same, because both are the same kind of atom'],a:2,
       why:'Every atom of one kind has the same chance to decay. A huge lump does click more often, since it has more atoms. But both lumps lose about half in one half-life. The half-life belongs to the kind of atom, not to how much of it there is. In the toy, 4, 16 and 64 atoms all lose about half in one round.'},
     /* transfer: the same idea in a new, everyday place ("New situation!") */
     {type:'num',c:'hl-half',transfer:true,uses:['half-life'],q:'Doctors use a tiny radioactive tracer to see inside a patient. Its half-life is 6 hours. It starts at 1000 clicks a minute. About how many after 12 hours?',
@@ -413,10 +413,10 @@ NEXT.episode({
       opts:['Normal: clicks are random, so counts jump about',{t:'The counter is faulty: a good one repeats the same count',m:'ck-one-count'},{t:'A radioactive source must have been hidden close by',m:'ck-needs-source'}],a:0,
       why:'Clicks come at random moments, so the count in one minute jumps about. On the roof it can be anything from about 15 to 35. That is why Zara counts for several minutes and takes the average. A source close by would give hundreds of clicks a minute.'},
     {c:'hp-temp',q:'A cup of chai cools down on the workbench. What changes about the particles in it?',
-      opts:['On average they move more slowly',{t:'They get smaller as the chai cools',m:'hp-particles-grow'},{t:'Some of the particles leave, so there are fewer',m:'hp-more-particles'}],a:0,
+      opts:['On average they now move more slowly',{t:'They get smaller as the chai cools',m:'hp-particles-grow'},{t:'Some particles leave, so fewer remain',m:'hp-more-particles'}],a:0,
       why:'Temperature tells how fast the particles move, on average. Cooling takes energy away, so they move more slowly. They keep their size and their number.'},
     {c:'ry-stop',uses:['alpha-particle','beta-particle','gamma-ray'],q:'Zara tests a mystery capsule. A sheet of paper changes nothing. A thin sheet of aluminium cuts the clicks to background. Which kind of ray is it?',
-      opts:[{t:'Alpha: the biggest lump goes through the most',m:'ry-big-through'},'Beta: paper cannot stop it, thin aluminium can',{t:'Gamma: it is the strongest, so nothing stops it',m:'ry-nothing-stops'}],a:1,
+      opts:[{t:'Alpha: the biggest lump goes through the most',m:'ry-big-through'},'Beta: paper cannot stop it, aluminium can',{t:'Gamma: it is the strongest, so nothing stops it',m:'ry-nothing-stops'}],a:1,
       why:'Paper stops alpha, so it is not alpha. Gamma goes through thin aluminium and needs thick lead to cut it down. A ray that paper cannot stop but thin aluminium can is beta. The biggest lump, alpha, is stopped soonest, not last.'}
   ],
 

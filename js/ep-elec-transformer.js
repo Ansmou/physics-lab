@@ -431,7 +431,7 @@ NEXT.episode({
       opts:[{t:'It lowers the voltage, with more turns on its output coil',m:'tr-flip'},'It lowers the voltage, with fewer turns on its output coil',{t:'It keeps the voltage the same, so the tablet takes what it needs',m:'tr-same-volts'}],a:1,
       why:'The voltage goes DOWN from 230 V to 5 V, so it is a step-down transformer. Fewer turns on the output coil gives fewer volts out: about 46 times fewer turns. The same 230 V would be far too much for a tablet.'},
     {type:'teach',c:'tr-ac',uses:['transformer'],q:'(Biscuit asks: “Mrrow? With the battery, the lamp flickered once and went dark. Why does a transformer need the wavy supply?”) What do you teach her?',
-      opts:[{t:'The battery is too weak to push anything through coil 2',m:'tr-battery-weak'},{t:'The battery runs out of energy right after the first flicker'},'Only a changing field works, and a battery’s is steady'],a:2,
+      opts:[{t:'The battery is too weak to push anything through coil 2',m:'tr-battery-weak'},{t:'The battery runs out of energy just after one flicker'},'It needs a changing field, and a battery’s field is steady'],a:2,
       why:'A transformer needs a changing magnetic field in the iron ring. A battery gives a steady current, so after the first flicker the field stops changing and coil 2 gets no voltage. The toy battery pushes with 12 V, the same as the wavy supply, and it does not run out.'},
     {type:'order',c:'tr-ac',uses:['step-up','step-down'],q:'Put the journey of electricity in order, from the power station to the lamp in Sami’s house.',
       items:['The power station makes electricity','A step-up transformer raises the voltage','Long cables carry it at high voltage','A step-down transformer lowers the voltage','The lamp in the house glows'],
@@ -447,7 +447,7 @@ NEXT.episode({
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'tr-turns',uses:['transformer','step-down'],q:'A model train set has a transformer. Its coil 1 has 400 turns and its coil 2 has 40 turns. What does it do to the voltage?',
-      opts:[{t:'It makes it bigger, because it is a step-up transformer',m:'tr-flip'},'It makes it smaller: a step-down transformer',{t:'It keeps it the same: the coils just pass it on',m:'tr-same-volts'}],a:1,
+      opts:[{t:'It makes it bigger: it is a step-up transformer',m:'tr-flip'},'It makes it smaller: it is a step-down transformer',{t:'It keeps it the same: the coils just pass it on',m:'tr-same-volts'}],a:1,
       why:'Coil 2 has far fewer turns than coil 1 (40 against 400), so the voltage is stepped DOWN, to one tenth. It is a step-down transformer.'},
     {type:'fill',c:'tr-turns',uses:['transformer'],q:'Two coils of wire on one iron ring, which change the size of a voltage, make a ___.',
       bank:['transformer','electromagnet','resistor'],a:'transformer',
@@ -456,7 +456,7 @@ NEXT.episode({
       opts:[{t:'It glows steadily, because 9 V goes in',m:'tr-dc-works'},{t:'It glows dimly, because a battery is weak',m:'tr-battery-weak'},'It flickers once, then stays dark'],a:2,
       why:'A battery gives a steady current, so the magnetic field in the iron stops changing. Only a changing field makes a voltage in coil 2. The lamp flickers when the switch goes ON, then stays dark.'},
     {c:'tr-ac',uses:['step-up'],q:'Why do power stations send electricity along the long cables at a very high voltage?',
-      opts:[{t:'A high voltage makes the electricity travel faster to reach us',m:'tr-lines-fast'},{t:'A high voltage adds extra energy for the long journey home',m:'tr-free-energy'},'A high voltage means a small current, so less heat is wasted'],a:2,
+      opts:[{t:'A high voltage makes the electricity travel faster to reach us',m:'tr-lines-fast'},{t:'A high voltage adds extra energy for the long journey home',m:'tr-free-energy'},'A high voltage means less current, so less heat is lost'],a:2,
       why:'A transformer cannot make energy, but a higher voltage means a smaller current for the same energy each second. A small current heats the cables less, so less energy is wasted as heat.'}
   ],
 

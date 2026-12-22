@@ -441,7 +441,7 @@ NEXT.episode({
       bank:['series','parallel','branch'],a:'series',
       why:'In series, the bulbs are one after another in a single loop. In parallel, each bulb has a branch of its own. Sami’s party string was in series, so one missing bulb put all ten out.'},
     {type:'teach',c:'sr-parallel',uses:['branch'],q:'(Biscuit asks: “Mrrow? Sami switched OFF the hall light, but the kitchen light stayed on. How can that be?”) What do you teach her?',
-      opts:[{t:'All the lamps sit one after another in one loop',m:'sr-house-series'},{t:'The kitchen light takes the current the hall light stopped using',m:'sr-others-brighter'},'Each lamp has its own branch, so they work alone'],a:2,
+      opts:[{t:'All the lamps sit one after another in one loop',m:'sr-house-series'},{t:'The kitchen lamp gets the hall lamp’s spare current',m:'sr-others-brighter'},'Each lamp has its own branch, so they work alone'],a:2,
       why:'In a house every lamp is on its own branch of a parallel circuit. Switching one off, or one bulb breaking, only breaks that branch. The other lamps keep the full push of the mains. They do not go out, and they do not get brighter.'},
     {c:'sr-series',uses:['series'],q:'Zara has 3 bulbs in a series circuit. She adds a 4th bulb to the same loop. What happens to the bulbs that were already there?',
       opts:['They all get dimmer, as the push is shared out',{t:'They stay just as bright as they were',m:'sr-more-same'},{t:'Only the last bulbs get dimmer, as current is used up',m:'sr-used-up'}],a:0,
@@ -450,14 +450,14 @@ NEXT.episode({
       a:1.5,unit:'amps',min:0,max:3,step:.5,wrong:{'0.5':'sr-split-same'},
       why:'The branches add up: 0.5 + 0.5 + 0.5 = 1.5 A. The battery must supply every branch at once. In the toy, each branch had '+VB+' V across a '+RB+' ohm bulb, which is '+A1+' A. Three branches took '+TP3+' A from the battery.'},
     {c:'sr-series',q:'Sami unscrews the LAST bulb in a string joined in one loop, the bulb furthest from the battery. What happens to the bulbs next to the battery?',
-      opts:[{t:'They stay lit, because the charges reach them first',m:'sr-before-gap'},'They go dark too, because the loop is broken',{t:'They glow brighter, as there is one bulb fewer',m:'sr-others-brighter'}],a:1,
+      opts:[{t:'They stay lit, as the charges reach them first',m:'sr-before-gap'},'They go dark too, because the whole loop is broken',{t:'They glow brighter, as there is one bulb fewer',m:'sr-others-brighter'}],a:1,
       why:'The loop is one circle full of charges. A gap anywhere stops all of them together, so every bulb is dark, even those near the battery. Taking a bulb out does not make the others brighter. In the toy, unscrewing any one bulb put all the others out.'}
   ],
 
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'sr-parallel',uses:['parallel'],q:'A school hall has six lamps, all wired in parallel. One bulb burns out. What happens to the other five lamps?',
-      opts:[{t:'All six lamps go out, because one bulb broke',m:'sr-one-breaks'},'The other five stay on, just as bright',{t:'The other five get brighter, as they take its share',m:'sr-others-brighter'}],a:1,
+      opts:[{t:'All six lamps go out, because one bulb broke',m:'sr-one-breaks'},'The other five stay on, and stay just as bright',{t:'The other five get brighter, taking its share',m:'sr-others-brighter'}],a:1,
       why:'Each lamp in a parallel circuit has its own branch, so one broken bulb only breaks its own branch. The other five keep the full push and stay as bright as before. They do not get brighter, and they do not go out.'},
     {type:'fill',c:'sr-parallel',uses:['branch'],q:'In a parallel circuit, each bulb sits on its own path to the battery. That path is called a ___.',
       bank:['loop','switch','branch'],a:'branch',

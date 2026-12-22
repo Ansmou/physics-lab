@@ -425,10 +425,10 @@ NEXT.episode({
   /* 6. Your Turn to Play */
   turn:[
     {c:'lr-mystery',q:'Zara slides a red filter (a sheet of red plastic) into the white beam, in front of the prism. What does the screen show?',
-      opts:[{t:'A whole rainbow, because the prism adds colours',m:'lr-single-splits'},'One red spot, with no other colours',{t:'A red spot that goes straight on, not bent at all'}],a:1,
+      opts:[{t:'A whole rainbow, as the prism adds colour',m:'lr-single-splits'},'One red spot, bent but with no other colours',{t:'A red spot that goes straight on, not bent at all'}],a:1,
       why:'Red light has only one colour, so the prism cannot spread it out. It only bends it. In the toy, the red spot lands '+P_R+'° off the straight line, at the red end of the rainbow.'},
     {type:'teach',c:'lr-mystery',q:'(Biscuit stares at the prism. “Mrrow? Did the glass ADD the colours to the sunlight?”) What do you teach her?',
-      opts:[{t:'Yes. Glass paints each colour onto the light',m:'lr-prism-makes'},{t:'No. The shiny spanner put the colours in first',m:'lr-shiny-splits'},'No. The colours were already in white light'],a:2,
+      opts:[{t:'Yes. Glass paints each colour onto the light',m:'lr-prism-makes'},{t:'No. The shiny spanner put the colours in first',m:'lr-shiny-splits'},'No. The colours were already inside the white light'],a:2,
       why:'White sunlight is a mixture of colours. The glass only bends each colour by a different amount, so they spread out. The spanner only bounced the beam, and the beam stayed white.'},
     {type:'fill',c:'lr-disperse',uses:['dispersion'],q:'White light splitting into its colours in glass or water is called ___.',
       bank:['reflection','dispersion','refraction'],a:'dispersion',
@@ -447,7 +447,7 @@ NEXT.episode({
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'lr-disperse',q:'On a sunny day, a garden hose sprays a fine mist, and a small rainbow appears in it. Why?',
-      opts:[{t:'The mist paints colours onto the sunlight',m:'lr-prism-makes'},'Drops split the sunlight into colours',{t:'Rainbows only come from real rain clouds',m:'lr-rain-only'}],a:1,
+      opts:[{t:'The mist paints colours onto the sunlight',m:'lr-prism-makes'},'Each drop splits the sunlight into colours',{t:'Rainbows only come from real rain clouds',m:'lr-rain-only'}],a:1,
       why:'Every drop of mist bends each colour by a different amount, a bit like a tiny prism. You do not need rain clouds, only sunlight and water drops.'},
     {type:'teach',c:'lr-disperse',q:'(Biscuit asks: “Mrrow? Sunlight looks plain white. Does it have NO colours in it?”) What do you teach her?',
       opts:['No. White light has every rainbow colour mixed in',{t:'Right. Light only gets colour when it hits something',m:'lr-colour-on-hit'},{t:'Right. A prism puts the colours in as light goes through',m:'lr-prism-makes'}],a:0,
@@ -456,7 +456,7 @@ NEXT.episode({
       bank:['mirror','prism','window'],a:'prism',
       why:'A prism has flat sides that lean towards each other, so its bends add up and the colours spread out. A flat mirror or a window pane does not do that.'},
     {c:'lr-mystery',q:'A flat mirror bounces a thin beam of white light onto a white wall. What colour is the spot?',
-      opts:[{t:'A small rainbow, because shiny things split light',m:'lr-shiny-splits'},{t:'Silver, because the mirror colours the light'},'White. A mirror only changes where light goes'],a:2,
+      opts:[{t:'A small rainbow, because shiny things split light',m:'lr-shiny-splits'},{t:'Silver, because the mirror adds its own colour'},'White. A mirror only changes where light goes'],a:2,
       why:'A flat shiny surface only bounces light. It does not bend each colour by a different amount, so white light stays white.'}
   ],
 

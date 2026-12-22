@@ -333,7 +333,7 @@ NEXT.episode({
       opts:[{t:'Its particles have become lighter, so they float',m:'hv-lighter-particles'},'It has expanded, so it is lighter for its size',{t:'Heat is a thing that floats upwards by itself',m:'hv-heat-rises'}],a:1,
       why:'Warm air expands. The same particles spread over more room, so a blob of it is lighter for its size. The cool air around it is heavier for its size. The particles themselves do not get lighter.'},
     {c:'hv-where',q:'Zara’s workshop is cold. She wants it to warm up quickly. Where is the best place for the heater?',
-      opts:[{t:'High up, near the ceiling',m:'hv-heater-top'},{t:'Anywhere, it makes no difference',m:'hv-heater-top'},'Low down, near the floor'],a:2,
+      opts:[{t:'High up in the room, by the ceiling',m:'hv-heater-top'},{t:'Anywhere, it makes no difference',m:'hv-heater-top'},'Low down in the room, near the floor'],a:2,
       why:'Warm air rises. A heater low down warms the air, the warm air floats up, and cooler air slides in to be warmed. The whole room gets warm. A heater near the ceiling would only warm the ceiling.'},
     {type:'num',c:'hv-where',uses:['fluid'],q:'Zara has five things at the picnic: milk, a block of butter, a steel spoon, the air by the stove, and juice. How many of them can have a convection current?',
       a:3,unit:'things',min:0,max:5,step:1,wrong:{'4':'hv-solid-conv','5':'hv-solid-conv'},
@@ -350,10 +350,10 @@ NEXT.episode({
       bank:['solids','fluids','currents'],a:'fluids',
       why:'A fluid is a liquid or a gas, because it can flow. Convection can only happen in a fluid.'},
     {c:'hv-where',q:'A picnic cool box holds juice bottles and one bag of ice. Where should the ice go to chill all the bottles?',
-      opts:[{t:'At the bottom, under the bottles',m:'hv-heater-top'},{t:'It makes no difference where it goes',m:'hv-heater-top'},'On the top, over the bottles'],a:2,
+      opts:[{t:'At the bottom, under the bottles',m:'hv-heater-top'},{t:'It makes no difference where it goes',m:'hv-heater-top'},'On the top, above all of the bottles'],a:2,
       why:'Air next to the ice gets cold and heavy for its size, so it sinks and flows down over the bottles. Ice at the bottom would chill only the bottles near it, because cold air does not rise.'},
     {c:'hv-convection',q:'On a cold morning, the air next to a window gets chilled. What does that cool air do?',
-      opts:[{t:'It rises to the ceiling, like all air does'},'It sinks and spreads over the floor',{t:'It stays by the glass, because cold air is full of cold',m:'hv-cold-heavy'}],a:1,
+      opts:[{t:'It rises to the ceiling, like all air does'},'It sinks and spreads over the floor',{t:'It stays by the glass: it is full of cold',m:'hv-cold-heavy'}],a:1,
       why:'Cool air is heavier for its size than warm air, so it sinks down the window and spreads over the floor. That is why your feet feel cold first.'}
   ],
 
