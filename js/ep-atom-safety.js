@@ -405,7 +405,7 @@ NEXT.episode({
   /* the end of the whole serial, and a cliffhanger: leads into a future world, Space. No `to` field. */
   next:{
     beats:[
-      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! The clicking counter was never broken. It was listening to atoms in rocks, in air, in bananas, even in us: {{background-radiation|background radiation}}, so small that the risk is tiny. Mrs Bhatti collects her capsules tomorrow.'},
+      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! The clicking counter was never broken. It was listening to atoms in rocks, in air, in bananas, even in us: {{background-radiation|background radiation}}, so small the risk is tiny. Mrs Bhatti collects her capsules tomorrow.'},
       {who:'narrator',say:'Next day Mrs Bhatti came with her dose badge. She carried the lead box away, all three capsules inside. The counter went back on the shelf, still clicking about 24 a minute. “Hello, click,” said Sami. “Hello, click.”'},
       {who:'narrator',scene:'roof',sky:'dusk',say:'At sunset the sky turned orange. Noor climbed up to the roof, sat on the charpai and looked up, never straight at the Sun, because nobody should do that. Then she turned slowly to Zara.'},
       {who:'noor',face:'think',say:'Khala... if one tiny nucleus can hold so much energy, is that how the Sun shines?'}
