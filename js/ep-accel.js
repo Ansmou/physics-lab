@@ -20,27 +20,27 @@ NEXT.concept({id:'ac-decel',name:'Deceleration: slowing down is acceleration too
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ac-fast-big',c:'ac-accel',
-  kid:'Lots of people think a fast thing must have a big acceleration. But acceleration is about CHANGE. A train at a steady 30 m/s is very fast and has zero acceleration.',
+  kid:'Picture a train at a steady 30 m/s. It is very fast, yet it has zero acceleration. That is because acceleration is about CHANGE, not about being fast.',
   parent:'Your child may be mixing up speed with acceleration, because both feel like "how fast". Acceleration is how quickly the speed changes.',
   talk:'Ask: if a car drives at 100 km/h and the needle never moves, is it accelerating? Nothing is changing, so no. Then ask when the needle DOES move.'});
 NEXT.misc({id:'ac-speedup-only',c:'ac-decel',
-  kid:'Lots of people think acceleration only means speeding up. But braking changes the speed too. Slowing down is acceleration as well. We call it deceleration.',
+  kid:'Slowing down is acceleration as well, because braking changes the speed too. We call it deceleration. So acceleration is not only about speeding up.',
   parent:'Everyday speech uses "accelerate" only for speeding up. In physics any change of speed counts, including slowing down.',
   talk:'Next time you brake in a car or on a bike, say: "Our speed is going down every second, so we have a deceleration."'});
 NEXT.misc({id:'ac-const-accel',c:'ac-accel',
-  kid:'Lots of people think anything that is moving must be accelerating. But if the speed stays the same, the acceleration is zero, even if it is moving very fast.',
+  kid:'Many people first think anything that is moving must be accelerating. But if the speed stays the same, the acceleration is zero, even if it is moving very fast.',
   parent:'Your child may think "moving" and "accelerating" are the same thing. A steady speed means zero acceleration.',
   talk:'Ask: if you walk at a steady pace down the corridor, is your speed changing? So what is your acceleration? Then ask what you must do to accelerate.'});
 NEXT.misc({id:'ac-heavy',c:'ac-accel',
-  kid:'Lots of people think heavy things speed up faster down a slope. But on a smooth slope, a heavy toy car and an empty one of the same kind speed up at about the same rate.',
+  kid:'It is easy to think heavy things speed up faster down a slope. But on a smooth slope, a heavy toy car and an empty one of the same kind speed up at about the same rate.',
   parent:'This is a very old idea, and clever people believed it for centuries. For two things of the same kind on a smooth slope, extra weight does not change the acceleration.',
   talk:'Try it at home: load one toy car with coins and leave another empty, then roll both down a book ramp together. Which one wins? Talk about why you were surprised.'});
 NEXT.misc({id:'ac-first-sec',c:'ac-accel',
-  kid:'Lots of people think acceleration is just a speed. But it is the CHANGE in speed each second. With 2 m/s², the speed is 2 after one second, 4 after two, 6 after three, and it keeps growing.',
+  kid:'With 2 m/s², the speed is 2 after one second, 4 after two, 6 after three, and it keeps growing. So acceleration is not just a speed. It is the CHANGE in speed each second.',
   parent:'Your child may treat the acceleration number as the speed itself, or think the speed stops growing after the first second.',
   talk:'Ask them to count it out loud like the flags: "After 1 second, 2. After 2 seconds, 4. After 3 seconds...?" Let them say the pattern in their own words.'});
 NEXT.misc({id:'ac-zero-zero',c:'ac-accel',
-  kid:'Lots of people think zero speed means zero acceleration. But something can be still for one tiny moment while its speed is already changing. A spanner let go at the top of a ramp is a good example.',
+  kid:'You are not alone if you think zero speed means zero acceleration. But something can be still for one tiny moment while its speed is already changing, like a spanner let go at the top of a ramp.',
   parent:'A famous trap: a ball at the top of a throw has zero speed for a moment but is still changing its speed. Speed and acceleration are separate things.',
   talk:'Ask: when you start to run from standing still, is your speed zero for a moment? Is your speed already changing? So is the acceleration zero?'});
 
@@ -333,6 +333,22 @@ NEXT.episode({
       items:['It sits still at the top of the ramp','It rolls down and speeds up every second','It reaches the sand at its fastest','The sand slows it down every second','It stops in the nest'],
       why:'First it is still, then it speeds up on the ramp. It is fastest at the bottom. Then the sand slows it down until it stops.'},
     {think:'Noor says: “At the very top, the spanner is not moving yet. So its acceleration must be zero.” Is she right?',peek:'No! The spanner is still at the moment it is let go, but its speed starts growing right away. Zero speed does not mean zero acceleration.',c:'ac-accel'}
+  ],
+
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {type:'num',c:'ac-accel',q:'A sledge starts still on a snowy slope and speeds up steadily. After 3 seconds it is going 15 m/s. How much does its speed grow every second?',
+      a:5,unit:'m/s each second',min:0,max:30,step:1,wrong:{'15':'ac-first-sec'},
+      why:'It gained 15 m/s in 3 seconds. 15 ÷ 3 = 5 m/s every second, so the acceleration is 5 m/s².'},
+    {c:'ac-accel',q:'A cart rolls along a flat path. Its speed is 7 m/s after 1 second, after 2 seconds and after 3 seconds. What is its acceleration?',
+      opts:[{t:'7 m/s², because it keeps on moving',m:'ac-const-accel'},'0 m/s², as its speed never changes','21 m/s², as the three speeds add up'],a:1,
+      why:'Acceleration is how much the speed changes each second. This speed stays at 7 m/s, so there is no change and the acceleration is zero.'},
+    {type:'num',c:'ac-decel',q:'A scooter is going 12 m/s. It brakes and loses 3 m/s every second. After how many seconds does it stop?',
+      a:4,unit:'seconds',min:0,max:20,step:1,
+      why:'It loses 3 m/s each second: 12, 9, 6, 3, 0. That takes 4 seconds, because 12 ÷ 3 = 4.'},
+    {c:'ac-decel',q:'Two trolleys are both going 8 m/s. P slows by 2 m/s every second. Q slows by 4 m/s every second. Which is right?',
+      opts:['Q stops first, as it loses speed faster','P stops first, as it loses less each time',{t:'Neither is accelerating, only slowing',m:'ac-speedup-only'}],a:0,
+      why:'Q has the bigger deceleration, so it stops in 2 seconds. P needs 4 seconds. Slowing down is a kind of acceleration too.'},
   ],
 
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */

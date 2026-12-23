@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Physics Lab",
+  "short_name": "Physics",
+  "description": "Physics told as a story for ages 8 to 12: forces, heat, light, electricity and space. Builds ideas children meet later at IGCSE and O Level; not exam prep.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#ffe3c0",
+  "theme_color": "#ffd9a0",
+  "icons": []
+}

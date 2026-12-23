@@ -19,31 +19,31 @@ NEXT.concept({id:'sw-relay',name:'Relay: a small current switches a big circuit'
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sw-ldr-reverse',c:'sw-sensor',
-  kid:'Lots of people think an LDR works the other way round, with more current in the dark. But light LOWERS its resistance. In bright light the current is big, and in the dark the resistance is high, so only a small current gets through.',
+  kid:'Light LOWERS an LDR’s resistance. So in bright light the current is big. In the dark the resistance is high, so only a small current gets through.',
   parent:'Your child may think an LDR lets more current through in the dark, or that light makes its resistance bigger.',
   talk:'Ask: “At night, does the light sensor see more light or less? Which makes it easier for current to get through?” Link it to the toy: 2 A in sunshine and 0.2 A at night.'});
 NEXT.misc({id:'sw-fixed',c:'sw-sensor',
-  kid:'Lots of people think an LDR or a thermistor is an ordinary resistor that always holds back the same amount. But these parts CHANGE. An LDR changes with light, and a thermistor changes with heat. That is why they make good sensors.',
+  kid:'It is easy to think an LDR or a thermistor always holds back the same amount, like an ordinary resistor. But these parts CHANGE. An LDR changes with light, and a thermistor changes with heat. That is why they make good sensors.',
   parent:'Your child may think sensors such as LDRs and thermistors act like fixed resistors, whose resistance never changes.',
   talk:'Ask: “If the resistance never changed, could the current tell us anything about the light?” Then look at a solar garden light that switches ON in the dark.'});
 NEXT.misc({id:'sw-hot-high',c:'sw-sensor',
-  kid:'Lots of people think heat always makes it harder for current to get through, like a hot heater wire. But the usual kind of thermistor (called NTC) works the other way. When it is hot, its resistance is LOW, so more current gets through.',
+  kid:'Warm up the usual kind of thermistor (called NTC) and its resistance goes LOW, so more current gets through. It is not like a hot heater wire, where heat makes it harder to get through.',
   parent:'Your child may think a hotter thermistor has more resistance, because a metal wire gets a little more resistance when it is hot.',
   talk:'Ask: “A thermistor is made of a different material from a metal wire. In the toy, which gave more current: Cold or Roasting?” (Roasting: 2 A, against 0.2 A.)'});
 NEXT.misc({id:'sw-same-loop',c:'sw-relay',
-  kid:'Lots of people think the lamp’s big current runs through the relay’s coil, as if it were all one loop. But a relay has TWO separate circuits. Only a small current goes through the coil. The lamp circuit has its own battery, and the lever just opens or closes it.',
+  kid:'A common idea is that the lamp’s big current runs through the relay’s coil, in one loop. But a relay has TWO separate circuits. Only a small current goes through the coil. The lamp circuit has its own battery, and the lever just opens or closes it.',
   parent:'Your child may think a relay is a bigger switch in the same loop, so the large current also passes through its coil.',
   talk:'Ask: “Is there any wire joining the coil circuit to the lamp circuit? So how does the order get across?” (A magnetic pull, with no wire.)'});
 NEXT.misc({id:'sw-relay-senses',c:'sw-relay',
-  kid:'Lots of people think the relay can sense the dark and decide for itself. But a relay cannot see. It only obeys the current in its coil. The LDR (or the thermistor) is the sensor: it changes the current, and the relay follows.',
+  kid:'A relay cannot see the dark or decide for itself. It only obeys the current in its coil. The LDR (or the thermistor) is the sensor: it changes the current, and the relay follows.',
   parent:'Your child may think the relay is the part that notices the light or the heat, instead of the LDR or the thermistor.',
   talk:'Ask: “If we took the LDR away, could the relay still tell that it was dark?” Then ask which part notices and which part only obeys.'});
 NEXT.misc({id:'sw-ldr-direct',c:'sw-relay',
-  kid:'Lots of people think an LDR on its own makes a lamp shine in the dark. But with a lamp in the LDR’s own loop it is the other way round. More light means more current, so the lamp shines brighter by day. A relay wired to the right contact fixes that.',
+  kid:'Put a lamp in the LDR’s own loop and watch: more light means more current, so the lamp shines brighter by day, not in the dark. A relay wired to the right contact fixes that.',
   parent:'Your child may think an LDR joined straight to a lamp gives a dusk lamp, with no relay needed.',
   talk:'Ask: “If the lamp is in the same loop as the LDR, does it get more or less current in sunshine? So is it brighter by day or by night?”'});
 NEXT.misc({id:'sw-amplify',c:'sw-relay',
-  kid:'Lots of people think a relay makes the small current bigger, like a magnifying glass. But the small current stays small. The relay only moves a lever that switches a separate circuit, which has its own battery to give the bigger current.',
+  kid:'Many people first think a relay makes the small current bigger, like a magnifying glass. But the small current stays small. The relay only moves a lever that switches a separate circuit, which has its own battery to give the bigger current.',
   parent:'Your child may think a relay boosts (amplifies) the small current, instead of switching a separate circuit with its own supply.',
   talk:'Ask: “Where does the lamp’s big current come from? Is it the coil’s current made bigger, or does the lamp have its own battery?”'});
 
@@ -470,6 +470,22 @@ NEXT.episode({
     {type:'num',hard:true,c:'sw-sensor',uses:['resistance','ohm'],q:'The toy’s loop has a 6 V battery and a 2 ohm coil. On a cloudy day the LDR is 4 ohms. How many amps flow?',
       a:1,unit:'amps',min:0,max:3,step:.5,
       why:'The LDR and the coil are in series, so the ohms add up: 4 + 2 = 6 Ω. Current = 6 V ÷ 6 Ω = 1 amp. That is above '+PULL+' A, so the lever is pulled down and the lamp is OFF. In the toy, Cloudy gave '+I_CLOUD+' A.'}
+  ],
+
+  /* extra practice, used only in review */
+  more:[
+    {c:'sw-sensor',q:'A loop has a battery and an LDR. Sami covers the LDR with his hand. What happens to the current?',
+      opts:[{t:'It gets bigger, as the resistance goes down',m:'sw-ldr-reverse'},'It gets smaller, because the resistance goes up',{t:'It stays the same, as it is a plain resistor',m:'sw-fixed'}],a:1,
+      why:'Covering the LDR makes it dark. In the dark its resistance is high, so less current gets through.'},
+    {type:'num',c:'sw-sensor',q:'A loop has a 12 V battery, a thermistor and a 2 ohm coil in a row. On a hot day the thermistor is 1 ohm. How many amps flow?',
+      a:4,unit:'amps',min:0,max:15,step:1,
+      why:'Add the ohms: 1 + 2 = 3. Then 12 V divided by 3 ohms gives 4 amps.'},
+    {c:'sw-relay',q:'A small switch loop uses a relay to turn on a big water pump. Where does the pump’s big current come from?',
+      opts:['From a separate battery in the pump’s own circuit',{t:'From the coil, which makes a small current big',m:'sw-amplify'},{t:'From the coil loop, which runs through the pump',m:'sw-same-loop'}],a:0,
+      why:'The pump has its own circuit and battery. The relay only moves a lever to close it.'},
+    {c:'sw-relay',q:'In a relay, a spring holds the lever on the TOP contact until the coil pulls it down. A lamp and battery are joined to that contact. At noon the coil’s wire falls off. What does the lamp do?',
+      opts:[{t:'It stays off: the relay can see that it is day',m:'sw-relay-senses'},{t:'It stays off: its current comes from the coil',m:'sw-same-loop'},'It lights up: the spring keeps its loop closed'],a:2,
+      why:'With no current, the coil cannot pull, even in daylight. The spring holds the lever on the top contact, so the lamp loop is complete.'}
   ],
 
   /* warm-ups used later: a different story, no toy needed */

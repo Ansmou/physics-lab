@@ -19,39 +19,39 @@ NEXT.concept({id:'pw-efficiency',name:'Efficiency: how much of the energy does t
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'pw-more-work',c:'pw-power',
-  kid:'Lots of people think the quicker machine does MORE work. But the work is the same. Lifting 60 N up 2 m is 120 J for Sami and for both winches. The winch just did it in less time, so it has more power.',
+  kid:'It is easy to think the quicker machine does MORE work. But the work is the same. Lifting 60 N up 2 m is 120 J for Sami and for both winches. The winch just did it in less time, so it has more power.',
   parent:'Your child may think a faster machine does more work, instead of doing the same work in less time.',
   talk:'Ask: “Two cranes lift the same brick the same height, but one is quicker. Which one lifted the brick higher? Which one did more work?” (Neither. The quicker one has more power.)'});
 NEXT.misc({id:'pw-strong',c:'pw-power',
-  kid:'Lots of people think more watts means a bigger push or pull. But a watt is not a force. To lift the crate steadily, each lifter has to pull with about the crate’s weight, 60 N. The winch just lifted at a faster pace.',
+  kid:'A watt is not a force, so more watts does not mean a bigger push or pull. To lift the crate steadily, each lifter has to pull with about the crate’s weight, 60 N. The winch just lifted at a faster pace.',
   parent:'Your child may think power means strength (a big push or pull, measured in newtons), instead of how fast work is done.',
   talk:'Ask: “Is a watt a push, or is it joules every second? Which unit is for a push, and which one is for how fast?” (A newton is for a force. A watt is for power.)'});
 NEXT.misc({id:'pw-same-time',c:'pw-power',
-  kid:'Lots of people think the same job always takes the same time, or has the same power. But power is about how FAST. In the toy, the same 120 J took Sami 12 s and the small winch only 4 s.',
+  kid:'In the toy, the same 120 J took Sami 12 s and the small winch only 4 s. One job can take different times, and power is about how FAST.',
   parent:'Your child may think that if the job is the same (same load, same height), the time and the power must be the same too.',
   talk:'Ask: “Two people carry the same bag up the same stairs. One walks and one runs. What is the same, and what is different?” (The work is the same. The time and the power are different.)'});
 NEXT.misc({id:'pw-power-energy',c:'pw-power',
-  kid:'Lots of people mix up power and energy. Work and energy are counted in joules. Power is joules EVERY SECOND, counted in watts. A 30 W winch does 30 J of work each second, so 120 J after 4 seconds.',
+  kid:'Power and energy are easy to mix up. Work and energy are counted in joules. Power is joules EVERY SECOND, counted in watts. A 30 W winch does 30 J of work each second, so 120 J after 4 seconds.',
   parent:'Your child may think power and energy (or work) are the same thing, or that a watt is just a joule.',
   talk:'Ask: “Is a joule how much, or how fast? And a watt?” (A joule is how much. A watt is how fast: joules every second.)'});
 NEXT.misc({id:'pw-bigger-better',c:'pw-efficiency',
-  kid:'Lots of people think the machine with more watts must be more efficient. But efficiency is a share: useful energy ÷ energy in. In the toy, the big winch had 60 W but only 50% efficiency. The small winch had 30 W and 60%.',
+  kid:'Many people first think the machine with more watts must be more efficient. But efficiency is a share: useful energy ÷ energy in. In the toy, the big winch had 60 W but only 50% efficiency. The small winch had 30 W and 60%.',
   parent:'Your child may think a more powerful or bigger machine is automatically more efficient.',
   talk:'Ask: “A very fast machine can still waste a lot of energy. Can you think of one?” (A noisy, hot machine is wasting energy as heat and sound.)'});
 NEXT.misc({id:'pw-perfect',c:'pw-efficiency',
-  kid:'Lots of people think a good enough machine could waste nothing. But moving parts always rub, and some energy always spreads out as heat and sound. In the toy, even the oiled winches were only 80% and 75% efficient.',
+  kid:'Even a very good machine wastes some energy. Moving parts always rub, and some energy always spreads out as heat and sound. In the toy, even the oiled winches were only 80% and 75% efficient.',
   parent:'Your child may think that with enough care or oil a machine can be 100% efficient.',
   talk:'Ask: “Rub your hands together fast. What do you feel? Where did the movement energy go?” (Into heat. Machines do this too.)'});
 NEXT.misc({id:'pw-lost',c:'pw-efficiency',
-  kid:'Lots of people think wasted energy is used up and gone for ever. But energy is never destroyed. The winch’s other 80 J spread out into the air as heat and sound. We just cannot use it again for lifting.',
+  kid:'A common idea is that wasted energy is used up and gone for ever. But energy is never destroyed. The winch’s other 80 J spread out into the air as heat and sound. We just cannot use it again for lifting.',
   parent:'Your child may think wasted energy disappears, instead of spreading out as thermal energy and sound.',
   talk:'Ask: “A ball bounces a little lower each time. Where did its bouncing energy go?” (Into a little heat and sound.)'});
 NEXT.misc({id:'pw-eff-speed',c:'pw-efficiency',
-  kid:'Lots of people think “efficient” means “fast”. But efficiency has nothing to do with time. It is the share of the energy that does the useful job. The oiled winch was more efficient and still took the same 4 s.',
+  kid:'“Efficient” does not mean “fast”. Efficiency has nothing to do with time. It is the share of the energy that does the useful job. The oiled winch was more efficient and still took the same 4 s.',
   parent:'Your child may think an efficient machine is a fast machine, mixing up efficiency with speed or power.',
   talk:'Ask: “Could a slow machine waste hardly any energy? Could a fast one waste a lot? Which one is efficient?”'});
 NEXT.misc({id:'pw-oil-fuel',c:'pw-efficiency',
-  kid:'Lots of people think oil gives a machine extra energy, like fuel. But oil in gears is not fuel. It only lets the parts slide more easily, so less energy is wasted as heat and sound. The energy still has to come from somewhere else.',
+  kid:'Picture oil in gears. It is not fuel and gives no extra energy. It only lets the parts slide more easily, so less energy is wasted as heat and sound. The energy still has to come from somewhere else.',
   parent:'Your child may think oil or grease adds energy to a machine, instead of just cutting the waste from rubbing.',
   talk:'Ask: “A bicycle chain is oiled. Does the oil make the bike go? Where does the energy come from?” (From the rider’s legs.)'});
 
@@ -470,6 +470,22 @@ NEXT.episode({
     {c:'pw-efficiency',uses:['efficiency'],q:'Zara oils the gears of the small winch. In the toy, what changes?',
       opts:[{t:'It lifts the crate in less time',m:'pw-eff-speed'},{t:'The oil adds energy, so the winch can lift more',m:'pw-oil-fuel'},'It wastes less energy as heat and sound'],a:2,
       why:'Oil lets the gears slide more easily, so less energy is wasted as heat and sound. In the toy, the small winch needed 150 J instead of 200 J, so its efficiency rose from 60% to 80%. The time stayed 4 s. Oil is not fuel: it cannot add energy.'}
+  ],
+
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {type:'num',c:'pw-power',uses:['power','watt'],q:'A motor does 200 joules of work in 4 seconds. What is its power?',
+      a:50,unit:'watts',min:0,max:250,step:5,wrong:{'200':'pw-power-energy'},
+      why:'Power = work ÷ time, so 200 J ÷ 4 s = 50 W.'},
+    {c:'pw-power',uses:['power'],q:'Two winches lift equal crates to the same height. Winch A takes 10 seconds and winch B takes 20 seconds. What is true?',
+      opts:[{t:'A does more work, because it is quicker',m:'pw-more-work'},'Both do the same work, but A has more power',{t:'Both have the same power for the same job',m:'pw-same-time'}],a:1,
+      why:'The crates and heights match, so the work is the same. A does it in less time, so A has more power.'},
+    {type:'num',c:'pw-efficiency',uses:['efficiency'],q:'A machine takes in 200 J of energy. 140 J of it does the useful job. What is its efficiency?',
+      a:70,unit:'%',min:0,max:100,step:5,
+      why:'Efficiency = useful energy out ÷ energy in × 100%. 140 ÷ 200 = 0.7, which is 70%.'},
+    {c:'pw-efficiency',uses:['efficiency'],q:'A motor takes in 90 J of energy. It uses 60 J to lift a load. What happens to the other 30 J?',
+      opts:[{t:'It is destroyed inside the motor for ever',m:'pw-lost'},'It stays in the motor, ready to lift again','It spreads into the air as heat and sound'],a:2,
+      why:'Energy is never destroyed. The wasted part spreads out as heat and sound, where we cannot easily use it.'}
   ],
 
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */

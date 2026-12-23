@@ -18,35 +18,35 @@ NEXT.concept({id:'sr-parallel',name:'Parallel circuit: a branch for each bulb',w
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sr-one-breaks',c:'sr-parallel',
-  kid:'Lots of people think that if one bulb goes out, ALL the bulbs go out, whatever the wiring. That is only true when the bulbs are in one loop (series). In a parallel circuit every bulb has its own branch, so the others keep glowing.',
+  kid:'It is easy to think that if one bulb goes out, ALL the bulbs go out, whatever the wiring. That is only true in one loop (series). In a parallel circuit every bulb has its own branch, so the others keep glowing.',
   parent:'Your child may think that when one bulb is removed or breaks, every bulb in any circuit must go out.',
   talk:'Ask: “In our house, if the hall bulb burns out, does the kitchen light go out too? So how must the wires be joined?”'});
 NEXT.misc({id:'sr-used-up',c:'sr-series',
-  kid:'Lots of people think the first bulb uses up the current, so the bulbs after it get less. But the same current goes through every part of a single loop. The bulbs do not use up the current. They change some of the battery’s energy into light and heat.',
+  kid:'The same current goes through every part of a single loop, so later bulbs do not get less. The bulbs do not use up the current. They change some of the battery’s energy into light and heat.',
   parent:'Your child may think the current gets used up as it goes round a circuit, so later bulbs get less than earlier ones.',
   talk:'Ask: “Water goes round a loop of pipe and turns two water wheels. Does the first wheel use up the water? What does it take from the water?” (Energy, not water.)'});
 NEXT.misc({id:'sr-more-same',c:'sr-series',
-  kid:'Lots of people think adding more bulbs to one loop leaves every bulb just as bright. But the battery’s push is shared between the bulbs, so each bulb gets a smaller share and glows dimmer.',
+  kid:'Picture one push shared out: with more bulbs in one loop, each bulb gets a smaller share of the battery’s push. So each one glows dimmer.',
   parent:'Your child may think adding bulbs to a single series loop does not change how bright each bulb is.',
   talk:'Ask: “Three friends share one plate of samosas. Then two more friends join in. Is each friend’s share bigger or smaller? How is that like bulbs sharing one battery?”'});
 NEXT.misc({id:'sr-parallel-dim',c:'sr-parallel',
-  kid:'Lots of people think that adding more bulbs in parallel makes ALL the bulbs dimmer, because the battery has to share itself. But each branch is joined straight to the battery, so each bulb still gets the full push and stays just as bright. The battery gives more current in total.',
+  kid:'Each parallel branch is joined straight to the battery, so each bulb still gets the full push. Adding bulbs does not dim the others. The battery just gives more current in total.',
   parent:'Your child may think that more bulbs on separate branches must make every bulb dimmer.',
   talk:'Ask: “A big water tank has two taps open. Does each tap run weaker than with one tap open? What runs out sooner?” (The tank. The battery goes flat sooner too.)'});
 NEXT.misc({id:'sr-split-same',c:'sr-parallel',
-  kid:'Lots of people think the battery gives the same current whatever is joined to it, and the branches just divide it up. But each branch takes its own current, and the battery has to give the TOTAL. Three branches that take 2 amperes each need 6 amperes from the battery.',
+  kid:'A common idea is that the battery gives the same current whatever is joined to it, and the branches divide it up. But each branch takes its own current, and the battery has to give the TOTAL. Three branches that take 2 amperes each need 6 amperes.',
   parent:'Your child may think the battery gives a fixed amount of current that is divided between the branches, instead of the branches adding up.',
   talk:'Ask: “Three taps each pour one bucket a minute. How many buckets a minute must the big pipe bring in?” (Three.)'});
 NEXT.misc({id:'sr-house-series',c:'sr-parallel',
-  kid:'Lots of people think the lights in a house are joined one after another in a series loop. If they were, switching off one lamp, or one bulb breaking, would put all the lights out. Houses use parallel wiring: every lamp has its own branch.',
+  kid:'Imagine a house wired as one series loop: switching off one lamp, or one bulb breaking, would put all the lights out. That is why houses use parallel wiring, where every lamp has its own branch.',
   parent:'Your child may think the lights in a house are wired in series.',
   talk:'Ask a grown-up to switch one light off while you watch the others. Ask: “What does that tell us about how the wires go?” Remember: never touch sockets or bare wires.'});
 NEXT.misc({id:'sr-others-brighter',c:'sr-parallel',
-  kid:'Lots of people think that when one bulb is taken out, the others take its share and glow brighter. But in a parallel circuit every bulb already had its own full push from the battery, so the others stay exactly the same. (In one loop, taking a bulb out puts them all out.)',
+  kid:'Many people first think the others take the missing bulb’s share and glow brighter. But in a parallel circuit every bulb already had its own full push from the battery, so they stay exactly the same. (In one loop, taking a bulb out puts them all out.)',
   parent:'Your child may think that removing one bulb makes the remaining bulbs brighter, because they “get more”.',
   talk:'Ask: “If we switch off one lamp in the living room, do the other lamps get brighter? Let us look.”'});
 NEXT.misc({id:'sr-before-gap',c:'sr-series',
-  kid:'Lots of people think the bulbs before the gap keep glowing, because the current reaches them first. But a loop is full of charges all the way round, so they all start and stop together. A gap anywhere stops every bulb in the loop.',
+  kid:'A loop is full of charges all the way round, so they all start and stop together. A gap anywhere stops every bulb in the loop, even the bulbs before the gap.',
   parent:'Your child may think that in a broken series loop the bulbs between the battery and the gap would still light up.',
   talk:'Ask: “Children stand in a ring, passing a bucket hand to hand. One child steps out. Can the bucket still go round the whole ring?”'});
 
@@ -115,16 +115,21 @@ NEXT.episode({
     var INK='#17395c',CREAM='rgba(255,253,246,.95)';
     var STARS=[[30,22],[92,50],[146,18],[214,46],[272,16],[334,52],[394,22],[448,48],[496,20],[64,66]];
     var CONF=['#ff6b6b','#ffd166','#5fd0a0','#6bb6ff','#e08cff'];
-    var goBtn;
+    var goBtn,pkBtn,nCtl;
     ['happy','worry','cheer','think','wow'].forEach(function(f){ART.charSprite('sami',f,'');ART.charSprite('biscuit',f,'');});
     function spr(who,f){var s=ART.charSprite(who,f,'');return s.complete&&s.naturalWidth?s:null;}
-    st.n=3;st.par=false;st.show=false;st.out=[0,0,0,0];st.lift=[0,0,0,0];st.pick=1;st.clock=0;st.pend=0;st.runs=0;
+    st.n=3;st.chose=false;st.par=false;st.show=false;st.out=[0,0,0,0];st.lift=[0,0,0,0];st.pick=1;st.clock=0;st.pend=0;st.runs=0;
     st.sawLoop=false;st.sawPath=false;st.sawDim=false;st.dimT=0;st.seenN={};st.nudged=false;st.ph={};st.cel=0;st.prevLit=-1;st.partyT=0;st.partyDone=false;
 
     function xsOf(n){var a=[],i,w=330/n;for(i=0;i<n;i++)a.push(Math.round(120+(i+.5)*w));return a;}
     function isOut(i){return st.lift[i]>.3;}
     function anyOutT(){var i;for(i=0;i<st.n;i++)if(st.out[i])return true;return false;}
-    function setGo(){if(goBtn)goBtn.innerHTML=anyOutT()?'🔧 Screw it back':'🔧 UNSCREW a bulb';}
+    /* once a bulb is chosen with the button, the big button works on that bulb only, just as a tap on the bulb does */
+    function setGo(){
+      if(goBtn)goBtn.innerHTML=st.chose?(st.out[st.pick]?'🔧 Screw bulb '+(st.pick+1)+' back':'🔧 UNSCREW bulb '+(st.pick+1)):(anyOutT()?'🔧 Screw it back':'🔧 UNSCREW a bulb');
+      if(pkBtn)pkBtn.innerHTML=st.chose?'👉 Bulb '+(st.pick+1)+' of '+st.n:'👉 Pick a bulb';
+    }
+    function choose(){st.pick=st.chose?(st.pick+1)%st.n:0;st.chose=true;SFX.pop();setGo();}
     function resetBulbs(){var i;for(i=0;i<4;i++){st.out[i]=0;st.lift[i]=0;}st.pend=0;st.ph={};st.prevLit=-1;st.partyT=0;st.partyDone=false;st.cel=0;st.dimT=0;setGo();}
     resetBulbs();
     api.cleanup=function(){resetBulbs();};
@@ -175,6 +180,7 @@ NEXT.episode({
     function screwIn(i){st.out[i]=0;st.pend=0;SFX.pop();setGo();}
     function go(){
       var i;
+      if(st.chose){if(st.out[st.pick])screwIn(st.pick);else unscrew(st.pick);return;}
       if(anyOutT()){for(i=0;i<4;i++)st.out[i]=0;st.pend=0;SFX.pop();setGo();return;}
       unscrew(Math.min(st.pick,st.n-1));
     }
@@ -201,7 +207,9 @@ NEXT.episode({
       api.say(msg,'zara');
     }
 
-    api.stepper('Bulbs',1,4,3,function(v){st.n=v;st.pick=v>1?1:0;resetBulbs();SFX.pop();});
+    nCtl=api.stepper('Bulbs',1,4,3,function(v){st.n=v;st.pick=v>1?1:0;st.chose=false;resetBulbs();SFX.pop();});
+    pkBtn=api.button('👉 Pick a bulb',choose,'sm');
+    nCtl.style.gap='4px';nCtl.style.padding='6px 4px';nCtl.querySelector('.lab').style.minWidth='0';   /* so both fit one row on a phone */
     api.toggle('🔀 Give each bulb its own path',function(on){st.par=on;resetBulbs();SFX.pop();});
     goBtn=api.button('🔧 UNSCREW a bulb',go,'go big');
     api.toggle('🔢 Show volts and amps',function(on){st.show=on;SFX.pop();});
@@ -212,7 +220,7 @@ NEXT.episode({
         d=Math.min(Math.hypot(x-p.x,y-p.y),Math.hypot(x-q.x,y-q.y));
         if(d<bd){bd=d;best=i;}
       }
-      if(best>=0){if(st.out[best])screwIn(best);else unscrew(best);}
+      if(best>=0){st.chose=false;if(st.out[best])screwIn(best);else unscrew(best);}
     }});
 
     api.onTick(function(dt){
@@ -370,6 +378,7 @@ NEXT.episode({
       drawBackdrop(c);
       drawWires(xs);
       drawBattery();
+      if(st.chose){i=bpos(st.pick,xs);ctx.globalAlpha=.75;circ(i.x,i.y,BR+9,null,'#ffc83d',4);ctx.globalAlpha=1;}
       drawBulbs(c,xs);
       drawDots(c,xs);
       if(st.show)drawNumbers(c,xs);
@@ -441,7 +450,7 @@ NEXT.episode({
       bank:['series','parallel','branch'],a:'series',
       why:'In series, the bulbs are one after another in a single loop. In parallel, each bulb has a branch of its own. Sami’s party string was in series, so one missing bulb put all ten out.'},
     {type:'teach',c:'sr-parallel',uses:['branch'],q:'(Biscuit asks: “Mrrow? Sami switched OFF the hall light, but the kitchen light stayed on. How can that be?”) What do you teach her?',
-      opts:[{t:'All the lamps sit one after another in one loop',m:'sr-house-series'},{t:'The kitchen light takes the current the hall light stopped using',m:'sr-others-brighter'},'Each lamp has its own branch, so they work alone'],a:2,
+      opts:[{t:'All the lamps sit one after another in one loop',m:'sr-house-series'},{t:'The kitchen lamp gets the hall lamp’s spare current',m:'sr-others-brighter'},'Each lamp has its own branch, so they work alone'],a:2,
       why:'In a house every lamp is on its own branch of a parallel circuit. Switching one off, or one bulb breaking, only breaks that branch. The other lamps keep the full push of the mains. They do not go out, and they do not get brighter.'},
     {c:'sr-series',uses:['series'],q:'Zara has 3 bulbs in a series circuit. She adds a 4th bulb to the same loop. What happens to the bulbs that were already there?',
       opts:['They all get dimmer, as the push is shared out',{t:'They stay just as bright as they were',m:'sr-more-same'},{t:'Only the last bulbs get dimmer, as current is used up',m:'sr-used-up'}],a:0,
@@ -450,14 +459,22 @@ NEXT.episode({
       a:1.5,unit:'amps',min:0,max:3,step:.5,wrong:{'0.5':'sr-split-same'},
       why:'The branches add up: 0.5 + 0.5 + 0.5 = 1.5 A. The battery must supply every branch at once. In the toy, each branch had '+VB+' V across a '+RB+' ohm bulb, which is '+A1+' A. Three branches took '+TP3+' A from the battery.'},
     {c:'sr-series',q:'Sami unscrews the LAST bulb in a string joined in one loop, the bulb furthest from the battery. What happens to the bulbs next to the battery?',
-      opts:[{t:'They stay lit, because the charges reach them first',m:'sr-before-gap'},'They go dark too, because the loop is broken',{t:'They glow brighter, as there is one bulb fewer',m:'sr-others-brighter'}],a:1,
+      opts:[{t:'They stay lit, as the charges reach them first',m:'sr-before-gap'},'They go dark too, because the whole loop is broken',{t:'They glow brighter, as there is one bulb fewer',m:'sr-others-brighter'}],a:1,
       why:'The loop is one circle full of charges. A gap anywhere stops all of them together, so every bulb is dark, even those near the battery. Taking a bulb out does not make the others brighter. In the toy, unscrewing any one bulb put all the others out.'}
+  ],
+
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {type:'num',c:'sr-series',q:'A 12 volt battery is joined to 3 matching bulbs in one single loop. How many volts does each bulb get?',a:4,unit:'volts',min:0,max:24,step:1,wrong:{'12':'sr-more-same'},why:'In series the battery’s push is shared between the bulbs: 12 ÷ 3 = 4 volts each.'},
+    {c:'sr-series',q:'Two bulbs are in one loop. The wire between them comes loose. Which bulbs light now?',opts:[{t:'Only the bulb before the gap',m:'sr-before-gap'},'Neither: the loop is broken','Both, but more dimly than before'],a:1,why:'A series circuit is one loop. A gap anywhere stops the current in every bulb.'},
+    {type:'num',c:'sr-parallel',q:'A battery gives 6 amps altogether to three matching bulbs, each on its own branch. How many amps go through each branch?',a:2,unit:'amps',min:0,max:12,step:1,why:'The branches add up to the total. Three matching branches share it: 2 + 2 + 2 = 6 amps.'},
+    {c:'sr-parallel',q:'A 9 volt battery has two bulbs, each on its own branch. How big is the push on each bulb?',opts:['The full 9 volts',{t:'Half each: 4.5 volts',m:'sr-parallel-dim'},'Twice as much: 18 volts'],a:0,why:'Each branch is joined straight to the battery, so each bulb gets the full 9 volts.'}
   ],
 
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'sr-parallel',uses:['parallel'],q:'A school hall has six lamps, all wired in parallel. One bulb burns out. What happens to the other five lamps?',
-      opts:[{t:'All six lamps go out, because one bulb broke',m:'sr-one-breaks'},'The other five stay on, just as bright',{t:'The other five get brighter, as they take its share',m:'sr-others-brighter'}],a:1,
+      opts:[{t:'All six lamps go out, because one bulb broke',m:'sr-one-breaks'},'The other five stay on, and stay just as bright',{t:'The other five get brighter, taking its share',m:'sr-others-brighter'}],a:1,
       why:'Each lamp in a parallel circuit has its own branch, so one broken bulb only breaks its own branch. The other five keep the full push and stay as bright as before. They do not get brighter, and they do not go out.'},
     {type:'fill',c:'sr-parallel',uses:['branch'],q:'In a parallel circuit, each bulb sits on its own path to the battery. That path is called a ___.',
       bank:['loop','switch','branch'],a:'branch',

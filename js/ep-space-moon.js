@@ -19,39 +19,39 @@ NEXT.concept({id:'sm-eclipse',name:'Eclipses: one shadow falling on another, and
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sm-earth-shadow',c:'sm-phase',
-  kid:'Lots of people think the Earth’s shadow covers part of the Moon to make a crescent or a half-moon. But the Earth’s shadow points away from the Sun. In the toy, at the quarter places the Moon is far off to the side of it. The shapes come from seeing more or less of the Moon’s lit half.',
+  kid:'The Earth’s shadow points away from the Sun. In the toy, at the quarter places the Moon is far off to the side of it. So the shadow does not make a crescent or a half-moon. The shapes come from seeing more or less of the Moon’s lit half.',
   parent:'Your child may think the Earth’s shadow hides part of the Moon to make the crescent and half-moon shapes. In fact the Earth’s shadow only reaches the Moon during a lunar eclipse.',
   talk:'Ask: “At a half-moon, where is the Sun? Is the Moon anywhere near the Earth’s shadow?” (No. At a half-moon we are looking at the Moon from the side.)'});
 NEXT.misc({id:'sm-shrinks',c:'sm-phase',
-  kid:'Lots of people think the Moon really gets smaller and then bigger again. But it stays the same size all the time. We only see more or less of the half that the Sun is lighting, like looking at a lit ball from different sides.',
+  kid:'Think of looking at a lit ball from different sides. The Moon is like that: it stays the same size all the time. We only see more or less of the half that the Sun is lighting.',
   parent:'Your child may think the Moon itself changes size or shape during the month. It does not: only the part we can see lit changes.',
   talk:'Ask: “How could we check that the Moon is not really shrinking?” (Hold a ball near a lamp and walk round it. The ball stays the same, only its lit part changes.)'});
 NEXT.misc({id:'sm-own-light',c:'sm-phase',
-  kid:'Lots of people think the Moon makes its own light, like a lamp. But the Moon is grey rock and dust. It only bounces the Sun’s light, a bit like Zara’s shiny spanner did. That is why only the half the Sun lights can shine.',
+  kid:'It is easy to think the Moon makes its own light, like a lamp. But the Moon is grey rock and dust. It only bounces the Sun’s light, a bit like Zara’s shiny spanner did. That is why only the half the Sun lights can shine.',
   parent:'Your child may think the Moon is a light source. It only reflects sunlight, so we see the part of it that the Sun is lighting.',
   talk:'Ask: “If the Moon made its own light, why would it ever look like a thin slice?” (A lamp would shine on all sides. The Moon only shines where the Sun lights it.)'});
 NEXT.misc({id:'sm-sun-gone',c:'sm-phase',
-  kid:'Lots of people think the Sun cannot light the Moon at night, because the Sun has gone. But the Sun never goes out. At night our side of the Earth just faces away from it, and the Moon, far out in space, is still in the sunshine.',
+  kid:'The Sun never goes out. At night our side of the Earth just faces away from it, and the Moon, far out in space, is still in the sunshine. So the Sun can light the Moon at night.',
   parent:'Your child may think the Sun is “off” at night, so the Moon must be lit by something else, such as the stars. The Sun is still shining, but our side of the Earth faces away from it.',
   talk:'Ask: “Where is the Sun at night? Is it switched off, or are we facing the other way?” (We face away. It still shines on the Moon.)'});
 NEXT.misc({id:'sm-far-dark',c:'sm-phase',
-  kid:'Lots of people think the side of the Moon we never see is always dark. But the Sun lights it too. At new moon, the side turned away from us is the lit side. The same side always faces us, but every part of the Moon has its day and its night.',
+  kid:'A common idea is that the side of the Moon we never see is always dark. But the Sun lights it too. At new moon, the side turned away from us is the lit side. The same side always faces us, but every part of the Moon has its day and its night.',
   parent:'Your child may think the “far side” or “dark side” of the Moon never gets sunlight. It is only hidden from us. Over a month every part of the Moon has day and night.',
   talk:'Ask: “At new moon we cannot see the Moon. Is the whole Moon unlit then, or is it lit on the side we cannot see?” (It is lit on the side facing away from us.)'});
 NEXT.misc({id:'sm-every-month',c:'sm-eclipse',
-  kid:'Lots of people think there is an eclipse at every new moon and every full moon. But the Moon’s path is tilted, so in most months its shadow misses. In the toy’s pretend year (not real dates), only months 3 and 9 had eclipses. With a flat path, every month would.',
+  kid:'The Moon’s path is tilted, so at most new moons and full moons the shadows miss, and there is no eclipse. In the toy’s pretend year (not real dates), only months 3 and 9 had eclipses. With a flat path, every month would.',
   parent:'Your child may think eclipses happen every month, at each new moon and full moon. The tilt of the Moon’s orbit means it usually passes above or below the line from the Sun to the Earth.',
   talk:'Ask: “If the Moon’s path were perfectly flat, how many eclipses would there be in a year? Why are there so few?” (Every month, if it were flat. The tilt makes them rare.)'});
 NEXT.misc({id:'sm-eclipse-swap',c:'sm-eclipse',
-  kid:'Lots of people mix up which shadow falls on which. At a lunar eclipse, the Earth’s shadow falls on the Moon. At a solar eclipse, the Moon’s shadow falls on the Earth. “Lunar” is the one where the Moon goes dim.',
+  kid:'Picture which thing goes dim. At a lunar eclipse, the Earth’s shadow falls on the Moon. At a solar eclipse, the Moon’s shadow falls on the Earth. “Lunar” is the one where the Moon goes dim.',
   parent:'Your child may mix up the two kinds of eclipse. In a lunar eclipse the Moon is in the Earth’s shadow. In a solar eclipse the Moon’s shadow falls on a patch of the Earth.',
   talk:'Ask: “In a lunar eclipse, who is casting the shadow, and who is in it?” (The Earth casts it. The Moon is in it.)'});
 NEXT.misc({id:'sm-sunglasses',c:'sm-eclipse',
-  kid:'Lots of people think ordinary sunglasses are safe for watching an eclipse. They are not. The Sun is far too bright, even when it is partly covered, and it can hurt your eyes for good. Only proper eclipse glasses, with a grown-up, are safe.',
+  kid:'Ordinary sunglasses are not safe for watching an eclipse. The Sun is far too bright, even when it is partly covered, and it can hurt your eyes for good. Only proper eclipse glasses, with a grown-up, are safe.',
   parent:'Your child may think sunglasses make it safe to look at an eclipse of the Sun. Ordinary sunglasses do not protect the eyes from looking at the Sun, and a partly covered Sun can still damage them.',
   talk:'Ask: “What do we need to watch a solar eclipse? Why is it not enough to wear sunglasses?” (Special eclipse glasses, made for it. Ordinary sunglasses let far too much light through.)'});
 NEXT.misc({id:'sm-covered-safe',c:'sm-eclipse',
-  kid:'Lots of people think it is safe to look when the Moon covers most of the Sun. It is not. Even a thin bright edge of the Sun can hurt your eyes. Never look at the Sun without proper eclipse glasses, not even for a quick peek.',
+  kid:'It is not safe to look when the Moon covers most of the Sun. Even a thin bright edge of the Sun can hurt your eyes. Never look at the Sun without proper eclipse glasses, not even for a quick peek.',
   parent:'Your child may think that when most of the Sun is hidden the sky is safe to look at. A thin bright edge of the Sun is still strong enough to damage the eyes.',
   talk:'Ask: “The Moon covers nearly all of the Sun. Is it safe to take a quick peek?” (No. Only with proper eclipse glasses, and a grown-up helping.)'});
 
@@ -473,6 +473,21 @@ NEXT.episode({
       why:'Only proper eclipse glasses, made for looking at the Sun, are safe, and a grown-up should help. Ordinary sunglasses are not dark enough. Even when the Moon covers most of the Sun, the thin bright edge can hurt your eyes. Never use binoculars, a telescope or a camera on the Sun either.'}
   ],
 
+  more:[
+    {c:'sm-phase',q:'Tonight the Moon looks like a thin crescent. What has happened to the rest of it?',
+      opts:[{t:'It has gone for now: the Moon has shrunk',m:'sm-shrinks'},'It is there: we see little of its lit half',{t:'It is hidden under the shadow of the Earth',m:'sm-earth-shadow'}],a:1,
+      why:'The Moon stays the same size. The Sun lights half of it, and from where we are we can see only a thin slice of that half.'},
+    {c:'sm-phase',q:'At new moon, a spacecraft flies round to the far side of the Moon. What will it find there?',
+      opts:[{t:'Darkness, as the far side never sees the Sun',m:'sm-far-dark'},{t:'A faint glow that the Moon makes by itself',m:'sm-own-light'},'Sunshine, as the far side is lit at new moon'],a:2,
+      why:'At new moon the lit half faces away from us, so the far side is in sunshine. Every part of the Moon has its day and night.'},
+    {c:'sm-eclipse',q:'There is a solar eclipse over Sami’s town. What is happening?',
+      opts:['The Moon’s shadow is falling on the Earth',{t:'The Earth’s shadow is falling on the Moon',m:'sm-eclipse-swap'},'The Sun is turning its light down for a while'],a:0,
+      why:'The Moon passes between the Sun and the Earth, and its small shadow falls on a patch of the Earth.'},
+    {c:'sm-eclipse',q:'Noor says: “Tonight is a full moon, so there must be a lunar eclipse.” Is she right?',
+      opts:[{t:'Yes: every full moon brings a lunar eclipse',m:'sm-every-month'},'No: the tilt means the shadow usually misses','No: a lunar eclipse comes only at new moon'],a:1,
+      why:'The Moon’s path is tilted a little, so at most full moons it passes above or below the Earth’s shadow.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
   recall:[
     {c:'lm-reflect',uses:['ray','normal'],q:'Noor aims a ray of light at a flat mirror. The ray makes an angle of 30° with the normal, the dashed line at 90° to the mirror. What angle does the bounced ray make with the normal?',
@@ -480,7 +495,7 @@ NEXT.episode({
       why:'The angle in equals the angle out, both measured from the normal. So a ray arriving at 30° leaves at 30°, on the other side. It only comes straight back if it hits head-on, and 60° would be the angle with the mirror, not with the normal.'},
     {c:'hr-radiation',uses:['infrared'],q:'A satellite (a machine that circles the Earth) is above nearly all the air, yet its sunny side gets warm. How does the Sun’s warmth reach it?',
       opts:[{t:'Hot air carries the warmth all the way from the Sun',m:'hr-air-carries'},'Infrared waves cross empty space on their own',{t:'Infrared needs air, so a thin layer must carry it',m:'hr-needs-air'}],a:1,
-      why:'Infrared needs nothing to carry it, so it can cross empty space. That is how the Sun’s warmth reaches the satellite and the Earth. Hot air only rises, and there is almost no air between us and the Sun.'},
+      why:'Infrared needs nothing to carry it, so it can cross empty space. That is how the Sun’s warmth reaches the satellite and the Earth. Hot air mostly rises, and there is almost no air between us and the Sun.'},
     {c:'ss-tilt',q:'Noor says: “It is hot in June because Earth is closest to the Sun in June.” What is the real reason?',
       opts:[{t:'She is right: June is when Earth is nearest the Sun',m:'ss-closer'},'In June our half of Earth leans towards the Sun',{t:'The Sun burns hotter in June than in December',m:'ss-hotter-sun'}],a:1,
       why:'Earth is actually closest to the Sun in early January, in our winter. In June our half leans towards the Sun, so the noon Sun is high and the days are long. The Sun itself shines about the same all year.'},

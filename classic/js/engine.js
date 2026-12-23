@@ -3,6 +3,8 @@
 'use strict';
 var PL=window.PL,$=PL.$,esc=PL.esc,shuffle=PL.shuffle,clamp=PL.clamp,safe=PL.safe;
 var scr=function(){return $('screen');};
+/* the Urdu button on word cards: OFF since 22 Dec 2026 (owner's decision). The ur:'...' words stay in the content files. true shows it again */
+var SHOW_UR=false;
 
 /* ================= navigation ================= */
 var views={0:{s:'home',p:{}}},navN=0,cur=views[0];
@@ -357,10 +359,10 @@ function openWord(id){
   if(known.length)h+='<div class="blk"><b class="l">Do not mix it up with</b>'+known.map(function(m){return '<button type="button" class="wd" data-w="'+m+'">'+esc(PL.words[m].w)+'</button>';}).join(', ')+(w.mixNote?'. '+esc(w.mixNote):'')+'</div>';
   if(w.root)h+='<div class="blk"><b class="l">🔎 Word detective</b>'+esc(w.root)+'</div>';
   h+='<div class="row" style="margin:8px 0">';
-  if(w.ur)h+='<button class="btn sm" id="wur" type="button">اردو</button>';
+  if(SHOW_UR&&w.ur)h+='<button class="btn sm" id="wur" type="button">اردو</button>';
   if(w.formal)h+='<button class="btn sm" id="wfo" type="button">🧪 Exam wording</button>';
   h+='</div>';
-  if(w.ur)h+='<div class="blk ur" id="urBox" hidden>'+esc(w.ur)+'</div>';
+  if(SHOW_UR&&w.ur)h+='<div class="blk ur" id="urBox" hidden>'+esc(w.ur)+'</div>';
   if(w.formal)h+='<div class="blk" id="foBox"'+(PL.P.level==='I'?'':' hidden')+'><b class="l">Exam wording</b>'+PL.fmt(w.formal)+'</div>';
   if(dsc)h+='<div class="blk"><b class="l">Meet it in</b><button class="btn sm" id="wgo" type="button">'+dsc.icon+' '+esc(dsc.title)+'</button></div>';
   h+='</div>';
@@ -479,7 +481,7 @@ function parent(){
   var h=top('👨‍👩‍👧 Grown-ups',true)+'<div class="wrap">'
    +'<div class="tip"><b>What this is</b>Physics Lab builds <b>science vocabulary and intuition</b> for Cambridge IGCSE Physics (0625) with play, stories and short word games. '
    +'It is not exam practice. Exam-style questions and command words come later. Everything stays on this device. No accounts.</div>'
-   +'<div class="tip"><b>اردو Urdu meanings</b>The Urdu meanings on the word cards were drafted with AI help and have <b>not</b> been checked by a native speaker yet. They are there to help, not to teach. If one looks wrong, please correct it (the person who looks after this site can fix it).</div>';
+   +(SHOW_UR?'<div class="tip"><b>اردو Urdu meanings</b>The Urdu meanings on the word cards were drafted with AI help and have <b>not</b> been checked by a native speaker yet. They are there to help, not to teach. If one looks wrong, please correct it (the person who looks after this site can fix it).</div>':'');
   ['A','B'].forEach(function(p){
     var d=(p===PL.pid&&PL.P)?PL.P:PL.peek(p);
     if(!d){h+='<div class="kid"><b>'+(p==='A'?'🧒 Explorer One':'👧 Explorer Two')+'</b><br>Not started yet.</div>';return;}

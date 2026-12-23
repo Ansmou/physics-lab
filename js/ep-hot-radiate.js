@@ -18,35 +18,35 @@ NEXT.concept({id:'hr-surfaces',name:'Dark and shiny surfaces',world:'heat',room:
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hr-air-carries',c:'hr-radiation',
-  kid:'Lots of people think hot air carries the Sun’s warmth to us. But hot air only rises, and there is almost no air between us and the Sun. The warmth comes as infrared waves, which need no air at all.',
+  kid:'It is easy to think hot air carries the Sun’s warmth to us. But hot air mostly rises, and there is almost no air between us and the Sun. The warmth comes as infrared waves, which need no air at all.',
   parent:'Your child thinks the Sun’s warmth reaches us carried by hot air (convection) or passed along through the air (conduction).',
   talk:'Ask: “How does the Sun warm an astronaut in space, where there is no air?” Then talk about infrared waves crossing empty space.'});
 NEXT.misc({id:'hr-space-blocks',c:'hr-radiation',
-  kid:'Lots of people think space is too empty or too cold for the Sun’s energy to cross it. But infrared needs nothing to travel through. Empty space is no problem for it.',
+  kid:'Infrared needs nothing to travel through, so empty, cold space is no problem for it. The Sun’s energy can cross it.',
   parent:'Your child thinks energy cannot cross empty space, so the Sun could not warm us.',
   talk:'Ask: “If the Sun’s energy could not cross space, what would the Earth be like?” (Cold and dark.) Then find out what does cross it: light and infrared.'});
 NEXT.misc({id:'hr-needs-air',c:'hr-radiation',
-  kid:'Lots of people think radiation needs air, or some other material, to carry it, like the wind. But infrared waves need nothing at all. They can even cross empty space.',
+  kid:'A common idea is that radiation needs air, or some other material, to carry it, like the wind. But infrared waves need nothing at all. They can even cross empty space.',
   parent:'Your child thinks radiation needs air (or another material) to travel through, like the wind does.',
   talk:'Ask: “Sunshine reaches us from space, where there is no air. So does it need air to travel?” Then see how that differs from a spoon, which has to touch.'});
 NEXT.misc({id:'hr-dark-attracts',c:'hr-surfaces',
-  kid:'Lots of people think dark colours attract heat, like a magnet. But the Sun sends the same infrared to every can. A black surface just absorbs more of it, and a shiny one bounces most of it away.',
+  kid:'Picture cans in the Sun: each gets the same infrared. A black surface just absorbs more of it, and a shiny one bounces most of it away. Dark colours do not pull heat in like a magnet.',
   parent:'Your child thinks dark colours attract or make heat, instead of absorbing more of the radiation that lands on them.',
   talk:'Ask: “Does a black shirt pull heat out of the air, or does it take in more of what the Sun sends?” Try a black sock and a white sock in the sun.'});
 NEXT.misc({id:'hr-shiny-hotter',c:'hr-surfaces',
-  kid:'Lots of people think shiny things get hotter in the Sun because they sparkle. But shiny surfaces reflect (bounce back) most of the infrared, so they take in less energy and stay cooler.',
+  kid:'Shiny surfaces reflect (bounce back) most of the infrared, so they take in less energy and stay cooler. Their sparkle does not make them hotter.',
   parent:'Your child thinks bright or shiny objects get the hottest in the Sun. In fact shiny surfaces reflect most of the radiation, so they stay cooler.',
   talk:'Put a shiny spoon and a dark plastic spoon in the sun for ten minutes. Ask: “Which one feels warmer? Where did the other one’s energy go?”'});
 NEXT.misc({id:'hr-same-sun',c:'hr-surfaces',
-  kid:'Lots of people think the same Sun means the same warming. But the Sun sends the same infrared to both cans, and the cans take in different amounts. Black absorbs most of it. Silver bounces most of it away.',
+  kid:'Put a black can and a silver can in the same Sun. Both get the same infrared, but they take in different amounts. Black absorbs most of it. Silver bounces most of it away.',
   parent:'Your child thinks things in the same sunshine end up equally hot, whatever their colour or surface.',
   talk:'Ask: “Two cars stand in the same sunshine, one black and one white. Are the seats equally hot? Why not?”'});
 NEXT.misc({id:'hr-black-keeps',c:'hr-surfaces',
-  kid:'Lots of people think a black can soaks up heat and then keeps it. But a surface that is good at taking infrared in is also good at sending it out. A hot black can cools down faster than a hot shiny one.',
+  kid:'Many people first think a black can soaks up heat and then keeps it. But a surface that is good at taking infrared in is also good at sending it out. A hot black can cools down faster than a hot shiny one.',
   parent:'Your child thinks dark surfaces hold on to heat. In fact dark, matt surfaces are good at both absorbing and giving out radiation.',
   talk:'Ask: “Why do flasks for hot drinks have shiny silver walls inside?” (Shiny walls send out very little infrared, so the drink loses less energy that way.)'});
 NEXT.misc({id:'hr-only-hot',c:'hr-radiation',
-  kid:'Lots of people think only very hot things, like the Sun or a fire, send out infrared. But every warm thing does: a cup of chai, Biscuit, and even you. Hotter things just send out more.',
+  kid:'Every warm thing sends out infrared: a cup of chai, Biscuit, and even you. It is not only very hot things like the Sun or a fire. Hotter things just send out more.',
   parent:'Your child thinks only very hot objects radiate. In fact all objects radiate, and hotter ones radiate more.',
   talk:'Hold your palm close to your cheek, not touching. Ask: “Is that warmth coming from a fire?” (No, it is coming from you: infrared.)'});
 
@@ -332,13 +332,13 @@ NEXT.episode({
   /* 6. Your Turn to Play */
   turn:[
     {c:'hr-radiation',q:'The Sun is very far away, and almost nothing lies between it and us. How does its thermal energy reach us?',
-      opts:[{t:'Hot air carries it all the way from the Sun',m:'hr-air-carries'},'Infrared waves cross the empty space to us',{t:'Particles pass it along, bump after bump, like in a spoon',m:'hr-needs-air'}],a:1,
+      opts:[{t:'Hot air carries it all the way from the Sun',m:'hr-air-carries'},'Infrared waves bring it across the empty space',{t:'Particles bump it along, like in a metal spoon',m:'hr-needs-air'}],a:1,
       why:'Hot air and bumping particles both need something to carry the energy. Infrared waves need nothing, so they can cross empty space.'},
     {type:'fill',c:'hr-radiation',uses:['radiation'],q:'Thermal energy that travels as infrared waves, with no air or other material needed, is called ___.',
       bank:['conduction','convection','radiation'],a:'radiation',
       why:'Radiation is thermal energy carried by waves such as infrared. Conduction needs touching particles, and convection needs a moving liquid or gas.'},
     {type:'teach',c:'hr-surfaces',uses:['infrared','absorb'],q:'(Biscuit finds a black spoon and a shiny silver spoon in the sun. She asks: “Mrrow? Why does the black one get hotter?”) What do you teach her?',
-      opts:[{t:'Black things pull heat towards them, like a magnet',m:'hr-dark-attracts'},{t:'The Sun sends more of its energy to the black one',m:'hr-dark-attracts'},'The black one absorbs more of the Sun’s infrared'],a:2,
+      opts:[{t:'Black things pull heat towards them, like a magnet',m:'hr-dark-attracts'},{t:'The Sun sends more of its energy to the black one',m:'hr-dark-attracts'},'The black one absorbs more of the infrared from the Sun'],a:2,
       why:'Both spoons get the same infrared from the Sun. The black spoon absorbs (takes in) more of it. The shiny spoon bounces most of it away.'},
     {type:'order',c:'hr-radiation',uses:['radiation','infrared','absorb'],q:'Put the Sun’s journey to the hot spanner in order, from the start to the end.',
       items:['The Sun sends out infrared','Infrared crosses empty space to the tank lid','The dark lid absorbs it and gets hot','Conduction passes energy into the spanner'],
@@ -347,6 +347,22 @@ NEXT.episode({
       opts:['The black can: dark surfaces send out infrared best',{t:'The black can stays hot longer, because it absorbs so well',m:'hr-black-keeps'},{t:'Both cool at the same speed, because the room is the same'}],a:0,
       why:'A surface that is good at taking infrared in is also good at sending it out. So the black can loses its energy faster. Shiny silver loses it slowly.'},
     {think:'Noor says: “Space is empty and cold, so the Sun’s warmth cannot cross it.” Is she right?',peek:'No! Infrared needs nothing to travel through. It crosses the empty space easily and warms whatever absorbs it. That is how the Sun warms the Earth.',c:'hr-radiation'}
+  ],
+
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'hr-radiation',uses:['radiation','infrared'],q:'You sit beside a bonfire, not above it, and your face feels warm. How does most of that warmth reach you?',
+      opts:['As infrared waves, straight from the fire',{t:'On hot air that blows from the fire to you',m:'hr-air-carries'},{t:'By particles bumping along from the fire',m:'hr-needs-air'}],a:0,
+      why:'Hot air from a fire mostly rises. The warmth you feel at the side comes as infrared waves, which travel in straight lines.'},
+    {c:'hr-radiation',uses:['infrared'],q:'Two bricks are the same size and colour. One is warm and one is very hot. What is true about the infrared they send out?',
+      opts:[{t:'Only the very hot brick sends out any',m:'hr-only-hot'},'The very hot brick sends out more',"Both send out the same amount of it"],a:1,
+      why:'Every warm thing sends out infrared, and hotter things send out more.'},
+    {c:'hr-surfaces',uses:['absorb','infrared'],q:'Two huts in hot sunshine are the same, but one has a white roof and one has a black roof. Which hut stays cooler?',
+      opts:[{t:'The black one: its roof holds heat on top',m:'hr-black-keeps'},{t:'Neither: the same Sun warms both the same',m:'hr-same-sun'},'The white one: its roof reflects more'],a:2,
+      why:'A white roof bounces more of the Sun’s energy away, so less gets in. A black roof absorbs more of it.'},
+    {c:'hr-surfaces',uses:['infrared'],q:'You want soup to stay hot for longer in a cool room. Two metal bowls are the same, but one is shiny silver outside and one is matt black. Which is better?',
+      opts:['The shiny one, as it sends out less',{t:'The black one, as it holds heat in',m:'hr-black-keeps'},'Either, as colour only matters in sun'],a:0,
+      why:'A shiny surface is poor at sending out infrared, so the soup loses energy more slowly.'}
   ],
 
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */

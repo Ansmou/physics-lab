@@ -19,35 +19,35 @@ NEXT.concept({id:'mz-reading',name:'Reading a scale carefully',world:'sci',room:
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'mz-same-count',c:'mz-unit',
-  kid:'Lots of people think one flight must always give one number. But the number you COUNT depends on the size of what you count with. A bigger shoe fits fewer times along the same flight. The flight did not change. Only the shoe did.',
+  kid:'It is easy to think one flight must always give one number. But the number you COUNT depends on the size of what you count with. A bigger shoe fits fewer times along the same flight. The flight did not change. Only the shoe did.',
   parent:'Your child may expect the same count whatever is used to measure, and forget that the size of the unit changes the number.',
   talk:'Ask: “If you fill a bath with a spoon or with a bucket, which one do you need more of? Why? What does that tell us about counting shoes?”'});
 NEXT.misc({id:'mz-bigger-more',c:'mz-unit',
-  kid:'Lots of people think a bigger shoe or a bigger unit gives a bigger number. It is the other way round! A bigger unit covers more each time, so you need FEWER of them. 15 big shoes can cover the same flight as 20 small ones.',
+  kid:'15 big shoes can cover the same flight as 20 small ones. A bigger shoe or a bigger unit covers more each time, so you need FEWER of them.',
   parent:'Your child may think a bigger measuring unit gives a bigger number. For the same length, a bigger unit gives a smaller number.',
   talk:'Ask: “To cross the room, do you need more small steps or more giant steps? Which one gives the bigger count?”'});
 NEXT.misc({id:'mz-my-way',c:'mz-unit',
-  kid:'Lots of people think any unit is fine if you count carefully. Careful counting is good, but then nobody else can compare your number with theirs unless they use the same size of unit. That is why scientists agree on units.',
+  kid:'Careful counting is good. But nobody else can compare your number with theirs unless they use the same size of unit. That is why scientists agree on units.',
   parent:'Your child may think it does not matter which unit people use, as long as each person counts carefully.',
   talk:'Ask: “If I say the shop is 20 of my shoes away, could you walk there? What would you need to know first?”'});
 NEXT.misc({id:'mz-big-number',c:'mz-unit',
-  kid:'Lots of people think a bigger number always means a longer length. But 24 cm and 240 mm are exactly the same length! A smaller unit just needs a bigger number. Always check the unit before you compare.',
+  kid:'24 cm and 240 mm are exactly the same length! A smaller unit just needs a bigger number, so a bigger number does not always mean a longer length. Always check the unit before you compare.',
   parent:'Your child may compare numbers without comparing their units, so 240 mm seems longer than 24 cm.',
   talk:'Ask: “Which is longer: 100 centimetres or 1 metre? Why does 100 look bigger than 1?”'});
 NEXT.misc({id:'mz-skip-lines',c:'mz-reading',
-  kid:'Lots of people read only the numbered marks and skip the little lines. But the little lines are the smallest division, and they matter! On a ruler they are 1 millimetre apart. Count them, and your answer gets much closer to the truth.',
+  kid:'Many people first read only the numbered marks and skip the little lines. But the little lines are the smallest division, and they matter! On a ruler they are 1 millimetre apart. Count them, and your answer gets much closer to the truth.',
   parent:'Your child may read only the numbered marks of a scale and ignore the small divisions in between.',
   talk:'Hold a ruler and ask: “What is the smallest step on this ruler? How many little lines are between the 3 and the 4?”'});
 NEXT.misc({id:'mz-lines-cm',c:'mz-reading',
-  kid:'Lots of people count each little line as a whole centimetre. But on a ruler there are 10 little lines in every centimetre, so each little line is just 1 millimetre. Read what the little lines stand for, then add them to the last number.',
+  kid:'On a ruler there are 10 little lines in every centimetre. So each little line is just 1 millimetre, not a whole centimetre. Read what the little lines stand for, then add them to the last number.',
   parent:'Your child may treat the small divisions of a ruler as the same size as the big ones, mixing up centimetres and millimetres.',
   talk:'Ask: “How many little lines fit between 0 and 1 on a ruler? So how big is one little line?”'});
 NEXT.misc({id:'mz-any-angle',c:'mz-reading',
-  kid:'Lots of people think it does not matter where your eye is, because the water stays where it is. True, the water does not move! But your line of sight crosses the scale at a different mark when your eye is higher or lower. That is parallax. Get your eye level.',
+  kid:'You are not alone if you think eye position does not matter, as the water stays put. True, the water does not move! But your line of sight crosses the scale at a different mark when your eye is higher or lower. That is parallax. Get your eye level.',
   parent:'Your child may think the reading is the same from any viewing angle, and not know about parallax.',
   talk:'Hold a pencil at arm’s length in front of a wall mark. Close one eye, then the other. Ask: “Did the pencil seem to jump against the wall? What does that say about where we should put our eye?”'});
 NEXT.misc({id:'mz-look-down',c:'mz-reading',
-  kid:'Lots of people think looking down from above is the most careful way, because you can see the water better. But from above, the water lines up with the wrong mark (in the toy, a mark that is too high). The best view is level with the water, looking straight at the mark.',
+  kid:'A common idea is that looking down from above is most careful, as you see the water better. But from above, the water lines up with the wrong mark (in the toy, a mark that is too high). The best view is level with the water, looking straight at the mark.',
   parent:'Your child may believe that looking down on a scale from above is the most accurate way to read it.',
   talk:'Ask: “When you read the water in a measuring jug, where should your eye be: above, level or below the water? Try all three and see.”'});
 
@@ -377,20 +377,35 @@ NEXT.episode({
       bank:['wavelength','unit','parallax'],a:'unit',
       why:'A unit is a fixed amount that everybody agrees on, so everybody gets the same number. Parallax is a reading mistake that comes from where your eye is. A wavelength is the length of one wave.'},
     {type:'teach',c:'mz-unit',uses:['unit','metre'],q:'(Biscuit asks: “Mrrow? Why is the metre a better ruler than Sami’s shoe?”) What do you teach her?',
-      opts:['Everybody agrees on its size, so numbers match',{t:'It is not better: any ruler works if you count well',m:'mz-my-way'},{t:'A metre is longer, so it gives you a bigger number',m:'mz-bigger-more'}],a:0,
+      opts:['Everybody agrees on its size, so all the numbers match',{t:'It is not better: any ruler works if you count well',m:'mz-my-way'},{t:'A metre is longer, so it gives you a bigger number',m:'mz-bigger-more'}],a:0,
       why:'A unit only works when everybody agrees on its size. Then everybody who measures the same flight gets the same number. Shoes come in different sizes. And a longer unit gives a SMALLER number, not a bigger one.'},
     {c:'mz-unit',uses:['unit'],q:'Three friends measure the same pencil. Ali says “24 cm”. Bina says “240 mm”. Chand says “0.24 m”. Who is right?',
-      opts:[{t:'Only Bina: 240 is the biggest number, so it is longest',m:'mz-big-number'},'All three: it is one length in three units',{t:'Nobody: one pencil must always give one number',m:'mz-same-count'}],a:1,
+      opts:[{t:'Only Bina: 240 is the biggest number, so it is longest',m:'mz-big-number'},'All three: it is one length, written in three units',{t:'Nobody: one pencil must always give one number',m:'mz-same-count'}],a:1,
       why:'24 cm = 240 mm = 0.24 m. There are 10 mm in each cm, and 100 cm in each metre. A smaller unit needs a bigger number for the same length, so a bigger number does not mean a longer pencil.'},
     {type:'num',c:'mz-reading',uses:['unit'],q:'A paper plane’s wing starts at 0 on a ruler and ends 6 little lines after the 8 cm mark. The little lines are 1 millimetre apart. How many millimetres long is the wing? Dial the number.',
       a:86,unit:'millimetres',min:0,max:200,step:1,wrong:{'80':'mz-skip-lines','140':'mz-lines-cm'},
       why:'8 cm is 80 mm, and 6 little lines are 6 more millimetres: 80 + 6 = 86 mm. Skipping the little lines gives 80. Counting each little line as a whole centimetre gives 8 + 6 = 14 cm, which is 140 mm.'},
     {c:'mz-reading',uses:['parallax'],q:'Sami wants to read the water in a measuring cylinder as exactly as he can. What should he do?',
-      opts:[{t:'Look down from above, so he can see the top of the water',m:'mz-look-down'},{t:'Look from anywhere: the water stays where it is',m:'mz-any-angle'},'Bend down so his eye is level with the water'],a:2,
+      opts:[{t:'Look down from above, so he can see the top of the water',m:'mz-look-down'},{t:'Look from anywhere: the water stays where it is',m:'mz-any-angle'},'Bend down until his eye is level with the water’s surface'],a:2,
       why:'When your eye is level with the water, you look straight at the mark, so there is no {{parallax}}. From any other height you read a wrong mark (in the toy, too high from above and too low from below). The water never moved.'},
     {type:'order',c:'mz-unit',uses:['unit','metre'],q:'Put these units in order, from the SHORTEST to the LONGEST.',
       items:['1 millimetre','1 centimetre','1 metre','1 kilometre'],
       why:'A millimetre is a thousandth of a metre, and a centimetre is a hundredth of a metre. A kilometre is 1000 metres. Smaller units need bigger numbers to make the same length.'}
+  ],
+
+  more:[
+    {type:'num',c:'mz-unit',q:'Noor’s skipping rope is 3 metres long. How many centimetres is that? Dial the number.',
+      a:300,unit:'centimetres',min:0,max:1000,step:10,
+      why:'1 metre is 100 centimetres, so 3 metres is 3 × 100 = 300 centimetres. A smaller unit needs a bigger number.'},
+    {c:'mz-unit',q:'Sami measures his table in small paper clips, and then in long pencils. Which count is the bigger number?',
+      opts:[{t:'The pencils, as a bigger unit gives more',m:'mz-bigger-more'},'The paper clips, as each one covers less',{t:'Neither: one table always gives one number',m:'mz-same-count'}],a:1,
+      why:'A paper clip is shorter than a pencil, so more of them are needed to cover the same table. The table has not changed.'},
+    {type:'num',c:'mz-reading',q:'A jug has marks at 100 ml and 200 ml. The little lines are 10 ml apart. The water is at the third little line above 100 ml. How much water is there?',
+      a:130,unit:'ml',min:0,max:400,step:5,
+      why:'Three little lines of 10 ml make 30 ml. Add that to the 100 ml mark: 130 ml.'},
+    {c:'mz-reading',q:'Sami lies on the floor and looks UP at the water in a measuring cylinder on the table. What happens to his reading?',
+      opts:['It comes out less than the true amount',{t:'It is right, as the water does not move',m:'mz-any-angle'},'It comes out more than the true amount'],a:0,
+      why:'From too low, your line of sight crosses the scale at a lower mark. That is parallax. Put your eye level with the water.'}
   ],
 
   /* extra questions used later as spaced warm-ups (older chapters only; they must make sense without the toy) */
@@ -405,7 +420,7 @@ NEXT.episode({
       opts:[{t:'A time: how long the star has lived',m:'st-time-unit'},{t:'A speed: how fast the light travels',m:'st-speed-unit'},'A distance: light’s trip in a year'],a:2,
       why:'A light-year is a DISTANCE: how far light travels in one year. The word “year” only tells us how long the light travels. It is not an amount of time, and it is not the speed of light.'},
     {c:'hp-temp',uses:['particle','temperature'],q:'A cold bowl of soup is warmed on the stove. What happens to the tiny particles in the soup?',
-      opts:[{t:'Each particle swells up and gets bigger',m:'hp-particles-grow'},'They move faster, on average',{t:'More particles appear in the soup',m:'hp-more-particles'}],a:1,
+      opts:[{t:'Each particle swells and gets bigger',m:'hp-particles-grow'},'On average, they start moving faster',{t:'More particles appear in the soup',m:'hp-more-particles'}],a:1,
       why:'Warming gives the particles more energy, so they jiggle and move faster on average. The particles do not get bigger, and no new ones appear. Only their speed changes.'}
   ],
 

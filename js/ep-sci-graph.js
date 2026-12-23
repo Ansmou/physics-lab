@@ -19,39 +19,39 @@ NEXT.concept({id:'gr-fit',name:'The line of best fit, proportional, and curves',
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'gr-swap',c:'gr-plot',
-  kid:'Lots of people put the measurements along the bottom of the graph. But the thing you CHANGE (and time) goes along the line at the bottom. The thing you MEASURE goes up the side. Read the label on each line before you read the dots.',
+  kid:'The thing you CHANGE (and time) goes along the line at the bottom of the graph. The thing you MEASURE goes up the side. Read the label on each line before you read the dots.',
   parent:'Your child may swap the two lines of a graph. The thing that was changed (or time) belongs along the bottom, and the thing that was measured goes up the side.',
   talk:'Ask: “If we measure how tall a bean is on each day, what goes along the bottom, the days or the heights? Which one did we choose, and which one did we find out?”'});
 NEXT.misc({id:'gr-join',c:'gr-fit',
-  kid:'Lots of people think the line must touch every dot, joined one to the next. But every measurement wobbles a little, and a zigzag copies every wobble. A line of best fit runs through the middle of the dots and shows the pattern behind the wobbles.',
+  kid:'It is easy to think the line must touch every dot, joined one to the next. But every measurement wobbles a little, and a zigzag copies every wobble. A line of best fit runs through the middle of the dots and shows the pattern behind the wobbles.',
   parent:'Your child may join the dots with a zigzag instead of drawing a smooth line of best fit.',
   talk:'Ask: “A friend draws a zigzag through ten wobbly dots. Does the zigzag tell us the pattern, or only where every wobble happened?”'});
 NEXT.misc({id:'gr-ends',c:'gr-fit',
-  kid:'Lots of people draw one quick line from the first dot to the last dot. But then the dots in between can all end up on one side. A line of best fit uses ALL the dots, with about as many above it as below it.',
+  kid:'Join just the first dot to the last, and the dots in between can all end up on one side. A line of best fit uses ALL the dots, with about as many above it as below it.',
   parent:'Your child may draw the line from the first dot to the last dot and ignore the dots in between.',
   talk:'Ask: “If the first and last dots are a little low and the middle dots are higher, will a line from the first dot to the last go through the middle ones?”'});
 NEXT.misc({id:'gr-odd-pull',c:'gr-fit',
-  kid:'Lots of people tilt the line to catch an odd dot. But one far-off dot drags the line away from all the others. Leave the odd dot off the line, circle it, and find out what went wrong. Then say that you left it out.',
+  kid:'You are not alone if you want to tilt the line to catch an odd dot. But one far-off dot drags the line away from all the others. Leave the odd dot off the line, circle it, and find out what went wrong. Then say that you left it out.',
   parent:'Your child may bend or tilt the line to reach an anomaly (an odd result), which pulls the line away from the pattern in all the other dots.',
   talk:'Ask: “One dot is far from the rest. If you tilt the line to reach it, what happens to the other five dots?”'});
 NEXT.misc({id:'gr-hide-odd',c:'gr-fit',
-  kid:'Lots of people think it is neat to rub out the odd dot and say nothing. But good scientists never hide a result. They circle the odd dot, try to find out why it happened, leave it out of the line, and say so out loud.',
+  kid:'Good scientists never hide a result, even to look neat. They circle the odd dot, try to find out why it happened, leave it out of the line, and say so out loud.',
   parent:'Your child may think an odd result should simply be erased. Honest practice is to show it, check it, and say why it was left out of the line.',
   talk:'Ask: “If a friend hid one of their results, could you trust the rest? Why does saying ‘I left this one out, and here is why’ make people trust you more?”'});
 NEXT.misc({id:'gr-far-sure',c:'gr-plot',
-  kid:'Lots of people think a line can be trusted as far as it goes. But a line is only checked where there are dots. Between two dots it is a good guess. Far past the last dot it is only a guess, because nobody measured there. In the toy, that part of the line is dotted.',
+  kid:'A line is only checked where there are dots. Between two dots it is a good guess. Far past the last dot it is only a guess, because nobody measured there. In the toy, that part of the line is dotted.',
   parent:'Your child may treat a line that is extended far beyond the data as if it had been measured.',
   talk:'Ask: “A bean plant grew 1 cm a day for 10 days. Will it be 365 cm tall after a year? What might stop it?”'});
 NEXT.misc({id:'gr-all-straight',c:'gr-fit',
-  kid:'Lots of people think every graph line must be drawn with a ruler. But some dots really do bend, like the pendulum dots. A ruler line then misses the middle dots. Draw a smooth curve through the middle instead.',
+  kid:'Many people first think every graph line must be drawn with a ruler. But some dots really do bend, like the pendulum dots. A ruler line then misses the middle dots. Draw a smooth curve through the middle instead.',
   parent:'Your child may force a straight line through dots that clearly curve.',
   talk:'Ask: “If the dots bend like a banana, will a straight ruler line go near most of them?”'});
 NEXT.misc({id:'gr-prop-up',c:'gr-fit',
-  kid:'Lots of people think any straight line that climbs is proportional. But a proportional line must start at the corner, where both numbers are zero. A plant is 4 cm tall on day 0 and grows 1 cm a day. Its line is straight, but day 1 is 5 cm and day 2 is 6 cm. Twice the days did not give twice the height (10 cm).',
+  kid:'A plant is 4 cm tall on day 0 and grows 1 cm a day. Its line is straight, but day 1 is 5 cm and day 2 is 6 cm. Twice the days did not give twice the height (10 cm). So a straight line that climbs is not always proportional. It must also start at the corner, where both numbers are zero.',
   parent:'Your child may call every rising straight line proportional. A proportional line must also pass through the corner (0, 0).',
   talk:'Ask: “A rickshaw costs 20 rupees to sit down, plus 10 rupees for each km. Does 2 km cost double the price of 1 km?” (It costs 30 for 1 km and 40 for 2 km, so no.)'});
 NEXT.misc({id:'gr-prop-curve',c:'gr-fit',
-  kid:'Lots of people think any line that starts at the corner is proportional. But a proportional line must be STRAIGHT too. The pendulum curve starts at the corner as well, but 4 times the string gave only 2 times the swing time.',
+  kid:'The pendulum curve starts at the corner, but 4 times the string gave only 2 times the swing time. So starting at the corner is not enough. A proportional line must be STRAIGHT too.',
   parent:'Your child may think that starting at (0, 0) is enough to make something proportional, even if the line is a curve.',
   talk:'Ask: “If you make a pendulum string twice as long, does one swing take twice as long? What does the bend in the graph tell us?”'});
 
@@ -209,8 +209,26 @@ NEXT.episode({
       var d=D(),v=snapV((PY1-y)/(PY1-PY0)*d.ymax),k=st.drag===1?'yL':'yR';
       if(v!==st.L[k]){st.L[k]=v;st.checked=false;st.moved=true;SFX.tap();}
     }
+    /* the same two ends moved by buttons, one grid step a press, for a child who plays with the keyboard */
+    function nudge(k,dir){
+      var v;
+      if(st.ph==='plot')return;
+      if(!st.plotted){api.say('Press <b>PLOT THE DOTS</b> first. Then you can move your line!','zara');SFX.almost();return;}
+      v=snapV(st.L[k]+dir*D().snap);
+      if(v!==st.L[k]){st.L[k]=v;st.checked=false;st.moved=true;SFX.tap();}
+    }
+    /* a stepper with no dots of its own: the line can also be dragged, so each press moves the line from where it is now */
+    function endCtl(name,k){
+      var d=api.stepper(name+' end',0,0,0,function(v,dir){nudge(k,dir);}),lab=d.querySelector('.lab');
+      Array.prototype.forEach.call(d.querySelectorAll('.step'),function(b,i){
+        b.innerHTML=i?'▲':'▼';b.setAttribute('aria-label',name+' end '+(i?'up':'down'));b.onclick=function(){nudge(k,i?1:-1);};
+      });
+      d.style.gap='4px';d.style.padding='6px 4px';lab.style.minWidth='0';lab.style.width='44px';
+    }
     api.stepper('Data set (1 to 4)',1,4,1,function(v){newSet(v-1);SFX.pop();});
     api.button('▶ PLOT THE DOTS',go,'go big');
+    endCtl('Left','yL');
+    endCtl('Right','yR');
     api.button('✔ CHECK MY LINE',check,'');
     api.toggle('💡 Show the idea',function(on){st.idea=on;SFX.pop();});
     api.toggle('🌀 Bendy line',function(on){st.bendy=on;st.checked=false;SFX.pop();});
@@ -395,10 +413,10 @@ NEXT.episode({
       bank:['bottom',{t:'side',m:'gr-swap'},'top'],a:'bottom',
       why:'The thing you choose to change, and also time, goes along the line at the bottom. The thing you measure goes up the side. So the days go along the bottom and the heights go up the side.'},
     {type:'teach',c:'gr-fit',q:'(Biscuit stares at Noor’s pendulum dots. They bend like a banana. “Mrrow? Should I get a ruler and force a straight line?”) What do you teach her?',
-      opts:[{t:'Yes: a graph line must always be drawn with a ruler',m:'gr-all-straight'},'No: draw a smooth curve through the middle',{t:'No: join the bendy dots with little straight zigzags',m:'gr-join'}],a:1,
+      opts:[{t:'Yes: a graph line must always be drawn with a ruler',m:'gr-all-straight'},'No: draw one smooth curve through the middle of the dots',{t:'No: join the bendy dots with little straight zigzags',m:'gr-join'}],a:1,
       why:'The dots bend, so a ruler line would miss the middle ones. A smooth curve through the middle follows the bend. A zigzag would copy every wobble instead of showing the pattern.'},
     {type:'teach',c:'gr-fit',uses:['anomaly'],q:'(Biscuit looks at her paws. “Mrrow.” Her pounce made the odd 7.0 m dot, an {{anomaly}}, on Sami’s graph. She wants to know what to do with it.) What do you teach her?',
-      opts:['Leave it off the line, circle it and say why',{t:'Tilt the line upwards so that it also catches the dot',m:'gr-odd-pull'},{t:'Rub the dot out and do not tell anybody about it',m:'gr-hide-odd'}],a:0,
+      opts:['Leave it off the line, circle the dot and say why it is odd',{t:'Tilt the line upwards so that it also catches the dot',m:'gr-odd-pull'},{t:'Rub the dot out and do not tell anybody about it',m:'gr-hide-odd'}],a:0,
       why:'One far-off dot would drag the line away from all the other dots, so we leave it off the line. But we never hide it. We circle it, say why it was left out, and measure again if we can.'},
     {type:'num',c:'gr-plot',q:'Sami’s bucket fills at 2 litres every minute, and its dots sit on a straight line. How many litres will the line show at 4 and a half minutes?',
       a:9,unit:'litres',min:0,max:14,step:1,
@@ -407,20 +425,35 @@ NEXT.episode({
       opts:[{t:'Yes: the line shows it, so day 100 is just as sure',m:'gr-far-sure'},'The graph cannot say anything at all past day 10','It is only a guess: nobody measured past day 10'],a:2,
       why:'A line is only checked where there are dots. Past day 10, nobody measured, so the line is a guess. Beans do not grow for ever, so that guess could be badly wrong. We may guess a little past the dots, but never call it sure.'},
     {c:'gr-fit',uses:['proportional'],q:'Which graph shows two things that are <b>proportional</b>?',
-      opts:[{t:'A straight line that starts a little way up the side, then climbs',m:'gr-prop-up'},'A straight line that starts at the corner, where both are 0',{t:'A smooth curve that starts at the corner and then bends over',m:'gr-prop-curve'}],a:1,
+      opts:[{t:'A straight line that starts a little way up the side, then climbs',m:'gr-prop-up'},'A straight line that starts at the corner, where both are 0',{t:'A smooth curve from the corner that then bends over',m:'gr-prop-curve'}],a:1,
       why:'Proportional means that doubling one doubles the other. That needs a straight line that starts at the corner, where both are zero. A line that starts higher up is straight but not proportional, and a curve is not proportional either.'}
+  ],
+
+  more:[
+    {c:'gr-plot',q:'Noor measures how far a toy car has rolled after 1, 2, 3 and 4 seconds. On her graph, what goes up the side?',
+      opts:[{t:'The time in seconds',m:'gr-swap'},'The distance it has rolled','The colour of the car'],a:1,
+      why:'The thing you measure goes up the side, so that is the distance. Time goes along the line at the bottom.'},
+    {type:'num',c:'gr-plot',q:'Noor’s plant is 6 cm tall on day 2 and 10 cm tall on day 4. Her straight line of best fit goes through both dots. What height does it show for day 3?',
+      a:8,unit:'cm',min:0,max:30,step:1,
+      why:'Day 3 is halfway between day 2 and day 4, so read halfway between 6 cm and 10 cm: 8 cm. It is a good guess between two dots.'},
+    {c:'gr-fit',q:'Sami’s dots climb in a straight row, with small wobbles. He draws a line. Four dots are above it, two are on it and none are below. What should he do?',
+      opts:[{t:'Keep it, as it runs from the first dot to the last',m:'gr-ends'},{t:'Join all six dots with short zigzag pieces',m:'gr-join'},'Move the line up, so dots lie above and below'],a:2,
+      why:'A line of best fit goes through the middle of the dots, with about as many above it as below. It does not have to join any of them.'},
+    {type:'num',c:'gr-fit',q:'On a graph, a straight line from the corner shows 5 litres after 2 minutes. How many litres does the same line show after 6 minutes?',
+      a:15,unit:'litres',min:0,max:50,step:1,
+      why:'A straight line from the corner means proportional. 6 minutes is 3 times 2 minutes, so there are 3 times 5 = 15 litres.'}
   ],
 
   /* extra questions used later as spaced warm-ups (earlier chapters only; they must make sense without the toy) */
   recall:[
     {c:'dt-gradient',q:'Mr Gurgle flies at a steady speed for 10 seconds. Then he lands on a branch and sits still for 10 seconds. What does his distance-time graph look like?',
-      opts:[{t:'A rising line, then a line that dips down',m:'dt-picture'},'A rising line, then a flat line',{t:'A rising line, then a slower climb',m:'dt-flat-slow'}],a:1,
+      opts:[{t:'A rising line, then a falling line',m:'dt-picture'},'A rising line, then a flat line',{t:'A rising line, then a slower climb',m:'dt-flat-slow'}],a:1,
       why:'Flying at a steady speed gives a straight, rising line. Sitting still means the distance does not change, so the line goes flat. A graph is a record of how far and when, so it never dips just because he rests.'},
     {type:'num',c:'rp-repeat',uses:['mean'],q:'Sami rolls a marble down a ramp four times and Noor times it: 3 s, 4 s, 4 s and 5 s. What is the mean time? Dial the seconds.',
       a:4,unit:'seconds',min:0,max:20,step:1,wrong:{'16':'rp-no-divide','5':'rp-pick-best'},
       why:'Add the times: 3 + 4 + 4 + 5 = 16. Share 16 between 4 rolls: 16 ÷ 4 = 4 s. The total, 16, is not one roll, and 5 s is only the slowest roll. The mean uses every result.'},
     {c:'ft-roles',uses:['fair-test'],q:'Noor wants to find out if warm water melts ice faster than cold water. Which plan is a fair test?',
-      opts:['The same ice cube in a warm cup and in a cold cup',{t:'A slightly bigger ice cube in the warm cup, the rest the same',m:'ft-small-things'},{t:'The same ice cube in two cups of the same warm water',m:'ft-change-nothing'}],a:0,
+      opts:['The same ice cube in a warm cup and in a cold cup',{t:'A slightly bigger ice cube in the warm cup',m:'ft-small-things'},{t:'The same ice cube in two cups of the same warm water',m:'ft-change-nothing'}],a:0,
       why:'A fair test changes only ONE thing: here, the water temperature. A bigger cube would be a second change, so we could not tell which one did it. Two cups of the same warm water change nothing, so they teach nothing.'},
     {type:'num',hard:true,c:'ev-resistance',uses:['volt','ohm'],q:'A 12 volt battery is joined to a 6 ohm resistor. How much current goes round? Dial the amps.',
       a:2,unit:'amps',min:0,max:6,step:.5,wrong:{'0.5':'ev-flip'},

@@ -21,27 +21,27 @@ NEXT.concept({id:'es-force',name:'Attract and repel',world:'elec',room:'4.2',
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'es-made',c:'es-charge',
-  kid:'Lots of people think rubbing makes brand-new charge, or that a spark uses charge up. But charge is never made from nothing and never destroyed. Rubbing only moves electrons, and a spark only moves them back.',
+  kid:'It is easy to think that rubbing makes new charge, or that a spark uses charge up. But charge is never made from nothing and never destroyed. Rubbing only moves electrons, and a spark only moves them back.',
   parent:'Your child thinks charge is created by rubbing, or destroyed by a spark, instead of being moved from one place to another.',
   talk:'Ask: “When a balloon gets 6 extra electrons, where did they come from?” (From the thing it was rubbed on, which lost 6.) Then add up the plus and minus charges: the total is still zero.'});
 NEXT.misc({id:'es-plus-moves',c:'es-charge',
-  kid:'Lots of people think positive charges slide from one thing to the other. But positive charges stay put, in the middle of each atom. Only the tiny electrons hop across. The thing that loses electrons is left positive.',
+  kid:'Only the tiny electrons hop across. Positive charges stay put, in the middle of each atom. The thing that loses electrons is left positive.',
   parent:'Your child thinks positive charges travel when things are rubbed, instead of electrons (negative charges) moving.',
   talk:'Ask: “When a balloon turns negative, what moved?” (Electrons.) Then ask: “So why is the fur now positive?” (It lost electrons.)'});
 NEXT.misc({id:'es-only-magnets',c:'es-force',
-  kid:'Lots of people think only magnets can pull things without touching them. But a charged balloon pulls paper too, and a balloon is not a magnet at all. Charges can push and pull all on their own. (Magnets come later in this adventure.)',
+  kid:'Hold a charged balloon near paper and it pulls the paper, yet a balloon is not a magnet at all. Charges can push and pull all on their own. (Magnets come later in this adventure.)',
   parent:'Your child thinks only magnets can push or pull without touching, so charged things would do nothing.',
   talk:'Ask: “Is a balloon a magnet? Then why does it lift paper?” Rub a balloon on hair and try it together over tiny bits of paper.'});
 NEXT.misc({id:'es-mixup',c:'es-force',
-  kid:'Lots of people swap them over, and think the SAME kinds of charge pull together. But the same kinds push each other apart. It is the OPPOSITE kinds, one plus and one minus, that pull together.',
+  kid:'It is the OPPOSITE kinds, one plus and one minus, that pull together. The SAME kinds of charge push each other apart.',
   parent:'Your child mixes up which charges attract and which repel, and thinks like charges attract.',
   talk:'Ask: “Two balloons both rubbed on hair: do they come together or swing apart?” Then try it, and say the rule out loud: same kinds push, different kinds pull.'});
 NEXT.misc({id:'es-spark-fire',c:'es-charge',
-  kid:'Lots of people think a spark is a tiny fire. But a static spark is not burning anything. It is charge jumping across a small gap. It makes a little light, a crackle and a tiny bit of heat.',
+  kid:'A common idea is that a spark is a tiny fire. But a static spark is not burning anything. It is charge jumping across a small gap. It makes a little light, a crackle and a tiny bit of heat.',
   parent:'Your child thinks a static spark is a tiny flame, instead of charge jumping across a gap.',
   talk:'Ask: “Is the crackle in Biscuit’s fur burning her?” (No.) Then ask what is jumping across the gap. (Electrons.)'});
 NEXT.misc({id:'es-metal-best',c:'es-charge',
-  kid:'Lots of people think metal holds on to charge best because it is strong. But metal is a conductor, so charge runs through it easily, and away through your hand. An insulator, like plastic or rubber, is the one that keeps its charge.',
+  kid:'Picture charge on a metal thing: it runs through easily, and away through your hand. Metal is a conductor. An insulator, like plastic or rubber, is the one that keeps its charge.',
   parent:'Your child thinks metals keep static charge best, instead of insulators.',
   talk:'Ask: “Why can a balloon stay stuck on a wall for hours, but a metal spoon never would?” (Rubber keeps its charge. Metal lets charge run away.)'});
 
@@ -389,32 +389,48 @@ NEXT.episode({
       bank:['electrons','magnets','sparks'],a:'electrons',
       why:'Electrons are tiny pieces of atoms with a negative charge. They are loose enough to hop from one thing to another. A spark is what they can make when they jump back, but it is not what moves in the rub.'},
     {type:'teach',c:'es-charge',uses:['charge','electron'],q:'(Biscuit asks: “Mrrow? My fur lost something and the balloon got something. Did the rubbing make new charge out of nothing?”) What do you teach her?',
-      opts:[{t:'Yes. Rubbing makes new charge from nothing',m:'es-made'},'No. Electrons moved over from your fur to the balloon',{t:'No. Positive charges slid from your fur to the balloon',m:'es-plus-moves'}],a:1,
+      opts:[{t:'Yes. The rubbing made brand new charge from nothing',m:'es-made'},'No. Electrons moved over from your fur to the balloon',{t:'No. Positive charges slid from your fur to the balloon',m:'es-plus-moves'}],a:1,
       why:'Charge is never made from nothing. Electrons moved from Biscuit’s fur to the balloon. The positive charges stay in the middle of their atoms and do not move. The balloon gained electrons, so it is negative. The fur lost them, so it is positive.'},
     {type:'num',c:'es-charge',uses:['electron'],q:'After rubbing, Sami’s balloon has 6 extra electrons. How many electrons did Biscuit’s fur lose?',
       a:6,unit:'electrons',min:0,max:12,step:1,wrong:{'0':'es-made'},
       why:'Electrons are not made, they are moved. The balloon gained 6, so the fur lost 6. The balloon is −6 and the fur is +6, and together that is 0. The total charge is the same as before the rubbing.'},
     {c:'es-force',uses:['repel'],q:'Noor rubs two balloons on Biscuit in the same way and hangs them side by side on threads. What do the balloons do?',
-      opts:[{t:'They swing towards each other',m:'es-mixup'},{t:'They hang still, because balloons are not magnets',m:'es-only-magnets'},'They swing away from each other'],a:2,
+      opts:[{t:'They swing in, towards each other',m:'es-mixup'},{t:'They hang still: they are not magnets',m:'es-only-magnets'},'They swing apart, further from each other'],a:2,
       why:'Both balloons took electrons, so both have the same kind of charge: negative. Same kinds repel, which means they push apart. In the toy the hanging balloon swung 6° for each rub.'},
     {type:'order',c:'es-charge',uses:['electron','charge'],q:'Put the story in order, from the first rub to the crackle.',
       items:['Sami rubs the balloon on Biscuit’s fur','Electrons hop from the fur onto the balloon','The balloon is negative and the fur is positive','The charges pull together and electrons jump back with a spark'],
       why:'First the rub moves electrons. That leaves the balloon negative and the fur positive. Opposite kinds pull together, and when enough charge has piled up, the electrons jump back across the gap as a crackling spark.'},
     {c:'es-charge',uses:['static'],q:'Biscuit’s fur crackles and winks with tiny lights in the dark. What is the spark?',
-      opts:['Electrons jumping across a small gap',{t:'A tiny flame lit by the rubbing',m:'es-spark-fire'},{t:'Charge that is used up and destroyed',m:'es-made'}],a:0,
+      opts:['Electrons jumping across a small gap',{t:'A tiny flame that the rubbing has lit',m:'es-spark-fire'},{t:'Charge being used up and destroyed for good',m:'es-made'}],a:0,
       why:'A static spark is not a fire. When a lot of charge has piled up, electrons jump across a tiny gap, back to where they came from. The jump makes light and a crackle. Nothing is burning, and no charge is destroyed: it is only moved back.'}
+  ],
+
+  /* extra practice, used only in review */
+  more:[
+    {c:'es-charge',q:'Noor rubs a glass rod with a silk cloth. The rod ends up positive. What happened during the rubbing?',
+      opts:['Electrons moved from the rod onto the cloth',{t:'Positive charges hopped from cloth to rod',m:'es-plus-moves'},{t:'The rubbing made new charge on the glass rod',m:'es-made'}],a:0,
+      why:'The rod lost electrons, so it has more plus than minus. The positive charges stay put, and no new charge is made.'},
+    {type:'num',c:'es-charge',q:'Pretend each rub moves 3 electrons from a cloth onto a rod. Sami rubs 4 times. How many electrons has the cloth lost?',
+      a:12,unit:'electrons',min:0,max:40,step:1,
+      why:'4 rubs of 3 electrons each is 12. They are not used up or made new. They have all moved onto the rod.'},
+    {c:'es-force',q:'Zara hangs a positive ball on a thread. She brings another positive ball close to it. What does the hanging ball do?',
+      opts:[{t:'It swings in towards the other ball',m:'es-mixup'},{t:'It stays still, as neither one is a magnet',m:'es-only-magnets'},'It swings away from the other ball'],a:2,
+      why:'Both balls have the same kind of charge. Same kinds repel, so they push each other apart.'},
+    {c:'es-force',q:'Sami holds a charged rod over paper bits. Then he rubs it lots more, so it gains much more charge. What changes?',
+      opts:[{t:'Nothing, because only magnets can pull harder',m:'es-only-magnets'},'The rod pulls the paper bits more strongly','The rod pulls the paper bits more weakly'],a:1,
+      why:'More charge gives a stronger pull or push. The rod now tugs harder on the paper.'}
   ],
 
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'es-force',uses:['attract'],q:'Zara rubs a plastic comb on her woolly shawl. The comb becomes negative. A tiny bit of tissue paper lies on the table. What does the comb do to it?',
-      opts:[{t:'Nothing, because only magnets can pull things',m:'es-only-magnets'},'It pulls the tissue towards the comb',{t:'It pushes the tissue away, because both are negative'}],a:1,
+      opts:[{t:'Nothing, as only magnets can pull',m:'es-only-magnets'},'It pulls the tissue up towards the comb',{t:'It pushes the tissue off: both are negative'}],a:1,
       why:'A charged object pulls on small things that have no overall charge. The paper’s own electrons shift a little, so the side near the comb is pulled harder than the far side is pushed. The tissue is not charged, so it is not pushed away.'},
     {type:'fill',c:'es-force',uses:['attract','repel'],q:'A positive object and a negative object ___ each other.',
       bank:['attract',{t:'repel',m:'es-mixup'},'ignore'],a:'attract',
       why:'Opposite kinds of charge attract: they pull together. The same kinds repel: they push apart. A positive thing and a negative thing are opposite kinds, so they pull.'},
     {c:'es-charge',uses:['insulator'],q:'Which keeps extra charge for longer: a plastic ruler or a metal spoon, both held in a bare hand?',
-      opts:[{t:'Both keep it for exactly the same time'},{t:'The metal spoon, because metal is strong',m:'es-metal-best'},'The plastic ruler, an insulator'],a:2,
+      opts:[{t:'Both, for exactly the same length of time'},{t:'The metal spoon, because metal is strong',m:'es-metal-best'},'The plastic ruler, because it is an insulator'],a:2,
       why:'Plastic is an insulator, so the extra electrons stay where they were rubbed. Metal is a conductor: electrons run through it easily, and away through your hand. So the metal spoon cannot keep its charge.'},
     {c:'es-charge',q:'On a dry evening Sami pulls a woolly jumper over his head and hears crackles in the dark. What is making the crackles?',
       opts:['Electrons jumping back across tiny gaps',{t:'Tiny fires lit by the heat of the rubbing',m:'es-spark-fire'},{t:'The jumper makes new charge and uses it up',m:'es-made'}],a:0,

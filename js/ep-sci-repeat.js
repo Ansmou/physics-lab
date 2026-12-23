@@ -19,35 +19,35 @@ NEXT.concept({id:'rp-anomaly',name:'Anomalies: check the odd one, leave it out a
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'rp-one-enough',c:'rp-repeat',
-  kid:'Lots of people think one careful measurement is enough. But Sami threw the same plane twice and got 4.2 m, then 3.9 m. Every measurement wobbles a little, so we repeat it and compare the results.',
+  kid:'Sami threw the same plane twice and got 4.2 m, then 3.9 m. Every measurement wobbles a little, so one careful measurement is not enough. We repeat it and compare the results.',
   parent:'Your child may think one careful measurement is exactly right, so repeating it is a waste of time. In fact measurements wobble a little, so scientists repeat them and compare.',
   talk:'Ask: “If you measure your height twice and get two slightly different numbers, which one is the real one? How could you find out?” (Measure again and use the mean.)'});
 NEXT.misc({id:'rp-pick-best',c:'rp-repeat',
-  kid:'Lots of people think the best result is the biggest one, or the one you like. But a scientist does not pick a favourite. Sami’s biggest throw was 6.5 m, and that was a gust of wind. The mean of the ordinary flights, 4.05 m, is the number to trust.',
+  kid:'It is easy to think the best result is the biggest one, or the one you like. But a scientist does not pick a favourite. Sami’s biggest throw was 6.5 m, and that was a gust of wind. The mean of the ordinary flights, 4.05 m, is the number to trust.',
   parent:'Your child may pick the biggest or most impressive result instead of working out the mean. Choosing the result you like is wishing, not measuring.',
   talk:'Ask: “If you ran a race five times and wrote down only your fastest time, would that tell the truth about how fast you usually run?”'});
 NEXT.misc({id:'rp-no-divide',c:'rp-repeat',
-  kid:'Lots of people add the results up and then stop. But the total is not the mean. Sami’s four flights add up to 16.2 m, and no plane flew that far! The mean shares the total between the throws: 16.2 ÷ 4 = 4.05 m.',
+  kid:'Sami’s four flights add up to 16.2 m, and no plane flew that far! So the total is not the mean. The mean shares the total between the throws: 16.2 ÷ 4 = 4.05 m.',
   parent:'Your child may add up the results and forget to divide by how many there are. The total is not a typical result.',
   talk:'Ask: “If four friends share 16 sweets equally, how many does each one get? How is that like working out a mean?”'});
 NEXT.misc({id:'rp-broken-tape',c:'rp-repeat',
-  kid:'Lots of people think that different numbers mean something is broken, or that someone did it wrong. But small wobbles are normal in measurements. Sami’s tape was fine. The plane just landed in a slightly different place each time.',
+  kid:'At first it can seem that different numbers mean something is broken, or that someone did it wrong. But small wobbles are normal in measurements. Sami’s tape was fine. The plane just landed in a slightly different place each time.',
   parent:'Your child may think that when repeated measurements differ, the instrument is faulty or a mistake was made. Small differences are normal. Only a result far from the rest needs checking.',
   talk:'Ask: “Do you take exactly the same number of seconds to walk to the shop every day? Is your watch broken when the times are different?”'});
 NEXT.misc({id:'rp-two-enough',c:'rp-repeat',
-  kid:'Lots of people think two results are enough. But with two different numbers you cannot tell which one is odd, or whether either is. Three or more show which results agree. Sami’s first two throws, 4.2 m and 3.9 m, did not settle it.',
+  kid:'With two different numbers you cannot tell which one is odd, or whether either is. Three or more show which results agree. Sami’s first two throws, 4.2 m and 3.9 m, did not settle it.',
   parent:'Your child may think two measurements are enough to be sure. With only two different results nobody can tell which one is odd, so scientists repeat at least three times.',
   talk:'Ask: “Two clocks in the house show different times. Which one is right? What if you ask a third clock?”'});
 NEXT.misc({id:'rp-keep-all',c:'rp-anomaly',
-  kid:'Lots of people think every result must go into the mean, even one that we KNOW went wrong. But with the gust-of-wind flight the mean was 4.54 m, higher than all four ordinary flights. Left out, it was 4.05 m. We leave an anomaly out when there is a reason, and we say so.',
+  kid:'Many people first think every result must go into the mean, even one we KNOW went wrong. But with the gust-of-wind flight the mean was 4.54 m, higher than all four ordinary flights. Left out, it was 4.05 m. We leave an anomaly out when there is a reason, and we say so.',
   parent:'Your child may think every single result must always be used in the mean, even one with a known cause for being wrong. A checked anomaly may be left out, if the report says so openly.',
   talk:'Ask: “You time a runner five times, but on one try your finger slipped on the stopwatch. Should that slip count? What should you tell people?”'});
 NEXT.misc({id:'rp-drop-quiet',c:'rp-anomaly',
-  kid:'Lots of people think you can quietly leave out a result you do not like, and nobody needs to know. That is cheating, not measuring! A result may be left out only for a real reason, such as a gust of wind, and you must say so out loud.',
+  kid:'A result may be left out only for a real reason, such as a gust of wind, and you must say so out loud. Quietly dropping a result you do not like is cheating, not measuring!',
   parent:'Your child may think a result can be dropped quietly because it does not fit what they hoped. Honest science keeps every result in the notes and explains any that are left out.',
   talk:'Ask: “If someone shows you only the results they like, can you trust their report? What would you ask them?”'});
 NEXT.misc({id:'rp-extreme-odd',c:'rp-anomaly',
-  kid:'Lots of people think the biggest or the smallest result is always the anomaly. But some number always has to be the biggest! An anomaly is far away from ALL the others. Noor’s jumps of 31 to 33 cm differ by only 2 cm, so none of them is odd.',
+  kid:'Noor’s jumps of 31 to 33 cm differ by only 2 cm, so none of them is odd. Some number always has to be the biggest or the smallest! An anomaly is far away from ALL the others.',
   parent:'Your child may think the highest or the lowest result is automatically an anomaly. An anomaly must be far from the others, not just the biggest or smallest.',
   talk:'Ask: “In a class, someone is always the tallest. Is that child an anomaly? When would they be?” (Only if they were MUCH taller than everyone else.)'});
 
@@ -373,14 +373,29 @@ NEXT.episode({
       opts:[{t:'A careful measurement with a good tape is always exactly right',m:'rp-one-enough'},{t:'If two throws give different numbers, the tape must be broken',m:'rp-broken-tape'},'Every measurement wobbles a little, so one could be off'],a:2,
       why:'Even a careful measurement wobbles a little: the arm, the air and your eyes are never exactly the same twice. A different number on the second throw does not mean the tape is broken. It means we should repeat and compare.'},
     {c:'rp-anomaly',uses:['anomaly'],q:'Noor jumps five times and measures: 31 cm, 33 cm, 32 cm, 33 cm and 32 cm. Which result is the anomaly?',
-      opts:[{t:'33 cm, because it is the biggest',m:'rp-extreme-odd'},'None: all five results are close together',{t:'Every one, because the numbers are not all the same',m:'rp-broken-tape'}],a:1,
+      opts:[{t:'33 cm, because it is the biggest result',m:'rp-extreme-odd'},'None: all five results are close together',{t:'Every one, as the numbers are not all the same',m:'rp-broken-tape'}],a:1,
       why:'An anomaly sticks out a long way from the others. All five jumps are within 2 cm of each other, so none is odd, not even the biggest or the smallest. Small wobbles like these are normal.'},
     {type:'teach',c:'rp-anomaly',uses:['anomaly','mean'],q:'(Noor times five bounces: 1.2 s, 1.1 s, 1.2 s, 2.9 s and 1.1 s. Mr Gurgle looks guilty: he bumped the stopwatch on the 2.9 s one. Biscuit tilts her head: “Mrrow?”) What do you teach her to do with 2.9 s?',
-      opts:[{t:'Keep it in: every result must go into the mean',m:'rp-keep-all'},'Leave it out of the mean, and say why',{t:'Leave it out and say nothing, so nobody argues',m:'rp-drop-quiet'}],a:1,
+      opts:[{t:'Keep it in: every result must go into the mean',m:'rp-keep-all'},'Leave it out of the mean, and write down the reason',{t:'Leave it out and say nothing, so nobody argues',m:'rp-drop-quiet'}],a:1,
       why:'The bump is a real reason, so 2.9 s is an anomaly and it goes out of the mean. We say so out loud, with the reason. Without it the mean is (1.2 + 1.1 + 1.2 + 1.1) ÷ 4 = 1.15 s. With it the mean would be 1.5 s, bigger than four of the five results.'},
     {c:'rp-repeat',q:'Noor times Mr Gurgle flying from the tank to the washing line, twice: 2.0 s and 3.4 s. What is the best next step?',
-      opts:[{t:'Stop here: two results are enough to be sure',m:'rp-two-enough'},{t:'Leave out the slower one, because we do not like it',m:'rp-drop-quiet'},'Time it a few more times and compare them'],a:2,
+      opts:[{t:'Stop here: two results are enough to be sure',m:'rp-two-enough'},{t:'Leave out the slower one, because we do not like it',m:'rp-drop-quiet'},'Time him a few more times and compare all the results'],a:2,
       why:'Two different results cannot tell us which one is wrong, or whether either is. A few more timings show where the results agree, and then we can work out the mean. Leaving out the slower one just because we do not like it would be cheating.'}
+  ],
+
+  more:[
+    {type:'num',c:'rp-repeat',q:'Noor rolls a toy car four times. It goes 21 cm, 23 cm, 22 cm and 22 cm. What is the mean distance? Dial the number.',
+      a:22,unit:'cm',min:0,max:100,step:1,wrong:{'88':'rp-no-divide','23':'rp-pick-best'},
+      why:'Add them: 21 + 23 + 22 + 22 = 88. Share 88 between 4 rolls: 88 ÷ 4 = 22 cm.'},
+    {c:'rp-repeat',q:'Team A times a marble and gets 5.0 s, 5.1 s and 5.0 s. Team B gets 3 s, 7 s and 5 s. Whose results can we trust more?',
+      opts:[{t:'Team B, because it has the biggest result',m:'rp-pick-best'},{t:'Neither: different numbers mean a broken watch',m:'rp-broken-tape'},'Team A, because its results agree closely'],a:2,
+      why:'Small wobbles are normal. Results that agree closely can be trusted more than results that are spread far apart.'},
+    {type:'num',c:'rp-anomaly',q:'Noor times Sami’s run four times: 12 s, 14 s, 13 s and 3 s. She started the watch very late for the 3 s one. Leave it out. What is the mean?',
+      a:13,unit:'seconds',min:0,max:40,step:1,
+      why:'Leave out the anomaly and say why. Then 12 + 14 + 13 = 39, and 39 ÷ 3 = 13 seconds.'},
+    {c:'rp-anomaly',q:'Sami times a toy boat: 20 s, 21 s, 35 s and 19 s. Which result should he check as an anomaly?',
+      opts:['35 s, as it is far from all the others',{t:'19 s, as it is the smallest of them all',m:'rp-extreme-odd'},{t:'None: every result must go in the mean',m:'rp-keep-all'}],a:0,
+      why:'The other three are close together, but 35 s is far from them all. Check it for a reason before you decide what to do.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
@@ -392,7 +407,7 @@ NEXT.episode({
       opts:[{t:'The Earth is much farther away from the Sun in winter',m:'ss-closer'},{t:'The Sun itself shines less brightly in winter',m:'ss-hotter-sun'},'Our half of the Earth is tilted away from the Sun'],a:2,
       why:'Earth’s axis is tilted, so in December our half leans away from the Sun. The Sun is lower, the days are shorter and the sunlight is spread out. The distance changes very little, and the Sun shines about the same all year.'},
     {c:'wr-measure',uses:['wavelength','frequency'],q:'Sami shakes a long skipping rope twice as fast as before, with the same size of shake. The waves still run at the same speed. What happens to the waves?',
-      opts:[{t:'The waves get longer, because he shakes faster',m:'wr-faster-longer'},'More waves fit on the rope, each one shorter',{t:'The waves get taller, because a quick shake is a big shake',m:'wr-freq-height'}],a:1,
+      opts:[{t:'The waves get longer, because he shakes faster',m:'wr-faster-longer'},'More waves fit on the rope, each one shorter',{t:'The waves get taller, as a quick shake is a big one',m:'wr-freq-height'}],a:1,
       why:'Twice the frequency squeezes twice as many waves into the same rope, so each wavelength is shorter. The size of the shake did not change, so the waves are not taller. How fast a wave travels depends on the rope.'},
     {c:'ec-current',uses:['current','ampere'],q:'A battery pushes current round a loop with a lamp in it. A current meter before the lamp reads 2 A. What does a meter just after the lamp read?',
       opts:['Still 2 A: it is the same all the way round',{t:'Less than 2 A, because the lamp uses some up',m:'ec-used-up'},{t:'More than 2 A, because the battery keeps pouring in',m:'ec-pour'}],a:0,

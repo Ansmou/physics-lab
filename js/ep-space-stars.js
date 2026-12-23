@@ -29,31 +29,31 @@ NEXT.concept({id:'st-life',name:'The life of a star: from a nebula to a white dw
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'st-time-unit',c:'st-lightyear',
-  kid:'Lots of people think a light-year is an amount of time, because it has the word “year” in it. But a light-year is a DISTANCE: how far light travels in one year, about 9.5 million million km. In the toy, the light needed 4.2 years to cross 4.2 light-years.',
+  kid:'It is easy to think a light-year is an amount of time, because it has the word “year” in it. But a light-year is a DISTANCE: how far light travels in one year, about 9.5 million million km. In the toy, the light needed 4.2 years to cross 4.2 light-years.',
   parent:'Your child may think a light-year is a length of time (or a star’s age), because of the word “year”. It is a distance.',
   talk:'Ask: “If the shop is ten minutes away by rickshaw, did I just say a time or a distance? How could “light-year” work the same way?”'});
 NEXT.misc({id:'st-speed-unit',c:'st-lightyear',
-  kid:'Lots of people think a light-year is how fast light goes. But the speed of light is about 300 000 km every second. A light-year is how FAR light goes in a whole year, so it is a distance.',
+  kid:'A light-year is how FAR light goes in a whole year, so it is a distance, not a speed. The speed of light is a different thing: about 300 000 km every second.',
   parent:'Your child may mix up the speed of light with the light-year, which is a distance.',
   talk:'Ask: “A car goes 60 km every hour. How far does it go in 2 hours? So how far does light go in a whole year?”'});
 NEXT.misc({id:'st-now',c:'st-lightyear',
-  kid:'Lots of people think we see a star exactly as it is tonight, because light is so fast. But light still takes time to travel. The light from a star 100 light-years away left it 100 years ago, so we see the star as it WAS.',
+  kid:'At first it can seem that we see a star exactly as it is tonight, because light is so fast. But light still takes time to travel. The light from a star 100 light-years away left it 100 years ago, so we see the star as it WAS.',
   parent:'Your child may think light arrives at once, so we see stars as they are right now. Starlight is old light.',
   talk:'Ask: “Sunlight takes about 8 minutes to reach us. So how old is the light we see from the Sun? What about a star much farther away?”'});
 NEXT.misc({id:'st-close',c:'st-lightyear',
-  kid:'Lots of people think stars are small lamps not very far away. But every star is a huge sun. It only looks like a tiny dot because it is so far away. Moonlight needs about 1.3 seconds to reach us, but light from the nearest other star needs 4.2 years.',
+  kid:'Every star is a huge sun. It only looks like a tiny dot because it is so far away. Compare: moonlight needs about 1.3 seconds to reach us, but light from the nearest other star needs 4.2 years.',
   parent:'Your child may think stars are small and quite close, like lamps on a high ceiling.',
   talk:'Ask: “A car’s headlights look big when it is close and like tiny dots far down the road. What does that tell us about stars?”'});
 NEXT.misc({id:'st-forever',c:'st-life',
-  kid:'Lots of people think stars last for ever and never change. But a star is born, shines for a very long time, and then its fuel runs out and it changes. Our Sun is about 4.6 billion years old and has about 5 billion more to go.',
+  kid:'A common idea is that stars last for ever and never change. But a star is born, shines for a very long time, and then its fuel runs out and it changes. Our Sun is about 4.6 billion years old and has about 5 billion more to go.',
   parent:'Your child may think stars never change or end.',
   talk:'Ask: “A candle lasts an hour and a big lamp lasts for years, but does anything shine for ever? What happens when the fuel is gone?”'});
 NEXT.misc({id:'st-sun-explode',c:'st-life',
-  kid:'Lots of people think the Sun will end in a giant explosion or become a black hole. But the Sun is too small for that. In about 5 billion years it will swell into a red giant and then shrink to a small white dwarf. Only much bigger stars end in a supernova.',
+  kid:'The Sun is too small to end in a giant explosion or become a black hole. In about 5 billion years it will swell into a red giant and then shrink to a small white dwarf. Only much bigger stars end in a supernova.',
   parent:'Your child may think every star, including the Sun, ends in a huge explosion.',
   talk:'Ask: “What will happen to the Sun at the end of its life? Why is a star ten times heavier different?”'});
 NEXT.misc({id:'st-big-long',c:'st-life',
-  kid:'Lots of people think a bigger star lives longer because it has more fuel. But big stars use their fuel much faster. In the toy, a star with 10 times the Sun’s mass lasts about 20 million years, while a Sun-like star lasts about 10 billion years.',
+  kid:'Many people first think a bigger star lives longer because it has more fuel. But big stars use their fuel much faster. In the toy, a star with 10 times the Sun’s mass lasts about 20 million years, while a Sun-like star lasts about 10 billion years.',
   parent:'Your child may think a bigger star lives longer. In fact bigger stars use their fuel faster and live a much shorter time.',
   talk:'Ask: “A big truck has a bigger fuel tank than a scooter. Does that mean it can drive for more hours? What if it drinks fuel much faster?”'});
 
@@ -426,6 +426,14 @@ NEXT.episode({
     {c:'st-life',q:'Noor asks: “What will happen to our Sun at the end of its life?” Which answer is best?',
       opts:['It will swell, then shrink to a white dwarf',{t:'It will blow up in a giant supernova explosion',m:'st-sun-explode'},{t:'It will keep on shining the same way for ever',m:'st-forever'}],a:0,
       why:'The Sun is too small to explode. In about 5 billion years it will swell into a red giant, then shrink to a small white dwarf. Only much bigger stars end in a supernova. And no star shines for ever: the fuel runs out.'}
+  ],
+
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {type:'num',c:'st-lightyear',q:'One star is 15 light-years away. Another is 60 light-years away. Tonight you see both. How many years older is the far star’s light?',a:45,unit:'years',min:0,max:120,step:5,why:'The near star’s light is 15 years old and the far star’s light is 60 years old. 60 − 15 = 45 years.'},
+    {c:'st-lightyear',q:'In a space story, a captain says: “That planet is 5 light-years from our ship.” What has the captain told you?',opts:[{t:'How long any ship would take to get there',m:'st-time-unit'},'How far away the planet is from the ship',{t:'How fast light goes on its way to the planet',m:'st-speed-unit'}],a:1,why:'A light-year is a distance: how far light travels in one year. It does not say how long a ship would take.'},
+    {c:'st-life',q:'A star has 10 times the mass of the Sun. What happens to it at the end of its life?',opts:['It explodes in a huge supernova','It shrinks gently to a white dwarf',{t:'It shines the same way for ever',m:'st-forever'}],a:0,why:'A star much bigger than the Sun ends in a supernova. It leaves a tiny heavy core behind.'},
+    {c:'st-life',q:'A telescope shows a cloud of gas and dust. Gravity is slowly pulling it together. What may happen there?',opts:[{t:'Nothing, as the sky never changes',m:'st-forever'},'The cloud will blow up as a supernova','New stars may be born in the cloud'],a:2,why:'A cloud like this is a nebula. Gravity pulls it together until fusion starts and a star begins to shine.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */

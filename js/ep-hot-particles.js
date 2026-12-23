@@ -20,39 +20,39 @@ NEXT.concept({id:'hp-temp',name:'Temperature and energy',world:'heat',room:'2.1'
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hp-solid-still',c:'hp-model',
-  kid:'Lots of people think the particles in a hard, cold thing do not move at all. But they never stop! In a solid they jiggle on the spot. They just cannot go anywhere.',
+  kid:'It is easy to think the particles in a hard, cold thing do not move at all. But they never stop! In a solid they jiggle on the spot. They just cannot go anywhere.',
   parent:'Your child thinks the particles in a solid, or in something very cold, are completely still. In the particle model they always jiggle.',
   talk:'Ask: “An ice cube feels still. Are its particles still too?” Then think of a crowded lift: nobody can walk away, but everybody wobbles.'});
 NEXT.misc({id:'hp-liquid-far',c:'hp-model',
-  kid:'Lots of people think the particles in a liquid are far apart. But in a liquid they are nearly touching, almost as close as in a solid. They are just free to slide past each other.',
+  kid:'In a liquid the particles are nearly touching, almost as close as in a solid. They are not far apart. They are just free to slide past each other.',
   parent:'Your child thinks liquid particles are spread out like a gas. They are packed almost as closely as in a solid, but can slide past each other.',
   talk:'Ask: “Is it easy to squash a bottle of water into a smaller space? Why not?” (The particles are already touching.)'});
 NEXT.misc({id:'hp-gas-close',c:'hp-model',
-  kid:'Lots of people think steam particles are still packed close together, just lighter. But in a gas they are VERY far apart. Most of a gas is empty space.',
+  kid:'Picture steam: particles with big gaps all round them. They are not lighter ones still packed close. They are VERY far apart. Most of a gas is empty space.',
   parent:'Your child picture gas particles as crowded together. In a gas the particles are very far apart, with empty space between them.',
   talk:'Ask: “Why can you squash a balloon full of air a little, but not a bottle full of water?” (Air particles have lots of space to move closer.)'});
 NEXT.misc({id:'hp-gas-carried',c:'hp-model',
-  kid:'Lots of people think a smell spreads only because a breeze carries it. But gas particles zoom about all by themselves, in every direction, even in a closed room with no wind at all.',
+  kid:'Think of a closed room with no wind at all. A smell still spreads, with no breeze to carry it. Gas particles zoom about all by themselves, in every direction.',
   parent:'Your child thinks gas particles only move if the air or wind pushes them. They move by themselves all the time.',
   talk:'Ask: “If I cut a mango in a room with every window shut, can you still smell it from the other side? How?”'});
 NEXT.misc({id:'hp-state-changes-particles',c:'hp-model',
-  kid:'Lots of people think the particles turn into different, lighter particles when ice melts or steam forms. But they are the same particles all the time. Only how they sit and move changes.',
+  kid:'Many people first think the particles turn into different, lighter ones when ice melts or steam forms. But they are the same particles all the time. Only how they sit and move changes.',
   parent:'Your child thinks the particles themselves change (bigger, lighter or different) when a solid melts or a liquid boils. They stay exactly the same.',
   talk:'Ask: “When ice melts, is the water a different stuff, or the same stuff in a different state?” Refreeze it to prove it.'});
 NEXT.misc({id:'hp-particles-grow',c:'hp-temp',
-  kid:'Lots of people think heating makes each particle bigger. But the particles stay exactly the same size. Heating only makes them move faster.',
+  kid:'The particles stay exactly the same size when you heat them. Heating only makes them move faster.',
   parent:'Your child thinks the particles themselves swell up when heated. They keep the same size; they just move faster.',
   talk:'Ask: “When a crowd of people starts to run, does each person get bigger?” The particles are like the people.'});
 NEXT.misc({id:'hp-particles-hot',c:'hp-temp',
-  kid:'Lots of people think each particle itself gets hot, like a tiny glowing coal. But a single particle is not hot or cold. Temperature is about how fast the particles move, on average.',
+  kid:'A common idea is that each particle itself gets hot, like a tiny glowing coal. But a single particle is not hot or cold. Temperature is about how fast the particles move, on average.',
   parent:'Your child thinks the particles themselves become hot or glow. A single particle has no temperature; temperature describes the average motion of many.',
   talk:'Ask: “Can one person be a crowd?” In the same way, one particle cannot be hot. Hot is how fast the whole crowd is moving.'});
 NEXT.misc({id:'hp-more-particles',c:'hp-temp',
-  kid:'Lots of people think a hot thing has more particles in it. But a hot cup of milk and a cold cup of milk have the same number of particles. The hot ones just move faster.',
+  kid:'Picture a hot cup of milk next to a cold one. Both have the same number of particles. The hot ones just move faster. Heat does not add particles.',
   parent:'Your child thinks heating adds particles. The number stays the same; only their average speed changes.',
   talk:'Ask: “If I warm up a cup of milk, does the cup get heavier because it has more particles?” (No. It has the same number, moving faster.)'});
 NEXT.misc({id:'hp-melt-hotter',c:'hp-temp',
-  kid:'Lots of people think the temperature must keep going up while something melts. But the thermometer waits at 0 °C. The energy is busy freeing particles from their places, not speeding them up.',
+  kid:'The thermometer waits at 0 °C while ice melts. It does not keep going up. The energy is busy freeing particles from their places, not speeding them up.',
   parent:'Your child thinks any energy that goes in must raise the temperature. While a solid melts or a liquid boils, the energy frees the particles instead and the temperature holds steady.',
   talk:'Ask: “A pot of water is boiling hard. Is the water getting hotter and hotter?” (No. It stays at 100 °C while it boils.)'});
 
@@ -409,7 +409,7 @@ NEXT.episode({
       bank:['gas','solid','liquid'],a:'liquid',
       why:'In a liquid the particles stay close together, but they can slide past each other. That is why chai pours.'},
     {type:'teach',c:'hp-model',q:'(Biscuit asks: “Mrrow? Water flows into my bowl, but a block of ice keeps its shape. Why?” What do you teach her?)',
-      opts:[{t:'In water the particles are far apart, like steam.',m:'hp-liquid-far'},{t:'In water the particles are smaller than in ice.',m:'hp-state-changes-particles'},'In water the particles slide past each other.'],a:2,
+      opts:[{t:'In water the particles are far apart, like steam.',m:'hp-liquid-far'},{t:'In water the particles are smaller than in ice.',m:'hp-state-changes-particles'},'In water the particles can slide past one another.'],a:2,
       why:'In ice the particles are locked in a pattern, so ice keeps its shape. In water they stay close but slide past each other, so water pours.'},
     {type:'order',c:'hp-temp',q:'Put these from the SLOWEST particles to the FASTEST particles.',
       items:['Ice at −20 °C','Water at 20 °C','Water at 95 °C','Steam at 120 °C'],
@@ -421,16 +421,32 @@ NEXT.episode({
       peek:'No! The particles are the same size in ice, water and steam. In steam they are just far apart and zooming about, so they spread out.',c:'hp-model'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'hp-model',uses:['particle','liquid'],q:'A candle gets hot and some of its wax melts into a runny puddle. What has happened to the particles of that wax?',
+      opts:['They left their pattern and now slide past',{t:'They changed into new, runnier particles',m:'hp-state-changes-particles'},{t:'They moved far apart and now fly around',m:'hp-liquid-far'}],a:0,
+      why:'Melting wax is a solid turning into a liquid. The particles are the same ones, still close together, but now they can slide past each other.'},
+    {c:'hp-model',uses:['particle','gas'],q:'A jar looks empty, but it is full of air. Air is a gas. How are its particles arranged?',
+      opts:[{t:'Close together, just lighter than in water',m:'hp-gas-close'},'Far apart, zooming about in every direction',{t:'Sitting still until a breeze moves them',m:'hp-gas-carried'}],a:1,
+      why:'In a gas the particles are very far apart. They zoom about by themselves, so no breeze is needed.'},
+    {c:'hp-temp',uses:['particle','temperature'],q:'A glass of water goes into the fridge and gets colder. What happens to the particles in the water?',
+      opts:[{t:'Each particle shrinks to a smaller size',m:'hp-particles-grow'},{t:'Some particles vanish, leaving fewer',m:'hp-more-particles'},'They move more slowly, on average'],a:2,
+      why:'Cooling takes energy away, so the particles slow down. They stay the same size and there are just as many.'},
+    {c:'hp-temp',uses:['temperature'],q:'A pan of water is boiling at 100 °C and the flame is still on. What is the energy from the flame doing?',
+      opts:['Pushing the temperature higher and higher','Freeing particles, so water becomes steam',{t:'Making each water particle swell into steam',m:'hp-particles-grow'}],a:1,
+      why:'While water boils, the thermometer waits at 100 °C. The energy is busy pulling particles free, so the water becomes a gas.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {c:'hp-model',q:'You spray perfume in one corner of a room with every window shut. Soon the whole room smells nice. What do the perfume particles do?',
-      opts:[{t:'They wait for a breeze to carry them',m:'hp-gas-carried'},'They zoom about by themselves',{t:'They stay close together, just lighter',m:'hp-gas-close'}],a:1,
+      opts:[{t:'They wait for a breeze to carry them',m:'hp-gas-carried'},'They zoom about all by themselves',{t:'They stay close together, just lighter',m:'hp-gas-close'}],a:1,
       why:'Gas particles are far apart and zoom about by themselves in every direction. That is why the smell spreads, even with no wind.'},
     {c:'hp-model',q:'A cold iron key lies on a table. What are its particles doing?',
       opts:[{t:'Nothing at all. A hard thing is completely still.',m:'hp-solid-still'},{t:'They slide past each other slowly.'},'They jiggle on the spot, in a pattern.'],a:2,
       why:'Iron is a solid, so its particles sit in a pattern and jiggle on the spot. They never stop, even when the key is cold.'},
     {type:'teach',c:'hp-temp',q:'(Biscuit watches milk warm up on a stove. She asks: “Mrrow? What is different inside hot milk and cold milk?” What do you teach her?)',
-      opts:['Hot milk has faster-moving particles.',{t:'Hot milk has bigger, puffed-up particles.',m:'hp-particles-grow'},{t:'Hot milk has more particles squeezed in.',m:'hp-more-particles'}],a:0,
+      opts:['Hot milk has particles that are moving faster.',{t:'Hot milk has bigger, puffed-up particles.',m:'hp-particles-grow'},{t:'Hot milk has more particles squeezed in.',m:'hp-more-particles'}],a:0,
       why:'Warming milk gives its particles energy. The particles stay the same size and the same number, but they move faster on average.'},
     {type:'fill',c:'hp-temp',uses:['temperature'],q:'How fast the particles in something are moving, on average, tells us its ___.',
       bank:['temperature','weight','colour'],a:'temperature',

@@ -19,27 +19,27 @@ NEXT.concept({id:'em-electromagnet',name:'Electromagnets: coil, iron core and a 
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'em-copper-nothing',c:'em-field',
-  kid:'Lots of people think a copper wire cannot affect a compass, because copper is not a magnetic material. But a current makes a magnetic field around ANY wire. The field comes from the moving charges, not from the copper being a magnet.',
+  kid:'A current makes a magnetic field around ANY wire, even a copper one. The field comes from the moving charges, not from the copper being a magnet. So a copper wire with a current can move a compass.',
   parent:'Your child may think a copper wire (not a magnetic metal) cannot have any magnetic effect, mixing up "being pulled by a magnet" with "making a magnetic field".',
   talk:'Ask: “A magnet does not stick to copper. So why did the needle move when the current flowed?” Then agree: the current makes the field, not the copper.'});
 NEXT.misc({id:'em-wire-magnet',c:'em-field',
-  kid:'Lots of people think the wire is a magnet, like a bar magnet. But the wire is only copper. It makes a magnetic field only while a current flows. When the lamp goes OFF, the needle swings back to north.',
+  kid:'Watch the needle when the lamp goes OFF: it swings back to north. So the wire is not a magnet like a bar magnet. It is only copper, and makes a magnetic field only while a current flows.',
   parent:'Your child may think the copper wire is a permanent magnet, instead of seeing that it makes a field only while a current flows.',
   talk:'Ask: “If the wire were a magnet, what would the needle do when the lamp is OFF?” The needle goes back to north, so the wire is not a magnet. Only the current makes the field.'});
 NEXT.misc({id:'em-heat-light',c:'em-field',
-  kid:'Lots of people think the heat or the light of the lamp pushed the needle. But a hot or glowing thing cannot push a compass needle. It is the current in the wire that makes the magnetic field. A coil with no lamp at all would do the same.',
+  kid:'It is easy to think the heat or light of the lamp pushed the needle. But a hot or glowing thing cannot push a compass needle. It is the current in the wire that makes the magnetic field. A coil with no lamp at all would do the same.',
   parent:'Your child may think the glow or heat of a lamp moved the compass needle, rather than the current in the wire.',
   talk:'Ask: “Does a hot cup of chai move a compass needle? What is different about a wire with a current in it?”'});
 NEXT.misc({id:'em-always-on',c:'em-electromagnet',
-  kid:'Lots of people think an electromagnet stays magnetic with the current OFF, like a fridge magnet. But take away the current and its magnetic field goes too. That is why a crane can let go of a car.',
+  kid:'Picture a crane letting go of a car. It can, because when the current goes OFF, the magnetic field goes too. An electromagnet does not stay magnetic like a fridge magnet.',
   parent:'Your child may think an electromagnet is a magnet all the time, like a permanent magnet, instead of only while a current flows.',
   talk:'Ask: “A fridge magnet always sticks. What is special about a magnet that you can switch OFF? Why would a crane need one?”'});
 NEXT.misc({id:'em-any-core',c:'em-electromagnet',
-  kid:'Lots of people think any rod inside the coil will do, like wood or plastic. But the core must be a magnetic material like iron. Wood and copper are not magnetic, so they do not make the magnet stronger.',
+  kid:'The core must be a magnetic material like iron. Wood and copper are not magnetic, so a rod of them inside the coil does not make the magnet stronger.',
   parent:'Your child may think any rod works as the core of an electromagnet, instead of needing a magnetic material such as iron.',
   talk:'Ask: “Why do we use an iron nail and not a wooden stick?” Then check at home: a magnet sticks to the nail but not to the stick.'});
 NEXT.misc({id:'em-same-strength',c:'em-electromagnet',
-  kid:'Lots of people think an electromagnet has just one strength. But more turns of wire and more current make it stronger, and an iron core makes it much stronger still. You can change it, which an ordinary magnet cannot do.',
+  kid:'Many people first think an electromagnet has just one strength. But more turns of wire and more current make it stronger, and an iron core makes it much stronger still. You can change it, which an ordinary magnet cannot do.',
   parent:'Your child may think the strength of an electromagnet cannot be changed, or that turns and batteries make no difference.',
   talk:'Ask: “How could we make Zara’s nail pick up more paperclips? Which things could we change?”'});
 
@@ -441,10 +441,10 @@ NEXT.episode({
       bank:['insulator','electromagnet','electron'],a:'electromagnet',
       why:'An electromagnet is a magnet made with electricity: a coil with an iron core. An insulator does not let current pass, and an electron is a tiny charge that moves in the wire.'},
     {c:'em-field',uses:['current'],q:'Mr Gurgle’s lamp is ON and the compass needle swings. The lamp goes OFF and the needle swings back. What makes the needle swing?',
-      opts:[{t:'The wire is a magnet, because it is made of metal',m:'em-wire-magnet'},'The current in the wire makes a magnetic field',{t:'The heat from the glowing lamp pushes the needle',m:'em-heat-light'}],a:1,
+      opts:[{t:'The wire is a magnet, because it is made of metal',m:'em-wire-magnet'},'The current in the wire makes its own magnetic field',{t:'The heat from the glowing lamp pushes the needle',m:'em-heat-light'}],a:1,
       why:'The needle swings only while a current flows. A current makes a magnetic field around the wire, and that field pushes the needle. The copper is not a magnet: with the lamp OFF there is no current and no field, so the needle goes back to north.'},
     {type:'teach',c:'em-electromagnet',q:'(Biscuit asks: “Mrrow? A fridge magnet always sticks. Why do the paperclips fall off Khala’s nail when she switches OFF?”) What do you teach her?',
-      opts:[{t:'The nail is a magnet all the time, so they just got shaken off',m:'em-always-on'},{t:'Switching OFF makes the nail push the paperclips away'},'No current means no magnetic field, so no pull'],a:2,
+      opts:[{t:'The nail is always a magnet, so the clips got shaken off',m:'em-always-on'},{t:'Switching OFF makes the nail push them away'},'No current means no magnetic field, so no pull'],a:2,
       why:'The nail is only a magnet while the current flows in the coil. Switch OFF and the field goes, so there is nothing left to hold the paperclips. In the toy, the '+N_DEF+' clips dropped at once.'},
     {type:'order',c:'em-electromagnet',uses:['coil','core','electromagnet'],q:'Put the steps in order, from making Zara’s electromagnet to dropping the paperclips.',
       items:['Wind the wire into a coil round an iron nail','Join the coil to a battery and a switch','Switch ON: the current makes a magnetic field','The nail picks up the paperclips','Switch OFF: the paperclips drop'],
@@ -457,13 +457,21 @@ NEXT.episode({
       why:'Three batteries in a row push 3 times as hard, so 3 amperes flow: 1 ampere for each battery. More current makes a stronger magnetic field. In the toy, 10 turns with 3 batteries lifted '+N_B3+' clips.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'em-field',q:'Which of these wires has a magnetic field around it because of electricity?',opts:[{t:'A copper wire with no current in it',m:'em-wire-magnet'},'A copper wire with a current in it',{t:'A copper wire beside a warm cup',m:'em-heat-light'}],a:1,why:'It is the current that makes the field. Copper is not a magnet, and warmth does not make a field.'},
+    {c:'em-field',q:'Noor winds a wire with a current into many turns. Why is its magnetic field now stronger?',opts:[{t:'Each turn changes the copper into a magnet',m:'em-wire-magnet'},{t:'The turns trap heat, which pushes harder',m:'em-heat-light'},'The fields of all the turns add together'],a:2,why:'Every turn has a small field from the current. Wound together in a coil, the small fields add up.'},
+    {c:'em-electromagnet',q:'Bilal wants his electromagnet to lift more nails. Which change will help?',opts:['Use more current in the coil',{t:'Swap the iron core for a copper one',m:'em-any-core'},{t:'None: it only has one strength',m:'em-same-strength'}],a:0,why:'More current makes a stronger electromagnet. Copper is not magnetic, so a copper core does not help.'},
+    {c:'em-electromagnet',q:'A big electromagnet has held up a heavy steel pipe for a whole hour. Now its switch is opened. What happens?',opts:[{t:'It holds on, after being ON so long',m:'em-always-on'},'It lets go, as no current flows now','It holds on, but with half its pull'],a:1,why:'The strong pull is there only while a current flows. An open switch stops the current, however long it was ON, so the pipe drops.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'em-field',uses:['current'],q:'Sami says: “A copper wire cannot move a compass, because copper is not magnetic.” Is he right?',
-      opts:[{t:'Yes. Only a magnet or a piece of iron can move a compass',m:'em-copper-nothing'},'No. A current in the wire makes a magnetic field',{t:'No. A warm wire pushes the needle away with its heat',m:'em-heat-light'}],a:1,
+      opts:[{t:'Yes. Only a magnet or iron can move a compass',m:'em-copper-nothing'},'No. A current in the wire makes a magnetic field',{t:'No. A warm wire pushes the needle with heat',m:'em-heat-light'}],a:1,
       why:'A current in any wire makes a magnetic field, even a copper wire. The field comes from the moving charges, not from the copper being a magnet. That field can move a compass needle.'},
     {c:'em-electromagnet',uses:['electromagnet'],q:'A crane lifts an old car with a huge electromagnet. How does the driver make it let go of the car?',
-      opts:['Turn the magnet upside down',{t:'It cannot let go: an electromagnet stays magnetic',m:'em-always-on'},'Switch off the current'],a:2,
+      opts:['Turn the whole magnet upside down',{t:'It cannot: the magnet stays on for good',m:'em-always-on'},'Switch off the current in the coil'],a:2,
       why:'An electromagnet is a magnet only while a current flows. Switch off the current and the magnetic field goes, so the car drops. An ordinary magnet cannot be switched off.'},
     {type:'fill',c:'em-electromagnet',uses:['core'],q:'The iron rod in the middle of a coil is called its ___.',
       bank:['coil','core','current'],a:'core',

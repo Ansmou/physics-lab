@@ -19,39 +19,39 @@ NEXT.concept({id:'sf-earth',name:'The earth wire and safe cables',world:'elec',r
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sf-no-harm',c:'sf-fuse',
-  kid:'Lots of people think two bare wires that touch just carry on as normal. But they make a shortcut with almost no resistance, and a huge current rushes through it. The wires heat up very fast, and the fuse melts.',
+  kid:'Two bare wires that touch make a shortcut with almost no resistance. A huge current rushes through it. The wires heat up very fast, and the fuse melts.',
   parent:'Your child may think two bare wires touching is harmless, with nothing special happening.',
   talk:'Ask: “A narrow, bumpy road and a smooth shortcut sit side by side. Which way do more rickshaws go? What happens if a thousand turn up at once?”'});
 NEXT.misc({id:'sf-short-less',c:'sf-fuse',
-  kid:'Lots of people think a short circuit means LESS current, because “short” sounds like “small”. But “short” means a shortcut. The shortcut has almost no resistance, so the current is HUGE, not small.',
+  kid:'It is easy to think a short circuit means LESS current, because “short” sounds like “small”. But “short” means a shortcut. The shortcut has almost no resistance, so the current is HUGE, not small.',
   parent:'Your child may think a short circuit makes a smaller current because of the word “short”.',
   talk:'Ask: “A bigger resistance gives a smaller current. So what must happen to the current when the resistance becomes almost nothing?”'});
 NEXT.misc({id:'sf-bigger-safer',c:'sf-fuse',
-  kid:'Lots of people think a bigger fuse is a safer fuse. But a big fuse only melts when the current is very big, so a smaller fault can overheat the cable and the fuse never melts. The best fuse is just above the normal current.',
+  kid:'Picture a small fault with a big fuse: the cable can overheat, but the fuse never melts, because it only melts at a very big current. So bigger is not safer. The best fuse is just above the normal current.',
   parent:'Your child may think the biggest fuse always gives the best protection.',
   talk:'Ask: “A smoke alarm that only rings when the whole house is burning: is that a good alarm? How is it like a fuse that is too big?”'});
 NEXT.misc({id:'sf-small-safe',c:'sf-fuse',
-  kid:'Lots of people think the smallest fuse is the safest. But a fuse smaller than the normal current melts all the time, even when nothing is wrong, so the appliance never works. The best fuse is just above the normal current.',
+  kid:'A fuse smaller than the normal current melts all the time, even when nothing is wrong, so the appliance never works. Smallest is not best. The best fuse is just above the normal current.',
   parent:'Your child may think a very small fuse is automatically the safest choice.',
   talk:'Ask: “A smoke alarm that rings every time you make toast: would you keep it? What is wrong with a fuse that is too small?”'});
 NEXT.misc({id:'sf-earth-normal',c:'sf-earth',
-  kid:'Lots of people think the earth wire carries the appliance’s normal current back to the supply. But in normal use the earth wire carries no current at all. It only carries current when there is a fault.',
+  kid:'In normal use the earth wire carries no current at all. It does not take the appliance’s normal current back to the supply. It only carries current when there is a fault.',
   parent:'Your child may think the earth wire is part of the normal working loop of an appliance.',
   talk:'Ask: “A fire exit door is never used on a normal day. Why is it still important? How is the earth wire like a fire exit?”'});
 NEXT.misc({id:'sf-earth-stops',c:'sf-earth',
-  kid:'Lots of people think the earth wire stops a loose wire from touching the case. It does not! A loose wire can still touch the case. The earth wire makes that fault safe: a big current rushes down it, the fuse melts, and the power is cut.',
+  kid:'A loose wire can still touch the case, even with an earth wire. What the earth wire does is make that fault safe: a big current rushes down it, the fuse melts, and the power is cut.',
   parent:'Your child may think the earth wire prevents faults, instead of making a fault safe.',
   talk:'Ask: “A seat belt does not stop a crash. What does it do? How is the earth wire like a seat belt?”'});
 NEXT.misc({id:'sf-unplugged-safe',c:'sf-earth',
-  kid:'Lots of people think a cracked cable is fine to handle if it looks switched off. But you cannot always tell if the other end is plugged in, and a damaged cable should never be used again. Do not touch it. Tell a grown-up.',
+  kid:'You may think a cracked cable is fine to handle if it looks switched off. But you cannot always tell if the other end is plugged in, and a damaged cable should never be used again. Do not touch it. Tell a grown-up.',
   parent:'Your child may think a damaged cable is harmless whenever it looks unplugged.',
   talk:'Ask: “If you find a cable with a crack and bare copper showing, who should you tell? Why do we not test it ourselves?”'});
 NEXT.misc({id:'sf-water-safe',c:'sf-earth',
-  kid:'Lots of people think water keeps electricity away, so wet hands are safe. But tap water and wet skin let current through easily, much more easily than dry skin. Keep water and wet hands away from plugs and sockets.',
+  kid:'Many people first think water keeps electricity away, so wet hands are safe. But tap water and wet skin let current through easily, much more easily than dry skin. Keep water and wet hands away from plugs and sockets.',
   parent:'Your child may think water is an insulator, so wet hands near sockets are fine.',
   talk:'Ask: “Why do we dry our hands before we touch a switch or a plug? What does wet skin do to the resistance of our body?”'});
 NEXT.misc({id:'sf-tape-fix',c:'sf-earth',
-  kid:'Lots of people think a bit of sticky tape makes a cracked cable safe again. But tape can slip, hide the damage or melt. A damaged cable should be replaced, and only a grown-up or an electrician should deal with it.',
+  kid:'Picture tape on a cracked cable: it can slip, hide the damage or melt. So tape does not make it safe. A damaged cable should be replaced, and only a grown-up or an electrician should deal with it.',
   parent:'Your child may think wrapping tape round a damaged cable is a proper repair.',
   talk:'Ask: “If a ladder has a cracked step, do we mend it with tape and climb it? Who can fix a cracked cable properly?”'});
 
@@ -454,10 +454,10 @@ NEXT.episode({
       bank:['fuse','switch','resistor'],a:'fuse',
       why:'A fuse has a thin wire that melts if the current goes above its rating. That breaks the circuit and the current stops. In the toy, the 5 A fuse melted in a flash when the current jumped to '+TSHORT+' A.'},
     {c:'sf-fuse',uses:['fuse'],q:'A lamp normally takes 3 A. Its plug can hold a 1 A, a 5 A or a 13 A fuse. Which is the best choice?',
-      opts:[{t:'1 A: the smallest fuse is the safest',m:'sf-small-safe'},'5 A: just above the normal current',{t:'13 A: the biggest fuse protects best',m:'sf-bigger-safer'}],a:1,
+      opts:[{t:'1 A: the smallest fuse is the safest',m:'sf-small-safe'},'5 A: a little above the normal current',{t:'13 A: the biggest fuse protects best',m:'sf-bigger-safer'}],a:1,
       why:'Choose a fuse just above the normal current. In the toy, the toaster takes '+fm(IT)+' A. The 1 A fuse melted at once with nothing wrong. The 13 A fuse stayed whole when a frayed cable made '+TFRAY+' A, and the cable got too hot. The 5 A fuse was just right.'},
     {type:'teach',c:'sf-earth',uses:['earth-wire'],q:'(Biscuit asks: “Mrrow? Why does a metal toaster have an earth wire?”) What do you teach her?',
-      opts:[{t:'It stops a loose live wire from touching the case',m:'sf-earth-stops'},{t:'It carries the normal current back to the supply',m:'sf-earth-normal'},'A fault current goes down it, so the fuse melts'],a:2,
+      opts:[{t:'It stops a loose live wire from touching the case',m:'sf-earth-stops'},{t:'It carries the normal current back to the supply',m:'sf-earth-normal'},'A fault current rushes down it, so the fuse can melt'],a:2,
       why:'If a loose live wire touches the metal case, the case becomes live. The earth wire gives the fault current an easy path to the ground. A big current rushes down it, the fuse melts, and the power is cut. In normal use the earth wire carries no current. In the toy, '+fm(ISHORT)+' A rushed down it.'},
     {type:'order',c:'sf-fuse',uses:['short-circuit','fuse'],q:'Put the short circuit story in order, from the first thing to the last.',
       items:['The bare wires in the cable touch','The shortcut has almost no resistance','A huge current flows','The fuse wire melts and the power is cut'],
@@ -470,16 +470,24 @@ NEXT.episode({
       why:'A damaged cable can show bare copper that touches other wires, or a person. Tape can slip or hide the damage. You also cannot always tell if the other end is plugged in. So do not touch it, and tell a grown-up, who can take it to an electrician or throw it away safely.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'sf-fuse',q:'A model heater normally takes 8 amps. Which of these fuses is the best one for it?',opts:[{t:'A 3 A fuse',m:'sf-small-safe'},'A 10 A fuse',{t:'A 30 A fuse',m:'sf-bigger-safer'}],a:1,why:'Choose a fuse just above the normal current. 3 A would melt at once, and 30 A lets far too much through.'},
+    {c:'sf-fuse',q:'Two bare wires inside a model radio’s lead touch each other. What happens to the current from the supply?',opts:['It becomes huge, using the shortcut',{t:'It gets smaller, as the path is short',m:'sf-short-less'},{t:'It stays just the same as before',m:'sf-no-harm'}],a:0,why:'The shortcut has almost no resistance, so a huge current flows. “Short” means a shortcut, not small.'},
+    {c:'sf-earth',q:'A model kettle with a metal case is working well, with no fault. What current is in its earth wire?',opts:[{t:'All of its current',m:'sf-earth-normal'},{t:'Half of its current',m:'sf-earth-normal'},'No current at all'],a:2,why:'The earth wire only carries current when there is a fault. In normal use it carries none.'},
+    {c:'sf-earth',q:'Aisha’s hands are still wet from washing. She wants to switch on a lamp. What should she do?',opts:[{t:'Go ahead: water blocks the current',m:'sf-water-safe'},'Dry her hands very well first','Use just one wet finger on it'],a:1,why:'Wet skin and tap water let current through easily. Keep wet hands away from switches, plugs and sockets.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'sf-earth',uses:['earth-wire'],q:'A hairdryer has a plastic case and no earth wire. A kettle has a metal case and an earth wire. Why does the hairdryer not need one?',
-      opts:['It has a much bigger fuse, and that does the same job','Plastic is an insulator, so its case cannot be live','It uses much less electricity, so nothing can go wrong'],a:1,
+      opts:['It has a bigger fuse, which does the same job','Plastic is an insulator, so its case cannot be live','It uses much less electricity, so nothing can go wrong'],a:1,
       why:'A plastic case is an insulator, so a loose live wire inside cannot make the case live. Such a device is called double insulated, which means it has two layers of insulation. A metal case could become live, so it needs an earth wire. A bigger fuse does not do the earth wire’s job.'},
     {type:'fill',c:'sf-fuse',uses:['short-circuit'],q:'A path with almost no resistance across a part of a circuit, which lets a huge current flow, is called a ___.',
       bank:['short circuit','series circuit','battery'],a:'short circuit',
       why:'A short circuit is a shortcut with almost no resistance. By current = voltage ÷ resistance, that gives a huge current, which heats the wires. A series circuit is just one loop with the parts one after another.'},
     {c:'sf-fuse',uses:['fuse'],q:'A grown-up finds a 13 A fuse in the plug of a lamp that takes only 1 A. What is wrong?',
-      opts:['The fuse is too big: it may not melt in a fault',{t:'Nothing is wrong, because a bigger fuse is always safer',m:'sf-bigger-safer'},{t:'The lamp cannot work, because the fuse is too big'}],a:0,
+      opts:['The fuse is too big, so it may not melt in a fault',{t:'Nothing is wrong, because a bigger fuse is always safer',m:'sf-bigger-safer'},{t:'The lamp cannot work, because the fuse is too big'}],a:0,
       why:'A fuse should be just above the normal current. A 13 A fuse in a 1 A lamp lets far too much current through before it melts. So a fault could overheat the cable, and nothing would stop it. A bigger fuse is not a safer fuse.'},
     {c:'sf-earth',q:'Sami says: “Water is an insulator, so wet hands are safe near a socket.” Is he right?',
       opts:[{t:'Yes: water never lets any current pass through',m:'sf-water-safe'},{t:'No: only very salty sea water lets current through'},'No: wet skin and tap water let current through'],a:2,

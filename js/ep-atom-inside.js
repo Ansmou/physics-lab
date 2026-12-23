@@ -19,35 +19,35 @@ NEXT.concept({id:'ni-count',name:'Counting pieces: the protons decide the elemen
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ni-electrons-decide',c:'ni-count',
-  kid:'Lots of people think the blue beads, the electrons, decide which element an atom is. But in the toy, adding or taking away a blue bead never changed the name. It only changed the charge. The RED beads, the protons, decide the element.',
+  kid:'Look back at the toy: adding or taking away a blue bead, an electron, never changed the name. It only changed the charge. The RED beads, the protons, decide which element it is.',
   parent:'Your child may think the number of electrons decides the element, perhaps because the electrons are the outside part we meet first.',
   talk:'Ask: “A helium atom has 2 protons. If it loses an electron, is it still helium? What would you have to change to make it lithium?” (Yes, still helium. Add a proton.)'});
 NEXT.misc({id:'ni-neutrons-decide',c:'ni-count',
-  kid:'Lots of people think any extra bead in the middle makes a new element. But grey beads, the neutrons, have no charge, and in the toy the name stayed the same however many you added. Only the number of protons changes the element.',
+  kid:'It is easy to think any extra bead in the middle makes a new element. But grey beads, the neutrons, have no charge, and in the toy the name stayed the same however many you added. Only the number of protons changes the element.',
   parent:'Your child may think adding a neutron, or any piece in the middle, turns an atom into a different element.',
   talk:'Ask: “If we add a neutron to a carbon atom, what do we get? What would we have to change to make a different element?” (Still carbon. Change the protons.)'});
 NEXT.misc({id:'ni-solid-ball',c:'ni-parts',
-  kid:'Lots of people picture an atom as a tiny solid ball, like a marble. But an atom is mostly empty space. If the nucleus were a pea, the atom would be about 1 km across, with the electrons whizzing far out at the edge.',
+  kid:'An atom is mostly empty space, not a solid ball like a marble. If the nucleus were a pea, the atom would be about 1 km across, with the electrons whizzing far out at the edge.',
   parent:'Your child may think an atom is a tiny solid ball with no empty space in it.',
   talk:'Ask: “If an atom is mostly empty space, why does a table feel hard?” (The electrons of your hand push on the electrons of the table.)'});
 NEXT.misc({id:'ni-big-middle',c:'ni-parts',
-  kid:'Lots of people think the nucleus is a big part of the atom. But it is far, far smaller: about 100 000 times smaller across than the whole atom. Pictures draw it far too big, or you could not see it at all.',
+  kid:'Many people first think the nucleus is a big part of the atom. But it is far, far smaller: about 100 000 times smaller across than the whole atom. Pictures draw it far too big, or you could not see it at all.',
   parent:'Your child may think the nucleus fills most of the atom, instead of being a tiny speck in the middle of mostly empty space.',
   talk:'Ask: “If the nucleus were a pea, how far away would the electrons be?” (About 500 metres, which is why a picture cannot show it to scale.)'});
 NEXT.misc({id:'ni-count-all',c:'ni-count',
-  kid:'Lots of people count every piece in the middle to find the electrons. But neutrons have no charge, so they need no electron partner. In the toy, the charge only depends on the protons and the electrons: 2 protons and 2 electrons gave neutral, whatever the neutrons were.',
+  kid:'In the toy, 2 protons and 2 electrons gave neutral, whatever the neutrons were. Neutrons have no charge, so they need no electron partner. The charge only depends on the protons and the electrons.',
   parent:'Your child may think a neutral atom has as many electrons as protons plus neutrons together.',
   talk:'Ask: “Which pieces have a charge? So which pieces have to match to make the atom neutral?” (Protons and electrons.)'});
 NEXT.misc({id:'ni-neutron-balance',c:'ni-count',
-  kid:'Lots of people think the neutrons balance out an extra plus, so the atom is neutral. But a neutron has no charge, so it can balance nothing. Only an electron, which is minus, can cancel a proton, which is plus.',
+  kid:'A neutron has no charge, so it can balance nothing. Only an electron, which is minus, can cancel a proton, which is plus.',
   parent:'Your child may think neutrons cancel out extra positive charge, instead of having no charge at all.',
   talk:'Ask: “Is a neutron plus, minus or neither? So can it cancel a proton?” (Neither. No.)'});
 NEXT.misc({id:'ni-lost-negative',c:'ni-count',
-  kid:'Lots of people think losing an electron makes an atom negative, because something was taken away. But an electron is itself NEGATIVE. Take one away and there is more plus than minus left, so the atom turns positive.',
+  kid:'At first it can seem that losing an electron makes an atom negative, because something was taken away. But an electron is itself NEGATIVE. Take one away and there is more plus than minus left, so the atom turns positive.',
   parent:'Your child may think an atom that loses an electron becomes negative, instead of positive.',
   talk:'Ask: “Electrons are minus. If an atom loses one, does it have more plus or more minus left over?” (More plus.)'});
 NEXT.misc({id:'ni-photo',c:'ni-parts',
-  kid:'Lots of people think the picture of an atom, with electrons on neat rings, is a photo. But it is a model: a simple picture that helps us think. Real electrons are not tiny planets on rails, and the real middle is far smaller than the picture shows.',
+  kid:'A common idea is that the picture of an atom, with electrons on neat rings, is a photo. But it is a model: a simple picture that helps us think. Real electrons are not tiny planets on rails, and the real middle is far smaller than it shows.',
   parent:'Your child may think the usual drawing of an atom is a photograph of what an atom really looks like.',
   talk:'Ask: “Why do scientists draw models of atoms if they are not exact? What is a model good for?” (It helps us think and predict. It is simpler than the real thing.)'});
 
@@ -464,6 +464,22 @@ NEXT.episode({
     {c:'ni-parts',uses:['electron','nucleus'],q:'Noor’s book draws electrons going round the middle on neat rings, like planets. How should we think about that picture?',
       opts:[{t:'A photo: the real atom looks exactly like this',m:'ni-photo'},'A model: the real middle is far smaller than drawn',{t:'A model: the real middle is even bigger than it is drawn',m:'ni-big-middle'}],a:1,
       why:'A model is a simple picture that helps us think. It is not a photo. The real nucleus is about 100 000 times smaller than the atom. Any picture must draw it far too big, or you could not see it.'}
+  ],
+
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'ni-parts',q:'Where is nearly all of the heavy stuff in an atom?',
+      opts:['In the tiny nucleus in the middle','In the electrons that whizz around',{t:'Spread evenly all through a solid ball',m:'ni-solid-ball'}],a:0,
+      why:'Protons and neutrons are packed in the nucleus. Electrons are about 2000 times lighter, so the nucleus holds nearly all the mass.'},
+    {c:'ni-parts',q:'A scientist fires many tiny, fast pieces at a very, very thin sheet of metal. What do most of them do?',
+      opts:[{t:'They bounce off, as atoms are solid all through',m:'ni-solid-ball'},'They fly through, as atoms are mostly empty',{t:'They hit a nucleus, as it fills each atom',m:'ni-big-middle'}],a:1,
+      why:'An atom is mostly empty space, with a very tiny nucleus. Most of the fast pieces miss every nucleus and fly through.'},
+    {type:'num',c:'ni-count',q:'A neutral atom has 8 electrons and 9 neutrons. How many protons does it have? Dial the number.',
+      a:8,unit:'protons',min:0,max:30,step:1,wrong:{'17':'ni-count-all'},
+      why:'A neutral atom has as many protons as electrons, so there are 8. The neutrons have no charge and need no partner.'},
+    {c:'ni-count',q:'A carbon atom has 6 protons, 6 neutrons and 6 electrons. It gains one extra neutron. What is it now?',
+      opts:['Still carbon, with no overall charge',{t:'A new element, as it gained a piece',m:'ni-neutrons-decide'},'Still carbon, but now it is negative'],a:0,
+      why:'It still has 6 protons, so it is still carbon. A neutron has no charge, so 6 plus and 6 minus still cancel.'},
   ],
 
   /* extra questions used later as spaced warm-ups (earlier chapters only; must make sense without the toy) */

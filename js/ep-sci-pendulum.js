@@ -19,43 +19,43 @@ NEXT.concept({id:'pd-length',name:'The period depends on the string length, not 
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'pd-heavy-faster',c:'pd-length',
-  kid:'Lots of people think a heavier pigeon swings faster, because heavy things seem to fall faster. But gravity pulls a heavy pigeon harder AND a heavy pigeon is harder to get moving. The two cancel out. In the toy, 50 g, 100 g and 200 g all took the same time.',
+  kid:'It is easy to think a heavier pigeon swings faster, as heavy things seem to fall faster. But gravity pulls a heavy pigeon harder AND a heavy pigeon is harder to get moving. The two cancel out. In the toy, 50 g, 100 g and 200 g all took the same time.',
   parent:'Your child may think a heavier weight on a pendulum swings faster, because heavy things seem to fall quickly in daily life. For a pendulum the mass does not change the period.',
   talk:'Ask: “Two children of different weights sit on identical swings. Does the heavier one go back and forth faster?” (No. Try it at the park, and count swings in 20 seconds.)'});
 NEXT.misc({id:'pd-heavy-slower',c:'pd-length',
-  kid:'Lots of people think a heavier pigeon swings more slowly, because it is harder to move. It IS harder to move, but gravity also pulls it down harder. The two cancel out, so the period stays the same. In the toy, 50 g, 100 g and 200 g all took the same time.',
+  kid:'In the toy, 50 g, 100 g and 200 g all took the same time. A heavier pigeon IS harder to move, but gravity also pulls it down harder. The two cancel out, so the period stays the same.',
   parent:'Your child may think a heavier weight swings more slowly because it is harder to move. The extra pull of gravity on it exactly makes up for that, so the period stays the same.',
   talk:'Ask: “Tie a coin to a string and swing it. Now tape a second coin on top. Does it swing slower? Count the swings in 20 seconds each time.” (About the same.)'});
 NEXT.misc({id:'pd-wide-longer',c:'pd-length',
-  kid:'Lots of people think a wider swing takes longer, because the pigeon travels farther. But on a wider swing it also moves faster, so one swing takes about the same time. In the toy, the small swing and the wider swing gave the same period.',
+  kid:'You are not alone if you think a wider swing takes longer, as the pigeon travels farther. But on a wider swing it also moves faster, so one swing takes about the same time. In the toy, the small swing and the wider swing gave the same period.',
   parent:'Your child may think a wider swing takes more time because it covers more distance. For small swings the period does not depend on the width, because the pendulum moves faster on a wider swing.',
   talk:'Ask: “Time 20 small swings of a key on a string, then 20 wider ones. Which took longer?” (About the same. Keep the swings small.)'});
 NEXT.misc({id:'pd-wide-faster',c:'pd-length',
-  kid:'Lots of people think a wider swing is quicker, because the pigeon starts higher and builds up more speed. It does go faster, but it also has farther to go. The two cancel, so one swing takes about the same time. In the toy, a small and a wider swing took the same time.',
+  kid:'On a wider swing the pigeon starts higher and goes faster, but it also has farther to go. The two cancel, so one swing takes about the same time. In the toy, a small and a wider swing took the same time.',
   parent:'Your child may think a wider swing takes less time because it reaches a higher speed. The extra speed is used up covering the extra distance, so for small swings the period stays the same.',
   talk:'Ask: “A wide swing goes faster. But does it also have a longer way to go? So which wins?” (They cancel out: the same time.)'});
 NEXT.misc({id:'pd-half-swing',c:'pd-period',
-  kid:'Lots of people count every trip from one side to the other as one swing. But ONE full swing is out AND back, to where it started. Counting both sides gives twice as many swings, and a period that is only half as big as it should be.',
+  kid:'ONE full swing is out AND back, to where it started. Count each trip from one side to the other, and you get twice as many swings. Then the period is only half as big as it should be.',
   parent:'Your child may count each trip from one side to the other as a whole swing. A full swing is there and back again. Counting both sides gives twice as many swings and a period half the real size.',
   talk:'Ask: “Put your finger on the right side. Trace one full swing. Where must your finger be before you say ONE?” (Back on the right side.)'});
 NEXT.misc({id:'pd-fast-thumb',c:'pd-period',
-  kid:'Lots of people think a quick thumb can time one swing perfectly. But everybody is late, even Khala Zara. The delay is about 0.2 s, and it changes a little each time. On a swing of 2 s, that is one tenth of the whole time.',
+  kid:'Many people first think a quick thumb can time one swing perfectly. But everybody is late, even Khala Zara. The delay is about 0.2 s, and it changes a little each time. On a swing of 2 s, that is one tenth of the whole time.',
   parent:'Your child may think that being quick and careful removes the timing mistake. Human reaction time is about 0.2 seconds and cannot be removed. Timing many swings makes it matter less.',
   talk:'Ask: “Hold a ruler upright and let a friend catch it between finger and thumb when you drop it without warning. How far did it fall first?” (About 20 cm is about 0.2 seconds, a typical reaction time.)'});
 NEXT.misc({id:'pd-no-divide',c:'pd-period',
-  kid:'Lots of people forget to divide, and call the whole time the period. But the period is the time for ONE swing. In the toy, 20 swings took about 40 s, so one swing took about 40 divided by 20, which is 2 s.',
+  kid:'The period is the time for ONE swing, not the whole time. In the toy, 20 swings took about 40 s, so one swing took about 40 divided by 20, which is 2 s.',
   parent:'Your child may give the total time of many swings as the period, and forget to divide by the number of swings.',
   talk:'Ask: “You run 5 laps in 10 minutes. How long is one lap, on average?” (2 minutes. Dividing again.)'});
 NEXT.misc({id:'pd-more-more-error',c:'pd-period',
-  kid:'Lots of people think timing more swings means more mistakes. But your thumb makes a mistake only twice: once to start the watch and once to stop it. That is true for 1 swing or 20. So 20 swings share the same small mistake, and each swing only gets a twentieth of it.',
+  kid:'A common idea is that timing more swings means more mistakes. But your thumb makes a mistake only twice: once to start the watch and once to stop it. That is true for 1 swing or 20. So 20 swings share the same small mistake, and each swing only gets a twentieth of it.',
   parent:'Your child may think timing many swings adds a mistake for every swing. The starting and stopping mistakes happen only once, and dividing by the number of swings shares them out.',
   talk:'Ask: “If your thumb is 0.2 seconds late once, how much is that for each swing if you timed 20 swings? And if you timed only 1?” (0.01 seconds each, against 0.2 seconds.)'});
 NEXT.misc({id:'pd-double-double',c:'pd-length',
-  kid:'Lots of people think a string 4 times as long gives a period 4 times as long. It does not! In the toy, a string 4 times as long (25 cm to 100 cm) made the period only 2 times as long. It went from 1.0 s to 2.0 s.',
+  kid:'A string 4 times as long (25 cm to 100 cm) made the period only 2 times as long in the toy. It went from 1.0 s to 2.0 s. So 4 times the string does not give 4 times the period.',
   parent:'Your child may expect the period to grow in step with the length. It grows more slowly: four times the length gives only twice the period.',
   talk:'Ask: “A string of 25 cm swings in 1 second. About how long for a string 4 times as long?” (Only 2 seconds. Test it with a key on a string.)'});
 NEXT.misc({id:'pd-nothing-matters',c:'pd-length',
-  kid:'Lots of people who learn that the mass does not change the period think that NOTHING does. But the length of the string does. In the toy, strings of 25 cm, 100 cm and 225 cm gave 1.0 s, 2.0 s and 3.0 s.',
+  kid:'Mass does not change the period, so it can seem that NOTHING does. But the length of the string does. In the toy, strings of 25 cm, 100 cm and 225 cm gave 1.0 s, 2.0 s and 3.0 s.',
   parent:'Your child may think that because the mass does not matter, no change makes a difference. The length of the string does matter.',
   talk:'Ask: “Which changes the time of a swing: the weight, the width of the swing or the string length?” (The string length.)'});
 
@@ -382,6 +382,21 @@ NEXT.episode({
     {type:'num',hard:true,c:'pd-length',q:'A pendulum with a 225 cm string has a period of 3 seconds. A pendulum with a string 4 times as long (900 cm) would have a period of how many seconds? Dial the seconds.',
       a:6,unit:'seconds',min:0,max:15,step:1,wrong:{'12':'pd-double-double','3':'pd-nothing-matters'},
       why:'A longer string takes longer, but not in step. 4 times the string gives only 2 times the period, so 3 s becomes 6 s. A period of 12 s would need a string 16 times as long. And 3 s again would mean the length did not matter, but it does.'}
+  ],
+
+  more:[
+    {type:'num',c:'pd-period',q:'A long pendulum makes 10 full swings in 30 seconds. What is its period? Dial the seconds.',
+      a:3,unit:'seconds',min:0,max:40,step:1,wrong:{'30':'pd-no-divide'},
+      why:'The period is the time for ONE swing: 30 ÷ 10 = 3 seconds. The 30 seconds is the time for all ten.'},
+    {c:'pd-period',q:'Noor lets the pigeon go from the left side. When has it made ONE full swing?',
+      opts:[{t:'When it first reaches the right side',m:'pd-half-swing'},'When it gets back to the left side again','When it passes the middle the first time'],a:1,
+      why:'One full swing is out AND back, to where it started. Reaching the other side is only half a swing.'},
+    {c:'pd-length',q:'Sami wants a pendulum to tick more slowly, with a longer period. What should he change?',
+      opts:[{t:'Hang a heavier weight on it',m:'pd-heavy-slower'},{t:'Let it swing a tiny bit wider',m:'pd-wide-longer'},'Hang it from a longer string'],a:2,
+      why:'Only the string length changes the period here: a longer string gives a longer period. The mass and a slightly wider swing do not.'},
+    {type:'num',c:'pd-length',q:'A pendulum with a 100 g weight has a period of 2 seconds. Noor swaps it for a 200 g weight on the same length of string. What is the period now?',
+      a:2,unit:'seconds',min:0,max:10,step:1,wrong:{'4':'pd-heavy-slower','1':'pd-heavy-faster'},
+      why:'The period stays 2 seconds. It depends on the length of the string, not on the mass.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */

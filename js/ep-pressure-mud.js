@@ -42,35 +42,35 @@ NEXT.concept({id:'pr-liquid',name:'Water pressure grows with depth and pushes ev
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'pr-heavy-deeper',c:'pr-force-area',
-  kid:'Lots of people think the heavier thing always sinks in deeper. But the weight is shared out over the area that touches the ground. In the toy, Sami (250 N) pressed with only '+P_SAMI+' N per cm². The much lighter crate (60 N on small feet) pressed with '+P_CRATE+'.',
+  kid:'It is easy to think the heavier thing always sinks in deeper. But the weight is shared out over the area that touches the ground. In the toy, Sami (250 N) pressed with only '+P_SAMI+' N per cm². The much lighter crate (60 N on small feet) pressed with '+P_CRATE+'.',
   parent:'Your child may think only the weight decides how deep something sinks, and forget the area it stands on.',
   talk:'Ask: “A heavy elephant or a thin high heel: which can sink into soft ground? What matters besides the weight?”'});
 NEXT.misc({id:'pr-area-only',c:'pr-force-area',
-  kid:'Lots of people think only the size of the foot matters. But the weight matters too. In the toy, Biscuit and the crate stand on the same small area. The crate weighs twice as much, so it presses twice as hard: '+P_CRATE+' against '+P_BISC+' N per cm².',
+  kid:'The weight matters too, not only the size of the foot. In the toy, Biscuit and the crate stand on the same small area. The crate weighs twice as much, so it presses twice as hard: '+P_CRATE+' against '+P_BISC+' N per cm².',
   parent:'Your child may think a small area always means a big pressure, forgetting that the size of the force matters as well.',
   talk:'Ask: “Two things stand on the same small area, one light and one heavy. Which presses harder, and how do you know?”'});
 NEXT.misc({id:'pr-bigger-area',c:'pr-force-area',
-  kid:'Lots of people think a bigger base presses harder, because more of it touches the ground. But the same weight spread over a bigger area is shared out, so each square centimetre gets a smaller push. In the toy, the crate on 200 cm² pressed with only '+P_BOARD+' N per cm², and on 20 cm² with '+P_CRATE+'.',
+  kid:'Many people first think a bigger base presses harder, as more of it touches the ground. But the same weight spread over a bigger area is shared out, so each square centimetre gets a smaller push. In the toy, the crate on 200 cm² pressed with only '+P_BOARD+' N per cm², and on 20 cm² with '+P_CRATE+'.',
   parent:'Your child may have the area upside down, thinking that more area gives more pressure.',
   talk:'Ask: “Why do we spread a plank over thin ice or soft mud? Does the plank make the push bigger or smaller on each bit of the ground?”'});
 NEXT.misc({id:'pr-snowshoe-lighter',c:'pr-force-area',
-  kid:'Lots of people think snowshoes make you weigh less. But you weigh exactly the same. A wide shoe only spreads your weight over a bigger area, so each square centimetre of snow gets a smaller push.',
+  kid:'In snowshoes you weigh exactly the same as before. A wide shoe only spreads your weight over a bigger area, so each square centimetre of snow gets a smaller push.',
   parent:'Your child may think wide shoes, skis or tracks reduce the weight, instead of reducing the pressure by spreading it.',
   talk:'Ask: “If you stand on the bathroom scales wearing snowshoes, would the reading change? What changes instead?”'});
 NEXT.misc({id:'pr-same-thing',c:'pr-force-area',
-  kid:'Lots of people think pressure is just another word for weight or force. But pressure is the push on each square centimetre: force ÷ area. The same weight can make a big pressure or a small one, depending on the area.',
+  kid:'A common idea is that pressure is just another word for weight or force. But pressure is the push on each square centimetre: force ÷ area. The same weight can make a big pressure or a small one, depending on the area.',
   parent:'Your child may use pressure, force and weight as if they meant the same thing.',
   talk:'Ask: “The crate weighs 60 newtons on its feet and on the board. Is the pressure the same both times? Why not?”'});
 NEXT.misc({id:'pr-multiply',c:'pr-force-area',
-  kid:'Lots of people multiply the force and the area. But the force is SHARED OUT over the area, so you divide: pressure = force ÷ area. A bigger area must give a smaller pressure, so multiplying cannot be right.',
+  kid:'Picture the force being SHARED OUT over the area. Sharing means you divide: pressure = force ÷ area. A bigger area must give a smaller pressure, so multiplying cannot be right.',
   parent:'Your child may multiply the force by the area instead of dividing.',
   talk:'Ask: “If you spread the same weight over a bigger area, should the answer get bigger or smaller? Which sum does that: times or divide?”'});
 NEXT.misc({id:'pr-down-only',c:'pr-liquid',
-  kid:'Lots of people think water only pushes down, or pushes down hardest. But at any one depth, water pushes the same in every direction: up, down and sideways. In the toy, the gauge read the same facing up, sideways and down.',
+  kid:'Water does not only push down. At any one depth, it pushes the same in every direction: up, down and sideways. In the toy, the gauge read the same facing up, sideways and down.',
   parent:'Your child may think liquid pressure acts only downwards, instead of equally in all directions at one depth.',
   talk:'Ask: “When you dive to the bottom of a pool, where do you feel the water pressing: on your head only, or all round your ears?”'});
 NEXT.misc({id:'pr-same-depth',c:'pr-liquid',
-  kid:'Lots of people think the water pressure is the same at every depth. But the deeper you go, the more water is above you. In the toy, the gauge read 1 N per cm² at 1 m, 3 at 3 m and 5 at 5 m.',
+  kid:'At first it can seem that water pressure is the same at every depth. But the deeper you go, the more water is above you. In the toy, the gauge read 1 N per cm² at 1 m, 3 at 3 m and 5 at 5 m.',
   parent:'Your child may think water pressure does not change with depth.',
   talk:'Ask: “Why do your ears feel more at the bottom of the deep end than the shallow end? What is above you in each place?”'});
 
@@ -405,7 +405,7 @@ NEXT.episode({
       bank:[{t:'weight',m:'pr-same-thing'},'pressure','mass'],a:'pressure',
       why:'Pressure is the push on each square centimetre: force ÷ area. Weight is the pull of gravity on the whole object, and mass is how much stuff it is made of. The same weight can make a big pressure or a small one.'},
     {c:'pr-force-area',uses:['pressure'],q:'Three things stand on soft sand. An elephant: 40 000 N on 4 000 cm². A hamster: 1 N on 1 cm². Zara in thin party heels: 500 N on 10 cm². Which one presses hardest on each square centimetre?',
-      opts:[{t:'The elephant, because it is the heaviest',m:'pr-heavy-deeper'},{t:'The hamster, because it has the smallest feet',m:'pr-area-only'},'Zara in thin party heels'],a:2,
+      opts:[{t:'The elephant, because it is the heaviest',m:'pr-heavy-deeper'},{t:'The hamster, because it has the smallest feet',m:'pr-area-only'},'Zara, as her heels press 50 N on each cm²'],a:2,
       why:'Elephant: 40 000 ÷ 4 000 = 10 N per cm². Hamster: 1 ÷ 1 = 1. Zara: 500 ÷ 10 = 50. The elephant is the heaviest and the hamster has the smallest feet, but pressure needs BOTH the weight and the area.'},
     {type:'teach',c:'pr-force-area',uses:['pressure'],q:'(Biscuit asks: “Mrrow? In the snowy mountains, people strap wide snowshoes on their boots. Why?”) What do you teach her?',
       opts:[{t:'Snowshoes make a person weigh a lot less',m:'pr-snowshoe-lighter'},'They spread the weight over a bigger area',{t:'A wide shoe presses harder, so it grips the snow',m:'pr-bigger-area'}],a:1,
@@ -421,16 +421,32 @@ NEXT.episode({
       why:'The weight stays the same, so the area decides. The biggest face down has the biggest area, so the smallest pressure. Standing on the smallest end has the smallest area, so the biggest pressure and the deepest dent.'}
   ],
 
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {type:'num',c:'pr-force-area',uses:['pressure'],q:'A box pushes down with 120 N. Its base covers 40 cm². What is the pressure under it?',
+      a:3,unit:'N per cm²',min:0,max:20,step:1,
+      why:'Pressure = force ÷ area, so 120 ÷ 40 = 3 N on every cm².'},
+    {c:'pr-force-area',uses:['pressure'],q:'You push on a nail with the same push two ways: point down, then flat head down. Which way makes the bigger pressure on the wood?',
+      opts:[{t:'The flat head, as more of it touches',m:'pr-bigger-area'},'The point, as its area is very tiny',{t:'Both the same, as the push is the same',m:'pr-same-thing'}],a:1,
+      why:'The same push on a tiny area gives a big pressure. On the wider head it is shared out, so the pressure is small.'},
+    {type:'num',c:'pr-liquid',uses:['pressure'],q:'Water pressure grows by about 1 N per cm² for each metre. How much bigger is it 9 m down than 4 m down?',
+      a:5,unit:'N per cm²',min:0,max:30,step:1,wrong:{'0':'pr-same-depth'},
+      why:'At 9 m it is about 9 N per cm², and at 4 m about 4. The difference is 9 − 4 = 5.'},
+    {c:'pr-liquid',uses:['pressure'],q:'Think of one spot 3 m down in a swimming pool. Which way does the water push there?',
+      opts:['In every direction, with the same pressure',{t:'Only downwards, from the water above it',m:'pr-down-only'},'Only sideways, towards the walls of the pool'],a:0,
+      why:'At any one depth, water pushes the same up, down and sideways.'}
+  ],
+
   /* extra questions used later as spaced warm-ups: they look back at EARLIER World 1 chapters (weight, forces, density, distance-time graphs) and need no toy */
   recall:[
     {type:'num',c:'mw-weight',uses:['weight','mass'],q:'A sack of rice has a mass of 5 kg. About how many newtons does it weigh on Earth?',
       a:50,unit:'N',min:0,max:100,step:5,wrong:{'5':'mw-copy-number'},
       why:'On Earth, each kilogram is pulled with about 10 N. So 5 kg weighs about 5 × 10 = 50 N. Copying the number (5 N) mixes up mass, in kilograms, with weight, in newtons.'},
     {c:'fo-balanced',uses:['balanced','force'],q:'Noor’s scooter rolls along a flat path at a steady speed. Which statement about the forces on it is true?',
-      opts:[{t:'The forwards force is bigger, or it would slow down',m:'fo-steady-needs-more'},'The forwards and backwards forces are balanced',{t:'There are no forces, because the speed is not changing',m:'fo-no-forces'}],a:1,
+      opts:[{t:'The forwards force is bigger, or it would slow down',m:'fo-steady-needs-more'},'The forwards force and the backwards force are balanced',{t:'There are no forces, because the speed is not changing',m:'fo-no-forces'}],a:1,
       why:'A steady speed means the speed is not changing, so the forces are balanced: forwards and backwards are equal. The forces are still there, and they cancel out. A bigger forwards force would make the scooter speed up.'},
     {c:'dn-float',uses:['density'],q:'A big, heavy log floats on a pond. Why?',
-      opts:[{t:'Wood is a light material, and light things float',m:'dn-heavy-sinks'},{t:'Big things float, because they hold more air',m:'dn-size-decides'},'It is less dense than water'],a:2,
+      opts:[{t:'Wood is a light material, and light things float',m:'dn-heavy-sinks'},{t:'Big things float, because they hold more air',m:'dn-size-decides'},'The log is less dense than the water it is in'],a:2,
       why:'A thing floats if its density is less than the density of water (1 g in each cm³). Wood is less dense than water. The log is big and heavy, but its mass is not packed tightly. Size and weight do not decide.'},
     {type:'fill',c:'dt-gradient',uses:['stationary','graph'],q:'A flat line on a distance-time graph means the thing is ___.',
       bank:[{t:'moving slowly',m:'dt-flat-slow'},'stationary',{t:'moving steadily'}],a:'stationary',

@@ -18,43 +18,43 @@ NEXT.concept({id:'mt-turn',name:'A motor: a coil that keeps turning',world:'elec
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'mt-copper-still',c:'mt-push',
-  kid:'Lots of people think a copper wire cannot feel a magnet, because copper is not a magnetic material. But the wire does not need to be magnetic. A current makes its OWN magnetic field, and that field and the magnet’s field push on each other.',
+  kid:'A current makes its OWN magnetic field. That field and the magnet’s field push on each other. So the wire does not need to be magnetic, and copper works.',
   parent:'Your child may think a magnet only affects iron-like materials, so a copper wire with a current would feel nothing.',
   talk:'Ask: “Last time, a copper wire made a compass needle swing. So can a current make a magnetic field? What do two magnetic fields do to each other?”'});
 NEXT.misc({id:'mt-pulled-pole',c:'mt-push',
-  kid:'Lots of people think the poles pull a wire or a coil towards them, like a magnet pulls a paperclip. But the push on a wire with a current is SIDEWAYS. It is at a right angle to the field, not towards the north pole or the south pole.',
+  kid:'It is easy to think the poles pull a wire or coil towards them, like a magnet pulls a paperclip. But the push on a wire with a current is SIDEWAYS. It is at a right angle to the field, not towards the north pole or the south pole.',
   parent:'Your child may think a magnet pulls a wire or coil towards a pole, like iron, instead of pushing it sideways.',
   talk:'Ask: “A magnet pulls a paperclip straight towards it. Does the wire move that way too? Look at the green arrows in the toy: which way do they point compared with the magnets?”'});
 NEXT.misc({id:'mt-always-same',c:'mt-push',
-  kid:'Lots of people think the push always goes the same way once the magnet is in place. But reverse the current and the push flips. Swap the magnet’s poles and the push flips too. That is why a toy motor spins the other way when you swap its battery wires.',
+  kid:'Swap a toy motor’s battery wires and it spins the other way. Reversing the current flips the push. Swapping the magnet’s poles flips it too.',
   parent:'Your child may think the direction of the push cannot be changed, or depends only on the magnet.',
   talk:'Ask: “If we swap the two wires on the battery of a toy motor, what happens to the way it spins? Why?”'});
 NEXT.misc({id:'mt-double-flip',c:'mt-push',
-  kid:'Lots of people think the push is still flipped after two changes, because each change flips it. But one flip swaps the direction, and a second flip swaps it back. Reverse the current AND swap the poles, and the push goes the way it started.',
+  kid:'One flip swaps the direction, and a second flip swaps it back. So if you reverse the current AND swap the poles, the push goes the way it started.',
   parent:'Your child may think that reversing both the current and the magnet makes the push go the opposite way, instead of cancelling.',
   talk:'Ask: “You turn round to face the other way. Then you turn round to face the other way again. Which way are you facing now?” Link this to the two flips.'});
 NEXT.misc({id:'mt-size-same',c:'mt-push',
-  kid:'Lots of people think the push stays the same size, whatever you change. But a bigger current, a stronger magnet or more turns of wire each make the push bigger. Double one of them and the push doubles.',
+  kid:'At first it can seem that the push stays the same size, whatever you change. But a bigger current, a stronger magnet or more turns of wire each make the push bigger. Double one of them and the push doubles.',
   parent:'Your child may think the current, the magnet’s strength and the number of turns do not change the size of the push.',
   talk:'Ask: “How would you make a toy fan spin faster? Which things could you change: the battery, the magnet or the wire?”'});
 NEXT.misc({id:'mt-both-up',c:'mt-turn',
-  kid:'Lots of people think both sides of the coil are pushed the same way. But the current goes round the loop, so it goes OPPOSITE ways in the two sides. One side is pushed up and the other is pushed down, and that is what turns the coil.',
+  kid:'Follow the current round the coil: it goes OPPOSITE ways in the two sides. So one side is pushed up and the other is pushed down, and that is what turns the coil.',
   parent:'Your child may think both sides of the coil are pushed the same way, which would lift it, not turn it.',
   talk:'Ask: “If you push the left side of a seesaw down and the right side up, what happens? Why does a coil need pushes in opposite directions?”'});
 NEXT.misc({id:'mt-no-ring-ok',c:'mt-turn',
-  kid:'Lots of people think the coil would still spin without the split ring, because the push never stops. But with a plain ring the current never flips. Past the upright spot the push pulls the coil BACK, so it wobbles and stops.',
+  kid:'Many people first think the coil would still spin without the split ring. But with a plain ring the current never flips. Past the upright spot the push pulls the coil BACK, so it wobbles and stops.',
   parent:'Your child may think a motor works without a commutator, because there is still a current and a magnet.',
   talk:'Ask: “A cyclist pushes a pedal down. What if he kept pushing DOWN while the pedal came back up? What does the split ring fix?”'});
 NEXT.misc({id:'mt-ring-faster',c:'mt-turn',
-  kid:'Lots of people think the commutator makes the motor stronger or faster. But it does not change the size of the push. It only flips the current every half turn, so the push keeps turning the coil the same way. Without it, the coil stops.',
+  kid:'The commutator does not change the size of the push, so it adds no strength or speed. It only flips the current every half turn, so the push keeps turning the coil the same way. Without it, the coil stops.',
   parent:'Your child may think the commutator speeds the motor up, instead of keeping the coil turning one way.',
   talk:'Ask: “What does the split ring change: the size of the push, or the direction of the current? What happens to the coil when it is missing?”'});
 NEXT.misc({id:'mt-energy-backwards',c:'mt-turn',
-  kid:'Lots of people mix up a motor with the opposite job. A motor uses electricity to make movement. (Making electricity from movement is a different job, and a story for another day.)',
+  kid:'A motor uses electricity to make movement. It is easy to mix this up with the opposite job. (Making electricity from movement is a different job, and a story for another day.)',
   parent:'Your child may say a motor changes movement into electricity, mixing up a motor with a generator.',
   talk:'Ask: “What goes INTO a toy fan motor: a battery or a spinning blade? What comes OUT?”'});
 NEXT.misc({id:'mt-makes-energy',c:'mt-turn',
-  kid:'Lots of people think a motor makes energy for free. But a motor only CHANGES the battery’s electrical energy into movement, and a little warmth. When the battery has no energy left, the motor stops.',
+  kid:'Watch what happens when the battery has no energy left: the motor stops. A motor makes no free energy. It only CHANGES the battery’s electrical energy into movement, and a little warmth.',
   parent:'Your child may think a motor creates new energy, so the battery would never run out.',
   talk:'Ask: “Why does a toy car stop after a while? Where did the energy go?”'});
 
@@ -423,10 +423,10 @@ NEXT.episode({
       bank:['battery','motor','commutator'],a:'motor',
       why:'A motor uses electricity to make something spin. The battery gives it the energy, and the commutator is the split ring inside the motor that keeps the coil turning.'},
     {c:'mt-push',uses:['battery'],q:'A wire with a current is pushed UP in a magnet’s field. Sami reverses the battery, so the current goes the other way round. What happens to the push?',
-      opts:[{t:'It stays up, because the magnet has not changed',m:'mt-always-same'},'It flips, and the wire is pushed DOWN',{t:'It stops, because the current is going backwards'}],a:1,
+      opts:[{t:'It stays up, as the magnet has not changed',m:'mt-always-same'},'It flips over, so the wire is now pushed DOWN',{t:'It stops, as the current is going backwards'}],a:1,
       why:'Reversing the current flips the push, so the wire is pushed down. Swapping the magnet’s poles would flip it too. In the toy, pressing Reverse the battery made the coil turn the other way.'},
     {type:'teach',c:'mt-turn',uses:['coil'],q:'(Biscuit asks: “Mrrow? The coil has TWO sides in the magnet. Why does it turn round, and not just lift up?”) What do you teach her?',
-      opts:['One side is pushed up, the other down',{t:'Both sides are pushed up, so it rolls over',m:'mt-both-up'},{t:'The nearest pole keeps pulling it round',m:'mt-pulled-pole'}],a:0,
+      opts:['One side is pushed up and the other down',{t:'Both sides go up, so it rolls over',m:'mt-both-up'},{t:'The nearest pole keeps pulling it round',m:'mt-pulled-pole'}],a:0,
       why:'The current goes round the loop, so it goes opposite ways in the two sides. One side is pushed up and the other is pushed down, and that turns the coil. In the toy, the green arrows on the two sides pointed opposite ways.'},
     {type:'order',c:'mt-turn',uses:['commutator'],q:'Put the steps in order, from switching ON to the coil turning all the time.',
       items:['Switch ON: a current goes round the coil','The two sides are pushed opposite ways','The coil turns until it is upright','The commutator flips the current','The pushes keep turning the coil']
@@ -439,10 +439,18 @@ NEXT.episode({
       why:'Without the split ring the current never flips, so past the upright spot the push pulls the coil back. In the toy, with the ring taken off, the coil swung upright, wobbled and stopped. The ring does not change the size of the push. It changes its direction.'}
   ],
 
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {type:'num',c:'mt-push',q:'In the toy, push = amps × magnet strength × turns. A motor has 3 amps, magnet strength 3 and 2 turns. What is the push on each side?',a:18,unit:'units',min:0,max:60,step:1,why:'Multiply all three: 3 × 3 × 2 = 18 units.'},
+    {c:'mt-push',q:'A wire with a current sits between two magnets. Zara puts in stronger magnets. What happens to the push?',opts:[{t:'The push stays the same size',m:'mt-size-same'},{t:'The push turns towards a pole',m:'mt-pulled-pole'},'The push gets bigger than before'],a:2,why:'A stronger magnet makes a bigger push. The push is still sideways, not towards a pole.'},
+    {c:'mt-turn',q:'A spinning motor’s coil has just made another half turn. What does the commutator do?',opts:['It flips the current, to keep the coil turning',{t:'It makes the push bigger, to speed the coil up',m:'mt-ring-faster'},'It stops the current, to give the coil a rest'],a:0,why:'Without the flip, the push would pull the coil back. The commutator flips the current every half turn, so the coil keeps turning the same way.'},
+    {c:'mt-turn',q:'A small motor runs a toy boat all day, then stops because the battery is flat. What has happened?',opts:[{t:'The motor has used up the energy it made',m:'mt-makes-energy'},'The battery has no more energy to give','The commutator has no more energy to make'],a:1,why:'A motor does not make energy. It only changes the battery’s energy into movement and a little warmth.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
   recall:[
     {c:'mt-push',q:'A copper rod between two magnets swings to the LEFT when the switch is ON. Noor reverses the battery AND swaps the magnets over. Which way does the rod swing now?',
-      opts:[{t:'To the RIGHT, because both changes flip the push',m:'mt-double-flip'},{t:'It does not swing, because the changes fight'},'To the LEFT again, because the flips cancel'],a:2,
+      opts:[{t:'To the RIGHT, because both changes flip the push',m:'mt-double-flip'},{t:'It does not swing: the changes fight'},'To the LEFT again, because the flips cancel'],a:2,
       why:'Reversing the current flips the push. Swapping the poles flips it too. Two flips swap the direction twice, so the rod swings the way it did at the start.'},
     {type:'fill',c:'mt-turn',uses:['commutator'],q:'In a toy car’s motor, the split ring that flips the current every half turn is called the ___.',
       bank:['resistor','commutator','magnet'],a:'commutator',

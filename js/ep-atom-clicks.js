@@ -16,7 +16,7 @@ PL.word({id:'geiger-counter',w:'Geiger counter',say:'GY-ger COUNT-er',room:'5.2'
   ur:'گائیگر کاؤنٹر',
   formal:'A Geiger counter detects ionising radiation. The Geiger-Müller tube holds a gas at low pressure. When radiation enters the tube it ionises the gas and a short pulse of current flows. The pulses are counted, and can be heard as clicks. The result is a count rate, for example in counts per minute. A Geiger counter does not detect every particle or ray that passes, especially gamma rays.'});
 PL.word({id:'background-radiation',w:'background radiation',say:'BAK-ground ray-dee-AY-shun',room:'5.2',
-  mean:'The tiny amount of radioactive radiation that is always around us. It comes from rocks, soil, air, food and space. It is natural, and harmless in these tiny amounts.',
+  mean:'The tiny amount of radioactive radiation that is always around us. It comes from rocks, soil, air, food and space. It is natural, and the risk from these tiny amounts is very low.',
   ex:'Even in the cellar, the counter clicked about 16 times a minute because of background radiation.',
   root:'The background is what is all around the main thing, like a quiet hum behind a conversation. This radiation is always there in the background.',
   ur:'پس منظر کی تابکاری',
@@ -24,7 +24,7 @@ PL.word({id:'background-radiation',w:'background radiation',say:'BAK-ground ray-
 
 /* ---------- the ideas ---------- */
 NEXT.concept({id:'ck-background',name:'Background radiation: unstable atoms are all around us',world:'atom',room:'5.2',
-  sum:'A radioactive atom has an unstable nucleus. One day it changes by itself and throws out a particle or ray, and a Geiger counter clicks when one gets into its tube. Even with nothing special near it, the counter clicks about 24 times a minute on the roof. This is background radiation: it comes from rocks, soil, air, food and space. It is natural, always there, and harmless in these tiny amounts. In Zara’s house the granite doorstep clicks more and the cellar clicks less.',
+  sum:'A radioactive atom has an unstable nucleus. One day it changes by itself and throws out a particle or ray, and a Geiger counter clicks when one gets into its tube. Even with nothing special near it, the counter clicks about 24 times a minute on the roof. This is background radiation: it comes from rocks, soil, air, food and space. It is natural, always there, and very low risk in these tiny amounts. In Zara’s house the granite doorstep clicks more and the cellar clicks less.',
   dinner:'A Geiger counter keeps clicking in an empty cellar with nothing special near it. Is it broken? Where do the clicks come from? (It is not broken. Natural radioactive atoms in the walls, air and food, and rays from space, set it off. This is background radiation.)',
   home:'There is nothing to touch or collect for this one, and never go looking for radioactive things. Instead, with a grown-up, watch a short video of a Geiger counter in a school lab. Notice how it clicks even when nothing special is near it, and ask your science teacher if you can hear a real one.'});
 NEXT.concept({id:'ck-random',name:'The clicks are random: use an average of several minutes',world:'atom',room:'5.2',
@@ -34,35 +34,35 @@ NEXT.concept({id:'ck-random',name:'The clicks are random: use an average of seve
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ck-broken',c:'ck-background',
-  kid:'Lots of people think a counter that clicks with nothing near it must be broken. But it is working perfectly! It is hearing natural background radiation. In the toy it clicked in every place, and a different amount in different places.',
+  kid:'A counter that clicks with nothing near it is working perfectly! It is hearing natural background radiation. In the toy it clicked in every place, and a different amount in different places.',
   parent:'Your child may think a Geiger counter that clicks when nothing special is near it is faulty, rather than detecting natural background radiation.',
   talk:'Ask: “The counter clicked in the cellar and on the roof. If it were just broken, would it click a different amount in different places? Did it?”'});
 NEXT.misc({id:'ck-needs-source',c:'ck-background',
-  kid:'Lots of people think every click means a special radioactive thing is close by. But natural radioactive atoms are in rocks, soil, air and food, and rays come from space too. A few clicks every minute are normal, and the toy counter clicked everywhere.',
+  kid:'It is easy to think every click means a special radioactive thing is close by. But natural radioactive atoms are in rocks, soil, air and food, and rays come from space too. A few clicks every minute are normal, and the toy counter clicked everywhere.',
   parent:'Your child may think that every click means a radioactive source is hidden nearby, instead of there being a natural level of background radiation everywhere.',
   talk:'Ask: “If the counter only clicked near a special thing, what would it do in an empty room? What did the toy counter do in the cellar?”'});
 NEXT.misc({id:'ck-sun',c:'ck-background',
-  kid:'Lots of people think the clicks come from sunshine. But ordinary sunlight does not set off a Geiger counter. Some background rays do come from space, but many come from the ground and the air. In the toy, the sunny roof gave fewer clicks than the granite doorstep.',
+  kid:'In the toy, the sunny roof gave fewer clicks than the granite doorstep. Ordinary sunlight does not set off a Geiger counter. Some background rays do come from space, but many come from the ground and the air.',
   parent:'Your child may think background radiation comes from the Sun or from sunlight, rather than mostly from rocks, soil, air and food, with a part from space.',
   talk:'Ask: “The counter still clicked in the cellar, where no sunshine reaches. So can the Sun be the only reason for the clicks?”'});
 NEXT.misc({id:'ck-deep-most',c:'ck-background',
-  kid:'Lots of people think a deep, dark place must give the most clicks. But in Zara’s house the cellar gave the FEWEST. Its thick floor blocks some of the rays that come down from space. (Cellars in other houses can be different.)',
+  kid:'Many people first think a deep, dark place must give the most clicks. But in Zara’s house the cellar gave the FEWEST. Its thick floor blocks some of the rays that come down from space. (Cellars in other houses can be different.)',
   parent:'Your child may think that a deep, dark place such as a cellar must be the most radioactive. In the toy the cellar had the lowest count, because its thick floor blocks some rays from space. Real cellars can differ, for example if they collect radon, a natural gas.',
   talk:'Ask: “Which place gave the most clicks, and which the fewest? Was it the deepest place that clicked the most?”'});
 NEXT.misc({id:'ck-glow',c:'ck-background',
-  kid:'Lots of people think radioactive things always glow in the dark. But most do not! The granite doorstep has radioactive atoms in it, and it does not glow at all. You cannot see, hear or feel radioactive rays, which is why we use a counter.',
+  kid:'Look at the granite doorstep: it has radioactive atoms in it, and it does not glow at all. Most radioactive things do not glow. You cannot see, hear or feel radioactive rays, which is why we use a counter.',
   parent:'Your child may think that “radioactive” means glowing, or that a radioactive thing can be spotted by its glow.',
   talk:'Ask: “The stone doorstep clicked the most, but did it glow? How can we find out if something is radioactive, if we cannot see it?”'});
 NEXT.misc({id:'ck-danger',c:'ck-background',
-  kid:'Lots of people think anything radioactive is dangerous. But radioactive atoms are in rocks, soil, bananas and even in us, and background radiation is tiny. Harm comes from a LOT of radiation, so the amount matters. You will learn more about that later.',
+  kid:'You are not alone if you think anything radioactive is dangerous. But radioactive atoms are in rocks, soil, bananas and even in us, and background radiation is tiny. Harm comes from a LOT of radiation, so the amount matters. You will learn more later.',
   parent:'Your child may think that anything radioactive, even a banana or a stone step, is dangerous, instead of understanding that the amount matters and background radiation is tiny.',
   talk:'Ask: “There is a little radioactivity in bananas, stone and even in us. Why do we not need to worry about it? What would be different with a very strong source?”'});
 NEXT.misc({id:'ck-food-none',c:'ck-background',
-  kid:'Lots of people think food and living things have no radioactive atoms. But bananas, potatoes, nuts and even our own bodies have a very small amount, mostly of a natural kind of potassium. It is far too little to matter.',
+  kid:'Bananas, potatoes, nuts and even our own bodies have a very small amount of radioactive atoms, mostly of a natural kind of potassium. It is far too little to matter.',
   parent:'Your child may think only rocks or special materials are radioactive and that food and our own bodies contain no radioactive atoms at all.',
   talk:'Ask: “The counter gave about the same near the bananas as on the roof. Does that mean bananas have none at all, or too little for the counter to notice?”'});
 NEXT.misc({id:'ck-one-count',c:'ck-random',
-  kid:'Lots of people think one count tells you the true number. But the counts jump about: in the toy, the same place gave different counts from one minute to the next, and that is normal. An average of several minutes is much steadier.',
+  kid:'At first it can seem that one count tells you the true number. But the counts jump about: in the toy, the same place gave different counts from one minute to the next, and that is normal. An average of several minutes is much steadier.',
   parent:'Your child may think a single count is the true rate, or that a count a little above the usual means a source is near, instead of seeing that counts are random and need averaging.',
   talk:'Ask: “You counted 31 clicks in one minute, and 22 in the next. Which one is right? What could you do to get a better answer?” (Count for several minutes and take the average.)'});
 
@@ -470,14 +470,14 @@ NEXT.episode({
     {who:'zara',face:'cheer',say:'The clicks you hear with nothing special near are {{background-radiation|background radiation}}. It comes from rocks, soil, air, food and even from space. It is natural, and it was here long before us.'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'The granite doorstep clicked the most: granite has a few more radioactive atoms than most rocks. Our cellar clicked the least: its thick floor blocks some rays from space. Cellars in other houses can differ.'},
     {who:'noor',face:'smug',say:'And the bananas? They have a tiny bit of radioactive potassium (a metal found in many foods). The toy gave about <b>'+M_BAN+'</b> near them and <b>'+M_ROOF+'</b> on the roof. That is too close to tell apart. Bananas are safe to eat!'},
-    {who:'zara',face:'happy',say:'Background radiation is tiny, and harmless in these small amounts. Radioactive does NOT mean glowing: you cannot see or feel these rays. A count FAR above the usual, like hundreds a minute, would mean a strong source is near.'}
+    {who:'zara',face:'happy',say:'Background radiation is tiny, and the risk from it is very low. Radioactive does NOT mean glowing: you cannot see or feel these rays. A count FAR above the usual, like hundreds a minute, would mean a strong source is near.'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */
   why:[
     {q:'But why are there radioactive atoms in rocks and soil?',a:'The Earth was made with them. Some kinds of atoms are unstable, and they were mixed into the rocks and soil when the Earth formed. Some change so slowly that billions of years later, many are still waiting. Granite has a few more of them than most rocks. We meet these slow ones again very soon.'},
     {q:'Why does the counter click at random moments, like popcorn, and not like a clock?',a:'Each radioactive nucleus changes at its own moment, and nobody can say when, not even me. There is no timetable. There are a huge number of atoms, so the clicks pop at random moments. But the average stays steady: about '+M_ROOF+' a minute on our roof. That is why we average.'},
-    {q:'Is it dangerous to have a Geiger counter near the bananas, the rocks and us?',a:'The counter is only a listener. It cannot hurt anyone. Background radiation is tiny, and living things have always been surrounded by it, so in such small amounts it is harmless. Strong radioactive things are different, and we will learn why. Children never touch or go looking for radioactive things: only trained grown-ups handle them.'},
+    {q:'Is it dangerous to have a Geiger counter near the bananas, the rocks and us?',a:'The counter is only a listener. It cannot hurt anyone. Background radiation is tiny. Living things have always been surrounded by it, and the risk from such small amounts is very low. Strong radioactive things are different, and we will learn why. Children never touch or go looking for radioactive things: only trained grown-ups handle them.'},
     {q:'What are the rays from space?',a:'Very fast particles come to Earth from the Sun and from stars far, far away. They are called cosmic rays. When they hit the air high above us they make showers of smaller particles, and some of those reach the roof. A thick floor can block some of them, and that is one reason our cellar clicked less.'}
   ],
 
@@ -501,6 +501,22 @@ NEXT.episode({
     {c:'ck-random',uses:['background-radiation'],q:'On the roof the background is about '+M_ROOF+' clicks a minute. Which result would make Zara think a strong radioactive source is close?',
       opts:[{t:'One minute that happens to give 31 clicks',m:'ck-one-count'},'About 300 clicks a minute, minute after minute',{t:'The counter clicks even once or twice in a minute',m:'ck-needs-source'}],a:1,
       why:'A source close to the counter makes the count FAR higher than background, not just a little higher. One minute of 31 is normal, because roof counts jump from about 15 to 35. And a few clicks a minute are always there.'}
+  ],
+
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'ck-background',q:'Zara takes her Geiger counter into a dark cupboard at midnight. Nothing special is in there. What will she hear?',
+      opts:[{t:'No clicks, as there is no sunshine',m:'ck-sun'},'Some clicks, from natural rays around us',{t:'No clicks, as nothing special is near',m:'ck-needs-source'}],a:1,
+      why:'Background radiation comes from rocks, soil, air, food and space. It is there day and night, so the counter still clicks.'},
+    {c:'ck-background',q:'A girl says: “My own body cannot have any radioactive atoms in it.” What is true?',
+      opts:[{t:'She is right: living things have none',m:'ck-food-none'},{t:'Her body has so many that she will glow',m:'ck-glow'},'Her body has a very small amount of them'],a:2,
+      why:'Our bodies have a very small amount of radioactive atoms, and so does some food. It is far too little to matter, and nobody glows.'},
+    {type:'num',c:'ck-random',q:'Noor counts clicks in one place for four minutes: 14, then 19, then 13, then 18. What is the average number of clicks a minute?',
+      a:16,unit:'clicks a minute',min:0,max:80,step:1,
+      why:'Add the counts: 14 + 19 + 13 + 18 = 64. Then divide by the 4 minutes: 64 ÷ 4 = 16 clicks a minute.'},
+    {c:'ck-random',q:'Bilal counts for one minute in the garden and gets 22. Sami counts for one minute in the shed and gets 27. What can they say?',
+      opts:[{t:'The shed must have more, as 27 beats 22',m:'ck-one-count'},'Not sure yet: count more minutes in each','One counter is broken, as they differ'],a:1,
+      why:'Clicks come at random, so one count jumps about. They need the average of several minutes in each place before they compare.'},
   ],
 
   /* extra questions used later as spaced warm-ups (earlier chapters only, and they must make sense without the toy) */

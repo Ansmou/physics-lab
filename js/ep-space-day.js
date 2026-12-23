@@ -19,35 +19,35 @@ NEXT.concept({id:'sd-shadow',name:'The Sun only seems to move: sunrise, sunset a
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sd-orbit-day',c:'sd-spin',
-  kid:'Lots of people think day and night happen because the Earth goes round the Sun once a day. But going round the Sun takes a whole YEAR. Day and night come from the Earth turning on its own axis once every 24 hours.',
+  kid:'Day and night come from the Earth turning on its own axis once every 24 hours. Going round the Sun is a different journey: that takes a whole YEAR, not a day.',
   parent:'Your child may mix up the Earth turning on its axis (one day) with the Earth travelling round the Sun (one year).',
   talk:'Ask: “If the Earth only went round the Sun once a year and never turned, how long would daytime last on one side?” (About half a year! So something must be turning every 24 hours.)'});
 NEXT.misc({id:'sd-moon-covers',c:'sd-spin',
-  kid:'Lots of people think night comes when the Moon covers the Sun, or when clouds hide it. But the Sun is always shining. Night is just the half of the Earth that is turned away from it. We often see the Moon in the daytime sky too.',
+  kid:'It is easy to think night comes when the Moon covers the Sun, or when clouds hide it. But the Sun is always shining. Night is just the half of the Earth that is turned away from it. We often see the Moon in the daytime sky too.',
   parent:'Your child may think night happens because the Moon (or a cloud) blocks the Sun.',
   talk:'Ask: “Have you ever seen the Moon in the sky in the daytime? If the Moon made night by covering the Sun, could that happen?”'});
 NEXT.misc({id:'sd-sun-goes-round',c:'sd-shadow',
-  kid:'Lots of people think the Sun really travels round the Earth. It looks that way from the roof. But the Earth is turning, and that makes the Sun SEEM to move, like trees seem to run past a bus window. To go round us every day, the Sun would have to race about 11 000 km every second.',
+  kid:'Think of a bus window: the trees seem to run past, but it is the bus that moves. The Earth is turning, and that makes the Sun SEEM to move round us. To really go round us every day, the Sun would have to race about 11 000 km every second.',
   parent:'Your child may think the Sun goes round the Earth, because that is what we see. Even adults say “the Sun rises”.',
   talk:'Ask: “In a moving bus, which looks like it is moving: you or the trees? How could the Sun seem to move when it is really us who are moving?”'});
 NEXT.misc({id:'sd-wrong-way',c:'sd-shadow',
-  kid:'Lots of people think the Earth must spin from east to west, because that is the way the Sun seems to go. But it is the other way round. The Earth spins from west to east, so the Sun seems to go from east to west. Trees seem to go backwards when your bus goes forwards, too.',
+  kid:'When your bus goes forwards, the trees seem to go backwards. In the same way, the Earth spins from west to east, so the Sun seems to go from east to west. The spin is the opposite way to the way the Sun seems to go.',
   parent:'Your child may think the Earth turns the same way as the Sun appears to move across the sky. It is the opposite way.',
   talk:'Ask: “From a bus window, when the bus goes forward, which way do the trees seem to go? So if the Sun seems to go east to west, which way are we turning?”'});
 NEXT.misc({id:'sd-feel-spin',c:'sd-spin',
-  kid:'Lots of people think we would feel it if the Earth were spinning. But we only feel bumps, and speeding up and slowing down. The Earth, the air and you all turn together, smoothly and steadily. And one turn takes a whole day. In a smooth plane you do not feel the speed either.',
+  kid:'You are not alone if you think we would feel the Earth spinning. But we only feel bumps, and speeding up and slowing down. The Earth, the air and you all turn together, smoothly and steadily. One turn takes a whole day. In a smooth plane you do not feel the speed either.',
   parent:'Your child may think that because we cannot feel the Earth moving, it cannot be moving.',
   talk:'Ask: “When a train glides along smoothly, how do you know it is moving? What do you feel when it speeds up or brakes?”'});
 NEXT.misc({id:'sd-fling-off',c:'sd-spin',
-  kid:'Lots of people think a spinning Earth would throw us off into space. But gravity, the pull of the Earth on everything near it, holds us down. And the Earth turns very slowly: just one turn a day. Only a FAST spin flings things off, like a playground roundabout going very fast.',
+  kid:'A common idea is that a spinning Earth would throw us off into space. But gravity, the pull of the Earth on everything near it, holds us down. And the Earth turns very slowly: just one turn a day. Only a FAST spin flings things off, like a playground roundabout going very fast.',
   parent:'Your child may worry that spinning would throw people and things off the Earth.',
   talk:'Ask: “Why do you slide off a playground roundabout when it spins fast, but not when it turns slowly? Does the Earth turn fast or slowly?”'});
 NEXT.misc({id:'sd-closer',c:'sd-shadow',
-  kid:'Lots of people think shadows are short at noon because the Sun is closer then. But the Sun is about the same distance away all day (150 million km). At noon it is HIGH in the sky, and a high Sun makes a short shadow.',
+  kid:'Noon shadows are short because the Sun is HIGH in the sky then, and a high Sun makes a short shadow. It is not about distance: the Sun is about the same distance away all day (150 million km).',
   parent:'Your child may think the Sun is nearer at midday, which is why the shadow is short and the day is hottest.',
   talk:'Ask: “Hold a torch high above a pencil, then low down at its side. When is the shadow longer? Did the torch need to come closer?”'});
 NEXT.misc({id:'sd-noon-long',c:'sd-shadow',
-  kid:'Lots of people think shadows are longest at noon, because the Sun is strongest then. But noon shadows are the SHORTEST of the day. Shadows are longest at sunrise and sunset, when the Sun is low.',
+  kid:'Many people first think shadows are longest at noon, because the Sun is strongest then. But noon shadows are the SHORTEST of the day. Shadows are longest at sunrise and sunset, when the Sun is low.',
   parent:'Your child may think the strong midday Sun casts the longest shadow.',
   talk:'Ask: “When is your shadow longest: in the morning, at noon or in the evening? Look at it on the way home from school.”'});
 
@@ -407,11 +407,26 @@ NEXT.episode({
       why:'A quarter of 24 hours is 24 ÷ 4 = 6 hours. That is why the toy’s roof took 6 hours to go from noon, facing the Sun, to sunset at 6 pm.'}
   ],
 
+  more:[
+    {type:'num',c:'sd-spin',q:'The Earth makes one whole rotation every 24 hours. How many hours does it take to make 3 rotations? Dial the hours.',
+      a:72,unit:'hours',min:0,max:200,step:1,
+      why:'Each rotation takes 24 hours, so 3 rotations take 3 × 24 = 72 hours. That is three days and three nights.'},
+    {c:'sd-spin',q:'It is night where Sami lives. Why?',
+      opts:[{t:'The Moon has moved in front of the Sun',m:'sd-moon-covers'},'His side of the Earth is turned away from the Sun',{t:'The Earth has gone round to behind the Sun',m:'sd-orbit-day'}],a:1,
+      why:'The Sun is always shining. Night is the half of the Earth that faces away from it, and the Earth’s turning carries us there.'},
+    {c:'sd-shadow',q:'Noor sees a tree’s shadow getting longer and longer on a sunny day. What time could it be?',
+      opts:[{t:'Noon, because the Sun is at its strongest',m:'sd-noon-long'},'Early morning, with the Sun climbing','Late afternoon, with the Sun sinking'],a:2,
+      why:'As the Sun seems to sink towards the west, shadows grow longer. In the morning they get shorter, and at noon they are shortest.'},
+    {c:'sd-shadow',q:'At night, Sami watches the stars slowly move across the sky. What is the main reason?',
+      opts:['The Earth spins, so they only seem to move',{t:'All the stars travel round us once a day',m:'sd-sun-goes-round'},{t:'The Earth spins east to west, as they go',m:'sd-wrong-way'}],a:0,
+      why:'The Earth spins from west to east and carries us with it. So the stars seem to wheel across the sky, just as the Sun does.'}
+  ],
+
   /* extra questions used later as spaced warm-ups (older chapters only; they must make sense without the toy) */
   recall:[
     {c:'hr-radiation',uses:['radiation','infrared'],q:'The Sun’s warmth crosses about 150 million km of nearly empty space to reach the Earth. What carries it?',
       opts:[{t:'Hot air that drifts up from the Sun',m:'hr-air-carries'},'Infrared rays, which need no air to travel',{t:'Nothing: space is too empty, so Earth makes its own warmth',m:'hr-space-blocks'}],a:1,
-      why:'Infrared is a kind of wave that needs nothing to travel through, so it crosses empty space. Hot air only rises, and it cannot cross space. Space does not stop infrared. It can even warm things there.'},
+      why:'Infrared is a kind of wave that needs nothing to travel through, so it crosses empty space. Hot air mostly rises, and it cannot cross space. Space does not stop infrared. It can even warm things there.'},
     {type:'num',c:'sp-speed',uses:['speed','distance','time'],q:'A toy train rolls at 3 metres every second. How far does it go in 9 seconds? Dial the metres.',
       a:27,unit:'metres',min:0,max:40,step:1,wrong:{'12':'sp-add-not-multiply'},
       why:'Distance = speed × time. 3 metres every second for 9 seconds is 3 × 9 = 27 metres. Adding the numbers (3 + 9 = 12) does not count the nine separate 3-metre steps.'},

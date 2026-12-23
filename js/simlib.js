@@ -1,4 +1,4 @@
-/* Physics Lab v2 - drawing helpers shared by every simulation (global functions).
+/* Story Lab engine: drawing helpers shared by every canvas toy (global functions).
    The canvas is 520 x 340 "logical" pixels; it is scaled for sharp screens by the engine, so just draw in that space.
    `ctx` is the current canvas context and `cv.width` / `cv.height` are 520 / 340. */
 var cv={width:520,height:340};

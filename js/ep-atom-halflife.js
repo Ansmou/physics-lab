@@ -17,39 +17,39 @@ NEXT.concept({id:'hl-half',name:'Half-life: half of the unstable atoms decay in 
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hl-battery',c:'hl-half',
-  kid:'Lots of people think a radioactive source works like a battery: it clicks at the same rate and then suddenly stops. But it fades away step by step, with about half as many clicks every half-life. Capsule B gave about 800 clicks a minute a year ago and about 400 now.',
+  kid:'Look at capsule B: about 800 clicks a minute a year ago, and about 400 now. A source does not click steadily and then suddenly stop, like a battery. It fades step by step, with about half as many clicks every half-life.',
   parent:'Your child may think a radioactive source clicks steadily until it runs flat and stops, like a battery, or that its atoms get tired. In fact the number of unstable atoms halves again and again, so the clicks fade away gradually.',
   talk:'Ask: “A battery is steady, then suddenly flat. Does a radioactive capsule behave like that? What would a graph of its clicks look like?” (It falls quickly at first and then more and more slowly.)'});
 NEXT.misc({id:'hl-nopattern',c:'hl-random',
-  kid:'Lots of people think that if something is random, then anything can happen and nobody can predict anything. But a big crowd follows a pattern. In the toy, 64 atoms lose about half in every round, even though no one can predict a single atom.',
+  kid:'It is easy to think that if something is random, nobody can predict anything at all. But a big crowd follows a pattern. In the toy, 64 atoms lose about half in every round, even though no one can predict a single atom.',
   parent:'Your child may think random means no prediction at all is possible. Decay is unpredictable for one atom, but very predictable for a large crowd.',
   talk:'Ask: “Nobody can say which popcorn kernel pops next. But can you say the pan will pop fast at first and slowly at the end?” (Yes. A crowd has a pattern.)'});
 NEXT.misc({id:'hl-exact',c:'hl-random',
-  kid:'Lots of people think exactly half decay every time. But the game is a game of chance, so each game is a little different. After round 1 with 64 atoms you get close to 32, but not the same number every game. Only the average of many games stays close to 32.',
+  kid:'The decay game is a game of chance, so each game is a little different. After round 1 with 64 atoms you get close to 32, but not the same number every game. Only the average of many games stays close to 32.',
   parent:'Your child may think a half-life means exactly half decay each time, even in a small sample, instead of about half on average.',
   talk:'Ask: “If you flip 10 coins, do you always get exactly 5 heads? What about about 1000 coins?” (Close to half, but not always exactly half.)'});
 NEXT.misc({id:'hl-due',c:'hl-random',
-  kid:'Lots of people think an atom that has waited a long time is “due” to decay, or that atoms decay in turns. But an unstable atom has no clock inside. In the game, every unstable atom rolls a fresh dice each round, so a long-waiting atom has the same 50:50 chance as any other.',
+  kid:'Many people first think an atom that has waited a long time is “due” to decay, or that atoms take turns. But an unstable atom has no clock inside. In the game, every unstable atom rolls a fresh dice each round, so a long-waiting atom still has a 50:50 chance.',
   parent:'Your child may think an unstable atom becomes more likely to decay the longer it has waited, or that atoms take turns. Decay has no memory.',
   talk:'Ask: “You roll a dice five times and never get a six. Is a six more likely on the sixth roll?” (No. The dice has no memory, and neither has the atom.)'});
 NEXT.misc({id:'hl-two-gone',c:'hl-half',
-  kid:'Lots of people think two half-lives make a whole one, so everything is gone. But the second half-life only takes half of what was LEFT. In the toy, 64 atoms went to about 32 and then about 16, not to zero.',
+  kid:'In the toy, 64 atoms went to about 32 and then about 16, not to zero. The second half-life only takes half of what was LEFT.',
   parent:'Your child may think that after two half-lives all of the atoms have decayed, or that the same number go every time, so the count drops in a straight line to zero.',
   talk:'Ask: “You eat half a chocolate bar. Then you eat half of what is left. Then half of that. Is it all gone yet?”'});
 NEXT.misc({id:'hl-stops-half',c:'hl-half',
-  kid:'Lots of people think only the first half decays and the other half stays for ever. But the atoms that are left are still unstable, and each rolls the dice again every round. After two rounds, half of that half has gone too.',
+  kid:'A common idea is that only the first half decays and the other half stays for ever. But the atoms that are left are still unstable, and each rolls the dice again every round. After two rounds, half of that half has gone too.',
   parent:'Your child may think that after one half-life the atoms that remain are now safe or steady, instead of being just as unstable as before.',
   talk:'Ask: “After one half-life, are the atoms that have not decayed yet any different from the ones that did? Can they decay later?” (They are the same kind of atom, still unstable. Yes.)'});
 NEXT.misc({id:'hl-half-time',c:'hl-half',
-  kid:'Lots of people think half-life means how long a lump of it lasts, or half of the time until it is all gone. But it is the time for HALF of the atoms to decay. Then another half-life takes half of the rest, and so on.',
+  kid:'Half-life is the time for HALF of the atoms to decay, not how long the lump lasts, or half the time until it is all gone. Then another half-life takes half of the rest, and so on.',
   parent:'Your child may think a half-life is how long a radioactive sample lasts, instead of the time for half of the unstable atoms to decay.',
   talk:'Ask: “If a sample has a half-life of 10 days, how much is left after 10 days? And after 20 days?” (Half. And a quarter.)'});
 NEXT.misc({id:'hl-bigger-longer',c:'hl-half',
-  kid:'Lots of people think a bigger lump has a longer half-life, because there are more atoms to get through. But every atom has the same chance, so any tray loses about half in one round, big or small. In the toy, 4, 16 and 64 atoms all take one round.',
+  kid:'Picture trays of 4, 16 and 64 atoms in the toy: each takes one round to lose about half. Every atom has the same chance, so a bigger lump does not have a longer half-life.',
   parent:'Your child may think the half-life depends on how much material there is, rather than on the kind of atom.',
   talk:'Ask: “Each sweet in a bag has a 50:50 chance of being eaten in one minute. Does a bigger bag need more minutes to lose half of its sweets?” (No. Still one minute.)'});
 NEXT.misc({id:'hl-more-clicks',c:'hl-half',
-  kid:'Lots of people think a bigger lump has a shorter half-life, because it clicks more often. It does click more, since more atoms means more decays every second. But the half-life is the time for HALF of them to go, and that is the same for a big lump and a small one.',
+  kid:'You are not alone if you think a bigger lump has a shorter half-life, as it clicks more often. More atoms do mean more decays every second. But the half-life is the time for HALF of them to go, and that is the same for big and small lumps.',
   parent:'Your child may mix up how busy a sample is (how many clicks a minute) with its half-life. A bigger lump clicks more, but its half-life is the same, because it depends only on the kind of atom.',
   talk:'Ask: “A big bag and a small bag of sweets each lose half of their sweets in one minute. Which bag loses MORE sweets? Which bag takes longer to lose half?” (The big bag loses more, but both take one minute.)'});
 
@@ -383,7 +383,7 @@ NEXT.episode({
       bank:['half-life',{t:'lifetime',m:'hl-half-time'},'half-time'],a:'half-life',
       why:'The time for half of the unstable atoms to decay is the half-life. It is not how long the capsule lasts: after one half-life, half of the atoms are STILL unstable. Half-time is what footballers get.'},
     {c:'hl-half',q:'Mrs Bhatti graphs the clicks from capsule B over many years. What shape is the graph?',
-      opts:['Falls quickly at first, then more and more slowly',{t:'Falls in a straight line, all the way down to zero',m:'hl-two-gone'},{t:'Stays level for a long time, then drops suddenly to zero',m:'hl-battery'}],a:0,
+      opts:['Falls quickly at first, then more and more slowly',{t:'Falls in a straight line, down to zero',m:'hl-two-gone'},{t:'Stays level for a long time, then drops to zero',m:'hl-battery'}],a:0,
       why:'The count falls fast at first, when many atoms are waiting to decay, and then more and more slowly, because fewer are left. It is not a straight line, and it does not stay level and then suddenly stop, like a battery.'},
     {type:'num',c:'hl-half',uses:['half-life'],q:'Capsule B gives about 400 clicks a minute above background today. Its half-life is about 1 year. About how many clicks a minute above background in 2 years’ time? Dial the number.',
       a:100,unit:'clicks a minute',min:0,max:800,step:50,wrong:{'0':'hl-two-gone','200':'hl-stops-half'},
@@ -395,13 +395,29 @@ NEXT.episode({
       bank:['about 8',{t:'exactly 8',m:'hl-exact'},{t:'any number at all',m:'hl-nopattern'}],a:'about 8',
       why:'Each game is a little different, but the numbers gather around 8. It is not exactly 8 in every game, and it is not “anything goes”. A crowd of atoms follows a pattern, even though each single atom is random.'},
     {c:'hl-half',uses:['half-life'],q:'Zara has a tiny lump and a huge lump of the same kind of atom. How do their half-lives compare?',
-      opts:[{t:'The huge lump’s is longer: it has more atoms to get through',m:'hl-bigger-longer'},{t:'The huge lump’s is shorter, because it clicks more often',m:'hl-more-clicks'},'They are the same, because the atoms are the same kind'],a:2,
+      opts:[{t:'The huge lump’s is longer, as it has more atoms to decay',m:'hl-bigger-longer'},{t:'The huge lump’s is shorter, as it clicks more often',m:'hl-more-clicks'},'They are the same, because both are the same kind of atom'],a:2,
       why:'Every atom of one kind has the same chance to decay. A huge lump does click more often, since it has more atoms. But both lumps lose about half in one half-life. The half-life belongs to the kind of atom, not to how much of it there is. In the toy, 4, 16 and 64 atoms all lose about half in one round.'},
     /* transfer: the same idea in a new, everyday place ("New situation!") */
     {type:'num',c:'hl-half',transfer:true,uses:['half-life'],q:'Doctors use a tiny radioactive tracer to see inside a patient. Its half-life is 6 hours. It starts at 1000 clicks a minute. About how many after 12 hours?',
       a:250,unit:'clicks a minute',min:0,max:1000,step:50,wrong:{'0':'hl-two-gone','500':'hl-stops-half'},
       hint:'How many half-lives of 6 hours fit into 12 hours? Halve once for each one.',
       why:'12 hours is 2 half-lives. 1000, then 500, then 250. Doctors pick tracers with short half-lives, so they fade away quickly.'}
+  ],
+
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'hl-random',q:'Atoms decay at random. What can Noor say about a tray of 600 unstable atoms after one half-life?',
+      opts:['Close to 300 will still be unstable',{t:'Nothing: any number at all is likely',m:'hl-nopattern'},{t:'Exactly 300 will be left, every time',m:'hl-exact'}],a:0,
+      why:'Nobody can say which atom will decay, but a big crowd follows a pattern. About half decay, so close to 300 are left.'},
+    {c:'hl-random',q:'Zara starts with just 4 unstable atoms. Each has a 50:50 chance of decaying in one round. What might she see after one round?',
+      opts:[{t:'Exactly 2 left, in every single game',m:'hl-exact'},'Often 2, but 0, 1, 3 or 4 can happen',{t:'2 left, as the atoms decay in turns',m:'hl-due'}],a:1,
+      why:'Each atom takes its own chance. With only 4 atoms the numbers jump about, so the pattern is hard to see.'},
+    {type:'num',c:'hl-half',q:'A sample has 240 unstable atoms. Its half-life is 3 days. About how many are still unstable after 9 days?',
+      a:30,unit:'atoms',min:0,max:240,step:10,
+      why:'9 days is three half-lives. The number halves each time: 240, then 120, then 60, then 30.'},
+    {type:'num',c:'hl-half',q:'A source gives 640 clicks a minute above background. 10 hours later it gives 160. What is its half-life, in hours?',
+      a:5,unit:'hours',min:0,max:30,step:1,
+      why:'640 halves to 320, then to 160. That is two half-lives in 10 hours, so one half-life is 5 hours.'},
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */
@@ -413,10 +429,10 @@ NEXT.episode({
       opts:['Normal: clicks are random, so counts jump about',{t:'The counter is faulty: a good one repeats the same count',m:'ck-one-count'},{t:'A radioactive source must have been hidden close by',m:'ck-needs-source'}],a:0,
       why:'Clicks come at random moments, so the count in one minute jumps about. On the roof it can be anything from about 15 to 35. That is why Zara counts for several minutes and takes the average. A source close by would give hundreds of clicks a minute.'},
     {c:'hp-temp',q:'A cup of chai cools down on the workbench. What changes about the particles in it?',
-      opts:['On average they move more slowly',{t:'They get smaller as the chai cools',m:'hp-particles-grow'},{t:'Some of the particles leave, so there are fewer',m:'hp-more-particles'}],a:0,
+      opts:['On average they now move more slowly',{t:'They get smaller as the chai cools',m:'hp-particles-grow'},{t:'Some particles leave, so fewer remain',m:'hp-more-particles'}],a:0,
       why:'Temperature tells how fast the particles move, on average. Cooling takes energy away, so they move more slowly. They keep their size and their number.'},
     {c:'ry-stop',uses:['alpha-particle','beta-particle','gamma-ray'],q:'Zara tests a mystery capsule. A sheet of paper changes nothing. A thin sheet of aluminium cuts the clicks to background. Which kind of ray is it?',
-      opts:[{t:'Alpha: the biggest lump goes through the most',m:'ry-big-through'},'Beta: paper cannot stop it, thin aluminium can',{t:'Gamma: it is the strongest, so nothing stops it',m:'ry-nothing-stops'}],a:1,
+      opts:[{t:'Alpha: the biggest lump goes through the most',m:'ry-big-through'},'Beta: paper cannot stop it, aluminium can',{t:'Gamma: it is the strongest, so nothing stops it',m:'ry-nothing-stops'}],a:1,
       why:'Paper stops alpha, so it is not alpha. Gamma goes through thin aluminium and needs thick lead to cut it down. A ray that paper cannot stop but thin aluminium can is beta. The biggest lump, alpha, is stopped soonest, not last.'}
   ],
 

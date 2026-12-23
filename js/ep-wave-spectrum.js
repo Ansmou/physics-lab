@@ -20,27 +20,27 @@ NEXT.concept({id:'ws-uses',name:'Uses and cautions of each wave',world:'wave',ro
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ws-only-visible',c:'ws-spectrum',
-  kid:'Lots of people think only the colours we can see are light-type waves. But those colours are a tiny slice of a big family. Radio waves, infrared and X-rays are in the same family. Our eyes just cannot see them.',
+  kid:'The colours we can see are a tiny slice of a big family of light-type waves. Radio waves, infrared and X-rays are in the same family. Our eyes just cannot see them.',
   parent:'Your child thinks only visible light belongs to the family of light waves, and that radio waves, infrared, ultraviolet and X-rays are something quite different.',
   talk:'Ask: “A lamp gives out visible light and a TV remote gives out infrared. Are they from the same family?” Then point the remote at a phone camera and look at the screen.'});
 NEXT.misc({id:'ws-radio-sound',c:'ws-spectrum',
-  kid:'Lots of people think radio waves are sound waves, because the radio plays music. But the waves that reach the radio are not sound. They are electromagnetic waves and can cross empty space. The radio set turns them into sound.',
+  kid:'It is easy to think radio waves are sound waves, because the radio plays music. But the waves that reach the radio are not sound. They are electromagnetic waves and can cross empty space. The radio set turns them into sound.',
   parent:'Your child thinks radio waves are sound waves.',
   talk:'Ask: “A radio signal comes from a tower far away with no wire. Which family of waves can do that?” Then say it is the radio’s loudspeaker that makes the sound.'});
 NEXT.misc({id:'ws-xuv-harmless',c:'ws-uses',
-  kid:'Lots of people think waves we cannot see or feel cannot hurt us. But ultraviolet and X-rays are invisible, and too much of them can harm skin, eyes and the cells inside us. That is why we use hats, sun cream and careful doctors.',
+  kid:'Ultraviolet and X-rays are invisible, but too much of them can harm skin, eyes and the cells inside us. So waves we cannot see or feel can still hurt. That is why we use hats, sun cream and careful doctors.',
   parent:'Your child thinks invisible waves, such as ultraviolet and X-rays, are harmless.',
   talk:'Ask: “Can you feel a sunburn starting? So how can we protect ourselves from something we cannot see?” (Hats, shade and sun cream.)'});
 NEXT.misc({id:'ws-microwave-radioactive',c:'ws-uses',
-  kid:'Lots of people think a microwave oven makes food radioactive. It does not! The food only absorbs the microwaves and warms up. When the oven stops, the waves stop, and nothing is left behind.',
+  kid:'Many people first think a microwave oven makes food radioactive. It does not! The food only absorbs the microwaves and warms up. When the oven stops, the waves stop, and nothing is left behind.',
   parent:'Your child fears that food warmed in a microwave oven becomes radioactive, or keeps the waves inside it.',
   talk:'Ask: “When you switch off a lamp, is any light left in the room?” It is the same with the oven: the waves are gone when the oven stops.'});
 NEXT.misc({id:'ws-gamma-longest',c:'ws-spectrum',
-  kid:'Lots of people think the most powerful waves, like gamma rays and X-rays, must be the longest. But it is the other way round! Gamma rays have the SHORTEST waves in the family. Radio waves are the longest.',
+  kid:'Picture the family in a line: radio waves are the longest, and gamma rays have the SHORTEST waves. So the most powerful waves, like gamma rays and X-rays, are not the longest.',
   parent:'Your child thinks the most powerful or dangerous waves must have the longest wavelength.',
   talk:'Draw one long lazy wave and one tight squiggle. Ask: “Which is the radio wave, and which is the gamma ray?”'});
 NEXT.misc({id:'ws-radio-slower',c:'ws-spectrum',
-  kid:'Lots of people think radio waves are slower than light. But in empty space every electromagnetic wave travels at the same speed: about 300 000 km every second. Radio waves and light differ in wavelength, not in speed.',
+  kid:'A common idea is that radio waves are slower than light. But in empty space every electromagnetic wave travels at the same speed: about 300 000 km every second. Radio waves and light differ in wavelength, not in speed.',
   parent:'Your child thinks different parts of the spectrum travel at different speeds.',
   talk:'Ask: “In the toy’s speed race, which wave arrived first?” (They all arrived together.) Then talk about how live cricket reaches the radio almost at once.'});
 
@@ -407,6 +407,14 @@ NEXT.episode({
     {c:'ws-uses',uses:['microwave'],q:'Sami says the roti from the microwave oven is now “radioactive”, which means it gives out harmful rays by itself. Is he right?',
       opts:['No. The waves only warm it, then they stop',{t:'Yes. Microwaves make food radioactive',m:'ws-microwave-radioactive'},{t:'No, but the waves stay inside it for a while',m:'ws-microwave-radioactive'}],a:0,
       why:'The water in the roti absorbs the microwaves, so the roti warms up. When the oven stops, the waves stop. Nothing is left behind, so the roti is safe to eat (once it has cooled a little!).'}
+  ],
+
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'ws-spectrum',q:'Two astronauts float in space with no air between them. Can a radio message get from one to the other?',opts:[{t:'No. Radio is sound, so it needs air',m:'ws-radio-sound'},'Yes. Radio waves can cross empty space','No. Only light we can see can cross it'],a:1,why:'Radio waves are electromagnetic waves, not sound. They cross empty space, and the radio set turns them into sound.'},
+    {c:'ws-spectrum',q:'Noor says: “Gamma rays are very powerful, so they must have the longest waves of all.” What is true?',opts:[{t:'Yes, the strongest waves are always longest',m:'ws-gamma-longest'},'No, every wave in the family is the same length','No, gamma rays have the shortest waves of all'],a:2,why:'Gamma rays are at the short end of the family. Radio waves are the longest.'},
+    {c:'ws-uses',q:'A hospital uses gamma rays to kill germs on tools. Why must people stay out of the way while it happens?',opts:[{t:'They need not: unseen rays cannot hurt them',m:'ws-xuv-harmless'},'Too much of these rays harms living cells','The rays are very loud and can hurt ears'],a:1,why:'We cannot see or feel gamma rays, but too much of them harms living cells. So people keep away.'},
+    {type:'fill',c:'ws-uses',q:'Aisha has hurt an arm. The doctor wants a picture of the bones inside it, so the doctor uses ___.',bank:['X-rays','microwaves','radio waves'],a:'X-rays',why:'X-rays can show the bones inside the body. Only a small amount is used.'}
   ],
 
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */

@@ -20,43 +20,43 @@ NEXT.concept({id:'ce-conclusion',name:'Conclusions, hypotheses and honest result
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ce-one-enough',c:'ce-evidence',
-  kid:'Lots of people think one good result is enough proof. But one result can be a fluke, which means a lucky accident. Real scientists try again, several times. In the toy, ONE fair pot each gave 11 cm and 8 cm. With three pots each, both kinds had a mean of 9 cm.',
+  kid:'It is easy to think one good result is enough proof. But one result can be a fluke, which means a lucky accident. Real scientists try again, several times. In the toy, ONE fair pot each gave 11 cm and 8 cm. With three pots each, both kinds had a mean of 9 cm.',
   parent:'Your child may think a single measurement or a single try is enough to prove an idea.',
   talk:'Ask: “If you flip a coin once and it lands on heads, is it a coin that only lands on heads? How many flips would you want to see?”'});
 NEXT.misc({id:'ce-said-so',c:'ce-evidence',
-  kid:'Lots of people think a claim is true if somebody important, or somebody very sure, says it. But being sure is not the same as having evidence. Even Mr Gurgle, who was very sure, needed measurements from a fair test to back up his claim.',
+  kid:'Being sure is not the same as having evidence. It does not matter how important somebody is. Even Mr Gurgle, who was very sure, needed measurements from a fair test to back up his claim.',
   parent:'Your child may think a claim is true because an adult, a famous person or lots of people say it, instead of because of evidence.',
   talk:'Ask: “Your friend shouts that his team is the best. What could he show you to prove it? Would you believe his shouting or the match scores?”'});
 NEXT.misc({id:'ce-looks-good',c:'ce-evidence',
-  kid:'Lots of people think a big difference proves the claim. But a result is only as good as the test behind it. Gurgle’s 10 cm against 4 cm looked wonderful, yet the light was not the same. A big gap from an unfair test tells us very little.',
+  kid:'Gurgle’s 10 cm against 4 cm looked wonderful, yet the light was not the same. A big gap from an unfair test tells us very little. A result is only as good as the test behind it.',
   parent:'Your child may think a big or exciting result proves a claim, whether or not the test was fair.',
   talk:'Ask: “If I race you but you start far behind me, and I win by a mile, does that show I am the faster runner? What was unfair?”'});
 NEXT.misc({id:'ce-more-fixes',c:'ce-evidence',
-  kid:'Lots of people think more pots fix everything. More pots help against flukes. But if the light is different, five pots in the sun and five in a dim corner are still an unfair test. In the toy, five pots each in different light still got the UNFAIR TEST stamp.',
+  kid:'Five pots in the sun and five in a dim corner are still an unfair test. In the toy, five pots each in different light still got the UNFAIR TEST stamp. More pots help against flukes, but they cannot fix different light.',
   parent:'Your child may think a bigger sample cures an unfair test. A bigger sample helps with chance, but it cannot remove a built-in difference between the groups.',
   talk:'Ask: “If I race you with a big head start, does racing you ten times make it fair? What would make it fair?”'});
 NEXT.misc({id:'ce-cheat',c:'ce-conclusion',
-  kid:'Lots of people think that if a result is wrong, or different, somebody must have cheated. But most bad results come from honest mistakes, like an unfair test or a bent ruler. Gurgle did not cheat. He gave the Gold pots the best spot because he thought they deserved it. A cheat hides or changes results on purpose.',
+  kid:'At first it can seem that a wrong or different result means somebody cheated. But most bad results come from honest mistakes, like an unfair test or a bent ruler. Gurgle did not cheat. He gave the Gold pots the best spot because he thought they deserved it. A cheat hides or changes results on purpose.',
   parent:'Your child may think that wrong or different results always mean somebody was dishonest, instead of an honest mistake or a different test.',
   talk:'Ask: “Have you ever got a sum wrong? Did you cheat, or did you make a mistake? How could you check?”'});
 NEXT.misc({id:'ce-hide-bad',c:'ce-conclusion',
-  kid:'Lots of people think a result that goes against your idea should be hidden. But honest scientists show every result, even a surprise. A result that goes against your idea is useful: it tells you something true. If a result looks odd, you check it and say so openly, but you never just hide it.',
+  kid:'Honest scientists show every result, even a surprise. A result that goes against your idea is useful: it tells you something true. If a result looks odd, you check it and say so openly, but you never just hide it.',
   parent:'Your child may think results that do not fit the idea should be left out or hidden.',
   talk:'Ask: “If your football team lost, would you hide the score? Why is a poster that only shows the good results not honest?”'});
 NEXT.misc({id:'ce-cause',c:'ce-conclusion',
-  kid:'Lots of people think that if two things go up together, one must cause the other. But more ice creams and more sunburn both go up on hot sunny days: the sun causes both. A third thing can be the real cause. In the bean pots, Gold Seed went with tall beans, but the sunshine was the real cause.',
+  kid:'More ice creams and more sunburn both go up on hot sunny days: the sun causes both. So two things can go up together without one causing the other. A third thing can be the real cause. In the bean pots, Gold Seed went with tall beans, but the sunshine was the real cause.',
   parent:'Your child may think that two things that rise and fall together must be linked as cause and effect.',
   talk:'Ask: “On rainy days more people carry umbrellas AND more puddles appear. Do umbrellas cause puddles? What causes both?”'});
 NEXT.misc({id:'ce-overclaim',c:'ce-conclusion',
-  kid:'Lots of people think a conclusion can say more than the test showed. But we only tested beans, in 3 pots, for 10 days. So we can say Gold Seed made no difference to those beans in this test. We cannot say it never works on any plant anywhere, until more tests are done.',
+  kid:'We only tested beans, in 3 pots, for 10 days. So we can say Gold Seed made no difference to those beans in this test. We cannot say it never works on any plant anywhere, until more tests are done. A conclusion must not say more than the test showed.',
   parent:'Your child may think one small test can prove something for every case, instead of only for what was tested.',
   talk:'Ask: “You tasted one mango from a box and it was sour. Can you say every mango in the world is sour? What can you say?”'});
 NEXT.misc({id:'ce-hyp-fact',c:'ce-conclusion',
-  kid:'Lots of people think a hypothesis is a fact. But a hypothesis is an idea you can test. After the test, the evidence may support it or not. “Sunlight makes beans grow taller” was only a hypothesis until the pots gave evidence for it.',
+  kid:'Many people first think a hypothesis is a fact. But a hypothesis is an idea you can test. After the test, the evidence may support it or not. “Sunlight makes beans grow taller” was only a hypothesis until the pots gave evidence for it.',
   parent:'Your child may think a hypothesis is something already known to be true, instead of an idea waiting to be tested.',
   talk:'Ask: “Is “it will rain tomorrow” a fact or an idea we can check? What would you look at to find out?”'});
 NEXT.misc({id:'ce-fail',c:'ce-conclusion',
-  kid:'Lots of people think an experiment has “failed” if the result is not what they hoped. But the Gold Seed test did not fail. It gave a true answer: Gold Seed made no difference. Finding out that an idea is wrong is real science, and a real discovery.',
+  kid:'A common idea is that an experiment has “failed” if the result is not what you hoped. But the Gold Seed test did not fail. It gave a true answer: Gold Seed made no difference. Finding out that an idea is wrong is real science, and a real discovery.',
   parent:'Your child may think an experiment is a failure when it does not support the idea they hoped for.',
   talk:'Ask: “If you hoped a path was a shortcut, but it turned out to be longer, did you waste your time? What did you learn?”'});
 
@@ -375,6 +375,21 @@ NEXT.episode({
     {c:'ce-conclusion',uses:['conclusion'],q:'Zara’s fair test: 3 pots of each kind, the same sunlight, 10 days. Both kinds had a mean of 9 cm. Which conclusion matches this evidence?',
       opts:[{t:'Gold Seed never helps any plant, anywhere in the world',m:'ce-overclaim'},'In this test, Gold Seed made no difference to height',{t:'The test failed, because Gold Seed did not win',m:'ce-fail'}],a:1,
       why:'A conclusion must match the evidence and no more. We tested beans, in 3 pots each, for 10 days: Gold Seed made no difference there. We cannot say that it never helps any plant anywhere. And the test did not fail: it gave a true answer.'}
+  ],
+
+  more:[
+    {c:'ce-evidence',q:'Sami says a new soil makes beans grow taller. He grew one pot in new soil and one in old soil, side by side. What should he do next?',
+      opts:['Grow several pots of each soil and compare the means',{t:'Stop now: the taller pot has proved he is right',m:'ce-one-enough'},{t:'Ask a very sure grown-up to agree that it is true',m:'ce-said-so'}],a:0,
+      why:'One pot each could be a fluke (a lucky accident). Several pots of each soil give much better evidence. Somebody being sure is not evidence.'},
+    {c:'ce-evidence',q:'Noor tests a plant food. Five pots with the food are watered every day. Five pots without it are watered once a week. Is this a fair test?',
+      opts:[{t:'Yes: five pots each is enough to make it fair',m:'ce-more-fixes'},'No: the water differs as well as the food',{t:'Yes: if the food pots grow far taller, it works',m:'ce-looks-good'}],a:1,
+      why:'Two things differ, the food and the water, so we cannot tell which one made the difference. More pots cannot fix an unfair test.'},
+    {c:'ce-conclusion',q:'Sami thinks beans grow taller if he sings to them. In his fair test, the sung-to pots and the quiet pots have the same mean height. What should he do?',
+      opts:[{t:'Keep it secret, because his idea did not work',m:'ce-hide-bad'},{t:'Call it a failed test and write nothing down',m:'ce-fail'},'Report that singing made no difference in this test'],a:2,
+      why:'A result that goes against your idea is still a true result. The test did not fail. Honest scientists show it.'},
+    {c:'ce-conclusion',q:'Before doing any test, Noor says: “Beans grow faster if they get warm water.” What is this sentence?',
+      opts:[{t:'A fact, because she has said it very clearly',m:'ce-hyp-fact'},'A hypothesis: an idea she still has to test','A conclusion: it says what her test showed'],a:1,
+      why:'It is an idea that can be tested, so it is a hypothesis. A conclusion can only be written after the test.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */

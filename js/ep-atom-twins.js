@@ -18,35 +18,35 @@ NEXT.concept({id:'tw-mass',name:'Mass number, and steady or wobbly nuclei',world
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'tw-new-element',c:'tw-twins',
-  kid:'Lots of people think adding neutrons turns an atom into a different element. But the PROTONS decide the element, and they did not change. In the toy, carbon-12 and carbon-14 both had 6 protons, so both were carbon.',
+  kid:'Look at the toy: carbon-12 and carbon-14 both had 6 protons, so both were carbon. Adding neutrons does not change the element. The PROTONS decide it.',
   parent:'Your child may think that changing the number of neutrons makes a different element, instead of a different twin of the same element.',
   talk:'Ask: “If I add two grey beads to carbon, which beads decide what element it is, the red ones or the grey ones?” (The red ones, the protons.)'});
 NEXT.misc({id:'tw-proton-differ',c:'tw-twins',
-  kid:'Lots of people think the twin with the bigger number in its name has more protons. But twins of one element always have the SAME number of protons. Carbon-14 has 6 protons, just like carbon-12. It has more NEUTRONS.',
+  kid:'It is easy to think the twin with the bigger number in its name has more protons. But twins of one element always have the SAME number of protons. Carbon-14 has 6 protons, just like carbon-12. It has more NEUTRONS.',
   parent:'Your child may think isotopes differ in their number of protons, instead of their number of neutrons.',
   talk:'Ask: “Carbon-12 and carbon-14: what is the same in both, and what is different?” (Same protons, different neutrons.)'});
 NEXT.misc({id:'tw-electrons-differ',c:'tw-twins',
-  kid:'Lots of people think extra neutrons come with extra electrons. But neutrons have no charge, so a neutral atom needs no extra electrons for them. In the toy, carbon-12 and carbon-14 both had 6 electrons.',
+  kid:'Neutrons have no charge, so a neutral atom needs no extra electrons for them. In the toy, carbon-12 and carbon-14 both had 6 electrons.',
   parent:'Your child may think twin atoms have different numbers of electrons, so that the heavier twin must have more.',
   talk:'Ask: “Neutrons have no charge. Would an atom need any extra electrons to match them?” (No. Electrons match the protons.)'});
 NEXT.misc({id:'tw-same-mass',c:'tw-twins',
-  kid:'Lots of people think twins of one element are equally heavy, because they have the same name. But neutrons are heavy too, so extra neutrons make a heavier nucleus. Carbon-14 has two more than carbon-12, so it is heavier.',
+  kid:'You are not alone if you think twins of one element are equally heavy, as they share a name. But neutrons are heavy too, so extra neutrons make a heavier nucleus. Carbon-14 has two more than carbon-12, so it is heavier.',
   parent:'Your child may think that atoms of the same element are always equally heavy, so isotopes would not differ in mass.',
   talk:'Ask: “If I add two beans to a pile of twelve, is the pile heavier, even though the red buttons did not change?” (Yes. The pile is heavier.)'});
 NEXT.misc({id:'tw-mass-protons',c:'tw-mass',
-  kid:'Lots of people think the mass number counts only the protons. But neutrons are nearly as heavy as protons, and they count too. The mass number is protons PLUS neutrons: carbon-14 is 6 + 8 = 14.',
+  kid:'Count both kinds in carbon-14: 6 protons plus 8 neutrons makes 14. That is the mass number. Neutrons are nearly as heavy as protons, so they count too.',
   parent:'Your child may think the mass number is the number of protons only, and forget the neutrons.',
   talk:'Ask: “Carbon always has 6 protons. If the mass number counted only protons, how could there be a carbon-14?”'});
 NEXT.misc({id:'tw-mass-electrons',c:'tw-mass',
-  kid:'Lots of people add the electrons as well. But electrons are far too light to count. The mass number is only protons plus neutrons. For carbon-14 that is 6 + 8 = 14, not 6 + 8 + 6.',
+  kid:'Many people first think the electrons get added in too. But electrons are far too light to count. The mass number is only protons plus neutrons. For carbon-14 that is 6 + 8 = 14, not 6 + 8 + 6.',
   parent:'Your child may include the electrons when working out the mass number.',
   talk:'Ask: “An electron is about 2000 times lighter than a proton. Would it change the total very much?” (No, so we leave it out.)'});
 NEXT.misc({id:'tw-name-neutrons',c:'tw-mass',
-  kid:'Lots of people think the number in the name is the number of neutrons. But carbon-14 has 8 neutrons. The 14 counts the protons AND the neutrons together: 6 + 8.',
+  kid:'The number in the name counts the protons AND the neutrons together. Carbon-14 has 8 neutrons, and 6 + 8 makes the 14.',
   parent:'Your child may think the number after the element name, as in carbon-14, counts only the neutrons.',
   talk:'Ask: “Carbon always has 6 protons. If a carbon twin is called carbon-14, how many neutrons are left over?” (14 − 6 = 8.)'});
 NEXT.misc({id:'tw-heavy-wobbly',c:'tw-mass',
-  kid:'Lots of people think the heavier twin is always the wobbly one. But carbon-13 is heavier than carbon-12, and it is steady. Helium-4 is heavier than helium-3, and it is steady too. What matters is the mix of neutrons and protons, not just the weight.',
+  kid:'A common idea is that the heavier twin is always the wobbly one. But carbon-13 is heavier than carbon-12, and it is steady. Helium-4 is heavier than helium-3, and it is steady too. What matters is the mix of neutrons and protons, not just weight.',
   parent:'Your child may think that more neutrons, or a bigger mass number, always means a wobbly (unstable) atom.',
   talk:'Ask: “Is the biggest twin always the wobbly one? Which twins in the toy were steady, even though they were heavier?”'});
 
@@ -393,6 +393,22 @@ NEXT.episode({
     {c:'tw-mass',uses:['isotope'],q:'Carbon-13 has one more neutron than carbon-12. Which of these is true?',
       opts:['Both are carbon, and both of them are steady',{t:'Carbon-13 is wobbly: it is the heavier twin',m:'tw-heavy-wobbly'},{t:'Carbon-13 is not carbon: it has an extra neutron',m:'tw-new-element'}],a:0,
       why:'Carbon-13 still has 6 protons, so it is still carbon. Carbon-12 and carbon-13 are both steady. A heavier twin is not always wobbly: helium-4 is heavier than helium-3 and is steady too. The mix of neutrons and protons matters.'}
+  ],
+
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'tw-twins',q:'Atom P has 8 protons and 8 neutrons. Atom Q has 8 protons and 10 neutrons. Both are neutral. What is true?',
+      opts:[{t:'P and Q are two different elements',m:'tw-new-element'},'P and Q are twins of one element',{t:'Q has more electrons than P has',m:'tw-electrons-differ'}],a:1,
+      why:'Both have 8 protons, so they are the same element. Only the neutrons differ, so they are isotopes.'},
+    {type:'num',c:'tw-twins',q:'A neutral oxygen atom has 8 protons. Its twin has 2 more neutrons. How many electrons does the neutral twin have?',
+      a:8,unit:'electrons',min:0,max:24,step:1,wrong:{'10':'tw-electrons-differ'},
+      why:'A twin has the same number of protons, 8. A neutral atom has as many electrons as protons. Neutrons need no electrons.'},
+    {type:'num',c:'tw-mass',q:'An atom has 8 protons, 10 neutrons and 8 electrons. What is its mass number?',
+      a:18,unit:'',min:0,max:40,step:1,wrong:{'26':'tw-mass-electrons','8':'tw-mass-protons','10':'tw-name-neutrons'},
+      why:'The mass number is protons plus neutrons: 8 + 10 = 18. Electrons are too light to count.'},
+    {c:'tw-mass',q:'In the name nitrogen-15, what does the 15 count?',
+      opts:['Its protons and neutrons together',{t:'Only the neutrons in the nucleus',m:'tw-name-neutrons'},{t:'Only the protons in the nucleus',m:'tw-mass-protons'}],a:0,
+      why:'The number in the name is the mass number. It counts protons and neutrons together.'},
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and make sense without the toy */

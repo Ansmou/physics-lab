@@ -18,39 +18,39 @@ NEXT.concept({id:'mo-conserve',name:'A crash shares out momentum, and none is lo
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'mo-mass-only',c:'mo-momentum',
-  kid:'Lots of people think the heavier thing always has the bigger momentum. But momentum is mass × velocity, so the speed counts too. In the toy, a 3 kg trolley at 2 m/s and a 2 kg trolley at 3 m/s both had a momentum of 6.',
+  kid:'It is easy to think the heavier thing always has the bigger momentum. But momentum is mass × velocity, so the speed counts too. In the toy, a 3 kg trolley at 2 m/s and a 2 kg trolley at 3 m/s both had a momentum of 6.',
   parent:'Your child may think momentum depends only on how heavy a thing is, and forget the speed.',
   talk:'Ask: “A heavy lorry is parked. A light ball flies past. Which one has more momentum? What is the lorry’s velocity?”'});
 NEXT.misc({id:'mo-speed-only',c:'mo-momentum',
-  kid:'Lots of people think the faster thing always has the bigger momentum. But momentum is mass × velocity, so the mass counts too. In the toy, the 2 kg trolley at 3 m/s and the 3 kg trolley at 2 m/s matched at 6, though one was faster.',
+  kid:'Momentum is mass × velocity, so the mass counts too, not only the speed. In the toy, the 2 kg trolley at 3 m/s and the 3 kg trolley at 2 m/s matched at 6, though one was faster.',
   parent:'Your child may think momentum is just speed, and forget the mass.',
   talk:'Ask: “A fast mosquito and a slow elephant. Which one would you rather stand in front of? What does that tell us about mass and speed together?”'});
 NEXT.misc({id:'mo-still-has',c:'mo-momentum',
-  kid:'Lots of people think a big heavy thing has lots of momentum even when it is parked. But a thing that is not moving has velocity 0, so its momentum is mass × 0 = 0. In the toy, the parked blue trolley had a momentum of 0 before the crash.',
+  kid:'Picture a big heavy thing that is parked. A thing that is not moving has velocity 0, so its momentum is mass × 0 = 0. In the toy, the parked blue trolley had a momentum of 0 before the crash.',
   parent:'Your child may think a heavy thing has momentum just because it is heavy, even when it is not moving.',
   talk:'Ask: “A parked bus is very heavy. What is its velocity? So what is mass × velocity?”'});
 NEXT.misc({id:'mo-speed-kept',c:'mo-conserve',
-  kid:'Lots of people think the moving trolley keeps its old speed after the crash, or that the speeds just add up. But the hooked pair has more kilograms to move, so it goes slower. In the toy, 2 kg at 3 m/s hit a parked 1 kg and the pair rolled on at 2 m/s, not 3.',
+  kid:'After the crash the trolley cannot keep its old speed, and speeds do not just add up. The hooked pair has more kilograms to move, so it goes slower. In the toy, 2 kg at 3 m/s hit a parked 1 kg and the pair rolled on at 2 m/s, not 3.',
   parent:'Your child may think the speed stays the same after two things hook together, instead of being shared over more mass.',
   talk:'Ask: “You push a shopping trolley. Then a friend jumps in and you push just as hard at first. Does it keep the same speed?”'});
 NEXT.misc({id:'mo-split-speed',c:'mo-conserve',
-  kid:'Lots of people think the speed is just shared equally, so it always halves. That is true only when the parked trolley has the same mass as the moving one. In the toy, 2 kg at 3 m/s hit a parked 1 kg and the pair rolled on at 2 m/s, not 1.5.',
+  kid:'Many people first think the speed is shared equally, so it always halves. That is true only when the parked trolley has the same mass as the moving one. In the toy, 2 kg at 3 m/s hit a parked 1 kg and the pair rolled on at 2 m/s, not 1.5.',
   parent:'Your child may think the speed is always halved when two things join, instead of using the masses.',
   talk:'Ask: “A big lorry hits a parked scooter and they hook together. Would they roll at half the lorry’s speed? How much does the little scooter change?”'});
 NEXT.misc({id:'mo-used-up',c:'mo-conserve',
-  kid:'Lots of people think a crash uses up momentum. But the total momentum after a collision is the same as before. It is shared out, not lost. In the toy, the total momentum was 6 before the crash and 6 after.',
+  kid:'A common idea is that a crash uses up momentum. But the total momentum after a collision is the same as before. It is shared out, not lost. In the toy, the total momentum was 6 before the crash and 6 after.',
   parent:'Your child may think momentum disappears in a crash, instead of being conserved.',
   talk:'Ask: “The total before was 6. If the crash used some up, what would the After bar look like? Does it?”'});
 NEXT.misc({id:'mo-forget-divide',c:'mo-conserve',
-  kid:'Lots of people stop at the total momentum and call it the speed. But momentum is in kg m/s, and the speed is what you get when you divide by the mass of BOTH trolleys. In the toy, a total of 6 shared by 3 kg gave 6 ÷ 3 = 2 m/s.',
+  kid:'The total momentum is not the speed yet. Momentum is in kg m/s, and you get the speed when you divide by the mass of BOTH trolleys. In the toy, a total of 6 shared by 3 kg gave 6 ÷ 3 = 2 m/s.',
   parent:'Your child may give the total momentum as the speed, or divide by the mass of only one trolley.',
   talk:'Ask: “The total momentum is 6. Who has to carry it after the crash? So what do we divide by?” (Both trolleys together.)'});
 NEXT.misc({id:'mo-spring-speed',c:'mo-conserve',
-  kid:'Lots of people think a spring pushes both trolleys away at the same speed. But the spring gives both the same momentum, in opposite directions, so the lighter one has to go faster. In the toy, the 2 kg trolley flew left at 3 m/s and the 1 kg trolley flew right at 6 m/s.',
+  kid:'At first it can seem that a spring sends both trolleys off at the same speed. But the spring gives both the same momentum, in opposite directions, so the lighter one has to go faster. In the toy, the 2 kg trolley flew left at 3 m/s and the 1 kg trolley flew right at 6 m/s.',
   parent:'Your child may think two things pushed apart move at the same speed, whatever their masses.',
   talk:'Ask: “Two skaters push off each other: one is a little girl, one is a big man. Who will slide away faster?”'});
 NEXT.misc({id:'mo-dir-ignore',c:'mo-conserve',
-  kid:'Lots of people add two momenta together even when they point in opposite directions. But momentum has a direction, like velocity, so opposite momenta work against each other, like a tug of war. In the toy, 6 to the right and 6 to the left made a total of 0.',
+  kid:'Picture a tug of war. Momentum has a direction, like velocity, so opposite momenta work against each other. You do not just add them. In the toy, 6 to the right and 6 to the left made a total of 0.',
   parent:'Your child may add momenta without thinking about direction, instead of cancelling opposite ones.',
   talk:'Ask: “Two teams pull a rope with the same strength in opposite directions. What is the total pull? Is momentum the same kind of thing?”'});
 
@@ -451,6 +451,22 @@ NEXT.episode({
     {type:'num',hard:true,c:'mo-conserve',q:'Two parked trolleys, 1 kg and 3 kg, are pushed apart by a spring. The 1 kg trolley shoots left at 6 m/s. How fast does the 3 kg trolley shoot right? Dial it.',
       a:2,unit:'m/s',min:0,max:12,step:1,wrong:{'6':'mo-spring-speed'},
       why:'The total was 0 before the push, so it must be 0 after. The 3 kg trolley needs the same momentum as the 1 kg one: 1 × 6 = 6. 3 kg × speed = 6, so the speed is 2 m/s. The heavier trolley goes slower.'}
+  ],
+
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {type:'num',c:'mo-momentum',uses:['momentum'],q:'A 5 kg dog runs at 4 m/s. What is the dog’s momentum?',
+      a:20,unit:'kg m/s',min:0,max:60,step:1,
+      why:'Momentum = mass × velocity, so 5 × 4 = 20 kg m/s.'},
+    {c:'mo-momentum',uses:['momentum'],q:'Which of these has the MOST momentum?',
+      opts:[{t:'A 1 kg ball rolling at 9 m/s',m:'mo-speed-only'},'A 4 kg cart rolling at 3 m/s',{t:'A 50 kg crate resting on the floor',m:'mo-still-has'}],a:1,
+      why:'The cart has 4 × 3 = 12 kg m/s. The ball has 1 × 9 = 9. The crate is not moving, so it has 0.'},
+    {type:'num',c:'mo-conserve',uses:['momentum','collision'],q:'On a smooth track, a 4 kg trolley at 3 m/s hits a parked 2 kg trolley. They hook together. How fast does the pair roll?',
+      a:2,unit:'m/s',min:0,max:14,step:0.5,wrong:{'3':'mo-speed-kept','12':'mo-forget-divide','1.5':'mo-split-speed'},
+      why:'The total momentum is 4 × 3 = 12. The total mass is 4 + 2 = 6 kg. The speed is 12 ÷ 6 = 2 m/s.'},
+    {c:'mo-conserve',uses:['momentum','collision'],q:'On a smooth track, two trolleys crash and hook together. The total momentum before was 10 kg m/s. What is the total after?',
+      opts:[{t:'Less than that, as the crash uses some',m:'mo-used-up'},'More than that, as both trolleys now move','Still 10 kg m/s, as none of it is lost'],a:2,
+      why:'With no outside push, the total momentum after a collision is the same as before. It is shared out, not used up.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER World 1 chapters and must make sense without the toy */

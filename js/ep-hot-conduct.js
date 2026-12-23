@@ -19,27 +19,27 @@ NEXT.concept({id:'hc-materials',name:'Conductors and insulators',world:'heat',ro
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hc-metal-colder',c:'hc-materials',
-  kid:'Lots of people think metal is colder than wood. But in the same room they are the SAME temperature! Metal only feels colder because it carries thermal energy away from your hand faster.',
+  kid:'In the same room, metal and wood are the SAME temperature! Metal only feels colder because it carries thermal energy away from your hand faster.',
   parent:'Your child thinks a metal object is colder than a wooden one that has been sitting in the same room.',
   talk:'Touch a metal spoon and a wooden spoon from the same drawer. Ask: “Which is colder?” Then check both with a thermometer and talk about why the metal FEELS colder.'});
 NEXT.misc({id:'hc-cold-flows',c:'hc-conduction',
-  kid:'Lots of people think cold flows into your hand. But cold is not a thing! Thermal energy always flows from hot to cold, so it is your hand’s energy that flows OUT, into the cold thing.',
+  kid:'It is easy to think cold flows into your hand. But cold is not a thing! Thermal energy always flows from hot to cold, so it is your hand’s energy that flows OUT, into the cold thing.',
   parent:'Your child talks about “cold” moving from an object into their hand, instead of thermal energy moving out of the hand.',
   talk:'Hold an ice cube and ask: “Is cold going into your hand, or is something leaving your hand?” Say it together: the energy leaves your warm hand and goes into the ice.'});
 NEXT.misc({id:'hc-particles-travel',c:'hc-conduction',
-  kid:'Lots of people think the hot particles run all the way along the rod. But the particles stay in their places and only jiggle. They bump their neighbours, and the energy is passed along.',
+  kid:'Picture a line of particles, each bumping its neighbour. That is a heated rod. No hot particle runs along it. They stay in their places and only jiggle, and the energy is passed along.',
   parent:'Your child thinks the heat travels along a solid as a stream of moving hot particles.',
   talk:'Line up some people and pass a tap on the shoulder down the line. Ask: “Did the people run, or did the tap travel?” That is how thermal energy passes along a solid.'});
 NEXT.misc({id:'hc-wood-no-heat',c:'hc-materials',
-  kid:'Lots of people think wood cannot get hot. It can! The end of a wooden spoon in hot chai gets hot too. Wood just passes the energy along very slowly, so the far end stays cool for a long time.',
+  kid:'Think of a wooden spoon in hot chai. Its end gets hot, so wood can get hot! Wood just passes the energy along very slowly, so the far end stays cool for a long time.',
   parent:'Your child thinks wood (or plastic) cannot get hot, rather than seeing that it passes thermal energy along slowly.',
   talk:'Ask: “If you hold a wooden spoon in a fire, does the end in the fire get hot?” Yes! It is the other end that stays cool for a while. Slow is not the same as never.'});
 NEXT.misc({id:'hc-all-same',c:'hc-materials',
-  kid:'Lots of people think every solid passes heat along equally well. But they do not! Metals are quick. Glass and wood are slow. That is why we choose each material with care.',
+  kid:'Solids do not all pass heat along equally well. Metals are quick. Glass and wood are slow. That is why we choose each material with care.',
   parent:'Your child thinks all solid materials conduct thermal energy equally well.',
   talk:'Look at a pan: ask why the pan is metal but the handle is wood or plastic. If all materials were the same, we would not bother to use two.'});
 NEXT.misc({id:'hc-insulator-makes-heat',c:'hc-materials',
-  kid:'Lots of people think a jumper or a blanket makes its own heat. It does not! It is an insulator. It slows down the thermal energy leaving YOUR body, so you stay warm.',
+  kid:'Many people first think a jumper or a blanket makes its own heat. It does not! It is an insulator. It slows down the thermal energy leaving YOUR body, so you stay warm.',
   parent:'Your child thinks wool, blankets or coats produce warmth rather than slowing the loss of the body’s own thermal energy.',
   talk:'Wrap a blanket round a cold water bottle and ask: “Will the blanket warm it?” Check later. The blanket cannot make heat, but it can slow heat leaving a hot bottle.'});
 
@@ -98,7 +98,8 @@ NEXT.episode({
     var ORD=['copper','iron','glass','plastic','wood','wool'];
     var bg=ART.sprite('vista-toy',ART.vistaInner({}),800,340);
     ['happy','wow','cheer','think'].forEach(function(f){ART.charSprite('biscuit',f,'');});
-    var l,i,k;
+    var l,i,k,swBtn,rodCtl;
+    st.sel=0;st.selOn=false;
     st.m=['copper','iron','glass','wood'];
     st.part=false;st.cam=false;st.mode='idle';st.kind='';st.steps=0;st.acc=0;st.clock=0;st.wow=0;st.cel=0;st.nm=0;st.win='';
     st.heatRuns=0;st.touchRuns=0;st.sawP=false;st.sawCam=false;st.swaps=0;st.bumpL=-1;st.bumpT=0;
@@ -131,8 +132,10 @@ NEXT.episode({
       if(kind==='heat')SFX.whoosh();else SFX.swish();
     }
     function swap(a){
-      st.m[a]=ORD[(ORD.indexOf(st.m[a])+1)%ORD.length];reset();st.swaps++;st.bumpL=a;st.bumpT=.3;SFX.pop();
+      st.m[a]=ORD[(ORD.indexOf(st.m[a])+1)%ORD.length];reset();st.swaps++;st.bumpL=a;st.bumpT=.3;SFX.pop();setSwap();
     }
+    /* the same swap by buttons: the stepper chooses the rod (1 is the top one), the button swaps its material */
+    function setSwap(){if(swBtn)swBtn.innerHTML='🔄 Swap '+MATS[st.m[st.sel]].n;}
     api.onPointer({down:function(x,y){
       if(x>80)return;
       for(var a=0;a<4;a++)if(Math.abs(y-LY[a])<=30){swap(a);return;}
@@ -141,6 +144,10 @@ NEXT.episode({
     api.button('✋ TOUCH',function(){start('touch');});
     api.toggle('🔬 Show the particles',function(on){st.part=on;if(on)st.sawP=true;SFX.pop();});
     api.toggle('🌡 Heat camera',function(on){st.cam=on;if(on)st.sawCam=true;SFX.pop();});
+    rodCtl=api.stepper('Rod',1,4,1,function(v){st.sel=v-1;st.selOn=true;SFX.pop();setSwap();});
+    swBtn=api.button('🔄 Swap',function(){st.selOn=true;swap(st.sel);},'sm');
+    rodCtl.style.gap='4px';rodCtl.style.padding='6px 4px';rodCtl.querySelector('.lab').style.minWidth='0';   /* so both fit one row on a phone */
+    setSwap();
 
     function finish(){
       var kind=st.mode,cnt=[],first=[],last=[],far=[],skin=[],a,b,c,f,la,t;
@@ -239,7 +246,8 @@ NEXT.episode({
       var y=LY[a],id=st.m[a],mt=MATS[id],T=st.T[a],tch=isTouch(),hot=st.mode==='heat',b,bump=0,u,px,py,A,th0;
       if(st.bumpL===a&&st.bumpT>0)bump=Math.sin(st.bumpT*40)*2.5;
       if(a<3)line2(12,y+31,508,y+31,'rgba(150,110,60,.2)',2);
-      /* the name chip (tap it to swap the material) */
+      /* the name chip (tap it to swap the material), with a gold ring when the buttons have chosen this rod */
+      if(st.selOn&&st.sel===a){rr2(1+bump,y-22,76,44,14);ctx.fillStyle='#ffc83d';ctx.fill();}
       rr2(4+bump,y-18,70,36,11);ctx.fillStyle='#fff6dc';ctx.fill();
       ctx.strokeStyle=shade2(mt.col,-45);ctx.lineWidth=3;if(st.mode==='idle')ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);
       txt(mt.n,39+bump,y+6,17,'#3a2418','center');
@@ -361,6 +369,22 @@ NEXT.episode({
     {think:'Noor says: “The metal spoon is colder than the wooden spoon, because metal is a cold material.” Both spoons sat in the same room all day. Is she right?',peek:'No! Both spoons are at the same temperature as the room. The metal FEELS colder because it takes thermal energy out of your hand faster.',c:'hc-materials'}
   ],
 
+  /* extra practice, used only in review */
+  more:[
+    {c:'hc-conduction',q:'Noor leaves a metal ladle standing in hot soup. The handle gets warm. What have the particles in the handle done?',
+      opts:['Jiggled more, while staying in their places',{t:'Travelled up to the handle from the soup',m:'hc-particles-travel'},'Stopped jiggling, so that they can warm up'],a:0,
+      why:'The particles do not travel. Their neighbours bump them, so they jiggle more.'},
+    {c:'hc-conduction',q:'Sami holds a glass of ice-cold juice. Which way does thermal energy move?',
+      opts:[{t:'Cold moves out of the glass into his hand',m:'hc-cold-flows'},'Out of his warm hand, into the cold glass','It does not move, as glass lets none through'],a:1,
+      why:'Thermal energy always goes from hot to cold. His hand is warmer, so energy leaves his hand.'},
+    {c:'hc-materials',q:'Zara wants to stop a block of ice melting so fast on a hot day. What is the best thing to wrap round it?',
+      opts:[{t:'A copper sheet, because metal is cold stuff',m:'hc-metal-colder'},{t:'Nothing, as a cloth makes heat and melts it',m:'hc-insulator-makes-heat'},'A thick cloth, to slow the heat getting in'],a:2,
+      why:'Cloth is an insulator. It makes no heat. It slows the thermal energy getting into the ice.'},
+    {c:'hc-materials',q:'Zara is making a pan. The bottom must heat food fast and the lid knob must stay cool. Which should she pick?',
+      opts:['A wooden knob and a copper bottom','A copper knob and a wooden bottom',{t:'Any two, as all solids pass heat alike',m:'hc-all-same'}],a:0,
+      why:'Copper is a conductor, so heat gets to the food fast. Wood is an insulator, so the knob heats slowly.'}
+  ],
+
   /* warm-ups used later: a different story, no toy needed */
   recall:[
     {type:'fill',c:'hc-materials',uses:['insulator'],q:'Wool, wood, plastic and trapped air pass thermal energy slowly. We call them ___.',
@@ -370,7 +394,7 @@ NEXT.episode({
       opts:[{t:'Little bits of hot iron run from the fire to the handle',m:'hc-particles-travel'},'Jiggling particles bump neighbours and pass energy on',{t:'Cold drains out of the handle and heat rushes in',m:'hc-cold-flows'}],a:1,
       why:'The particles stay in their places. The ones at the tip jiggle hard and bump their neighbours, and the energy is passed along the poker. That is conduction.'},
     {type:'teach',c:'hc-materials',q:'Biscuit asks: “Mrrow? Why does a woolly jumper keep Sami warm on a cold day?” What do you teach her?',
-      opts:['Wool traps air, which slows the energy leaving him',{t:'The wool makes its own heat, like a tiny heater inside',m:'hc-insulator-makes-heat'},{t:'The wool pushes the cold away so it cannot reach him',m:'hc-cold-flows'}],a:0,
+      opts:['Wool traps air, which slows the energy leaving his body',{t:'The wool makes its own heat, like a tiny heater inside',m:'hc-insulator-makes-heat'},{t:'The wool pushes the cold away so it cannot reach him',m:'hc-cold-flows'}],a:0,
       why:'The jumper has no heat of its own. Trapped air is an insulator, so it slows the thermal energy leaving Sami’s body.'},
     {c:'hc-materials',q:'A metal door handle and the wooden door stay in the same hallway all night. In the morning the handle feels much colder. Why?',
       opts:[{t:'The handle really is colder than the door is',m:'hc-metal-colder'},{t:'The cold in the handle flows into your warm hand',m:'hc-cold-flows'},'Metal takes energy out of your hand faster'],a:2,

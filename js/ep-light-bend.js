@@ -18,27 +18,27 @@ NEXT.concept({id:'lb-seen',name:'Things in water look bent and shallow',world:'w
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'lb-really-bent',c:'lb-seen',
-  kid:'Lots of people think the straw is really bent in the water. But pull it out and it is straight! The light bends at the surface, so your eyes are fooled. The straw never changes.',
+  kid:'Pull the straw out of the water and it is straight! The straw never changes. The light bends at the surface, so your eyes are fooled into seeing a bend.',
   parent:'Your child thinks a straw, spoon or spanner is really bent when part of it is in water.',
   talk:'Dip a pencil in a glass of water, then lift it out. Ask: “Is the pencil bent now?” Then ask what changed: the pencil, or the light?'});
 NEXT.misc({id:'lb-away-in',c:'lb-refract',
-  kid:'Lots of people think light bends away from the normal when it goes into water. But going in, it bends TOWARDS the normal, because it slows down. It bends AWAY when it comes back out into the air.',
+  kid:'It is easy to mix up which way light bends. Going into water, it bends TOWARDS the normal, because it slows down. It bends AWAY when it comes back out into the air.',
   parent:'Your child thinks a ray that enters water or glass bends away from the normal, when it bends towards it.',
   talk:'Ask: “Going into water, does the ray stand up straighter or lie flatter?” (Straighter: towards the normal.) Then ask what happens when it comes out.'});
 NEXT.misc({id:'lb-faster',c:'lb-refract',
-  kid:'Lots of people think light speeds up in water, because sound does. But light is the opposite: it is slower in water and glass than in air. That slowing down is what makes the ray turn.',
+  kid:'Light is slower in water and glass than in air. Sound speeds up in water, but light is the opposite. That slowing down is what makes the ray turn.',
   parent:'Your child thinks light travels faster in water or glass than in air.',
   talk:'Ask: “Light is fastest in air. What happens to it in water?” Use Sami’s rickshaw: a wheel that drives from the road onto thick sand slows down.'});
 NEXT.misc({id:'lb-pool-deeper',c:'lb-seen',
-  kid:'Lots of people think the bottom of a pool looks deeper than it is. It is the other way round! Water makes the bottom look shallower, so a pool can be deeper than it looks. Take care near deep water.',
+  kid:'Picture a pool: water makes the bottom look shallower, not deeper. So a pool can be deeper than it looks. Take care near deep water.',
   parent:'Your child thinks things under water look deeper than they are, when they look shallower. This matters for safety near ponds, rivers and pools.',
   talk:'Ask: “If a pool looks one metre deep, could it be deeper? Which way does the water fool you?” Then agree: always check the depth with a grown-up first.'});
 NEXT.misc({id:'lb-same-reflect',c:'lb-refract',
-  kid:'Lots of people think refraction is the same as reflection. But reflection is light bouncing BACK off a surface, like in a mirror. Refraction is light going THROUGH a surface and turning because it changes speed.',
+  kid:'Many people first think refraction is the same as reflection. But reflection is light bouncing BACK off a surface, like in a mirror. Refraction is light going THROUGH a surface and turning because it changes speed.',
   parent:'Your child mixes up refraction (light going through a surface and bending) with reflection (light bouncing back).',
   talk:'Hold a spoon in water for refraction, and a torch at a mirror for reflection. Ask: “Which one goes through? Which one bounces back?”'});
 NEXT.misc({id:'lb-bends-normal',c:'lb-refract',
-  kid:'Lots of people think a ray always bends when it goes into water. But a ray that goes in along the normal, straight down, does not bend at all. It slows down, but it keeps its direction.',
+  kid:'Picture a ray going straight down into water, along the normal. It does not bend at all. It slows down, but it keeps its direction. So a ray does not always bend.',
   parent:'Your child thinks light always bends at a water surface, even when it hits the surface head on.',
   talk:'Ask: “A rickshaw rolls straight onto sand with both wheels at once. Does it turn?” (No: both wheels slow down together.) Light along the normal does the same.'});
 
@@ -396,6 +396,22 @@ NEXT.episode({
     {c:'lb-refract',q:'A ray of light hits the water surface exactly along the normal, at 0°. What happens to it?',
       opts:['It slows down but does not bend',{t:'It slows down and bends a little',m:'lb-bends-normal'},{t:'It speeds up and does not bend',m:'lb-faster'}],a:0,
       why:'The whole beam reaches the water at the same moment, so nothing swings round. It slows down but keeps its direction. In the toy, a ray at 0° stayed at 0°.'}
+  ],
+
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'lb-refract',uses:['refraction'],q:'A ray in the air makes 50° with the normal. It goes into water. Which could be its angle with the normal in the water?',
+      opts:[{t:'65 degrees',m:'lb-away-in'},'35 degrees','50 degrees'],a:1,
+      why:'Light slows down in water, so the ray bends towards the normal. That makes the angle with the normal smaller than 50°.'},
+    {c:'lb-refract',uses:['refraction'],q:'A torch under water shines straight up, along the normal, into the air. What happens to the ray at the surface?',
+      opts:[{t:'It speeds up and swings off to one side',m:'lb-bends-normal'},{t:'It bounces straight back down, like a mirror',m:'lb-same-reflect'},'It speeds up and carries on straight'],a:2,
+      why:'Light speeds up as it leaves the water. But a ray along the normal does not bend, so it goes straight on.'},
+    {type:'num',c:'lb-seen',q:'Looking straight down, water looks about three quarters as deep as it is. A diving pool is 8 metres deep. About how deep does it LOOK?',
+      a:6,unit:'metres',min:0,max:16,step:1,
+      why:'A quarter of 8 is 2, so three quarters of 8 is 6 metres. The pool is really deeper than it looks.'},
+    {c:'lb-seen',q:'From a bridge, Noor sees a fish that seems to be just under the surface of a clear pond. Where is the fish really?',
+      opts:['Deeper than it looks',{t:'Higher than it looks',m:'lb-pool-deeper'},'Just where it looks to be'],a:0,
+      why:'Light from the fish bends as it leaves the water. Your brain traces it straight back, to a place higher than the real fish.'}
   ],
 
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */

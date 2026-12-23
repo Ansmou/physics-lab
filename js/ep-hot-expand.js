@@ -19,39 +19,39 @@ NEXT.concept({id:'hx-uses',name:'Where expansion matters',world:'heat',room:'2.2
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hx-same-size',c:'hx-expand',
-  kid:'Lots of people think a hot thing is the same size as a cold one. But the change is real, just far too small to see. A hot metal ball is a tiny bit bigger than the same ball when cold.',
+  kid:'A hot metal ball is a tiny bit bigger than the same ball when cold. The change is real, just far too small to see.',
   parent:'Your child may think heating or cooling does not change size, because the change is far too small to notice in everyday life.',
   talk:'Ask: if the change is real but tiny, how could we spot it? (A ball that only just fits a ring, a thermometer, a very long railway.)'});
 NEXT.misc({id:'hx-hot-shrinks',c:'hx-expand',
-  kid:'Lots of people think heat makes things shrink, because a woolly jumper shrinks in a hot wash. But that is the wool threads tangling up in the wash, not the heat. Heated metal gets a tiny bit bigger, not smaller.',
+  kid:'You are not alone if heat makes you think of shrinking: woolly jumpers shrink in a hot wash. But that is the wool threads tangling up in the wash, not the heat. Heated metal gets a tiny bit bigger, not smaller.',
   parent:'Your child may think heat makes things smaller, perhaps from clothes that shrink in a hot wash. That is a different effect from thermal expansion.',
   talk:'Ask: what does a metal lid do when we run hot water over it, get tighter or looser? What does that tell us about hot metal?'});
 NEXT.misc({id:'hx-hole-shrinks',c:'hx-expand',
-  kid:'Lots of people think the hole in a heated ring gets smaller, because the metal grows into it. But the whole ring grows, like zooming in on a photo. The hole gets bigger too.',
+  kid:'Think of zooming in on a photo: everything grows, holes too. A heated ring is like that. The whole ring grows, so the hole gets bigger, not smaller.',
   parent:'A very common idea: the metal "grows inwards", so the hole shrinks. In fact every part of the ring expands, including the hole.',
   talk:'Draw a ring on paper, then draw a bigger copy of it. Is the hole in the bigger copy bigger or smaller? That is what heat does to a real ring.'});
 NEXT.misc({id:'hx-particles-grow',c:'hx-expand',
-  kid:'Lots of people think the particles themselves get bigger when something is hot. But the particles stay the same size. They jiggle harder and push a little further apart, so the whole thing takes up more room.',
+  kid:'Particles stay the same size when something is hot. They jiggle harder and push a little further apart, so the whole thing takes up more room.',
   parent:'Your child may picture particles puffing up like tiny balloons. In the particle model they keep their size: only the jiggling and the gaps change.',
   talk:'Ask: a crowd of people starts to dance wildly. Do the people get bigger, or does the crowd spread out?'});
 NEXT.misc({id:'hx-metal-only',c:'hx-uses',
-  kid:'Lots of people think only metal things expand. But solids, liquids and gases all expand when they are heated. Concrete does, the red liquid in a thermometer does, and air does even more.',
+  kid:'Concrete expands when heated. So does the red liquid in a thermometer, and air does even more. It is not only metals: solids, liquids and gases all expand.',
   parent:'Your child may link expansion only with metal, because lids and rails come up first. Solids, liquids and gases all expand.',
   talk:'Ask: what happens to the red line in a thermometer when you hold it in your hand? What happens to a balloon left in the hot sun?'});
 NEXT.misc({id:'hx-heavier',c:'hx-expand',
-  kid:'Lots of people think heating makes things heavier. But heating adds nothing. The same amount of stuff just takes up a little more room, so the reading on a scale does not change.',
+  kid:'Heating adds nothing, so it does not make things heavier. The same amount of stuff just takes up a little more room, and the reading on a scale does not change.',
   parent:'Your child may think a bigger hot object must be heavier. Its mass stays the same: nothing is added or taken away.',
   talk:'Ask: if we squash a ball of play dough flat and wide, is there more play dough, or just more room taken up?'});
 NEXT.misc({id:'hx-cold-grows',c:'hx-expand',
-  kid:'Lots of people think cold makes things bigger too, as if the cold fills them up. But cold is not something that goes inside. When something cools, its particles jiggle less and move closer, so it gets a tiny bit smaller.',
+  kid:'It is easy to think cold fills things up and makes them bigger. But cold is not something that goes inside. When something cools, its particles jiggle less and move closer, so it gets a tiny bit smaller.',
   parent:'Your child may think cold is something that fills things up. Cooling makes the particles jiggle less, and the object contracts a little.',
   talk:'Ask: when the dancing crowd calms down and sits, does it take up more room or less?'});
 NEXT.misc({id:'hx-glass-shrinks',c:'hx-uses',
-  kid:'Lots of people think the glass jar shrinks when hot water goes on the lid. But the glass is not squeezed smaller. The metal lid grows a tiny bit, and that is what loosens its grip.',
+  kid:'Picture hot water on a tight jar lid. The metal lid grows a tiny bit, and that is what loosens its grip. The glass is not squeezed smaller.',
   parent:'Your child may think the jar shrinks. Warming does not shrink glass. The hot metal lid expands a little more than the glass under it, so it loosens.',
   talk:'Ask: which part did we pour the hot water on, the lid or the jar? What do hot things do?'});
 NEXT.misc({id:'hx-gap-wrong',c:'hx-uses',
-  kid:'Lots of people think the gaps in rails and bridges are mistakes, or are only there for the click-clack sound. But the gaps are on purpose: they leave room for the hot rails and roads to expand.',
+  kid:'At first it can seem that the gaps in rails and bridges are mistakes, or just for the click-clack sound. But they are on purpose: they leave room for the hot rails and roads to expand.',
   parent:'Your child may think expansion gaps are building mistakes or just for noise. They leave room for materials to grow on hot days.',
   talk:'Ask: if a long steel rail grows in the sun and there is no gap, where can the extra length go? (It pushes and bends.)'});
 
@@ -367,6 +367,22 @@ NEXT.episode({
     {type:'teach',c:'hx-expand',uses:['contract'],q:'(Biscuit asks: “Mrrow? The hot ball cooled in cold water. Does it get even BIGGER, filled up with cold?” What do you teach her?)',
       opts:[{t:'Yes. The cold gets inside and fills it up, so it grows',m:'hx-cold-grows'},'No. It contracts: its particles move a bit closer',{t:'No. It stays the same size as when it was hot',m:'hx-same-size'}],a:1,
       why:'Cold is not something that fills things up. Cooling makes the particles jiggle less and move a little closer, so the ball contracts back to its smaller size.'}
+  ],
+
+  /* extra practice, used only in review */
+  more:[
+    {c:'hx-expand',q:'Noor takes a balloon full of air from a warm room into the freezer. What happens to it?',
+      opts:[{t:'It gets bigger, as the cold fills it up',m:'hx-cold-grows'},{t:'It stays exactly the same size as before',m:'hx-same-size'},'It gets smaller, as particles move closer'],a:2,
+      why:'Cooling makes the particles jiggle less and move closer. The air takes up less room.'},
+    {c:'hx-expand',q:'Zara puts a metal ring in ice. What happens to the hole in the middle of the ring?',
+      opts:['It gets a tiny bit smaller, like the ring',{t:'It gets bigger, as the metal shrinks away',m:'hx-hole-shrinks'},{t:'It stays exactly the same size as before',m:'hx-same-size'}],a:0,
+      why:'The whole ring contracts when it cools, hole and all. The change is very small.'},
+    {c:'hx-uses',q:'Sami heats a steel spoon, a pan of water and a bag of air. Which of them can expand?',
+      opts:[{t:'Only the steel spoon can expand',m:'hx-metal-only'},'The spoon, the water and the air','Only the water and the air can'],a:1,
+      why:'Solids, liquids and gases all expand when heated. It is not only metals.'},
+    {c:'hx-uses',q:'A thermometer with red liquid is moved from a warm room into iced water. What does the red line do?',
+      opts:[{t:'It climbs, as the glass shrinks and squeezes',m:'hx-glass-shrinks'},{t:'It stays put, as only metals change size',m:'hx-metal-only'},'It drops, as the liquid takes up less room'],a:2,
+      why:'The liquid contracts as it cools. It needs less room, so it goes back down the tube.'}
   ],
 
   /* warm-ups used later: different objects, no toy needed */

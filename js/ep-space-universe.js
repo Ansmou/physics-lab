@@ -20,43 +20,43 @@ NEXT.concept({id:'un-expand',name:'The expanding Universe: Big Bang and red-shif
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'un-sun-all',c:'un-galaxy',
-  kid:'Lots of people think the Milky Way is our Solar System. But the Solar System is only the Sun and its planets. The Milky Way is a galaxy with a few hundred billion stars. The whole Solar System is a tiny speck inside it.',
+  kid:'Picture the whole Solar System, the Sun and its planets, as a tiny speck. That speck is inside the Milky Way, a galaxy with a few hundred billion stars. So the two are not the same thing.',
   parent:'Your child may mix up the Solar System (the Sun and its planets) with the Milky Way (our galaxy). The Milky Way holds hundreds of billions of stars.',
   talk:'Ask: “Is the Sun one star, or the whole Milky Way? Are the planets part of the Milky Way too?” (The Sun is one star among hundreds of billions. The Solar System is a tiny part of the Milky Way.)'});
 NEXT.misc({id:'un-galaxy-one',c:'un-galaxy',
-  kid:'Lots of people think the Milky Way is the whole Universe, because it holds so many stars. But it is only one galaxy. Telescopes show billions of other galaxies, each one a huge family of stars.',
+  kid:'It is easy to think the Milky Way is the whole Universe, because it holds so many stars. But it is only one galaxy. Telescopes show billions of other galaxies, each one a huge family of stars.',
   parent:'Your child may think our galaxy is everything there is. Or they may use “galaxy” and “Universe” as if they meant the same thing.',
   talk:'Ask: “If the Milky Way is one city of stars, what would you call all the cities and all the space between them?” (The Universe.)'});
 NEXT.misc({id:'un-nebula-galaxy',c:'un-galaxy',
-  kid:'Lots of people think a galaxy is a big cloud of gas, like a nebula. But a nebula is one cloud of gas and dust inside a galaxy, where new stars can be born. A galaxy is the whole family of stars, with many clouds like that among them.',
+  kid:'A nebula is one cloud of gas and dust inside a galaxy, where new stars can be born. A galaxy is the whole family of stars, with many clouds like that among them. So a galaxy is not just a big cloud.',
   parent:'Your child may mix up a nebula with a galaxy. A nebula is one cloud of gas and dust where stars are born. A galaxy is a huge family of stars.',
   talk:'Ask: “Which is bigger: one cloud where stars are born, or a whole city of stars with lots of clouds in it?”'});
 NEXT.misc({id:'un-centre',c:'un-expand',
-  kid:'Lots of people think the galaxies run away because Earth is in the middle of everything. But it looks the same from every galaxy: all the others seem to run away. In the toy, whichever Home you pick, the others run away from it. There is no middle.',
+  kid:'At first it can seem that Earth is in the middle of everything, with galaxies running away from us. But it looks the same from every galaxy. In the toy, whichever Home you pick, the others run away from it. There is no middle.',
   parent:'Your child may think Earth is at the centre of the Universe, because the faraway galaxies move away from us.',
   talk:'Ask: “Dots on a stretching cloth: from any dot, do the others move away? Is any dot the middle?” (Every dot sees the same thing.)'});
 NEXT.misc({id:'un-bang-spot',c:'un-expand',
-  kid:'Lots of people think the Big Bang was an explosion at one spot, with galaxies flying out into empty space. But all of space was squeezed together and started to stretch everywhere at once. There was no empty outside to explode into, and no middle spot.',
+  kid:'You are not alone if you picture the Big Bang as an explosion at one spot, throwing galaxies into empty space. But all of space was squeezed together and started to stretch everywhere at once. There was no empty outside to explode into, and no middle spot.',
   parent:'Your child may picture the Big Bang as a firework in the dark, with a middle and an outside.',
   talk:'Ask: “On the toy cloth, was there one middle spot where the stretching started?” (No. Every part of the cloth stretches. There is no middle.)'});
 NEXT.misc({id:'un-same-speed',c:'un-expand',
-  kid:'Lots of people think all the galaxies run away at the same speed. But the farther ones run away faster, because there is more stretching space between us and them. In the toy, the galaxy 4 steps from Home moved 4 steps. The 1-step galaxy moved 1 step in the same time.',
+  kid:'Galaxies do not all run away at the same speed. The farther ones run away faster, because there is more stretching space between us and them. In the toy, the galaxy 4 steps from Home moved 4 steps. The 1-step galaxy moved 1 step in the same time.',
   parent:'Your child may think every galaxy moves away at the same speed, instead of seeing that the speed grows with the distance.',
   talk:'Ask: “Draw 4 dots 1 cm apart on a rubber band. Stretch the band to double its length. Which dot moved the farthest from the first dot?” (The farthest one: it had the most band between.)'});
 NEXT.misc({id:'un-near-fast',c:'un-expand',
-  kid:'Lots of people think the nearest galaxies run away the fastest, because they are the closest to us. It is the other way round. A faraway galaxy has more stretching space between us and it, so it is carried away faster. The 1-step galaxy moved just 1 step in the toy.',
+  kid:'Many people first think the nearest galaxies run away the fastest, because they are the closest to us. It is the other way round. A faraway galaxy has more stretching space between us and it, so it is carried away faster. The 1-step galaxy moved just 1 step in the toy.',
   parent:'Your child may think nearby galaxies move away faster than faraway ones. In fact the farther the galaxy, the faster it moves away.',
   talk:'Ask: “Is there more rubber band, or less, between you and a faraway dot? Which dot moves more when the band stretches?”'});
 NEXT.misc({id:'un-galaxy-fly',c:'un-expand',
-  kid:'Lots of people think the galaxies are racing through space like rockets. But mostly the space between them is stretching, and the galaxies are carried along with it. On the toy cloth the dots never run across it: the cloth itself stretches.',
+  kid:'On the toy cloth the dots never run across it: the cloth itself stretches. Galaxies are like that. Mostly the space between them is stretching, and they are carried along, not racing like rockets.',
   parent:'Your child may picture galaxies as rockets flying through space, instead of being carried apart as space itself stretches.',
   talk:'Ask: “Stretch a rubber band with dots on it. Do the dots walk along the band, or does the band between them get longer?”'});
 NEXT.misc({id:'un-redshift-paint',c:'un-expand',
-  kid:'Lots of people think a red-shifted galaxy looks red because it is red-hot or burning. But the galaxy has not changed. Its light waves were stretched on the long trip, so their wavelength got longer and the colours slid towards red.',
+  kid:'A common idea is that a red-shifted galaxy looks red because it is red-hot or burning. But the galaxy has not changed. Its light waves were stretched on the long trip, so their wavelength got longer and the colours slid towards red.',
   parent:'Your child may think red-shift means the galaxy is red, hot or on fire, instead of its light waves having been stretched.',
   talk:'Ask: “Stretch a wavy line drawn on a rubber band. What happens to the distance from one crest to the next?” (It gets longer. The same happens to light waves.)'});
 NEXT.misc({id:'un-redshift-near',c:'un-expand',
-  kid:'Lots of people think the nearest galaxies have the biggest red-shift. It is the other way round. The farther the galaxy, the longer its light has travelled through stretching space, so the bigger its red-shift.',
+  kid:'The farther the galaxy, the longer its light has travelled through stretching space, so the bigger its red-shift. The nearest galaxies do not have the biggest red-shift.',
   parent:'Your child may think a bigger red-shift means a nearer galaxy. A bigger red-shift means a more distant galaxy.',
   talk:'Ask: “Light from a faraway galaxy travels for a very long time while space stretches. Is it stretched more, or less, than light from a near galaxy?”'});
 
@@ -374,6 +374,14 @@ NEXT.episode({
     {c:'un-expand',uses:['red-shift','wavelength'],q:'Light from a faraway galaxy arrives with its colours slid towards red. Which sentence is true?',
       opts:['Its light waves were stretched on the long trip',{t:'The galaxy is burning red-hot, so it glows red',m:'un-redshift-paint'},{t:'A nearer galaxy would have an even bigger red-shift',m:'un-redshift-near'}],a:0,
       why:'The light crosses stretching space for a very long time, so its waves are stretched and the wavelength gets longer. That slides the colours towards red. The galaxy has not changed. The farther the galaxy, the longer the trip, so the bigger the red-shift. A nearer galaxy has a smaller one.'}
+  ],
+
+  /* practice questions for later review: this chapter’s own ideas */
+  more:[
+    {c:'un-galaxy',q:'A telescope picture shows a huge family of billions of stars, far outside the Milky Way. What is it?',opts:[{t:'A nebula, which is a cloud of gas and dust',m:'un-nebula-galaxy'},'Another galaxy, like our own Milky Way','Another Solar System, with a single Sun'],a:1,why:'A huge family of stars held together by gravity is a galaxy. There are billions of them besides ours.'},
+    {c:'un-galaxy',q:'Sami says: “The Milky Way has so many stars that there can be nothing outside it.” What is true?',opts:[{t:'He is right: it is the whole Universe',m:'un-galaxy-one'},'Outside it there is only the Solar System','There are billions of other galaxies'],a:2,why:'The Milky Way is just one galaxy. The Universe holds billions of them, and our Solar System is inside the Milky Way.'},
+    {type:'num',c:'un-expand',q:'The toy cloth doubles in size. One galaxy was 6 steps from Home and another was 2 steps. How many more steps is the far one carried than the near one?',a:4,unit:'steps',min:0,max:20,step:1,why:'The far galaxy is carried 6 steps and the near one 2 steps. 6 − 2 = 4 more steps.'},
+    {c:'un-expand',q:'Light from galaxy A has a much bigger red-shift than light from galaxy B. What does this tell us?',opts:['Galaxy A is farther away than galaxy B',{t:'Galaxy A is nearer to us than galaxy B',m:'un-redshift-near'},{t:'Galaxy A is hotter and redder than B',m:'un-redshift-paint'}],a:0,why:'Light from a farther galaxy travels longer through stretching space. Its waves are stretched more, so its red-shift is bigger.'}
   ],
 
   /* extra questions used later as spaced warm-ups: they test EARLIER chapters only, and must make sense without the toy */

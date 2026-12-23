@@ -18,35 +18,35 @@ NEXT.concept({id:'sk-element',name:'Elements: only one kind of atom',world:'atom
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sk-smooth',c:'sk-tiny',
-  kid:'Lots of people think a speck of metal is smooth and solid all the way down, like a lump of clay. But zoom in far enough and it is made of tiny separate balls, packed in neat rows. They are just too small for our eyes to see.',
+  kid:'It is easy to think a speck of metal is smooth and solid all the way down, like clay. But zoom in far enough and it is made of tiny separate balls, packed in neat rows. They are just too small for our eyes to see.',
   parent:'Your child may think a solid is smooth and continuous, with no tiny parts inside it.',
   talk:'Ask: “A beach looks smooth from a plane. What do you see when you kneel down in the sand? What might a copper speck look like if we could get much closer?”'});
 NEXT.misc({id:'sk-forever',c:'sk-tiny',
-  kid:'Lots of people think you can cut copper smaller and smaller for ever, and every bit is still copper. But there is a smallest piece: ONE atom of copper. If you could cut an atom, what is left is not copper any more.',
+  kid:'There is a smallest piece of copper: ONE atom. You cannot cut copper smaller for ever and still have copper. If you could cut an atom, what is left is not copper any more.',
   parent:'Your child may think matter can be divided for ever and still stay the same stuff.',
   talk:'Ask: “If we cut a chapati in half, and again, and again, how far could we go? What is the very smallest piece of copper that is still copper?”'});
 NEXT.misc({id:'sk-see',c:'sk-tiny',
-  kid:'Lots of people think a strong magnifying glass or a school microscope can show atoms. But atoms are hundreds of times too small for any microscope that uses light. Scientists need very special microscopes, and even then atoms look like blurry bumps.',
+  kid:'Picture something hundreds of times too small for any microscope that uses light. That is an atom, so a magnifying glass or school microscope cannot show it. Very special microscopes can, and even then atoms look like blurry bumps.',
   parent:'Your child may think atoms can be seen with an ordinary magnifying glass or a school microscope.',
   talk:'Ask: “A school microscope can show a germ. An atom is thousands of times smaller than a germ. Can the microscope show it?”'});
 NEXT.misc({id:'sk-solid-ball',c:'sk-tiny',
-  kid:'Lots of people think atoms are really hard little balls, like marbles, and have colours. But the balls and colours are only a simple picture, called a model. Real atoms are far too small to have a colour, and they have even tinier parts inside. The next chapter looks inside one.',
+  kid:'Many people first think atoms are really hard little coloured balls, like marbles. But that is only a simple picture, called a model. Real atoms are far too small to have a colour, and have even tinier parts inside. The next chapter looks inside one.',
   parent:'Your child may think atoms really are small, hard, coloured balls.',
   talk:'Ask: “A map is not the real town. What is the same, and what is different? How is a picture of an atom like a map?”'});
 NEXT.misc({id:'sk-water-element',c:'sk-element',
-  kid:'Lots of people think water is an element, because it looks like one plain, pure thing. But water is made of two kinds of atom joined together: hydrogen and oxygen. An element has only ONE kind of atom.',
+  kid:'Water is not an element: it is two kinds of atom joined together, hydrogen and oxygen. It looks like one plain, pure thing, but an element has only ONE kind of atom.',
   parent:'Your child may think any pure-looking substance, such as water, is an element.',
   talk:'Ask: “How many kinds of atom are in water? So can water be an element?”'});
 NEXT.misc({id:'sk-one-atom',c:'sk-element',
-  kid:'Lots of people think an element means just one single atom. But an element is a kind of stuff, like a whole speck, a wire or a balloon of oxygen. It is made of countless atoms, and every one of them is the same kind.',
+  kid:'You are not alone if you think an element means just one single atom. But an element is a kind of stuff, like a whole speck, a wire or a balloon of oxygen. It is made of countless atoms, and every one is the same kind.',
   parent:'Your child may think an element means a single atom, instead of a substance made of only one kind of atom.',
   talk:'Ask: “Is a thin copper wire an element? How many atoms is it made of? Are they all the same kind?”'});
 NEXT.misc({id:'sk-joined-not',c:'sk-element',
-  kid:'Lots of people think atoms that are joined together can never make an element. But the oxygen we breathe has its atoms joined in pairs, and every atom is still oxygen. Only one kind of atom means an element, joined or not.',
+  kid:'Look at the oxygen we breathe: its atoms are joined in pairs, and every atom is still oxygen. So it is an element. Only one kind of atom means an element, joined or not.',
   parent:'Your child may think an element must be made of single atoms, never atoms joined together.',
   talk:'Ask: “Two children holding hands: are they a different kind of person now? Two oxygen atoms holding hands: are they a different kind of atom?”'});
 NEXT.misc({id:'sk-metals',c:'sk-element',
-  kid:'Lots of people think only shiny metals, like copper and gold, are elements. But oxygen and hydrogen are gases, and carbon (in a pencil lead) is black and crumbly. They are all elements, because each has only one kind of atom.',
+  kid:'A common idea is that only shiny metals, like copper and gold, are elements. But oxygen and hydrogen are gases, and carbon (in a pencil lead) is black and crumbly. They are all elements, because each has only one kind of atom.',
   parent:'Your child may think elements are always metals.',
   talk:'Ask: “The black part of a pencil is mostly the element carbon. Is it a metal? So what really makes something an element?”'});
 
@@ -549,6 +549,22 @@ NEXT.episode({
     {type:'teach',c:'sk-element',uses:['element'],q:'(Biscuit asks: “Mrrow? I breathe oxygen, and its atoms hold hands in pairs. Is oxygen an element?”) What do you teach her?',
       opts:[{t:'No: joined atoms can never be an element',m:'sk-joined-not'},'Yes: every atom in it is an oxygen atom',{t:'No: only shiny metals can be elements',m:'sk-metals'}],a:1,
       why:'An element has only one kind of atom. In a pair of oxygen atoms, both atoms are oxygen, so oxygen is an element. Joined does not mean different. Gases such as oxygen, and black carbon in a pencil, are elements too. Elements are not only metals.'}
+  ],
+
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'sk-tiny',q:'Noor looks at a gold ring with a strong magnifying glass. Will she see its atoms?',
+      opts:[{t:'Yes, as little gold balls in rows',m:'sk-see'},'No, as atoms are far too small for it',{t:'No, as gold is smooth all the way down',m:'sk-smooth'}],a:1,
+      why:'Gold is made of atoms, like everything else. They are far too small to see with a magnifying glass.'},
+    {type:'num',c:'sk-tiny',q:'A row of 4 copper atoms is 1 nm long. How many copper atoms make a row 10 nm long?',
+      a:40,unit:'atoms',min:0,max:100,step:1,
+      why:'Each 1 nm holds 4 atoms. 10 nm is ten lots of that: 4 × 10 = 40 atoms.'},
+    {c:'sk-element',q:'A lump of pure carbon is black and crumbly. It has only carbon atoms. Is carbon an element?',
+      opts:['Yes: it has only one kind of atom',{t:'No: only shiny metals are elements',m:'sk-metals'},{t:'No: an element is just a single atom',m:'sk-one-atom'}],a:0,
+      why:'An element is made of only one kind of atom. It does not need to be shiny, and a lump holds countless atoms.'},
+    {c:'sk-element',q:'A black powder is made of copper atoms and oxygen atoms joined together. Is the powder an element?',
+      opts:[{t:'Yes: it looks like one plain thing',m:'sk-water-element'},'No: it has two kinds of atom in it',{t:'No: joined atoms are never an element',m:'sk-joined-not'}],a:1,
+      why:'An element has only one kind of atom. This powder has two kinds, copper and oxygen, so it is not an element.'},
   ],
 
   /* extra questions used later as spaced warm-ups (older worlds only; they must make sense without the toy) */

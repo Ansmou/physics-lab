@@ -18,35 +18,35 @@ NEXT.concept({id:'dn-float',name:'Float or sink? Compare the density with water'
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'dn-heavy-sinks',c:'dn-float',
-  kid:'Lots of people think heavy things sink and light things float. But a huge wooden log is heavy and it floats, and a tiny pebble is light and it sinks. What decides is the DENSITY: how much mass is packed into each cm³, compared with water.',
+  kid:'A huge wooden log is heavy and it floats. A tiny pebble is light and it sinks. So heavy or light does not settle it. What decides is the DENSITY: how much mass is packed into each cm³, compared with water.',
   parent:'Your child may think that anything heavy sinks and anything light floats, instead of comparing density with water.',
   talk:'Ask: “A giant log floats and a tiny pebble sinks. Which one is heavier? So what else could decide it?”'});
 NEXT.misc({id:'dn-size-decides',c:'dn-float',
-  kid:'Lots of people think big things float and small things sink, or the other way round. But a bigger piece of the same stuff has more mass AND more volume, so its density stays the same. A log and a splinter of the same wood both float.',
+  kid:'It is easy to think size decides what floats and what sinks. But a bigger piece of the same stuff has more mass AND more volume, so its density stays the same. A log and a splinter of the same wood both float.',
   parent:'Your child may think the size of an object decides whether it floats or sinks.',
   talk:'Ask: “If I snap a floating stick in half, does the little half sink? Why not?”'});
 NEXT.misc({id:'dn-metal-sinks',c:'dn-float',
-  kid:'Lots of people think anything made of metal sinks and anything else floats. But a steel ship floats! It is a hollow shape, so its steel and the air inside, together, are less dense than water. And a few very heavy woods sink.',
+  kid:'Think of a steel ship: it is metal, yet it floats! It is a hollow shape, so its steel and the air inside, together, are less dense than water. And a few very heavy woods sink.',
   parent:'Your child may think the material alone decides: metal sinks and everything else floats. The shape and the average density matter.',
   talk:'Ask: “A steel nail sinks, but a steel ship floats. What is different about the ship?”'});
 NEXT.misc({id:'dn-ship-lighter',c:'dn-float',
-  kid:'Lots of people think a ship floats because its steel is lighter than other steel. But steel is the same steel! A ship has a huge mass, but it also has a huge volume, because of all the air inside. So its average density is less than the density of water.',
+  kid:'A ship’s steel is the same as any other steel. It is not a lighter kind! A ship has a huge mass, but it also has a huge volume, because of all the air inside. So its average density is less than the density of water.',
   parent:'Your child may think a floating ship is made of lighter material or weighs little. It weighs a great deal: it is the average density that is low.',
   talk:'Ask: “Is a ship heavy? Then why does it float? What about all the empty space inside it?”'});
 NEXT.misc({id:'dn-density-weight',c:'dn-density',
-  kid:'Lots of people think density means how heavy something is. But a huge, heavy ship can be less dense than a tiny pebble. Density is the mass packed into each cm³, so you need the volume as well.',
+  kid:'Many people first think density means how heavy something is. But a huge, heavy ship can be less dense than a tiny pebble. Density is the mass packed into each cm³, so you need the volume as well.',
   parent:'Your child may use density and weight (or mass) as if they meant the same thing.',
   talk:'Ask: “Which has more mass, a bucket of feathers or a coin? Which is denser?”'});
 NEXT.misc({id:'dn-flip',c:'dn-density',
-  kid:'Lots of people divide the wrong way round. Density = mass ÷ volume, not volume ÷ mass. Here is a check: a stone that sinks must have a density MORE than 1, so a small answer like 0.5 cannot be right.',
+  kid:'Density = mass ÷ volume, not volume ÷ mass. It is easy to swap them. Here is a check: a stone that sinks must have a density MORE than 1, so a small answer like 0.5 cannot be right.',
   parent:'Your child may have divided volume by mass instead of mass by volume.',
   talk:'Ask: “The stone sinks. Should its density be bigger than 1 or smaller than 1? Does your answer fit?”'});
 NEXT.misc({id:'dn-rise-heavier',c:'dn-density',
-  kid:'Lots of people think a heavier thing makes the water rise more. But the water rises by the VOLUME of the thing: how much space it takes up. A small steel ball is heavy but takes up little space, so a big light lump can push the water up more.',
+  kid:'A common idea is that a heavier thing makes the water rise more. But the water rises by the VOLUME of the thing: how much space it takes up. A small steel ball is heavy but takes up little space, so a big light lump can push the water up more.',
   parent:'Your child may think the rise in the water level follows the mass of the object instead of its volume.',
   talk:'Ask: “A big plastic block and a small steel ball both sink. Which one pushes the water up more?”'});
 NEXT.misc({id:'dn-float-same-height',c:'dn-float',
-  kid:'Lots of people think everything that floats sits the same way on the water, perhaps half in and half out. But the denser a floating thing is, the lower it sits. Ice (0.9) sits much lower in the water than wood (0.6).',
+  kid:'Picture ice (0.9) and wood (0.6) floating. The ice sits much lower in the water. Floating things do not all sit half in: the denser one sits lower.',
   parent:'Your child may think all floating objects float at the same height, for example always half under the water.',
   talk:'Ask: “Does a ship sit higher or lower in the water when it is full of cargo?” (Lower: its average density goes up.)'});
 
@@ -470,6 +470,22 @@ NEXT.episode({
       opts:['Float: its density is 0.2, less than water',{t:'Sink: 400 g is much too heavy for anything to float',m:'dn-heavy-sinks'},{t:'Sink: its density is 5, more than water',m:'dn-flip'}],a:0,
       hint:'Work out its density: mass ÷ volume. Then compare it with water, which is 1.',
       why:'Density = mass ÷ volume = 400 ÷ 2000 = 0.2 g in every cm³. That is much less than water’s 1, so it floats high. Dividing the wrong way round gives 5.'}
+  ],
+
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {type:'num',c:'dn-density',q:'A painted toy brick has a mass of 450 g and a volume of 150 cm³. What is its density, in g per cm³?',
+      a:3,unit:'g per cm³',min:0,max:10,step:0.5,
+      why:'Density = mass ÷ volume = 450 ÷ 150 = 3 g in every cm³.'},
+    {type:'num',c:'dn-density',q:'A toy frog sinks in a jug. The water level rises from 500 to 650 cm³. What is the volume of the frog?',
+      a:150,unit:'cm³',min:0,max:800,step:10,
+      why:'The water rises by the volume of the frog: 650 − 500 = 150 cm³.'},
+    {c:'dn-float',q:'Two blocks have the same size and shape. Block A has a density of 0.3 g per cm³. Block B has 0.8 g per cm³. Both float. Which one sits lower in the water?',
+      opts:['Block A, as it is the less dense one',{t:'Both the same: half under the water',m:'dn-float-same-height'},'Block B, as it is the denser block'],a:2,
+      why:'The denser a floating thing is, the lower it sits. B is 80% under the water and A only 30%.'},
+    {c:'dn-float',q:'A long wooden plank floats. Zara saws a small piece off it and drops the piece in water. What happens?',
+      opts:[{t:'It sinks, as small things cannot float',m:'dn-size-decides'},'It floats, as its density has not changed',{t:'It floats higher, as it is much lighter',m:'dn-heavy-sinks'}],a:1,
+      why:'The small piece has less mass and less volume, so its density is the same. It floats just as the plank did.'},
   ],
 
   /* extra questions used later as spaced warm-ups. They test only EARLIER chapters of World 1 (mass and weight, forces, acceleration)

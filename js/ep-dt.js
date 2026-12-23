@@ -18,19 +18,19 @@ NEXT.concept({id:'dt-gradient',name:'Steepness shows speed',world:'mfe',room:'1.
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'dt-picture',c:'dt-graph',
-  kid:'Lots of people think the line is a picture of the path, so a line going up means a hill. But a graph is not a picture! Up just means more distance as the seconds tick by.',
+  kid:'It is easy to think the line is a picture of the path, so a line going up means a hill. But a graph is not a picture! Up just means more distance as the seconds tick by.',
   parent:'Your child may read a distance-time graph as a drawing of the route, for example a rising line as a hill.',
   talk:'Ask: if I walk very fast on completely flat ground, what would the line do? Point out that the graph says how far and when, not what the ground looks like.'});
 NEXT.misc({id:'dt-axes',c:'dt-graph',
-  kid:'Lots of people mix up the two sides of a graph. Time goes ALONG the bottom. Distance goes UP the side. Check which one you are reading!',
+  kid:'Time goes ALONG the bottom of this graph. Distance goes UP the side. The two are easy to mix up, so check which one you are reading!',
   parent:'Your child may read the time value when asked for the distance, or swap the two axes.',
   talk:'Before reading any graph, ask: what does the bottom say? What does the side say? Let them point at each one with a finger.'});
 NEXT.misc({id:'dt-flat-slow',c:'dt-gradient',
-  kid:'Lots of people think a flat line means going slowly. But slow still creeps upwards. A flat line means not moving at all: stationary!',
+  kid:'Picture someone going slowly: their line still creeps upwards. A flat line never rises, so it means not moving at all: stationary!',
   parent:'Your child may confuse a flat line (stopped) with a gentle slope (slow).',
   talk:'Ask: if the line is flat for ten seconds, how far did she move in those ten seconds? Then compare with a gentle slope, where the distance still grows.'});
 NEXT.misc({id:'dt-steep-far',c:'dt-gradient',
-  kid:'Lots of people think a steeper line means “went further”. But steep means faster. A slow walker can go further than a sprinter if they keep walking for much longer!',
+  kid:'A common idea is that a steeper line means “went further”. But steep means faster. A slow walker can go further than a sprinter if they keep walking for much longer!',
   parent:'Your child may mix up the rate (how steep) with the total (where the line ends up).',
   talk:'Ask: a tortoise walks for an hour and a hare sprints for a minute. Who goes further? Who is faster? Are those the same question?'});
 
@@ -276,6 +276,14 @@ NEXT.episode({
     {type:'num',c:'dt-graph',q:'Biscuit naps for the first 2 seconds. Then she sprints at 3 metres every second for 2 seconds. How far has she gone after 4 seconds?',a:6,unit:'metres',min:0,max:20,step:1,wrong:{'4':'dt-axes'},why:'She did not move for 2 seconds. Then 3 metres each second for 2 seconds is 3 × 2 = 6 metres. Careful: 4 is the TIME, not the distance!'},
     {type:'order',c:'dt-gradient',q:'Biscuit’s chalk line starts with a gentle climb, then goes very steep, then goes flat. Put her day in order.',items:['She strolled along the plank','She sprinted after a moth','She curled up for a nap'],why:'Gentle climb: stroll. Steep climb: sprint. Flat line: nap. You read a graph from left to right, like a book.'},
     {q:'Cat A’s line is steeper than Cat B’s line, but Cat B walked for much longer. What does the steeper line tell us?',c:'dt-gradient',opts:[{t:'Cat A is on higher ground',m:'dt-picture'},'Cat A is moving faster',{t:'Cat A has gone further in total',m:'dt-steep-far'}],a:1,why:'A steeper line means more distance in each second. That is a faster speed.'}
+  ],
+
+  /* more: extra practice on this chapter’s own ideas, used only in later review */
+  more:[
+    {c:'dt-graph',q:'Noor makes a distance-time graph for a snail. Its line goes up. What does going UP show?',opts:[{t:'It was climbing up a steep hill',m:'dt-picture'},'It has gone further as time passed',{t:'It shows that more time has passed',m:'dt-axes'}],a:1,why:'Distance goes up the side, so going up means the snail has gone further. Time is read along the bottom.'},
+    {type:'num',c:'dt-graph',q:'On the graph of Sami’s walk, one dot is above 5 seconds along the bottom and level with 20 metres up the side. How far had he gone after 5 seconds?',a:20,unit:'metres',min:0,max:60,step:1,wrong:{'5':'dt-axes'},why:'Read distance up the side: 20 metres. The 5 along the bottom is the time.'},
+    {c:'dt-gradient',q:'A tortoise walks all afternoon and gets very far. A hare makes one short, fast dash. While they move, whose line is steeper?',opts:[{t:'The tortoise’s, because it goes further',m:'dt-steep-far'},{t:'Both the same, as both are on flat ground',m:'dt-picture'},'The hare’s, because it is going faster'],a:2,why:'Steepness shows speed, not how far. The hare is faster, so its line is steeper.'},
+    {type:'num',c:'dt-gradient',q:'A toy car’s line is straight. It has gone 10 metres after 2 seconds. It keeps the same speed. How far has it gone after 6 seconds?',a:30,unit:'metres',min:0,max:80,step:1,why:'10 metres in 2 seconds is 5 metres every second. In 6 seconds that is 6 × 5 = 30 metres.'}
   ],
 
   /* 7. recall: spaced warm-ups, different story, no toy needed */

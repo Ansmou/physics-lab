@@ -7,7 +7,7 @@ PL.word({id:'ionising',w:'ionising',say:'EYE-uh-nye-zing',room:'5.2',mean:'Able 
 
 /* ---------- the ideas ---------- */
 NEXT.concept({id:'sy-ionising',name:'Ionising rays: harm, dose and safe use',world:'atom',room:'5.2',
-  sum:'The rays from radioactive things are ionising: they have enough energy to knock electrons out of atoms, and a big dose can damage living cells. The danger depends on the DOSE. The tiny natural background dose is normal and harmless. Radioactive does not mean glowing, and being near a sealed source does not make you radioactive. Children never touch, keep or look for radioactive things, and nobody opens a smoke alarm. Trained adults use small, careful doses to do useful jobs: smoke alarms, hospital tracers and cancer treatment, sterilising instruments, thickness gauges.',
+  sum:'The rays from radioactive things are ionising: they have enough energy to knock electrons out of atoms, and a big dose can damage living cells. The danger depends on the DOSE. The tiny natural background dose is normal and very low risk. Radioactive does not mean glowing, and being near a sealed source does not make you radioactive. Children never touch, keep or look for radioactive things, and nobody opens a smoke alarm. Trained adults use small, careful doses to do useful jobs: smoke alarms, hospital tracers and cancer treatment, sterilising instruments, thickness gauges.',
   dinner:'A smoke alarm has a tiny radioactive part inside. How does it work, and why must nobody ever open it? (The sealed source ionises the air so a small current flows. Smoke gets in the way and the current drops, so the alarm sounds. The source is safe while it stays sealed inside.)',
   home:'With a grown-up, find the smoke alarm in your home and press its test button to hear it beep. Never open it or take it apart. Then talk about sunshine: a little is fine, too much burns, so we use a hat (shielding), shade (distance) and less time outside. A similar set of three ideas keeps people safe from radioactive rays.'});
 NEXT.concept({id:'sy-rules',name:'Dose, time, distance and shielding',world:'atom',room:'5.2',
@@ -17,35 +17,35 @@ NEXT.concept({id:'sy-rules',name:'Dose, time, distance and shielding',world:'ato
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'sy-glow',c:'sy-ionising',
-  kid:'Lots of people think radioactive things glow in the dark. But most radioactive things look completely ordinary, like capsule C, a plain little silver capsule. We cannot see, hear or smell the rays. Only a Geiger counter can tell us that they are there.',
+  kid:'Think of capsule C, a plain little silver capsule. Most radioactive things look completely ordinary, not glowing. We cannot see, hear or smell the rays. Only a Geiger counter can tell us that they are there.',
   parent:'Your child may think radioactive means glowing, because of films and cartoons.',
   talk:'Ask: “If a rock looked perfectly ordinary, how could we find out whether it was radioactive?” (We would need a Geiger counter and a grown-up expert.)'});
 NEXT.misc({id:'sy-catch',c:'sy-ionising',
-  kid:'Lots of people think standing near a sealed radioactive source makes you radioactive too. But the capsule keeps its radioactive atoms sealed inside. Its rays can reach you, and that counts as a dose, but they do not turn you into a source. You do not become a torch by standing in torchlight.',
+  kid:'It is easy to think standing near a sealed radioactive source makes you radioactive too. But the capsule keeps its radioactive atoms sealed inside. Its rays can reach you, and that counts as a dose, but they do not turn you into a source. You do not become a torch by standing in torchlight.',
   parent:'Your child may think that being near a sealed radioactive source makes a person radioactive.',
   talk:'Ask: “If you stand in the light of a torch, do you start giving out light? What is different about a sealed capsule?”'});
 NEXT.misc({id:'sy-keep',c:'sy-ionising',
-  kid:'Lots of people think it is fine to pick up, keep or collect radioactive things if they look small or old. But only trained grown-ups handle them, with tongs, boxes and rules. If you ever see a radiation warning sign, stay away and tell a grown-up.',
+  kid:'Only trained grown-ups handle radioactive things, with tongs, boxes and rules, even small or old ones. So never pick up, keep or collect them. If you ever see a radiation warning sign, stay away and tell a grown-up.',
   parent:'Your child may think a small or old radioactive object is safe to pick up, keep or collect.',
   talk:'Ask: “If you find something with a yellow warning sign, who should you tell? Why do we not even touch it to check?”'});
 NEXT.misc({id:'sy-open-alarm',c:'sy-ionising',
-  kid:'Lots of people think it is safe to open a smoke alarm and look at the tiny radioactive part. But that part is only safe because it is sealed inside. Nobody should open a smoke alarm. If one is old or broken, give it to a grown-up.',
+  kid:'Many people first think it is fine to open a smoke alarm and look at the tiny radioactive part. But that part is only safe because it is sealed inside. Nobody should open a smoke alarm. If one is old or broken, give it to a grown-up.',
   parent:'Your child may think taking a smoke alarm apart is harmless because the radioactive part is tiny.',
   talk:'Ask: “Why is a sealed case important? Who should change an old smoke alarm?”'});
 NEXT.misc({id:'sy-any-bad',c:'sy-ionising',
-  kid:'Lots of people think any ray at all, even the tiniest, is dangerous. But the danger depends on the DOSE. The tiny natural background dose on the roof is normal everywhere, and it is harmless. A big dose is the problem, like too much sunshine.',
+  kid:'A common idea is that any ray at all, even the tiniest, is dangerous. But the danger depends on the DOSE. The tiny natural background dose on the roof is normal everywhere, and the risk from it is very low. A big dose is the problem, like too much sunshine.',
   parent:'Your child may think every bit of radioactive radiation is dangerous, even the tiny natural background.',
   talk:'Ask: “A little sunshine is fine, but a whole day in the hot sun can burn. How is that like the dose of rays?”'});
 NEXT.misc({id:'sy-lead-all',c:'sy-rules',
-  kid:'Lots of people think lead stops ALL the rays. But in the toy each lead sheet only HALVES the rate: 16, 8, 4, 2 units a minute at 1 m. Lead cuts gamma rays a lot, but some always get through, so the dose is never exactly zero.',
+  kid:'In the toy each lead sheet only HALVES the rate: 16, 8, 4, 2 units a minute at 1 m. Lead cuts gamma rays a lot, but some always get through, so the dose is never exactly zero.',
   parent:'Your child may think a lead shield stops every ray, so any lead at all means no dose.',
   talk:'Ask: “If every sheet halves the rays, how many sheets would it take to reach exactly zero? What does that tell us?” (It never quite gets there.)'});
 NEXT.misc({id:'sy-dist-half',c:'sy-rules',
-  kid:'Lots of people think twice as far gives half as much. But the rays spread out into a bigger and bigger space, so twice as far gives a QUARTER. In the toy, the rate went 16, 4, 1 units a minute at 1 m, 2 m and 4 m.',
+  kid:'You are not alone if you think twice as far gives half as much. But the rays spread out into a bigger and bigger space, so twice as far gives a QUARTER. In the toy, the rate went 16, 4, 1 units a minute at 1 m, 2 m and 4 m.',
   parent:'Your child may think doubling the distance halves the dose rate, instead of cutting it to a quarter.',
   talk:'Ask: “Hold a torch 1 metre from a wall, then 2 metres. The circle of light gets bigger. Why is each part of it fainter?”'});
 NEXT.misc({id:'sy-time-ignore',c:'sy-rules',
-  kid:'Lots of people think only the distance and the shield matter, and that the time makes no difference. But dose = rate × time. Twice as long means twice the dose. In the toy, 4 minutes at 1 m gave 64 units, and 2 minutes gave 32.',
+  kid:'Dose = rate × time, so time matters as well as distance and shield. Twice as long means twice the dose. In the toy, 4 minutes at 1 m gave 64 units, and 2 minutes gave 32.',
   parent:'Your child may think how long you stay does not change your dose, only where you stand.',
   talk:'Ask: “You stand in the sun for 5 minutes, or for 5 hours. Which gives the bigger dose? Why do we stay in the shade at midday?”'});
 
@@ -349,7 +349,7 @@ NEXT.episode({
     {who:'meher',face:'smug',say:'At the museum we say it in three words: time, distance, shield. Keep the time short, the distance long, and put something thick in the way.'},
     {who:'sami',face:'wow',say:'But Khala, why do the rays hurt at all? I cannot see them or feel them. And you promised that nobody will glow!'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Nobody glows, and being near a sealed capsule does not make you radioactive. But alpha, beta and gamma rays are {{ionising}}: they knock {{electron|electrons}} out of {{atom|atoms}}. A big dose can harm the tiny living cells in our bodies.'},
-    {who:'noor',face:'smug',say:'So is our home dangerous, with all its clicks? No! Danger depends on the DOSE. The tiny natural {{background-radiation|background}} dose is normal and harmless, like a little sunshine. A big dose is like a sunburn.'},
+    {who:'noor',face:'smug',say:'So is our home dangerous, with all its clicks? No! Danger depends on the DOSE. The tiny natural {{background-radiation|background}} dose is normal and the risk is very low, like a little sunshine. A big dose is like a sunburn.'},
     {who:'zara',face:'happy',holds:{zara:'mug'},say:'Used with great care, ionising rays are very useful. Smoke alarms, hospitals and paper factories all use them. But NEVER open or take apart a smoke alarm. Give an old one to a grown-up.'},
     {who:'meher',face:'happy',say:'And never go looking for sources, children. If you ever find a strange metal capsule, do not touch it. Tell a grown-up straight away.'}
   ],
@@ -377,11 +377,27 @@ NEXT.episode({
       a:12,unit:'units',min:0,max:48,step:2,wrong:{'24':'sy-dist-half','6':'sy-time-ignore'},
       why:'Twice as far gives a quarter of the rate: 24 ÷ 4 = 6 units a minute. Then dose = rate × time = 6 × 2 = 12 units. (Halving the rate would give 24. And 6 is only the rate, before multiplying by the time.)'},
     {c:'sy-ionising',q:'Noor and Sami argue about rays. Which sentence is true?',
-      opts:[{t:'Radioactive things always glow in the dark',m:'sy-glow'},'The tiny natural background dose is normal and harmless',{t:'Standing near a sealed capsule makes you radioactive too',m:'sy-catch'},{t:'Every ray, even the tiniest, does serious harm to us',m:'sy-any-bad'}],a:1,
-      why:'Background rays come from rocks, air, food and space, and the dose is tiny, so it is normal and harmless. Danger depends on the DOSE. Radioactive things usually look ordinary, so we need a counter. A sealed capsule keeps its radioactive atoms inside. Standing near it does not make you radioactive, but its rays can reach you.'},
+      opts:[{t:'Radioactive things always glow in the dark',m:'sy-glow'},'The tiny natural background dose is normal and very low risk',{t:'Standing near a sealed capsule makes you radioactive too',m:'sy-catch'},{t:'Every ray, even the tiniest, does serious harm to us',m:'sy-any-bad'}],a:1,
+      why:'Background rays come from rocks, air, food and space, and the dose is tiny, so it is normal and very low risk. Danger depends on the DOSE. Radioactive things usually look ordinary, so we need a counter. A sealed capsule keeps its radioactive atoms inside. Standing near it does not make you radioactive, but its rays can reach you.'},
     {c:'sy-ionising',q:'Sami finds an old smoke alarm in the junk box. It has a tiny sealed radioactive part inside. What should he do?',
       opts:['Leave it shut and give it to a grown-up',{t:'Take it apart to look at the tiny part',m:'sy-open-alarm'},{t:'Take the tiny part out to keep for luck',m:'sy-keep'}],a:0,
       why:'The radioactive part is tiny and sealed, and it is safe while the alarm stays closed. Opening it is never safe, and nobody keeps or collects radioactive things. Leave it shut and give it to a grown-up, who can pass it on to the right people.'}
+  ],
+
+  /* practice questions on this chapter's own ideas, used in later reviews */
+  more:[
+    {c:'sy-ionising',q:'A hospital worker stands near a sealed radioactive source for a short time, then goes home. What did the source do?',
+      opts:[{t:'It made them send out rays of their own',m:'sy-catch'},'It gave them a dose while they were near',{t:'It made them glow softly in the dark',m:'sy-glow'}],a:1,
+      why:'Rays from the source can reach a person, and that is a dose. The atoms stay sealed inside, so the person does not become a source.'},
+    {c:'sy-ionising',q:'Noor says: “Rays can harm cells, so a hospital should never use them.” What is true?',
+      opts:['Small, careful doses can do useful jobs',{t:'Any dose at all does serious harm to us',m:'sy-any-bad'},{t:'Only rays that glow can ever do harm',m:'sy-glow'}],a:0,
+      why:'The danger depends on the dose. Trained people use careful doses for tracers, for treating cancer and for killing germs on instruments.'},
+    {type:'num',c:'sy-rules',q:'In a pretend game, a visit of 3 minutes at one spot gives 12 units. What dose would a 9 minute visit at the same spot give?',
+      a:36,unit:'units',min:0,max:80,step:2,wrong:{'12':'sy-time-ignore'},
+      why:'9 minutes is three times as long, so the dose is three times as big: 12 × 3 = 36 units.'},
+    {c:'sy-rules',q:'A trained worker must do a job near a source. Which plan helps to keep the dose small?',
+      opts:[{t:'Go up close, as lead will stop every ray',m:'sy-lead-all'},{t:'Keep far off, and stay as long as you like',m:'sy-time-ignore'},'Keep far off, be quick and use a shield'],a:2,
+      why:'Less time, more distance and shielding all make the dose smaller. A shield does not stop every ray, and time still counts.'},
   ],
 
   /* extra questions used later as spaced warm-ups (older chapters only; they must make sense without the toy) */
@@ -405,7 +421,7 @@ NEXT.episode({
   /* the end of the whole serial, and a cliffhanger: leads into a future world, Space. No `to` field. */
   next:{
     beats:[
-      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! The clicking counter was never broken. It was listening to atoms in rocks, in air, in bananas, even in us: tiny, harmless {{background-radiation|background radiation}}. Mrs Bhatti collects her capsules tomorrow.'},
+      {who:'zara',face:'cheer',holds:{zara:'mug'},say:'Case closed! The clicking counter was never broken. It was listening to atoms in rocks, in air, in bananas, even in us: {{background-radiation|background radiation}}, so small the risk is tiny. Mrs Bhatti collects her capsules tomorrow.'},
       {who:'narrator',say:'Next day Mrs Bhatti came with her dose badge. She carried the lead box away, all three capsules inside. The counter went back on the shelf, still clicking about 24 a minute. “Hello, click,” said Sami. “Hello, click.”'},
       {who:'narrator',scene:'roof',sky:'dusk',say:'At sunset the sky turned orange. Noor climbed up to the roof, sat on the charpai and looked up, never straight at the Sun, because nobody should do that. Then she turned slowly to Zara.'},
       {who:'noor',face:'think',say:'Khala... if one tiny nucleus can hold so much energy, is that how the Sun shines?'}

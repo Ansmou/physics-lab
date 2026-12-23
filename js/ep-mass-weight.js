@@ -19,31 +19,31 @@ NEXT.concept({id:'mw-weight',name:'Weight: the pull of gravity, in newtons',worl
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'mw-same-thing',c:'mw-weight',
-  kid:'Lots of people use “mass” and “weight” as if they mean the same. Shops do it too. But scientists keep them apart: mass is how much stuff (kg), weight is the pull of gravity on it (N). In the toy the same box gave two different numbers.',
+  kid:'It is easy to use “mass” and “weight” as if they mean the same. Shops do it too. But scientists keep them apart: mass is how much stuff (kg), weight is the pull of gravity on it (N). In the toy the same box gave two different numbers.',
   parent:'Your child may treat mass and weight as one thing, as most adults do in daily life.',
   talk:'Ask: “If we took a bag of rice to the Moon, which would change: the kilograms printed on the bag, or how hard the bag pulls down on your hand?”'});
 NEXT.misc({id:'mw-mass-changes',c:'mw-mass',
-  kid:'Lots of people think things have less mass on the Moon, because they feel lighter. But nothing was taken out of the box! Mass is how much stuff there is, and the stuff stays the same. In the toy the balance said 6 kg on Earth, on the Moon and on Jupiter.',
+  kid:'Nothing was taken out of the box on the Moon, even though it felt lighter! Mass is how much stuff there is, and the stuff stays the same. In the toy the balance said 6 kg on Earth, on the Moon and on Jupiter.',
   parent:'Your child may think an object has less mass on the Moon, mixing up mass (how much stuff) with weight (the pull of gravity).',
   talk:'Ask: “Did the box lose any sand on the way to the Moon? So did it get less stuff? What did get smaller?” (The pull on it, its weight.)'});
 NEXT.misc({id:'mw-weight-same',c:'mw-weight',
-  kid:'Lots of people think a thing weighs the same wherever it goes. But weight is the pull of gravity, and gravity is different on different planets. In the toy the same 6 kg box gave 60 N on Earth, 9.6 N on the Moon and 150 N on Jupiter.',
+  kid:'In the toy the same 6 kg box gave 60 N on Earth, 9.6 N on the Moon and 150 N on Jupiter. Weight is the pull of gravity. Gravity is different on different planets, so weight is too.',
   parent:'Your child may think weight is a fixed property of an object, the same in every place, instead of a pull that depends on the planet.',
   talk:'Ask: “Why can astronauts jump so high on the Moon? Did they get smaller muscles, or did the Moon pull them less?”'});
 NEXT.misc({id:'mw-weight-kg',c:'mw-weight',
-  kid:'Lots of people say weight in kilograms, because that is what shops do. But weight is a pull, a force, so scientists measure it in newtons. Kilograms measure mass. In the toy, the spring balance showed newtons.',
+  kid:'A common idea is that weight is in kilograms, because shops say it that way. But weight is a pull, a force, so scientists measure it in newtons. Kilograms measure mass. In the toy, the spring balance showed newtons.',
   parent:'Your child may give weight in kilograms, as everyday language does, instead of newtons.',
   talk:'Ask: “The bag of rice says 2 kg. Is that how much stuff is in it, or how hard it pulls down? Which unit would a scientist use for the pull?” (Newtons.)'});
 NEXT.misc({id:'mw-no-moon-gravity',c:'mw-weight',
-  kid:'Lots of people think there is no gravity on the Moon. There is! It is just weaker: about 1.6 N on every kilogram, compared with 10 N on Earth. If there were none, the spring balance would read 0, but in the toy it read 9.6 N for the 6 kg box.',
+  kid:'The Moon does have gravity! It is just weaker: about 1.6 N on every kilogram, compared with 10 N on Earth. If there were none, the spring balance would read 0, but in the toy it read 9.6 N for the 6 kg box.',
   parent:'Your child may think the Moon has no gravity, so astronauts float there. In fact the Moon has gravity, about one sixth of Earth’s.',
   talk:'Ask: “Do astronauts float away from the Moon, or do they walk and bounce on it? What is holding them down?”'});
 NEXT.misc({id:'mw-balance-weighs',c:'mw-mass',
-  kid:'Lots of people think a balance gives a different answer on other planets, as if it measured the pull. But it compares your box with bricks, and the planet pulls the bricks by exactly the same amount. In the toy, the same number of bricks balanced the box everywhere.',
+  kid:'Many people first think a balance changes its answer on other planets. But it compares your box with bricks, and the planet pulls the bricks by exactly the same amount. In the toy, the same number of bricks balanced the box everywhere.',
   parent:'Your child may think a beam balance, like a spring balance, reads differently on the Moon, instead of comparing masses.',
   talk:'Ask: “On a see-saw, if both kids are pulled less by gravity, does the see-saw tip? So does a balance care where it is?”'});
 NEXT.misc({id:'mw-copy-number',c:'mw-weight',
-  kid:'Lots of people think the newtons are the same number as the kilograms. But on Earth each kilogram is pulled with about 10 newtons. So 3 kg weighs about 30 N, not 3 N. In the toy, 6 kg gave 60 N.',
+  kid:'Picture 3 kg on Earth. Each kilogram is pulled with about 10 newtons, so it weighs about 30 N, not 3 N. The two numbers are not the same. In the toy, 6 kg gave 60 N.',
   parent:'Your child may copy the number of kilograms as the number of newtons, instead of multiplying by about 10.',
   talk:'Ask: “Each kilogram is pulled down with about 10 newtons. So how many newtons for a 2 kg bag of rice?” (About 20.)'});
 
@@ -382,20 +382,36 @@ NEXT.episode({
       bank:[{t:'weight',m:'mw-same-thing'},'mass','gravity'],a:'mass',
       why:'Mass is how much stuff there is, in kilograms. It does not change when the box moves from Earth to the Moon, because nothing is added or taken away. Weight is different: it is the pull of gravity, and it does change.'},
     {type:'teach',c:'mw-mass',uses:['mass','weight'],q:'(Biscuit asks: “Mrrow? On the Moon I would feel light. Would I be made of less cat?”) What do you teach her?',
-      opts:[{t:'Yes. Less pull means less cat, so your mass goes down.',m:'mw-mass-changes'},{t:'No. The Moon has no gravity, so you would just float.',m:'mw-no-moon-gravity'},'No. Same cat! The Moon just pulls you less.'],a:2,
+      opts:[{t:'Yes. Less pull means less cat, so your mass drops.',m:'mw-mass-changes'},{t:'No. The Moon has no gravity, so you just float.',m:'mw-no-moon-gravity'},'No. You are the same cat! The Moon just pulls you less.'],a:2,
       why:'Biscuit’s mass is how much cat there is, and no cat was left behind. The Moon does have gravity, only weaker, so it pulls her with a smaller force. Her weight goes down. Her mass stays the same.'},
     {type:'num',c:'mw-weight',uses:['weight','newton'],q:'Biscuit has a mass of 3 kg. On Earth, gravity pulls with about 10 N on every kilogram. What is Biscuit’s weight? Dial the newtons.',
       a:30,unit:'N',min:0,max:60,step:1,wrong:{'3':'mw-copy-number'},
       why:'Weight = mass × 10 on Earth, so 3 × 10 = 30 N. Copying the kilograms (3) mixes up mass and weight: they are different things, with different units. Biscuit’s mass is 3 kg everywhere. Her weight depends on the place.'},
     {c:'mw-weight',uses:['mass','weight','newton'],q:'A shop marks a bag of flour “weight: 5 kg”. What would a scientist say about that bag on Earth?',
-      opts:['Its mass is 5 kg, and its weight is about 50 N',{t:'Its weight is 5 kg, because weight is measured in kg',m:'mw-weight-kg'},{t:'Its weight is 5 N, the same number as the kilograms',m:'mw-copy-number'}],a:0,
+      opts:['Its mass is 5 kg, and its weight is about 50 N',{t:'Its weight is 5 kg, because weight is measured in kg',m:'mw-weight-kg'},{t:'Its weight is 5 N, the same number as the kg',m:'mw-copy-number'}],a:0,
       why:'The 5 kg is the flour’s mass: how much flour there is. Its weight is the pull of the Earth, a force, about 10 N on every kilogram: 5 × 10 = 50 N. Kilograms measure mass. Newtons measure weight.'},
     {c:'mw-mass',uses:['mass','gravity'],q:'On Earth, 4 bricks of 1 kg balance Zara’s box of sand on a beam balance. She takes the whole balance to the Moon. How many bricks balance the box there?',
-      opts:[{t:'Fewer than 4: the box is lighter on the Moon',m:'mw-balance-weighs'},'4 bricks: box and bricks are both pulled less',{t:'None: there is no gravity on the Moon to balance',m:'mw-no-moon-gravity'}],a:1,
+      opts:[{t:'Fewer than 4: the box is much lighter on the Moon',m:'mw-balance-weighs'},'4 bricks: box and bricks are both pulled less',{t:'None: there is no gravity on the Moon to balance',m:'mw-no-moon-gravity'}],a:1,
       why:'A balance compares the box with the bricks. The Moon pulls the box less, but it pulls the bricks less by exactly the same amount. So 4 bricks still balance the box. A balance compares masses, so it gives the same answer everywhere.'},
     {c:'mw-weight',uses:['mass','weight'],q:'Jupiter pulls harder than Earth. Zara puts her box of sand on both gauges there. What happens, compared with Earth?',
-      opts:[{t:'Both gauges read the same, because it is the same box',m:'mw-weight-same'},{t:'Both read more, because the box is heavier there',m:'mw-mass-changes'},'Balance the same. Spring balance reads more'],a:2,
+      opts:[{t:'Both gauges read the same, because it is the same box',m:'mw-weight-same'},{t:'Both read more, because the box is heavier there',m:'mw-mass-changes'},'The beam balance stays the same. The spring balance reads more'],a:2,
       why:'The beam balance compares masses, and the box’s mass has not changed. The spring balance feels the pull, and Jupiter pulls harder, so its newtons go up. In the toy, 6 kg read 150 N there.'}
+  ],
+
+  /* practice questions: asked later in review, never in the chapter */
+  more:[
+    {c:'mw-mass',uses:['mass'],q:'An astronaut takes a 2 kg bag of dates to the Moon. What is the mass of the bag there?',
+      opts:[{t:'Less than 2 kg, as the Moon pulls less',m:'mw-mass-changes'},'2 kg, exactly the same as on Earth','More than 2 kg, to make up for the pull'],a:1,
+      why:'Mass is how much stuff there is. No dates were added or taken away, so it is still 2 kg.'},
+    {type:'num',c:'mw-mass',uses:['mass'],q:'On Jupiter, 3 bricks of 1 kg each balance a melon on a beam balance. What is the mass of the melon back on Earth?',
+      a:3,unit:'kg',min:0,max:100,step:1,wrong:{'75':'mw-balance-weighs'},
+      why:'A balance compares masses, so it works the same everywhere. The melon has a mass of 3 kg on Jupiter and on Earth.'},
+    {type:'num',c:'mw-weight',uses:['weight','gravity'],q:'A robot has a mass of 10 kg. The Moon pulls about 1.6 N on each kilogram. What is the robot’s weight on the Moon?',
+      a:16,unit:'N',min:0,max:120,step:1,wrong:{'10':'mw-copy-number','100':'mw-weight-same'},
+      why:'Weight = mass × the pull on each kilogram. On the Moon that is 10 × 1.6 = 16 N.'},
+    {c:'mw-weight',uses:['weight','gravity'],q:'A 2 kg tool box goes from Earth to Jupiter. Earth pulls 10 N on each kg and Jupiter pulls 25 N. What happens to its weight?',
+      opts:['It rises from about 20 N to about 50 N',{t:'It stays at about 20 N, just as it was on Earth',m:'mw-weight-same'},{t:'It rises from about 2 N to about 5 N',m:'mw-copy-number'}],a:0,
+      why:'Weight = mass × pull. On Earth 2 × 10 = 20 N. On Jupiter 2 × 25 = 50 N.'}
   ],
 
   /* extra questions used later as spaced warm-ups (must make sense without the toy) */
@@ -407,7 +423,7 @@ NEXT.episode({
       opts:[{t:'Riding very slowly, but still moving',m:'dt-flat-slow'},{t:'Riding on flat ground, with no hills',m:'dt-picture'},'Standing still: she is stationary'],a:2,
       why:'A flat line means the distance does not change, so she is stationary. Even a slow cyclist makes the line climb a little. And a graph is not a picture of the road.'},
     {c:'ac-decel',uses:['deceleration'],q:'A van brakes. Its speed drops steadily from 20 m/s to 0 m/s in 4 seconds. What is true?',
-      opts:[{t:'It has no acceleration, because it is only slowing down',m:'ac-speedup-only'},'It loses 5 m/s every second: a deceleration of 5 m/s²',{t:'Its acceleration is 20 m/s², the speed it started with',m:'ac-first-sec'}],a:1,
+      opts:[{t:'It has no acceleration, as it only slows down',m:'ac-speedup-only'},'It loses 5 m/s every second: a deceleration of 5 m/s²',{t:'Its acceleration is 20 m/s², the speed it started with',m:'ac-first-sec'}],a:1,
       why:'Slowing down is a change of speed too. The van loses 20 m/s in 4 seconds: 20 ÷ 4 = 5 m/s every second. The acceleration number is not the speed itself.'},
     {type:'num',c:'fo-balanced',uses:['balanced','force','newton'],q:'A picture hangs still from a nail on a string. The Earth pulls the picture down with 15 N. How hard does the string pull it up, in newtons?',
       a:15,unit:'N',min:0,max:40,step:1,wrong:{'0':'fo-stopped-no-force'},

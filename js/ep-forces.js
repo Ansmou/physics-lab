@@ -19,27 +19,27 @@ NEXT.concept({id:'fo-resultant',name:'Resultant force',world:'mfe',room:'1.5',
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'fo-bigger-wins',c:'fo-balanced',
-  kid:'Lots of people think the bigger team always wins. But it is the bigger PULL that wins, not the bigger team. If both pulls are exactly equal, nobody wins and nothing moves.',
+  kid:'It is the bigger PULL that wins, not the bigger team. If both pulls are exactly equal, nobody wins and nothing moves.',
   parent:'Your child thinks the bigger or stronger-looking side wins a tug of war even when the two pulls are equal.',
   talk:'Ask: “If a big kid pulls gently and a small kid pulls hard, who wins?” What matters is the size of the pull, not the size of the person.'});
 NEXT.misc({id:'fo-no-forces',c:'fo-balanced',
-  kid:'Lots of people think “balanced” means there are no forces at all. But both forces are still there! They are just equal and opposite, so they cancel each other out.',
+  kid:'It is easy to think “balanced” means there are no forces at all. But both forces are still there! They are just equal and opposite, so they cancel each other out.',
   parent:'Your child thinks that when nothing moves, no forces are acting. In fact two or more forces are acting and they cancel out.',
   talk:'Stretch a rubber band between your two hands and hold it still. Ask: “It is not moving. Are my hands pulling?” Then count the forces together.'});
 NEXT.misc({id:'fo-add-opposite',c:'fo-resultant',
-  kid:'Lots of people add the two pulls together. But when two pulls go in OPPOSITE directions they fight each other, so you take the small one away from the big one.',
+  kid:'Picture two pulls going in OPPOSITE directions. They fight each other, so you do not add them. You take the small one away from the big one.',
   parent:'Your child adds the two forces even when they point in opposite directions, instead of taking the smaller from the bigger.',
   talk:'Use a tug of war: “8 newtons this way and 5 the other way. Do they help each other or fight each other?” Fighting means take away. Helping (same direction) means add.'});
 NEXT.misc({id:'fo-stopped-no-force',c:'fo-balanced',
-  kid:'Lots of people think a thing that is not moving has no forces on it. But a book on a table has forces: the Earth pulls it down and the table pushes it up. They are balanced.',
+  kid:'Picture a book lying still on a table. The Earth pulls it down and the table pushes it up. So a still thing can have forces on it: here they are balanced.',
   parent:'Your child thinks a still object has no forces acting on it.',
   talk:'Point at a book on a table: “Is anything pushing or pulling it?” Find the two forces together: down from the Earth, up from the table.'});
 NEXT.misc({id:'fo-heavier-drifts',c:'fo-balanced',
-  kid:'Lots of people think the rope drifts a little toward the heavier person. But if the two pulls are exactly equal, the rope does not move at all, whoever is heavier.',
+  kid:'Many people first think the rope drifts a little toward the heavier person. But if the two pulls are exactly equal, the rope does not move at all, whoever is heavier.',
   parent:'Your child believes that with equal pulls the heavier person still “wins a bit”.',
   talk:'Ask: “If the two pulls are exactly the same, what is left over after they cancel?” (Nothing, so nothing moves.)'});
 NEXT.misc({id:'fo-steady-needs-more',c:'fo-balanced',
-  kid:'Lots of people think something moving at a steady speed needs a bigger push forwards than backwards. But then it would keep speeding up! At a steady speed the forces are balanced.',
+  kid:'At a steady speed the forces are balanced. If the push forwards were bigger than the push backwards, the thing would keep speeding up!',
   parent:'Your child thinks a steady speed needs a bigger forward force than backward force.',
   talk:'Ask: “If the push forward were bigger than the drag, what would happen to the speed?” (It would go up.) So at a steady speed the two must be equal.'});
 
@@ -303,6 +303,22 @@ NEXT.episode({
     {type:'order',c:'fo-resultant',q:'Put these four tug of war games in order, from the SLOWEST flag to the FASTEST flag.',
       items:['Kids 5 N, pigeons 5 N','Kids 6 N, pigeons 4 N','Kids 9 N, pigeons 3 N','Kids 11 N, pigeons 0 N'],
       why:'The flag speeds up more when the left-over pull is bigger. The left-over pulls are 0 N, 2 N, 6 N and 11 N.'}
+  ],
+
+  /* extra practice, used only in review */
+  more:[
+    {type:'num',c:'fo-balanced',q:'Two teams pull a rope in opposite directions and it does not move. Team A pulls with 15 N. How hard does Team B pull?',
+      a:15,unit:'N',min:0,max:40,step:1,
+      why:'The rope stays still, so the pulls are balanced. Team B must pull with 15 N too.'},
+    {c:'fo-balanced',q:'A boat moves at a steady speed. Its engine pushes it forward with 300 N. How big is the drag pulling it back?',
+      opts:[{t:'Less than 300 N, or it could not keep moving',m:'fo-steady-needs-more'},'Exactly 300 N, so the forces are balanced',{t:'0 N, as a steady boat has no forces on it',m:'fo-no-forces'}],a:1,
+      why:'A steady speed means balanced forces. The drag is as big as the push.'},
+    {type:'num',c:'fo-resultant',q:'Sami and Noor both pull a sledge to the right, with 6 N each. Mr Gurgle pulls it left with 5 N. What is the resultant force?',
+      a:7,unit:'N',min:0,max:25,step:1,
+      why:'Pulls the same way add up: 6 + 6 = 12 N. Then take away the opposite pull: 12 − 5 = 7 N.'},
+    {c:'fo-resultant',q:'A box on smooth ice is pulled left with 3 N and right with 10 N. What happens to it?',
+      opts:[{t:'It speeds up to the right, with 13 N left over',m:'fo-add-opposite'},'It speeds up to the left, with 7 N left over','It speeds up to the right, with 7 N left over'],a:2,
+      why:'The pulls are opposite, so take away: 10 − 3 = 7 N. It points the way of the bigger pull.'}
   ],
 
   /* warm-ups used later: a different story, no toy needed */

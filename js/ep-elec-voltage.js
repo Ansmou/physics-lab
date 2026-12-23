@@ -21,31 +21,31 @@ NEXT.concept({id:'ev-resistance',name:'Resistance: holding the current back',wor
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ev-r-more',c:'ev-resistance',
-  kid:'Lots of people think more resistance means more current, as if the pencil lead pushes the charges along. But resistance HOLDS BACK the current. With the same battery, a bigger resistance gives a smaller current, so the lamp goes dim.',
+  kid:'Resistance HOLDS BACK the current. It does not push the charges along. With the same battery, a bigger resistance gives a smaller current, so the lamp goes dim.',
   parent:'Your child may think a part with more resistance lets more current through, mixing up resistance with a push.',
   talk:'Ask: “If a road gets narrower and bumpier, do more rickshaws get through each minute, or fewer?” Then link it to the pencil lead in the lamp loop.'});
 NEXT.misc({id:'ev-same-i',c:'ev-resistance',
-  kid:'Lots of people think the battery decides the current all by itself, so it is always the same. But the current depends on the battery’s push AND on how hard the whole loop is to get through (its resistance).',
+  kid:'It is easy to think the battery decides the current all by itself. But the current depends on the battery’s push AND on how hard the whole loop is to get through (its resistance).',
   parent:'Your child may think the battery gives the same current whatever is in the loop, forgetting that resistance matters too.',
   talk:'Ask: “You push a toy rickshaw just as hard on a smooth road and on a road full of goats. Does it go equally fast?” The battery’s push is the same, but the loop is different.'});
 NEXT.misc({id:'ev-v-flows',c:'ev-voltage',
-  kid:'Lots of people think voltage is the electricity that flows round the loop. But voltage is the PUSH. What flows is the current: tiny charges moving. A bigger push (more voltage) makes more current flow.',
+  kid:'Picture a push and the thing being pushed. Voltage is the PUSH. What flows is the current: tiny charges moving. A bigger push (more voltage) makes more current flow.',
   parent:'Your child may say that voltage “flows” through wires or fills up a battery like water, mixing it up with current.',
   talk:'Ask: “In a water pump, what is the push, and what is the water that moves?” The pump is like the battery (the voltage). The moving water is like the current.'});
 NEXT.misc({id:'ev-cells-longer',c:'ev-voltage',
-  kid:'Lots of people think extra cells only make a battery last longer. But cells joined in a row ADD their pushes: two 1.5 V cells make 3 V. A bigger push makes a bigger current, and a brighter bulb.',
+  kid:'Put two 1.5 V cells in a row and you get 3 V, because cells joined like this ADD their pushes. A bigger push makes a bigger current, and a brighter bulb.',
   parent:'Your child may think more cells just means a longer life, not a bigger voltage and a brighter bulb.',
   talk:'Ask: “Why do some torches need two or three batteries, not one?” Look at the numbers printed on the batteries and add them up.'});
 NEXT.misc({id:'ev-thick-more',c:'ev-resistance',
-  kid:'Lots of people think a thick wire holds back more current because there is more wire in the way. It is the other way round! A thick wire is like a wide road, with more room for the charges, so its resistance is smaller.',
+  kid:'A thick wire is like a wide road, with more room for the charges, so its resistance is smaller. It holds the current back less than a thin wire does, not more.',
   parent:'Your child may think a thicker wire has more resistance. A thinner or longer wire has more resistance.',
   talk:'Ask: “Is it easier to push a crowd through a wide gate or a narrow gate? Which one is like a thick wire?”'});
 NEXT.misc({id:'ev-used-up',c:'ev-resistance',
-  kid:'Lots of people think a bulb or a resistor uses up some of the current, so less comes out than goes in. But the current is the same all the way round a simple loop. What gets used is the ENERGY that the charges carry, which turns into light and heat.',
+  kid:'Many people first think a bulb or a resistor uses up some current, so less comes out than goes in. But the current is the same all the way round a simple loop. What gets used is the ENERGY that the charges carry, which turns into light and heat.',
   parent:'Your child may think current is used up as it goes round a circuit. In a simple loop the current is the same everywhere. It is energy that is transferred.',
   talk:'Ask: “If ten rickshaws go into a bazaar lane, do ten come out again? What did the drivers lose on the way?” (Energy: they got tired, but nobody vanished.)'});
 NEXT.misc({id:'ev-flip',c:'ev-resistance',
-  kid:'Lots of people divide the wrong way round. The rule is current = voltage ÷ resistance. With 6 V and 3 Ω, that is 6 ÷ 3 = 2 A, not 3 ÷ 6. With the same battery, a bigger resistance must give a SMALLER current.',
+  kid:'With 6 V and 3 Ω, the sum is 6 ÷ 3 = 2 A, not 3 ÷ 6. The rule is current = voltage ÷ resistance. With the same battery, a bigger resistance must give a SMALLER current.',
   parent:'Your child may divide resistance by voltage instead of voltage by resistance when finding the current.',
   talk:'Ask: “If the resistance doubles, should the current go up or down?” Use that to check whether the sum was done the right way round.'});
 
@@ -391,7 +391,7 @@ NEXT.episode({
       bank:['resistance','voltage',{t:'current',m:'ev-v-flows'}],a:'voltage',
       why:'Voltage is the push, measured in volts. The current is the flow of charges that the push makes. Resistance is how hard it is for the current to get through.'},
     {type:'teach',c:'ev-voltage',uses:['voltage'],q:'(Biscuit asks: “Mrrow? Why is a bulb brighter with 2 cells than with 1 cell?”) What do you teach her?',
-      opts:[{t:'Two cells hold more electricity, so the light lasts longer',m:'ev-cells-longer'},'Two cells push harder, so more current goes round',{t:'More voltage flows out of two cells into the bulb',m:'ev-v-flows'}],a:1,
+      opts:[{t:'Two cells hold more electricity, so the light lasts longer',m:'ev-cells-longer'},'Two cells push harder, so more current goes round',{t:'More voltage flows out of the two cells into the bulb',m:'ev-v-flows'}],a:1,
       why:'Cells joined in a row add their pushes: 1.5 V + 1.5 V = 3 V. A bigger push makes a bigger current in the same loop, so the bulb is brighter. In the toy, 1 cell gave 1 A and 2 cells gave 2 A with the copper wire.'},
     {type:'num',hard:true,c:'ev-resistance',uses:['volt','ohm'],q:'A 6 volt battery is joined to a 3 ohm resistor. How much current goes round? Dial the amps.',
       a:2,unit:'amps',min:0,max:6,step:.5,wrong:{'0.5':'ev-flip'},
@@ -400,11 +400,27 @@ NEXT.episode({
       items:['A loop with 1.5 ohms','A loop with 3 ohms','A loop with 6 ohms'],
       why:'Less resistance lets more current through. 6 ÷ 1.5 = 4 amps. 6 ÷ 3 = 2 amps. 6 ÷ 6 = 1 amp. In the toy, the 1.5 Ω loop made the brightest bulb.'},
     {c:'ev-resistance',uses:['resistance'],q:'Two copper wires are the same length. One is thick and one is thin. Which has the LESS resistance?',
-      opts:[{t:'The thin one: less wire is in the way',m:'ev-thick-more'},{t:'Both the same, because both are copper'},'The thick one: more room for charges'],a:2,
+      opts:[{t:'The thin one: less wire is in the way',m:'ev-thick-more'},{t:'Both the same, because both are copper'},'The thick one: it has more room for charges'],a:2,
       why:'A thick wire is like a wide road: more room for the charges, so less resistance. A long or thin wire has more resistance. The pencil lead was long and thin, and graphite conducts less well than copper.'},
     {c:'ev-resistance',q:'In a simple loop, a meter just before the bulb reads 2 A. What does a meter read just AFTER the bulb?',
       opts:['Also 2 A: the same current goes round',{t:'Less than 2 A: the bulb used some up',m:'ev-used-up'},{t:'Nearly 0 A: the bulb used up almost all',m:'ev-used-up'}],a:0,
       why:'The current is the same everywhere in a simple loop. In the toy, the dots moved at the same speed all the way round the loop. The bulb does not use up current. It uses energy from the charges and turns it into light and heat.'}
+  ],
+
+  /* extra practice, used only in review */
+  more:[
+    {type:'num',c:'ev-voltage',q:'A toy robot needs a push of 7.5 volts. How many 1.5 volt cells must be joined in a row?',
+      a:5,unit:'cells',min:0,max:15,step:1,
+      why:'Cells in a row add their pushes. Five lots of 1.5 V make 7.5 V.'},
+    {c:'ev-voltage',q:'The same bulb goes in two loops. Loop A has a 3 volt battery and Loop B has a 6 volt battery. What is true about Loop B?',
+      opts:[{t:'It has the same current but lasts longer',m:'ev-cells-longer'},{t:'It has more voltage flowing round the loop',m:'ev-v-flows'},'It has more push, so more current flows'],a:2,
+      why:'Voltage is the push. A bigger push makes a bigger current in the same loop.'},
+    {type:'num',c:'ev-resistance',q:'A loop has a 12 volt battery. First its resistance is 2 ohms, then 4 ohms. By how many amps does the current fall?',
+      a:3,unit:'amps',min:0,max:15,step:1,
+      why:'First 12 ÷ 2 = 6 amps. Then 12 ÷ 4 = 3 amps. The current falls by 6 − 3 = 3 amps.'},
+    {c:'ev-resistance',q:'Sami swaps the wire in a loop for one twice as long. The battery stays the same. What happens?',
+      opts:['Resistance goes up, so the current falls',{t:'Resistance goes up, so the current rises',m:'ev-r-more'},{t:'The battery sets the current, so no change',m:'ev-same-i'}],a:0,
+      why:'A longer wire has more resistance. With the same battery, less current gets through.'}
   ],
 
   /* warm-ups used later: a different story, no toy needed */
@@ -413,7 +429,7 @@ NEXT.episode({
       a:4.5,unit:'volts',min:0,max:9,step:.5,wrong:{'1.5':'ev-cells-longer'},
       why:'Cells in a row add their pushes: 1.5 + 1.5 + 1.5 = 4.5 volts. They do not just make the battery last longer.'},
     {c:'ev-resistance',uses:['resistance'],q:'Sami’s toy fan has a speed knob. Turning the knob adds more resistance to the loop. The battery stays the same. What happens to the fan?',
-      opts:[{t:'It spins faster, because resistance pushes the charges',m:'ev-r-more'},'It spins slower, because the current gets smaller',{t:'It spins at the same speed, because the battery is the same',m:'ev-same-i'}],a:1,
+      opts:[{t:'It spins faster, as resistance pushes charges',m:'ev-r-more'},'It spins slower, because the current gets smaller',{t:'It spins the same, as the battery is the same',m:'ev-same-i'}],a:1,
       why:'More resistance means a smaller current when the battery stays the same, so the fan slows down. The battery’s push is the same, but it has a harder job getting charges through.'},
     {type:'fill',c:'ev-resistance',uses:['resistance','ohm'],q:'Resistance is measured in ___.',
       bank:['volts','amps','ohms'],a:'ohms',
