@@ -34,7 +34,7 @@ function padIcon(kind){
 NEXT.concept({id:'pr-force-area',name:'Pressure: the same push on a smaller area presses harder',world:'mfe',room:'1.8',
   sum:'Pressure is how hard a force pushes on each square centimetre: pressure = force ÷ area. The same weight on a smaller area gives a bigger pressure. So a light crate on four tiny feet can sink deeper into mud than a heavy boy in big shoes. Sharp things have tiny areas. Snowshoes, tractor tyres and camel feet have big areas. Scientists measure pressure in pascals.',
   dinner:'A knife is sharp and a spoon is blunt, and you push with the same hand. Why does the knife cut the cake and the spoon does not? (The knife edge is very thin. The same push lands on a tiny area, so the pressure is huge.)',
-  home:'Press a pencil into a ball of playdough (or soft clay) with the same push. Try the sharp point first, then the flat end, then your whole flat hand. Which makes the deepest dent? Always point sharp things away from people.'});
+  home:'Hold a pencil by its sides and press it into a ball of playdough (or soft clay) with the same push. Try the sharp point first, then the flat end, then your whole flat hand. Which makes the deepest dent? Always point sharp things away from people.'});
 NEXT.concept({id:'pr-liquid',name:'Water pressure grows with depth and pushes every way',world:'mfe',room:'1.8',
   sum:'In water, the pressure grows steadily with depth: about 1 N per cm² (10 000 pascals) for every metre. At any one depth it pushes the same in every direction: up, down and sideways. Only the depth counts, not how wide the water is. That is why the wall of a dam is thickest at the bottom.',
   dinner:'Why is the wall of a dam much thicker at the bottom than at the top? (The deeper the water, the harder it pushes. So the bottom of the wall gets the biggest push and must be the strongest.)',
@@ -52,11 +52,11 @@ NEXT.misc({id:'pr-area-only',c:'pr-force-area',
 NEXT.misc({id:'pr-bigger-area',c:'pr-force-area',
   kid:'Many people first think a bigger base presses harder, as more of it touches the ground. But the same weight spread over a bigger area is shared out, so each square centimetre gets a smaller push. In the toy, the crate on 200 cm² pressed with only '+P_BOARD+' N per cm², and on 20 cm² with '+P_CRATE+'.',
   parent:'Your child may have the area upside down, thinking that more area gives more pressure.',
-  talk:'Ask: “Why do we spread a plank over thin ice or soft mud? Does the plank make the push bigger or smaller on each bit of the ground?”'});
+  talk:'Ask: “Why do we spread a plank over soft mud? Does the plank make the push bigger or smaller on each bit of the ground?”'});
 NEXT.misc({id:'pr-snowshoe-lighter',c:'pr-force-area',
   kid:'In snowshoes you weigh exactly the same as before. A wide shoe only spreads your weight over a bigger area, so each square centimetre of snow gets a smaller push.',
   parent:'Your child may think wide shoes, skis or tracks reduce the weight, instead of reducing the pressure by spreading it.',
-  talk:'Ask: “If you stand on the bathroom scales wearing snowshoes, would the reading change? What changes instead?”'});
+  talk:'Ask: “You stand on the bathroom scales holding your snowshoes. Then you put them on your feet. Would the reading change? What changes instead?”'});
 NEXT.misc({id:'pr-same-thing',c:'pr-force-area',
   kid:'A common idea is that pressure is just another word for weight or force. But pressure is the push on each square centimetre: force ÷ area. The same weight can make a big pressure or a small one, depending on the area.',
   parent:'Your child may use pressure, force and weight as if they meant the same thing.',

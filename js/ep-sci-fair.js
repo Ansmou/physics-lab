@@ -102,7 +102,7 @@ NEXT.episode({
 
   /* 1. the story hook: continues from Zara's question "what ELSE did you change?". A problem, not a lecture */
   hook:[
-    {who:'amna',face:'happy',say:'Welcome to the school lab! I am Ms Amna, the science teacher, and the fair is on Friday. Zara told me about Sami’s red plane. First question, Sami: what ELSE did you change?'},
+    {who:'amna',face:'happy',say:'Welcome to the school lab! I am Ms Amna, the science teacher, and the fair is on Saturday. Zara told me about Sami’s red plane. First question, Sami: what ELSE did you change?'},
     {who:'sami',face:'wow',say:'Nothing else! Only the colour. I painted it myself, look, my fingers are still red. Red is the colour of FAST things: fire engines, race cars, chillies.'},
     {who:'noor',face:'smug',say:'Chillies do not fly, Sami. They just make you run for water. And look at your planes: the red one is a whole sheet of paper. The blue one is only half a sheet.'},
     {who:'sami',face:'worry',say:'It is only some extra paper! A little bit does not count! Khala, tell her!'},

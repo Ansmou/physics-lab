@@ -30,7 +30,7 @@ NEXT.misc({id:'wr-water-shore',c:'wr-wave',
 NEXT.misc({id:'wr-bigger-faster',c:'wr-measure',
   kid:'A bigger shake only makes a TALLER wave. It does not send the wave along any faster. How fast the wave runs depends on the rope, not on how you shake it.',
   parent:'Your child thinks shaking harder (or quicker) makes the wave travel faster. The speed is set by the material the wave travels along.',
-  talk:'Ask a friend to hold the far end of a long rope. Shake gently, then hard, and count “one, two, three” until the wave arrives. Ask: “Did the harder shake arrive sooner?”'});
+  talk:'Ask a friend to hold the far end of a long rope. Shake gently, then hard, and film both in slow motion on a phone. Ask: “Did the harder shake arrive sooner?”'});
 NEXT.misc({id:'wr-faster-longer',c:'wr-measure',
   kid:'Picture a faster shake: more waves get squeezed into the same rope, so each one is shorter. The waves run at the same speed, so faster shaking does not make longer waves.',
   parent:'Your child thinks a higher frequency gives a longer wavelength. When the wave speed is fixed, a higher frequency gives a shorter wavelength.',
