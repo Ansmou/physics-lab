@@ -16,7 +16,7 @@ NEXT.concept({id:'ec-loop',name:'A circuit is a complete loop',world:'elec',room
 NEXT.concept({id:'ec-current',name:'Current: charge flowing, in amperes',world:'elec',room:'4.2',
   sum:'Electric current is a flow of electric charge. In a metal wire the charges that move are electrons, which are already in the wire. The battery gives them energy and pushes them round the loop. We measure current in amperes (A). In a simple loop the current is the same everywhere, so the lamp does not use it up. The lamp changes the energy the electrons carry into light and heat.',
   dinner:'In a simple circuit, a meter before the lamp reads 2 A. What does a meter after the lamp read? If the lamp does not use up the current, what does it change? (2 A again. The lamp changes the energy that the electrons carry into light and heat.)',
-  home:'With a grown-up, turn the pedal of a bicycle (with its wheel in the air) by hand. The whole chain moves together, at the same speed everywhere, and none of it is used up. The chain is like the electrons in a circuit. Now imagine one link missing: that is a gap, so the wheel cannot turn.'});
+  home:'With a grown-up, turn the pedal of a bicycle (with its wheel in the air) by hand. Keep fingers, hair and sleeves away from the chain and the spokes. The whole chain moves together, at the same speed everywhere, and none of it is used up. The chain is like the electrons in a circuit. Now imagine one link missing: that is a gap, so the wheel cannot turn.'});
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'ec-any-bridge',c:'ec-loop',

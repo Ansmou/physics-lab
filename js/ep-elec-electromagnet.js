@@ -15,7 +15,7 @@ NEXT.concept({id:'em-field',name:'A current makes a magnetic field',world:'elec'
 NEXT.concept({id:'em-electromagnet',name:'Electromagnets: coil, iron core and a switch',world:'elec',room:'4.5',
   sum:'A coil of wire wound round an iron core is an electromagnet. It is a magnet only while a current flows, so it can be switched ON and OFF. It gets stronger with more turns of wire, more current and an iron core. A wooden or copper core is not magnetic, so it does not help. Cranes in scrapyards and doorbells use electromagnets.',
   dinner:'A scrapyard crane lifts a car with a big magnet and then drops it somewhere else. What kind of magnet is it, and how does it let go? How could you make it stronger? (An electromagnet: switch off the current and it lets go. More turns or more current make it stronger.)',
-  home:'Ask a grown-up to help you wind about 20 turns of thin insulated wire round an iron nail (the ends need bare metal). Touch the ends to one small torch battery for a few seconds at a time and pick up paperclips. Disconnect and watch them drop. Try a pencil instead of the nail: it picks up nothing. Never leave it connected, because the wire and battery get warm.'});
+  home:'Ask a grown-up to help you wind about 20 turns of thin insulated wire round an iron nail (the ends need bare metal). Let the grown-up touch the ends to one ordinary AA battery (never a rechargeable or a button battery) for two or three seconds at a time, while you pick up paperclips. Disconnect and watch them drop. Try a pencil instead of the nail: it picks up nothing. Never leave it connected: there is no bulb in this loop, so the wire and battery soon get hot.'});
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'em-copper-nothing',c:'em-field',

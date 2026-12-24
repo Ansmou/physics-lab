@@ -32,7 +32,7 @@ NEXT.misc({id:'mo-still-has',c:'mo-momentum',
 NEXT.misc({id:'mo-speed-kept',c:'mo-conserve',
   kid:'After the crash the trolley cannot keep its old speed, and speeds do not just add up. The hooked pair has more kilograms to move, so it goes slower. In the toy, 2 kg at 3 m/s hit a parked 1 kg and the pair rolled on at 2 m/s, not 3.',
   parent:'Your child may think the speed stays the same after two things hook together, instead of being shared over more mass.',
-  talk:'Ask: “You push a shopping trolley. Then a friend jumps in and you push just as hard at first. Does it keep the same speed?”'});
+  talk:'Ask: “You push a shopping trolley. Then you load in a heavy sack of rice and push just as hard at first. Does it keep the same speed?”'});
 NEXT.misc({id:'mo-split-speed',c:'mo-conserve',
   kid:'Many people first think the speed is shared equally, so it always halves. That is true only when the parked trolley has the same mass as the moving one. In the toy, 2 kg at 3 m/s hit a parked 1 kg and the pair rolled on at 2 m/s, not 1.5.',
   parent:'Your child may think the speed is always halved when two things join, instead of using the masses.',

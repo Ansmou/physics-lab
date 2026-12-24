@@ -32,7 +32,7 @@ NEXT.misc({id:'dt-flat-slow',c:'dt-gradient',
 NEXT.misc({id:'dt-steep-far',c:'dt-gradient',
   kid:'A common idea is that a steeper line means “went further”. But steep means faster. A slow walker can go further than a sprinter if they keep walking for much longer!',
   parent:'Your child may mix up the rate (how steep) with the total (where the line ends up).',
-  talk:'Ask: a tortoise walks for an hour and a hare sprints for a minute. Who goes further? Who is faster? Are those the same question?'});
+  talk:'Ask: a tortoise walks for an hour and a hare sprints for five seconds. Who goes further? Who is faster? Are those the same question?'});
 
 /* a little graph picture for the options (time along the bottom, distance up the side) */
 function gIcon(path){return '<svg viewBox="0 0 100 100"><path d="M16 12 V84 H90" fill="none" stroke="#8a5530" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="#e2574c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';}

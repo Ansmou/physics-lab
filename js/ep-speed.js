@@ -21,7 +21,7 @@ NEXT.misc({id:'sp-more-time-faster',c:'sp-speed',kid:'Careful! Taking MORE time 
 NEXT.misc({id:'sp-add-not-multiply',c:'sp-speed',kid:'Nearly! Say something goes 3 metres every second for 5 seconds. That is 3 metres, then 3 more, then 3 more… five times. So it is 3 × 5, not 3 + 5.',
   parent:'Adds the speed and the time instead of multiplying them (distance = speed × time).',talk:'If you save 3 rupees every day, how much do you have after 5 days?'});
 NEXT.misc({id:'sp-further-faster',c:'sp-speed',kid:'Hmm! Going further is not the whole story. You have to compare them over the SAME time (or the same distance).',
-  parent:'Thinks whoever travelled further is faster without checking that the times were equal.',talk:'A snail crawls for an hour and a cheetah runs for one second. Who went further? Who was faster?'});
+  parent:'Thinks whoever travelled further is faster without checking that the times were equal.',talk:'A tortoise walks for an hour and a cheetah runs for one second. Who went further? Who was faster?'});
 NEXT.misc({id:'sp-loud-fast',c:'sp-speed',kid:'Loud is not the same as fast! Speed is only about how much distance you cover in how much time.',
   parent:'Judges speed by noise or effort instead of by distance and time.',talk:'Is a noisy old lorry faster than a quiet bicycle on a downhill road?'});
 
@@ -171,7 +171,7 @@ NEXT.episode({
 
   /* 6. Your Turn to Play */
   turn:[
-    {c:'sp-speed',q:'A beetle crawls 1 metre in 10 seconds. A snail crawls 1 metre in 20 seconds. Who has the greater {{speed}}?',opts:['The beetle',{t:'The snail',m:'sp-more-time-faster'},'Neither, they are the same'],a:0,uses:['speed'],why:'The beetle covers the same distance in less time, so it is faster.'},
+    {c:'sp-speed',q:'A beetle crawls 1 metre in 10 seconds. A snail crawls 1 metre in 200 seconds. Who has the greater {{speed}}?',opts:['The beetle',{t:'The snail',m:'sp-more-time-faster'},'Neither, they are the same'],a:0,uses:['speed'],why:'The beetle covers the same distance in less time, so it is faster.'},
     {type:'num',c:'sp-speed',q:'A toy rickshaw goes 3 metres every second. How far does it go in 5 seconds?',a:15,unit:'metres',min:0,max:40,step:1,wrong:{'8':'sp-add-not-multiply'},why:'3 metres, five times: 3 × 5 = 15 metres.'},
     {type:'fill',c:'sp-units',q:'We measure {{distance}} in metres, and we measure {{time}} in ___.',bank:['seconds','speed','kilograms'],a:'seconds',uses:['second'],why:'Time is measured in seconds. The two units together give speed: metres every second.'},
     {type:'teach',c:'sp-speed',q:'Biscuit asks: “Two rickshaws race for the same 5 seconds. How do I know which one is faster?”',opts:['The one that goes further in that time is faster.',{t:'The louder one is faster.',m:'sp-loud-fast'},{t:'The one that went further is always faster, even if it raced longer.',m:'sp-further-faster'}],a:0,why:'Same time, so the further one covered more distance each second. Fair races use the SAME time.'},

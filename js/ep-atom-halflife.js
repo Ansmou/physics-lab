@@ -27,7 +27,7 @@ NEXT.misc({id:'hl-nopattern',c:'hl-random',
 NEXT.misc({id:'hl-exact',c:'hl-random',
   kid:'The decay game is a game of chance, so each game is a little different. After round 1 with 64 atoms you get close to 32, but not the same number every game. Only the average of many games stays close to 32.',
   parent:'Your child may think a half-life means exactly half decay each time, even in a small sample, instead of about half on average.',
-  talk:'Ask: “If you flip 10 coins, do you always get exactly 5 heads? What about about 1000 coins?” (Close to half, but not always exactly half.)'});
+  talk:'Ask: “If you flip 10 coins, do you always get exactly 5 heads? What about 1000 coins?” (Close to half, but not always exactly half.)'});
 NEXT.misc({id:'hl-due',c:'hl-random',
   kid:'Many people first think an atom that has waited a long time is “due” to decay, or that atoms take turns. But an unstable atom has no clock inside. In the game, every unstable atom rolls a fresh dice each round, so a long-waiting atom still has a 50:50 chance.',
   parent:'Your child may think an unstable atom becomes more likely to decay the longer it has waited, or that atoms take turns. Decay has no memory.',

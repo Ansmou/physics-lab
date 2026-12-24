@@ -476,7 +476,7 @@ NEXT.episode({
       why:'A flat shiny surface only bounces light. It does not bend each colour by a different amount, so white light stays white.'}
   ],
 
-  gadget:{id:'prism',name:'Glass Prism',line:'Back home, Back home, Khala Zara hangs a small glass prism in the window. When the evening sun hits it, tiny rainbows dance on the wall. Mr Gurgle watches them for an hour. “Hroo,” he says. It means “more, please.”'},
+  gadget:{id:'prism',name:'Glass Prism',line:'Back home, Khala Zara hangs a small glass prism in the window. When the evening sun hits it, tiny rainbows dance on the wall. Mr Gurgle watches them for an hour. “Hroo,” he says. It means “more, please.”'},
 
   /* the cliffhanger: leads into chapter 5 (the invisible colours, infrared) */
   next:{

@@ -28,7 +28,7 @@ NEXT.misc({id:'lb-away-in',c:'lb-refract',
 NEXT.misc({id:'lb-faster',c:'lb-refract',
   kid:'Light is slower in water and glass than in air. Sound speeds up in water, but light is the opposite. That slowing down is what makes the ray turn.',
   parent:'Your child thinks light travels faster in water or glass than in air.',
-  talk:'Ask: “Light is fastest in air. What happens to it in water?” Use Sami’s rickshaw: a wheel that drives from the road onto thick sand slows down.'});
+  talk:'Ask: “Light is very fast in air. What happens to it in water?” Use Sami’s rickshaw: a wheel that drives from the road onto thick sand slows down.'});
 NEXT.misc({id:'lb-pool-deeper',c:'lb-seen',
   kid:'Picture a pool: water makes the bottom look shallower, not deeper. So a pool can be deeper than it looks. Take care near deep water.',
   parent:'Your child thinks things under water look deeper than they are, when they look shallower. This matters for safety near ponds, rivers and pools.',
@@ -436,7 +436,7 @@ NEXT.episode({
   next:{
     beats:[
       {who:'narrator',scene:'library',say:'The next evening Noor dragged everyone to the library to look up bending light. Zara had left the glass of water on the windowsill and gone to find a book. (Never look straight at the Sun. It can hurt your eyes!)'},
-      {who:'narrator',say:'Golden sunlight slid sideways through the big window and the glass of water. And on a bookshelf, right beside the window, something small and glowing appeared: red, orange, yellow, green, blue. Biscuit sat down in front of it and stared.'},
+      {who:'narrator',say:'Golden sunlight slid sideways through the big window and the glass of water. And on the wall, right beside the window, something small and glowing appeared: red, orange, yellow, green, blue. Biscuit sat down in front of it and stared.'},
       {who:'sami',face:'wow',say:'The rainbow! It is the SAME one! But there is no spanner here...'},
       {who:'zara',face:'think',holds:{zara:'mug'},say:'Hmm. Only a glass of water, a beam of sunlight, and a rainbow. And light bends when it goes into water. Let us look MUCH more closely.'}
     ],

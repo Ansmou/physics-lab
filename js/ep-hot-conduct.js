@@ -11,7 +11,7 @@ PL.word({id:'insulator',w:'insulator',say:'IN-syoo-LAY-ter',room:'2.3',mean:'A m
 NEXT.concept({id:'hc-conduction',name:'Conduction: thermal energy passed along a solid',world:'heat',room:'2.3',
   sum:'Conduction is how thermal energy passes along a solid, from the hot part to the colder part. The jiggling particles bump their neighbours and pass the energy on. The particles stay in their places: only the energy moves, and it always goes from hot to cold.',
   dinner:'A metal spoon stands in a hot pot with only its tip in the soup. Soon the handle gets hot too. How did the heat get there? Did anything travel along the spoon? (Only the energy did. The particles just jiggled and bumped.)',
-  home:'Ask a grown-up to pour hot (not boiling) water into a cup. Stand a metal spoon and a wooden spoon in it. Put a small dab of butter near the top of each handle. After a few minutes the butter on the metal spoon slides first, because the energy crept up the metal faster.'});
+  home:'Ask a grown-up to pour hot (not boiling) water into a cup. Stand a metal spoon and a wooden spoon in it. Put a small dab of butter on each handle, just above the rim of the cup. After a few minutes the butter on the metal spoon slides first, because the energy crept up the metal faster.'});
 NEXT.concept({id:'hc-materials',name:'Conductors and insulators',world:'heat',room:'2.3',
   sum:'Metals are good conductors: they pass thermal energy quickly. Wood, plastic, cloth and trapped air are insulators: they pass it slowly. A metal spoon feels colder than a wooden spoon at the same temperature because it carries thermal energy away from your hand faster.',
   dinner:'Why is a cooking pot made of metal, but its handle made of wood or plastic? And why does a steel spoon feel colder than a wooden one in the same kitchen?',
@@ -408,8 +408,8 @@ NEXT.episode({
     beats:[
       {who:'noor',face:'think',holds:H,say:'So the spanner got hot at the nest end, because something hot touched it there? But the nest is only twigs and straw, and those are insulators. What was hot enough?'},
       {who:'narrator',holds:H,scene:'park',say:'Before anyone could answer, Auntie Shirin sent them to the park with a flask of chai. Khala Zara lit her little camping stove on the grass. A thin ribbon of smoke rose. It did not drift sideways. It went straight UP.'},
-      {who:'narrator',holds:H,say:'The smoke curled. It swirled. It danced. Further along the path, a boy was flying a red kite. He stood still, but the kite kept climbing and climbing. There was no wind at all.'},
-      {who:'sami',face:'wow',holds:H,say:'Khala! That kite is climbing and the boy is not even running! What is pushing it up?'}
+      {who:'narrator',holds:H,say:'The smoke curled. It swirled. It danced. Further along the path, Sami had let go of his red kite. He stood still, but the kite kept climbing and climbing. There was no wind at all.'},
+      {who:'sami',face:'wow',holds:H,say:'Khala! My kite is climbing and I am not even holding it! What is pushing it up?'}
     ],
     teaser:'Coming next: a kite that climbs with no wind…'
   }

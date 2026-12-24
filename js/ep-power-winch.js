@@ -510,7 +510,7 @@ NEXT.episode({
   next:{
     beats:[
       {who:'narrator',say:'Friday morning at last, and Zara’s birthday! The winch lowered the crate slowly, with nobody under it. Zara unscrewed the lid with a screwdriver. Foam packing peanuts burst out like popcorn, and Biscuit dived in.'},
-      {who:'zara',face:'cheer',say:'A screwdriver, not a crowbar (a bar for smashing boxes open). Look: a wooden pendulum clock, wound up and ticking! And a card: “Dear Zara, every workshop needs a clock. Happy birthday! P. Pendulum.” Case closed!'},
+      {who:'zara',face:'cheer',say:'A screwdriver, not a crowbar (a strong bar for forcing boxes open). Look: a wooden pendulum clock, wound up and ticking! And a card: “Dear Zara, every workshop needs a clock. Happy birthday! P. Pendulum.” Case closed!'},
       {who:'noor',face:'smug',say:'So the ticking all week was the pendulum, the swinging weight inside the clock! The crash on the ramp jolted it into swinging. And the crate was light for its size because it was mostly packing. That is why it floated.'},
       {who:'sami',face:'cheer',say:'I guessed it from the name! Well, I guessed “a giant pencil”. But Pendulum starts with “pen”, so I was nearly right!'}
     ],

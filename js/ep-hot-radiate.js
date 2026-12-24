@@ -10,7 +10,7 @@ PL.word({id:'absorb',w:'absorb',say:'ub-ZORB',room:'2.3',mean:'To take something
 NEXT.concept({id:'hr-radiation',name:'Radiation: infrared across empty space',world:'heat',room:'2.3',
   sum:'Thermal energy can travel as infrared waves, in straight lines, through empty space, with no material needed. That is how the Sun’s energy reaches Earth. Every warm object sends out infrared, and hotter objects send out more.',
   dinner:'The Sun is about 150 million kilometres away and almost nothing lies in between. So how does its warmth reach us? (By radiation: infrared waves that need nothing to travel through.)',
-  home:'Switch on a desk lamp with a grown-up and wait a few minutes. Hold your hand about 20 centimetres from the bulb, never touching it, and feel the warmth. Now slide a book between your hand and the bulb. The warmth stops, because infrared travels in straight lines and the book blocks it.'});
+  home:'Stand in the sunshine and turn your palm to the Sun (never look at the Sun). Feel the warmth. Now hold a book so that its shadow falls on your palm. The warmth fades at once, because infrared travels in straight lines and the book blocks it.'});
 NEXT.concept({id:'hr-surfaces',name:'Dark and shiny surfaces',world:'heat',room:'2.3',
   sum:'Dark, matt surfaces absorb the most infrared, and they also send it out best. Light, shiny surfaces reflect most of the infrared, so they stay cooler in the Sun.',
   dinner:'Why do many people in hot countries wear light clothes and paint their roofs white? (Light surfaces reflect more of the Sun’s infrared, so less energy is absorbed.)',
@@ -36,7 +36,7 @@ NEXT.misc({id:'hr-dark-attracts',c:'hr-surfaces',
 NEXT.misc({id:'hr-shiny-hotter',c:'hr-surfaces',
   kid:'Shiny surfaces reflect (bounce back) most of the infrared, so they take in less energy and stay cooler. Their sparkle does not make them hotter.',
   parent:'Your child thinks bright or shiny objects get the hottest in the Sun. In fact shiny surfaces reflect most of the radiation, so they stay cooler.',
-  talk:'Put a shiny spoon and a dark plastic spoon in the sun for ten minutes. Ask: “Which one feels warmer? Where did the other one’s energy go?”'});
+  talk:'Stand two small bottles of water in the sun, one wrapped in black paper and one in shiny foil. After twenty minutes check both with a thermometer. Ask: “Which water is warmer? Where did the other one’s energy go?”'});
 NEXT.misc({id:'hr-same-sun',c:'hr-surfaces',
   kid:'Put a black can and a silver can in the same Sun. Both get the same infrared, but they take in different amounts. Black absorbs most of it. Silver bounces most of it away.',
   parent:'Your child thinks things in the same sunshine end up equally hot, whatever their colour or surface.',
@@ -311,7 +311,7 @@ NEXT.episode({
       return 'You guessed <b>the same</b>. Not this time! '+nums+' A guess is how every scientist starts.';}},
     {who:'zara',face:'cheer',say:'The Sun sends out energy that travels as waves, in straight lines, through empty space. It needs no air and no spoon. This way of moving {{thermal-energy|thermal energy}} is called {{radiation}}.'},
     {who:'zara',face:'smug',say:'Some of those waves are called {{infrared}}. We cannot see them, but our skin feels them as warmth. Everything warm sends out infrared, even you, Sami. Hotter things send out more.'},
-    {who:'zara',face:'cheer',say:'Now the cans. The same sunshine, with its infrared, landed on both. The dark, matt can took it in. We say it {{absorb|absorbed}} the infrared, so it gained energy and got hotter. Shiny silver reflects (bounces back) most of it.'},
+    {who:'zara',face:'cheer',say:'Now the cans. The same sunshine, its light and its infrared, landed on both. The dark, matt can took it in. We say it {{absorb|absorbed}} the energy, so it got hotter. Shiny silver reflects (bounces back) most of it.'},
     {who:'zara',face:'think',say:function(E){
       var L=E.last||{};
       if(L.cool)return 'And in your hot water test, the black can cooled from '+HOT+' °C to '+COOL.b+' °C. The silver can only cooled to '+COOL.v+' °C. Dark, matt surfaces are best at taking infrared in AND at sending it out.';
@@ -324,7 +324,7 @@ NEXT.episode({
   /* 5. "But WHY?" (Sami, endlessly curious) */
   why:[
     {q:'But why does the Sun’s energy not need air to travel?',a:'Radiation is energy carried by waves, and these waves can cross empty space. {{conduction|Conduction}} and {{convection}} pass energy along using particles, so they need something to be there. Radiation needs nothing, so it can cross the space between the Sun and us.'},
-    {q:'Why do people wear white clothes in hot, sunny places?',a:'Light surfaces reflect (bounce back) most of the infrared that lands on them, so less energy is absorbed. White clothes stay cooler than black ones. Many roofs in hot countries are painted white for the same reason.'},
+    {q:'Why do people wear white clothes in hot, sunny places?',a:'Light surfaces reflect (bounce back) most of the light and infrared that land on them, so less energy is absorbed. White clothes stay cooler than black ones. Many roofs in hot countries are painted white for the same reason.'},
     {q:'The black can heated up fastest AND cooled down fastest. Is that a mistake?',a:'No, it is real! A surface that is good at taking infrared in is also good at sending it out. A shiny surface is poor at both. That is one reason why a flask for hot drinks has shiny silver walls inside.'},
     {q:'How long does the Sun’s infrared take to reach us?',a:'About 8 minutes! It crosses 150 million kilometres at the {{speed}} of light, the fastest speed there is. The sunshine on your face right now left the Sun about 8 minutes ago.'}
   ],

@@ -13,7 +13,7 @@ NEXT.concept({id:'hv-convection',name:'Convection: warm rises, cool sinks',world
 NEXT.concept({id:'hv-where',name:'Convection happens in fluids, not solids',world:'heat',room:'2.3',
   sum:'Convection only happens in liquids and gases, which can flow and carry warmth with them. A solid cannot flow, so it has no convection. That is why a heater goes low in a room and a freezer box goes high in a fridge.',
   dinner:'In a fridge, should the freezer box go at the top or at the bottom, and why? And where should a heater go in a room? (Cold air sinks, so the freezer goes at the top. Warm air rises, so the heater goes low.)',
-  home:'Ask a grown-up to heat water in a clear pan on a low flame, with a few tea leaves in it. Stand a step back and watch the leaves rise in the middle and sink at the sides. Would that happen in a block of set jelly? Why not?'});
+  home:'Ask a grown-up to heat water on a low flame, with a few tea leaves in it, in a clear pan made for the stove (never a glass oven dish: a flame can shatter it). Stand a step back and watch the leaves rise in the middle and sink at the sides. Would that happen in a block of set jelly? Why not?'});
 
 /* ---------- very common wrong ideas ---------- */
 NEXT.misc({id:'hv-heat-rises',c:'hv-convection',
@@ -310,14 +310,14 @@ NEXT.episode({
     {who:'zara',face:'smug',say:'Cool air is the opposite. Its particles are closer together, so a cool blob is heavier for its size than a warm one, and it sinks. That is why a heater goes LOW in a room, and a freezer box goes HIGH in a fridge.'},
     {who:'zara',face:'cheer',say:'Warm goes up, cools, sinks and comes back to the heater. Round and round! That loop is a {{convection|convection current}}. It happens in any {{fluid}}, which means a liquid or a gas, like air or water.'},
     {who:'zara',face:'think',say:'Now the wax. Its dots only wiggle on the spot, because a {{solid}} cannot flow. A little colour creeps along, but nothing goes round. So there is no convection in a solid.'},
-    {who:'sami',face:'wow',say:'So that is why my kite climbed! The stove warmed the air above it, and the warm air floated up and took the kite along. And the smoke is only a passenger in that rising air!'},
+    {who:'sami',face:'wow',say:'So that is why my kite climbed! The sunny ground warmed the air above it, and the warm air floated up and took the kite along. The stove did the same to the smoke!'},
     {who:'zara',face:'think',holds:{zara:'mug'},say:'Now, my spanner. Could warm air carry the stove’s heat to it? No. The stove’s warm air goes straight UP into the sky, not all the way back across town to the nest. Convection is a clue, but not the whole answer.'}
   ],
 
   /* 5. "But WHY?" (Sami, endlessly curious) */
   why:[
     {q:'But why does warm air go UP? Is it the heat that floats?',a:'Not the heat! It is the warm AIR that rises. Warm air {{expand|expands}}, so its {{particle|particles}} spread out and a blob of it is lighter for its size. The cooler, heavier air around it squeezes underneath and shoves it up, like a beach ball let go under water. The {{thermal-energy|thermal energy}} just rides along inside.'},
-    {q:'Why did my kite climb with no wind at all?',a:'The stove warmed the air above it. That warm air {{expand|expanded}} and rose in an invisible stream. A light kite in the stream is lifted up, even when there is no wind. Big birds also ride rising warm air, so they can climb without flapping.'},
+    {q:'Why did my kite climb with no wind at all?',a:'The sunny ground warmed the air above it. That warm air {{expand|expanded}} and rose in an invisible stream. A light kite in the stream is lifted up, even when there is no wind. Big birds also ride rising warm air, so they can climb without flapping.'},
     {q:'Why can a liquid or a gas do this, but not a solid?',a:'In a {{solid}} the {{particle|particles}} are locked in place. They can only jiggle on the spot, so they cannot travel and carry the warmth. It creeps through slowly by {{conduction}} instead. A liquid or a gas can flow, so its warm part can move away and carry its warmth with it.'}
   ],
 
